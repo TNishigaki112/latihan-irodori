@@ -15,6 +15,7 @@
   --bg:#F3F3F6; --surface:#FFFFFF; --hover:#EDEDF2; --ink:#1A1A1F; --muted:#5B5B67; --line:#E6E6EC; --line-strong:#B9B9C6; --focus:#1C6ED6;
   --n-card:#A61E4D; --n-ink:#FFFFFF; --n-chip-bg:#FFFFFF; --n-chip-fg:#A61E4D; --n-pill:rgba(0,0,0,0.16);
   --s-card:#F59F00; --s-ink:#1A1A1F; --s-chip-bg:#1A1A1F; --s-chip-fg:#F59F00; --s-pill:rgba(0,0,0,0.12); --k:#1F6FD1;
+  --t-card:#FFD43B; --t-ink:#1A1A1F; --t-chip-bg:#1A1A1F; --t-chip-fg:#FFD43B; --t-pill:rgba(0,0,0,0.10);
   --logo1:#D6336C; --logo2:#E8590C; --logo3:#A57A00; --logo4:#1C7ED6;
   --accent:#1A1A1F; --accent-ink:#FFFFFF; --accent-soft:#EDEDF2; --ok:#2b7a4b; --ng:#b3261e;
   --clock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
@@ -27,6 +28,7 @@
     --bg:#000000; --surface:#141414; --hover:#1F1F1F; --ink:#F2F2F2; --muted:#A8A8A8; --line:#2B2B2B; --line-strong:#474747; --focus:#74C0FC;
     --n-card:#8E1E46; --n-ink:#FFFFFF; --n-chip-bg:#FFFFFF; --n-chip-fg:#8E1E46; --n-pill:rgba(0,0,0,0.18);
     --s-card:#D98A0B; --s-ink:#16161A; --s-chip-bg:#16161A; --s-chip-fg:#D98A0B; --s-pill:rgba(0,0,0,0.14); --k:#7AB0F5;
+    --t-card:#FCC419; --t-ink:#16161A; --t-chip-bg:#16161A; --t-chip-fg:#FCC419; --t-pill:rgba(0,0,0,0.12);
     --logo1:#F783AC; --logo2:#FFA94D; --logo3:#FFD43B; --logo4:#74C0FC;
     --accent:#F2F2F2; --accent-ink:#000000; --accent-soft:#1F1F1F; --ok:#6fd49c; --ng:#ff8f86;
     color-scheme:dark;
@@ -36,6 +38,7 @@
   --bg:#000000; --surface:#141414; --hover:#1F1F1F; --ink:#F2F2F2; --muted:#A8A8A8; --line:#2B2B2B; --line-strong:#474747; --focus:#74C0FC;
   --n-card:#8E1E46; --n-ink:#FFFFFF; --n-chip-bg:#FFFFFF; --n-chip-fg:#8E1E46; --n-pill:rgba(0,0,0,0.18);
   --s-card:#D98A0B; --s-ink:#16161A; --s-chip-bg:#16161A; --s-chip-fg:#D98A0B; --s-pill:rgba(0,0,0,0.14); --k:#7AB0F5;
+  --t-card:#FCC419; --t-ink:#16161A; --t-chip-bg:#16161A; --t-chip-fg:#FCC419; --t-pill:rgba(0,0,0,0.12);
   --logo1:#F783AC; --logo2:#FFA94D; --logo3:#FFD43B; --logo4:#74C0FC;
   --accent:#F2F2F2; --accent-ink:#000000; --accent-soft:#1F1F1F; --ok:#6fd49c; --ng:#ff8f86;
   color-scheme:dark;
@@ -70,6 +73,8 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .book:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .book[data-book="nyumon"]{background:var(--n-card);color:var(--n-ink);--chip-bg:var(--n-chip-bg);--chip-fg:var(--n-chip-fg);--pill:var(--n-pill)}
 .book[data-book="s1"]{background:var(--s-card);color:var(--s-ink);--chip-bg:var(--s-chip-bg);--chip-fg:var(--s-chip-fg);--pill:var(--s-pill)}
+
+.book[data-book="s2"]{background:var(--t-card);color:var(--t-ink);--chip-bg:var(--t-chip-bg);--chip-fg:var(--t-chip-fg);--pill:var(--t-pill)}
 .wm{position:absolute;right:-6px;bottom:-34px;font-family:var(--font-head);font-size:118px;font-weight:900;line-height:1;opacity:.12;pointer-events:none}
 .lv,.ti,.go,.last{position:relative}
 .lv{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
@@ -158,7 +163,7 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
     <a class="book" href="nyumon.html" data-book="nyumon"><span class="wm" aria-hidden="true" lang="ja">入</span><span class="lv"><span class="name" lang="ja"><ruby>入門<rt>にゅうもん</rt></ruby></span><span class="lvl">A1</span></span><span class="ti"><b>Pemula</b><span>Bab 1–18</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="last" hidden></span></a>
     <a class="book" href="shokyu1.html" data-book="s1"><span class="wm" aria-hidden="true" lang="ja">初</span><span class="lv"><span class="name" lang="ja"><ruby>初級<rt>しょきゅう</rt></ruby>1</span><span class="lvl">A2.1</span></span><span class="ti"><b>Shokyu 1</b><span>Bab 1–18</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="last" hidden></span></a>
 
-    <div class="soon"><span class="wm" aria-hidden="true" lang="ja">初</span><span class="lv"><span class="name" lang="ja"><ruby>初級<rt>しょきゅう</rt></ruby>2</span><span class="lvl">A2.2</span></span><span class="ti"><b>Shokyu 2</b><span class="bab">Bab 1–18</span><span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Segera hadir</span></span></div>
+    <a class="book" href="shokyu2.html" data-book="s2"><span class="wm" aria-hidden="true" lang="ja">初</span><span class="lv"><span class="name" lang="ja"><ruby>初級<rt>しょきゅう</rt></ruby>2</span><span class="lvl">A2.2</span></span><span class="ti"><b>Shokyu 2</b><span>Bab 1–18</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="last" hidden></span></a>
   </nav>
 
   <section class="info" aria-labelledby="panduan">
@@ -241,7 +246,7 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
     try{ for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('irodori-') === 0) out.push(k); } }catch(e){}
     return out.sort();
   }
-  var isS1 = function(k){ return k.indexOf('irodori-s1-') === 0; };
+  var bookOf = function(k){ return k.indexOf('irodori-s1-') === 0 ? 's1' : (k.indexOf('irodori-s2-') === 0 ? 's2' : 'nyumon'); };
   function dayDiff(t){
     var d = new Date(t), now = new Date();
     var day = function(x){ return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
@@ -250,10 +255,10 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
   function dateText(t){ var d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
 
   function renderBooks(){
-    var best = {nyumon: 0, s1: 0};
+    var best = {nyumon: 0, s1: 0, s2: 0};
     keys().forEach(function(k){
       if (!/-last$/.test(k)) return;
-      var t = +get(k) || 0, b = isS1(k) ? 's1' : 'nyumon';
+      var t = +get(k) || 0, b = bookOf(k);
       if (t > best[b]) best[b] = t;
     });
     [].forEach.call(document.querySelectorAll('.book'), function(a){
