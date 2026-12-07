@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>いろどり入門 助詞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#f3f3f6; --surface:#ffffff; --surface-2:#fafafc; --ink:#1a1a1f; --muted:#5b5b67; --line:#e6e6ec;
+  --accent:#a61e4d; --accent-ink:#ffffff; --accent-soft:#f6e8ed; --accent-fill:#a61e4d; --accent-big:#a61e4d; --line-strong:#b9b9c6; --iro1:#d6336c; --iro2:#e8590c; --iro3:#a57a00; --iro4:#1c7ed6;
+  --hl:#fff1b8; --ok:#2b7a4b; --ok-soft:#e1f2e7; --ng:#b3261e; --ng-soft:#fbe5e3; --warn:#a36100;
+  --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Zen Kaku Gothic New","Yu Gothic","Meiryo",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#141414; --surface-2:#0b0b0b; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2b2b2b;
+    --accent:#db5484; --accent-ink:#ffffff; --accent-soft:#2c161e; --accent-fill:#8e1e46; --accent-big:#bb285c; --line-strong:#474747; --iro1:#f783ac; --iro2:#ffa94d; --iro3:#ffd43b; --iro4:#74c0fc;
+    --hl:#3e3316; --ok:#6fd49c; --ok-soft:#183927; --ng:#ff8f86; --ng-soft:#421f21; --warn:#f0b35a;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#141414; --surface-2:#0b0b0b; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2b2b2b;
+  --accent:#db5484; --accent-ink:#ffffff; --accent-soft:#2c161e; --accent-fill:#8e1e46; --accent-big:#bb285c; --line-strong:#474747; --iro1:#f783ac; --iro2:#ffa94d; --iro3:#ffd43b; --iro4:#74c0fc;
+  --hl:#3e3316; --ok:#6fd49c; --ok-soft:#183927; --ng:#ff8f86; --ng-soft:#421f21; --warn:#f0b35a;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+ruby rt{font-size:.5em;opacity:.85;font-weight:500}
+body.no-furi rt{display:none}
+h1,h2,h3{font-family:var(--font-head);line-height:1.35;margin:0}
+.en{display:block;font-size:14px;line-height:1.55;color:var(--muted);font-weight:400;font-family:var(--font-body)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{flex:1;min-width:0;font-family:var(--font-head);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.furi{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.furi[aria-pressed="false"]{color:var(--muted)}
+main{max-width:800px;margin:0 auto;padding:20px 16px 72px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:10px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;line-height:1.5;text-align:center}
+.btn:hover{border-color:var(--accent-big)}
+.linkish{color:var(--accent);font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;font-weight:700;line-height:1.9}
+.kicker .iro{display:flex;padding-right:10px;border-right:1px solid var(--line-strong);font-family:var(--font-head);font-size:19px;font-weight:900;letter-spacing:.02em;line-height:1.2}
+.kicker .iro b{font-weight:900}.kicker .iro b:nth-child(1){color:var(--iro1)}.kicker .iro b:nth-child(2){color:var(--iro2)}.kicker .iro b:nth-child(3){color:var(--iro3)}.kicker .iro b:nth-child(4){color:var(--iro4)}
+.kicker .bk{padding:0 10px;border-radius:999px;background:var(--accent-fill);color:var(--accent-ink);font-weight:800}
+.kicker .tp{color:var(--muted)}
+.hero h1{font-size:clamp(28px,7vw,40px);margin:14px 0 4px}
+.hero h1 .sub{display:block;font-size:.45em;color:var(--muted);margin-top:4px;font-family:var(--font-body)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.steps a{display:inline-block;padding:6px 12px;border:1.5px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700}
+.steps a:hover{border-color:var(--accent-big)}
+.stripe{height:16px;margin:20px -22px -22px;background:repeating-linear-gradient(-45deg,var(--accent) 0 1.5px,transparent 1.5px 7px);opacity:.45}
+
+.sechead{border-bottom:3px solid var(--accent-big);padding-bottom:8px;margin-bottom:14px}
+.sechead h2{font-size:21px}
+
+.idea{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:14px;background:var(--surface-2)}
+.idea h3{font-size:18px;display:flex;align-items:center;gap:10px}
+.pt{display:inline-grid;place-items:center;width:1.75em;height:1.75em;border-radius:50%;background:var(--accent-fill);color:var(--accent-ink);font-weight:700;line-height:1;flex:none}
+.situ{border-left:4px solid var(--accent-big);padding:2px 12px;margin:12px 0 8px;font-size:15px;color:var(--muted);line-height:1.7}
+.talk{font-size:19px;line-height:2.2;margin:6px 0}
+.ln{display:flex}
+.ln .sp{flex:none}
+.ln .tx{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.talk .omit{color:var(--muted)}
+
+.diag{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:start;align-items:end;gap:4px 6px;margin:14px 0 10px;padding:10px 12px;border-radius:10px;background:var(--surface);border:1px dashed var(--line)}
+.diag .w{font-size:22px;line-height:2;padding:0 6px;border-radius:6px;white-space:nowrap;justify-self:center}
+.diag .w.main{background:var(--accent-soft);box-shadow:inset 0 -3px 0 var(--accent)}
+.diag .w.p{padding:0}
+.diag .lb{font-size:13px;color:var(--muted);line-height:1.4;text-align:center;align-self:start;max-width:11em}
+.diag .lb.main{color:var(--accent);font-weight:700}
+.diag .lb.arrow{font-size:24px;line-height:1;color:var(--accent-big);font-weight:700}
+.bridge{margin-top:8px;font-size:15px;line-height:1.7}
+.bridge b.k{color:var(--accent)}
+.bridge i{display:block;font-style:normal;padding-left:12px;border-left:2px solid var(--line);margin-top:4px}
+.caution{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--hl);line-height:1.8}
+.caution h3{font-size:17px;margin-bottom:4px}
+
+.rule{border-top:1px solid var(--line);padding:16px 0 4px}
+.rule:first-of-type{border-top:0;padding-top:4px}
+.rule h3{font-size:17px;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.rule h3 .no{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:16px}
+.rule h3 .usual{display:inline-block;font-size:12px;background:var(--hl);color:var(--ink);border-radius:4px;padding:0 6px;margin-left:4px;vertical-align:2px}
+.ex{list-style:none;margin:8px 0 0;padding:0}
+.ex li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:3px 0;font-size:18px;line-height:2.1}
+.ex li .arr{color:var(--muted)}
+.ex b,.diag b,.talk b{color:var(--accent)}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 9px;line-height:1.8;white-space:nowrap}
+.note{margin:8px 0 4px;padding:8px 12px;border-radius:8px;background:var(--surface-2);border:1px solid var(--line);font-size:15px;line-height:1.9}
+.note .jp{font-size:17px}
+.j{white-space:nowrap}
+.ng{color:var(--ng);font-weight:700}
+.okm{color:var(--ok);font-weight:700}
+
+.pq{border-top:1px solid var(--line);padding:16px 0}
+.pq:first-of-type{border-top:0;padding-top:4px}
+.pq .num{font-size:13px;font-weight:700;color:var(--accent)}
+.blank{display:inline-block;min-width:2.6em;height:1.1em;border-bottom:2px solid currentColor;vertical-align:-.1em;margin:0 .2em;text-align:center;line-height:1.1}
+.blank.filled{border-bottom-color:var(--accent-big);color:var(--accent);font-weight:700}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;max-width:320px}
+.opt{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:22px;font-weight:700;line-height:1.6;cursor:pointer}
+.opt:hover{border-color:var(--accent-big)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
+.verdict{margin-top:10px;font-weight:700}
+.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--ng)}
+.expl{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:6px;line-height:2.1}
+.expl .idtext{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:15px;line-height:1.7;color:var(--muted)}
+.score{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px;padding-top:14px;border-top:3px solid var(--accent-big)}
+.score b{font-family:var(--font-head);font-size:28px;color:var(--accent)}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  main{padding:14px 10px 60px}
+  .card{padding:16px}
+  .stripe{margin:18px -16px -16px}
+  .en{font-size:15px;line-height:1.6}
+  .idea{padding:12px}
+  .talk{font-size:18px;line-height:2.1}
+  .diag{padding:8px}
+  .diag .w{font-size:20px}
+  .ex li{font-size:17px}
+  .expl .idtext{font-size:16px}
+}
+
+.pt.sm{width:auto;min-width:1.6em;height:1.6em;padding:0 .35em;border-radius:999px;font-size:16px}
+.vlist{list-style:none;margin:0;padding:0}
+.vlist li{padding:10px 0;border-top:1px solid var(--line)}
+.vlist li:first-child{border-top:0}
+.vt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;line-height:1.9}
+.vt .arr{color:var(--muted)}
+.vx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:18px;line-height:2.1;padding-left:4px}
+.vx b,.ex2 b,.cmp b{color:var(--accent)}
+.pc{border:1.5px solid var(--line);border-radius:12px;margin-top:10px;background:var(--surface)}
+.pc[open]{border-color:var(--accent-big)}
+.pc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:8px 12px}
+.pc summary::-webkit-details-marker{display:none}
+.pc summary::after{content:"›";margin-left:auto;font-size:22px;line-height:1;color:var(--muted);transition:transform .15s}
+.pc[open] summary::after{transform:rotate(90deg)}
+.pc summary .pt{font-size:20px;width:auto;min-width:1.75em;padding:0 .35em;border-radius:999px}
+.pc summary .nm{font-family:var(--font-head);font-weight:700;font-size:17px}
+.pcb{padding:0 14px 12px}
+.schema{margin:8px 0 4px;font-size:15px;line-height:1.75}
+.ex2{list-style:none;margin:6px 0 0;padding:0}
+.ex2 li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:6px 0;border-top:1px dashed var(--line)}
+.ex2 .s{font-size:18px;line-height:2.1}
+.ex2 .here{flex-basis:100%;font-size:14px;line-height:1.6;color:var(--muted)}
+.pair{border-top:1px solid var(--line);padding:16px 0 6px}
+.pair:first-of-type{border-top:0;padding-top:4px}
+.pair h3{font-size:17px}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.pm{border:1px dashed var(--line);border-radius:10px;padding:6px 4px 4px;background:var(--surface-2);text-align:center}
+.cmp{list-style:none;margin:0;padding:0}
+.cmp li{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:17px;line-height:2.1;padding:2px 0}
+.why{margin:6px 0 0;padding-left:1.2em;font-size:15px;line-height:1.8}
+.why li{margin:2px 0}
+
+[hidden]{display:none!important}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+.ptabs button{appearance:none;font:inherit;font-family:var(--font-head);font-size:16px;font-weight:700;line-height:1.6;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:6px 4px;cursor:pointer}
+.ptabs button[aria-selected="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+.ptabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.plead{margin:12px 0 0;font-size:15px;color:var(--muted)}
+.plead + .steps{margin-top:8px}
+@media (prefers-reduced-motion: reduce){.pc summary::after{transition:none}}
+@media (max-width:560px){
+  .vx,.ex2 .s{font-size:17px}
+  .cmp li{grid-template-columns:1fr;gap:0;padding:4px 0;border-top:1px dashed var(--line)}
+  .cmp li:first-child{border-top:0}
+}
+
+body{background:var(--surface)}
+main{padding:12px 16px 56px}
+.card{background:none;border:0;border-radius:0;padding:0;margin-bottom:28px}
+.stripe{display:none}
+.furi{background:var(--bg);border-color:transparent}
+.btn{background:none;border-color:transparent;color:var(--accent)}
+.btn:not(.primary):hover{border-color:transparent;text-decoration:underline}
+.btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+.steps a{border:0;border-radius:0;padding:2px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.steps{gap:4px 16px}
+.idea{border:0;border-radius:0;background:none;padding:0;margin-top:22px}
+.diag{border:0;background:none;padding:0}
+.note{border:0;border-radius:0;background:none;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+
+.picks{display:flex;flex-wrap:wrap;gap:12px;max-width:none}
+.opt{border-width:1.5px;border-radius:999px;min-width:64px;padding:4px 18px;background:none}
+.opt.right{background:var(--ok-soft)}
+.opt.wrong{background:var(--ng-soft)}
+.expl{background:none;border:0;border-radius:0;padding:0}
+.expl .idtext{border-top:0;padding-top:0}
+
+.ntabs{gap:4px}
+.ntabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0}
+.ntabs button[aria-selected="true"]{background:none;color:var(--accent);border-bottom-color:var(--accent-big)}
+.sorts{gap:4px 16px}
+.sorts button{background:none;border:0;border-radius:0;padding:3px 0}
+.sorts button[aria-pressed="true"]{background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.mi{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0;margin-top:0}
+.gh + .mi{border-top:0}
+.mi.done{background:none}
+
+.ptabs{gap:4px}
+.ptabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0}
+.ptabs button[aria-selected="true"]{background:none;color:var(--accent);border-bottom-color:var(--accent-big)}
+.pc{border:0;border-top:1px solid var(--line);border-radius:0;background:none;margin-top:0}
+.pc[open]{border-color:var(--line)}
+.pc summary{padding:10px 0}
+.pcb{padding:0 0 12px}
+.pm{border:0;background:none}
+@media (max-width:560px){
+  main{padding:12px 16px 56px}
+  .card{padding:0}
+  .idea{padding:0}
+  .diag{padding:0}
+}
+
+.btn.outline,.btn.outline:hover{border-color:var(--accent-big);text-decoration:none}
+a.btn{display:inline-block;text-decoration:none}
+.pagenav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.card .pagenav{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.card .nav{justify-content:flex-end}
+.pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
+
+@media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.ptabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+@media (max-width:480px){.ptabs.three{grid-template-columns:1fr 1fr}.ptabs.three #tab-s1{grid-column:1 / -1}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">いろどり入門　助詞</div>
+  <button id="furi" class="furi" aria-pressed="true">Furigana ON</button>
+</header>
+<main id="app">
+
+<section class="card hero">
+  <div class="kicker"><span class="iro"><b>い</b><b>ろ</b><b>ど</b><b>り</b></span><span class="bk">{入門|にゅうもん}</span><span class="tp">Partikel</span></div>
+  <h1>{助詞|じょし}<span class="sub">は・が・に・で・を・へ・から・まで・と</span></h1>
+  <p style="margin:6px 0 0">Semua contoh memakai kata dan pola dari Irodori Nyuumon.</p>
+  <nav class="ptabs" role="tablist" aria-label="Pilih partikel">
+    <button type="button" role="tab" id="tab-wa" aria-controls="p-wa" aria-selected="true">「は」と「が」</button>
+    <button type="button" role="tab" id="tab-kaku" aria-controls="p-kaku" aria-selected="false" tabindex="-1">に・で・を・へ…</button>
+    <button type="button" role="tab" id="tab-s1" aria-controls="p-s1" aria-selected="false" tabindex="-1">Shokyu 1</button>
+  </nav>
+  <div data-for="p-wa">
+    <p class="plead">Kapan memakai は, kapan memakai が?</p>
+    <div class="steps">
+      <a href="#w1">1. Lihat pertanyaannya</a>
+      <a href="#w2">2. Cara memilih</a>
+      <a href="#w3">3. Latihan</a>
+    </div>
+  </div>
+  <div data-for="p-kaku" hidden>
+    <p class="plead">Partikel untuk tempat, waktu, dan gerakan.</p>
+    <div class="steps">
+      <a href="#s1">1. Lihat kata kerjanya dulu</a>
+      <a href="#s2">2. Gambar setiap partikel</a>
+      <a href="#s3">3. Yang sering tertukar</a>
+      <a href="#s4">4. Latihan</a>
+    </div>
+  </div>
+  <div data-for="p-s1" hidden>
+    <p class="plead">Arti baru partikel di Shokyu 1.</p>
+    <div class="steps">
+      <a href="#n1">1. Arti baru</a>
+      <a href="#n2">2. Latihan</a>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</section>
+
+<div class="panel" id="p-wa" role="tabpanel" aria-labelledby="tab-wa">
+
+<section class="card" id="w1">
+  <div class="sechead">
+    <h2>1. Lihat pertanyaannya</h2>
+    <span class="en">Informasi yang ingin dikatakan ada di mana: sebelum atau setelah partikel?</span>
+  </div>
+
+  <div class="idea">
+    <h3><span class="pt">は</span><span>Informasi penting ada SETELAH は</span></h3>
+    <div class="situ">Di asrama. A bertanya di mana rice cooker.</div>
+    <div class="talk">
+      <div class="ln"><span class="sp">A：</span><span class="tx">{炊飯器|すいはんき}は、どこにありますか。</span></div>
+      <div class="ln"><span class="sp">B：</span><span class="tx"><span class="omit">（{炊飯器|すいはんき}は、）</span>{食堂|しょくどう}にあります。</span></div>
+    </div>
+    <div class="diag" aria-label="炊飯器 は 食堂にあります">
+      <span class="w">{炊飯器|すいはんき}</span><span class="lb">Topik<br>(sudah tahu)</span>
+      <span class="w p"><span class="pt">は</span></span><span class="lb arrow">→</span>
+      <span class="w main">{食堂|しょくどう}にあります</span><span class="lb main">★ Jawaban<br>(informasi baru)</span>
+    </div>
+    <p style="margin:0">A bertanya <b>どこ</b> (di mana). Jawabannya, <span class="j">{食堂|しょくどう}にあります</span>, ada <b>setelah</b> は. {炊飯器|すいはんき} sudah diketahui A dan B, jadi bagian ini sering tidak diucapkan.</p>
+    <div class="bridge">Bahasa Indonesia: mirip <b class="k">kalau …</b>
+      <i>Kalau rice cooker, ada di ruang makan.</i></div>
+  </div>
+
+  <div class="idea">
+    <h3><span class="pt">が</span><span>Informasi penting ada SEBELUM が</span></h3>
+    <div class="situ">Di kantor. A bertanya siapa yang datang hari ini.</div>
+    <div class="talk">
+      <div class="ln"><span class="sp">A：</span><span class="tx">{今日|きょう}、だれが{来|き}ますか。</span></div>
+      <div class="ln"><span class="sp">B：</span><span class="tx">ルディさんが{来|き}ます。</span></div>
+    </div>
+    <div class="diag" aria-label="ルディさん が 来ます">
+      <span class="w main">ルディさん</span><span class="lb main">★ Jawaban<br>(informasi baru)</span>
+      <span class="w p"><span class="pt">が</span></span><span class="lb arrow">←</span>
+      <span class="w">{来|き}ます</span><span class="lb">Sudah ada di pertanyaan</span>
+    </div>
+    <p style="margin:0">A bertanya <b>だれ</b> (siapa). Jawabannya, <span class="j">ルディさん</span>, ada <b>sebelum</b> が.</p>
+    <div class="bridge">Bahasa Indonesia: mirip <b class="k">yang</b>
+      <i>Siapa yang datang hari ini? — Rudi (yang datang).</i></div>
+  </div>
+
+  <div class="caution">
+    <h3>⚠ が bukan berarti "tegas"</h3>
+    Dalam bahasa Indonesia, "Rudi yang datang" terdengar agak tegas (Rudi, bukan orang lain).
+    が dalam bahasa Jepang biasanya tidak tegas. <span class="j">{魚|さかな}が{好|す}きです</span> dan <span class="j">ここに{階段|かいだん}があります</span> adalah kalimat biasa.
+    Hubungkan が dengan "yang" hanya untuk pertanyaan <span class="j">だれが・{何|なに}が・いつが</span> dan jawabannya.
+  </div>
+</section>
+
+<section class="card" id="w2">
+  <div class="sechead">
+    <h2>2. Cara memilih</h2>
+    <span class="en">Lihat 4 tanda ini. Tanda ①〜③ adalah aturan. Tanda ④ adalah "biasanya" (tidak selalu).</span>
+  </div>
+
+  <div class="rule">
+    <h3><span class="no">①</span><span>Setelah kata tanya ({何|なに}・だれ・いつ) → が. Jawabannya juga が.</span></h3>
+    <ul class="ex">
+      <li><span>{何|なに}<b>が</b>{好|す}きですか。</span><span class="arr">→</span><span>{魚|さかな}<b>が</b>{好|す}きです。</span><span class="tag">Bab 5</span></li>
+      <li><span>キッチンに、{何|なに}<b>が</b>ありますか。</span><span class="arr">→</span><span>{冷蔵庫|れいぞうこ}<b>が</b>あります。</span><span class="tag">Bab 7</span></li>
+      <li><span>いつ<b>が</b>いいですか。</span><span class="arr">→</span><span>{土曜日|どようび}<b>が</b>いいです。</span><span class="tag">Bab 9</span></li>
+    </ul>
+    <div class="note">Tapi kalau kata tanya ada di <b>akhir</b> kalimat, pakai は. Yang ditanyakan ada setelah は.
+      <ul class="ex">
+        <li><span class="jp">{趣味|しゅみ}<b>は</b>、{何|なん}ですか。</span><span class="tag">Bab 11</span></li>
+        <li><span class="jp">{炊飯器|すいはんき}<b>は</b>、どこにありますか。</span><span class="tag">Bab 8</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rule">
+    <h3><span class="no">②</span><span>Dengan {好|す}き・ほしい・いい → が.</span></h3>
+    <ul class="ex">
+      <li><span>{魚|さかな}<b>が</b>{好|す}きです。</span><span class="tag">Bab 5</span></li>
+      <li><span>{電池|でんち}<b>が</b>ほしいんですが……。</span><span class="tag">Bab 15</span></li>
+      <li><span>{土曜日|どようび}<b>が</b>いいです。</span><span class="tag">Bab 9</span></li>
+    </ul>
+    <div class="note">Bahasa Indonesia: "Saya suka ikan" — ikan adalah objek. Tapi dalam bahasa Jepang:
+      <span class="jp"><span class="ng">✕</span> {魚|さかな}を{好|す}きです　<span class="okm">○</span> {魚|さかな}<b>が</b>{好|す}きです</span></div>
+    <div class="note">〜たいです: <span class="jp">{炊飯器|すいはんき}<b>が</b>{買|か}いたいです。</span><span class="tag">Bab 18</span><br>
+      <span class="jp">{炊飯器|すいはんき}を{買|か}いたいです</span> juga benar.</div>
+  </div>
+
+  <div class="rule">
+    <h3><span class="no">③</span><span>Memberi tahu ada apa → が. Membicarakan benda atau orang yang sudah diketahui → は.</span></h3>
+    <ul class="ex">
+      <li><span>ここに{階段|かいだん}<b>が</b>あります。</span><span class="tag">Bab 7</span></li>
+      <li><span>{炊飯器|すいはんき}<b>は</b>、{食堂|しょくどう}にあります。</span><span class="tag">Bab 8</span></li>
+      <li><span>{山田|やまだ}さん<b>は</b>、{食堂|しょくどう}にいます。</span><span class="tag">Bab 8</span></li>
+    </ul>
+    <div class="note"><span class="j">ここに{階段|かいだん}があります</span>: seluruh kalimat adalah informasi baru.<br>
+      Urutannya juga berbeda:<br><span class="jp j">[tempat] に　N<b>が</b>　あります</span><br><span class="jp j">N<b>は</b>　[tempat] に　あります</span></div>
+  </div>
+
+  <div class="rule">
+    <h3><span class="no">④</span><span>Kalimat negatif, atau menolak dengan sopan → は.<span class="usual">biasanya</span></span></h3>
+    <ul class="ex">
+      <li><span>{肉|にく}<b>は</b>、あまり{食|た}べません。</span><span class="tag">Bab 5</span></li>
+      <li><span>{魚|さかな}<b>は</b>{好|す}きじゃないです。</span><span class="tag">Bab 5</span></li>
+      <li><span>{部屋|へや}に、{電子|でんし}レンジ<b>は</b>ありません。</span><span class="tag">Bab 7</span></li>
+      <li><span>{金曜日|きんようび}<b>は</b>、ちょっと……。</span><span class="tag">Bab 9</span></li>
+    </ul>
+    <div class="note">は di sini juga membandingkan, seperti "kalau …":<br>
+      <span class="jp">{肉|にく}は、あまり{食|た}べません。</span> = Kalau daging, saya jarang makan (tapi ikan, suka).</div>
+    <div class="note">を juga berubah menjadi は:
+      <span class="jp">{肉|にく}を{食|た}べます → {肉|にく}<b>は</b>、あまり{食|た}べません</span><br>
+      <span class="jp"><span class="ng">✕</span> {肉|にく}が、あまり{食|た}べません</span></div>
+  </div>
+</section>
+
+<section class="card" id="w3">
+  <div class="sechead">
+    <h2>3. Latihan</h2>
+    <span class="en">Pilih は atau が.</span>
+  </div>
+  <div id="practice-wa"></div>
+</section>
+</div>
+
+<div class="panel" id="p-kaku" role="tabpanel" aria-labelledby="tab-kaku" hidden>
+<section class="card" id="s1">
+  <div class="sechead">
+    <h2>1. Lihat kata kerjanya dulu</h2>
+    <span class="en">Partikel sering ditentukan oleh kata kerja di akhir kalimat. Baca kata kerjanya dulu, lalu pilih partikelnya.</span>
+  </div>
+  <ul class="vlist"><li><div class="vt"><span class="verb"><span class="j">{住|す}んでいます</span></span><span class="arr">→</span><span class="pt sm">に</span></div><div class="vx"><span class="s">{寮|りょう}<b>に</b>{住|す}んでいます。</span><span class="tag">Bab 4</span></div></li><li><div class="vt"><span class="verb"><span class="j">あります</span>・<span class="j">います</span></span><span class="arr">→</span><span class="pt sm">に</span></div><div class="vx"><span class="s">{食堂|しょくどう}<b>に</b>テレビがあります。</span><span class="tag">Bab 7・8</span></div></li><li><div class="vt"><span class="verb"><span class="j">{行|い}きます</span>・<span class="j">{来|き}ます</span></span><span class="arr">→</span><span class="pt sm">に／へ</span></div><div class="vx"><span class="s">{広島|ひろしま}<b>に</b>{行|い}きます。</span><span class="tag">Bab 13・18</span></div></li><li><div class="vt"><span class="verb"><span class="j">{乗|の}ります</span></span><span class="arr">→</span><span class="pt sm">に</span></div><div class="vx"><span class="s">バス<b>に</b>{乗|の}ります。</span><span class="tag">Bab 13</span></div></li><li><div class="vt"><span class="verb"><span class="j">{降|お}ります</span></span><span class="arr">→</span><span class="pt sm">を</span></div><div class="vx"><span class="s">バス<b>を</b>{降|お}ります。</span><span class="tag">Bab 13</span></div></li><li><div class="vt"><span class="verb"><span class="j">{入|はい}ります</span>・<span class="j">{会|あ}います</span>・<span class="j">{登|のぼ}ります</span></span><span class="arr">→</span><span class="pt sm">に</span></div><div class="vx"><span class="s">{温泉|おんせん}<b>に</b>{入|はい}ります。</span><span class="tag">Bab 18</span></div></li><li><div class="vt"><span class="verb"><span class="j">{起|お}きます</span>・<span class="j">{寝|ね}ます</span> (jam)</span><span class="arr">→</span><span class="pt sm">に／ごろ</span></div><div class="vx"><span class="s">6{時|じ}<b>に</b>{起|お}きます。</span><span class="tag">Bab 9</span></div></li><li><div class="vt"><span class="verb">Kegiatan: <span class="j">{食|た}べます</span>・<span class="j">{着替|きが}えます</span>・<span class="j">〜をします</span></span><span class="arr">→</span><span class="pt sm">で</span></div><div class="vx"><span class="s">{食堂|しょくどう}<b>で</b>{食|た}べます。</span><span class="tag">Bab 8</span></div></li><li><div class="vt"><span class="verb">Acara: <span class="j">〜があります</span></span><span class="arr">→</span><span class="pt sm">で</span></div><div class="vx"><span class="s">{広場|ひろば}<b>で</b>{夏祭|なつまつ}りがあります。</span><span class="tag">Bab 12</span></div></li><li><div class="vt"><span class="verb">Kendaraan: <span class="j">{来|き}ます</span>・<span class="j">{行|い}きます</span></span><span class="arr">→</span><span class="pt sm">で</span></div><div class="vx"><span class="s">バス<b>で</b>{来|き}ます。</span><span class="tag">Bab 13</span></div></li></ul>
+  <div class="note">📝 Kata kerja yang sama bisa memakai partikel yang berbeda. あります: benda → に (<span class="j">{食堂|しょくどう}にテレビがあります</span>), acara → で (<span class="j">{広場|ひろば}で{夏祭|なつまつ}りがあります</span>).</div>
+</section>
+
+<section class="card" id="s2">
+  <div class="sechead">
+    <h2>2. Gambar setiap partikel</h2>
+    <span class="en">Satu partikel, satu gambar. Dari tempat, artinya meluas ke waktu. Gambarnya sama dengan 💡 Gambaran partikel di soal. Tekan untuk buka.</span>
+  </div>
+    <details class="pc">
+      <summary><span class="pt">から</span><span class="nm">Titik awal</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><path d="M72 54Q150 14 226 51" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/></g><g style="color:var(--accent)"><circle cx="60" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/></g><text x="40" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">から</text><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g></svg>
+        <p class="schema">Tempat jalan dimulai. Gerakan atau waktu mulai dari titik ini. Artinya mirip 「dari」.</p>
+        <ul class="ex2"><li><span class="s">スマラン<b>から</b>{来|き}ました。</span><span class="tag">Bab 3</span><span class="here">→ <b>Di sini</b>: Semarang = titik awal. Orang itu datang dari situ.</span></li><li><span class="s">ここ<b>から</b>、12{番|ばん}のバスに{乗|の}ります。</span><span class="tag">Bab 13</span><span class="here">→ <b>Di sini</b>: di sini = titik awal perjalanan.</span></li><li><span class="s">12{時|じ}<b>から</b>1{時|じ}まで、{昼休|ひるやす}みです。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: jam 12 = titik awal di garis waktu.</span></li></ul>
+
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">を</span><span class="nm">Jalur</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M72 54Q150 14 226 51" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/></g><g style="color:var(--accent)"><path d="M18 84L96 84L108 72L30 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><text x="62" y="104" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">を</text><g opacity=".35"><circle cx="60" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/></g><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g></svg>
+        <p class="schema">Tempat yang dilalui saat bergerak. Kalau kamu keluar dari suatu tempat, tempat itu dilalui, lalu ditinggalkan. Karena itu juga memakai を.</p>
+        <ul class="ex2"><li><span class="s">バス<b>を</b>{降|お}ります。</span><span class="tag">Bab 13</span><span class="here">→ <b>Di sini</b>: Anda keluar dari bus → bus ditinggalkan.</span></li><li><span class="s">{電車|でんしゃ}<b>を</b>{降|お}ります。</span><span class="tag">Bab 13</span><span class="here">→ <b>Di sini</b>: Anda keluar dari kereta → kereta ditinggalkan.</span></li></ul>
+        <div class="note">📝 を yang paling sering dipakai: objek kegiatan. <span class="j">ご{飯|はん}<b>を</b>{食|た}べます</span>・<span class="j">テレビ<b>を</b>{見|み}ます</span> (Bab 5・11). Gambar di atas untuk を dengan gerakan (<span class="j">{降|お}ります</span>).</div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">へ</span><span class="nm">Arah</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M72 54Q150 14 226 51" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/></g><g style="color:var(--accent)"><path d="M222.2 55.5L231 54L227.6 45.7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="150" y="26" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">へ</text><g opacity=".35"><circle cx="60" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/></g><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g></svg>
+        <p class="schema">Hanya menunjukkan arah ke tujuan. Tidak melihat sudah sampai atau belum.</p>
+        <ul class="ex2"><li><span class="s">{広島|ひろしま}<b>へ</b>{行|い}きます。</span><span class="tag">Bab 18</span><span class="here">→ <b>Di sini</b>: Anda menuju ke arah Hiroshima.</span></li><li><span class="s">{夏休|なつやす}みに、どこか<b>へ</b>{行|い}きたいです。</span><span class="tag">Bab 18</span><span class="here">→ <b>Di sini</b>: tempatnya belum jelas. Hanya arah.</span></li></ul>
+        <div class="note">📝 <span class="j">{広島|ひろしま}<b>に</b>{行|い}きます</span> juga benar. Lihat "Yang sering tertukar" di bawah.</div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">に</span><span class="nm">Titik tujuan</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="244" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="245.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="248.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M244.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="262" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">に</text></svg>
+        <p class="schema">Sesuatu bergerak, tiba di satu titik, lalu menempel di situ. Setelah tiba, ia tetap menempel di situ. Untuk waktu juga sama: tepat di satu titik waktu.</p>
+        <ul class="ex2"><li><span class="s">{広島|ひろしま}<b>に</b>{行|い}きます。</span><span class="tag">Bab 13</span><span class="here">→ <b>Di sini</b>: Anda tiba di Hiroshima.</span></li><li><span class="s">バス<b>に</b>{乗|の}ります。</span><span class="tag">Bab 13</span><span class="here">→ <b>Di sini</b>: Anda datang ke bus, lalu naik → menempel di bus.</span></li><li><span class="s">{温泉|おんせん}<b>に</b>{入|はい}ります。</span><span class="tag">Bab 18</span><span class="here">→ <b>Di sini</b>: Anda datang ke onsen, lalu masuk → menempel di situ.</span></li><li><span class="s">{寮|りょう}<b>に</b>{住|す}んでいます。</span><span class="tag">Bab 4</span><span class="here">→ <b>Di sini</b>: Anda tinggal di asrama: tetap menempel di situ.</span></li><li><span class="s">{食堂|しょくどう}<b>に</b>テレビがあります。</span><span class="tag">Bab 7</span><span class="here">→ <b>Di sini</b>: televisi adalah benda. Ada di ruang makan → menempel di situ.</span></li><li><span class="s">6{時|じ}15{分|ふん}<b>に</b>{起|お}きます。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: tepat jam 6.15 → menempel di titik waktu itu.</span></li></ul>
+
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">まで</span><span class="nm">Sampai titik akhir</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g><g style="color:var(--accent)"><path d="M60 108V116H244V108" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><text x="110" y="133" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">まで</text></svg>
+        <p class="schema">Seluruh jalan dari awal sampai titik akhir. Kegiatannya terus berlangsung sampai titik itu.</p>
+        <ul class="ex2"><li><span class="s">12{時|じ}から1{時|じ}<b>まで</b>、{昼休|ひるやす}みです。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: istirahat terus sampai jam 1.</span></li><li><span class="s">ここから、みなと{駅|えき}<b>まで</b>、{電車|でんしゃ}に{乗|の}ります。</span><span class="tag">Bab 13</span><span class="here">→ <b>Di sini</b>: perjalanan terus sampai Stasiun Minato.</span></li><li><span class="s">4{時|じ}<b>まで</b>、{借|か}ります。</span><span class="tag">Bab 10</span><span class="here">→ <b>Di sini</b>: meminjam terus-menerus sampai jam 4.</span></li></ul>
+
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">までに</span><span class="nm">Batas waktu</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g><g opacity=".35"><path d="M60 108V116H244V108" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><path d="M244 98V126" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="116" r="5" fill="var(--accent)"/><text x="170" y="101" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">までに</text></svg>
+        <p class="schema">まで + に. Titik akhir menjadi batas. Kegiatannya terjadi satu kali, di satu titik sebelum batas itu (paling lambat).</p>
+        <ul class="ex2"><li><span class="s">4{時|じ}<b>までに</b>{持|も}って{来|き}てください。</span><span class="tag">Bab 10</span><span class="here">→ <b>Di sini</b>: membawa satu kali saja, kapan saja sebelum jam 4.</span></li><li><span class="s">ごみは、8{時|じ}<b>までに</b>{捨|す}ててください。</span><span class="tag">Bab 10</span><span class="here">→ <b>Di sini</b>: membuang satu kali saja, kapan saja sebelum jam 8.</span></li></ul>
+
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">ごろ</span><span class="nm">Sekitar</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g><circle cx="244" cy="62" r="22" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4"/><text x="244" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">ごろ</text></svg>
+        <p class="schema">Bukan tepat di titik itu, tetapi kira-kira di sekitarnya. ごろ ditulis di belakang waktu.</p>
+        <ul class="ex2"><li><span class="s">11{時|じ}<b>ごろ</b>{寝|ね}ます。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: kira-kira jam 11. Tidak tepat.</span></li><li><span class="s">{毎朝|まいあさ}、6{時|じ}{半|はん}<b>ごろ</b>{起|お}きます。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: kira-kira jam 6.30. Tidak tepat.</span></li></ul>
+
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">で</span><span class="nm">Bingkai</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><rect x="2" y="2" width="296" height="136" rx="14" fill="var(--accent-soft)" fill-opacity=".5" stroke="var(--accent)" stroke-width="2.5"/><text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">で</text><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g></svg>
+        <p class="schema">Tempat seluruh kejadian berlangsung. Bukan titik tempat benda berada (itu に), tetapi bingkai tempat kegiatan terjadi. Kendaraan atau alat juga bisa menjadi bingkai.</p>
+        <ul class="ex2"><li><span class="s">{食堂|しょくどう}<b>で</b>ご{飯|はん}を{食|た}べます。</span><span class="tag">Bab 8</span><span class="here">→ <b>Di sini</b>: ruang makan adalah bingkai. Di dalamnya ada kegiatan: makan.</span></li><li><span class="s">ここ<b>で</b>{着替|きが}えます。</span><span class="tag">Bab 8</span><span class="here">→ <b>Di sini</b>: di sini adalah bingkai. Di dalamnya ada kegiatan: ganti baju.</span></li><li><span class="s">{広場|ひろば}<b>で</b>{夏祭|なつまつ}りがあります。</span><span class="tag">Bab 12</span><span class="here">→ <b>Di sini</b>: festival adalah acara. Lapangan adalah bingkai tempat festival terjadi.</span></li><li><span class="s">バス<b>で</b>{来|き}ます。</span><span class="tag">Bab 13</span><span class="here">→ <b>Di sini</b>: bus adalah bingkai perjalanan: Anda bergerak di dalam bus.</span></li><li><span class="s">{自転車|じてんしゃ}<b>で</b>{行|い}きます。</span><span class="tag">Bab 13</span><span class="here">→ <b>Di sini</b>: sepeda adalah bingkai perjalanan: Anda bergerak dengan sepeda.</span></li></ul>
+
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">と</span><span class="nm">Bersama</span></summary>
+      <div class="pcb">
+        <svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="232" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="233.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="236.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M232.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><circle cx="256" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="257.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="260.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M256.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="244" y="106" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">と</text></svg>
+        <p class="schema">Dua orang (atau hal) bergabung secara setara, lalu melakukan hal yang sama bersama-sama.</p>
+        <ul class="ex2"><li><span class="s">{友|とも}だち<b>と</b>、{公園|こうえん}で{散歩|さんぽ}をします。</span><span class="tag">Bab 11</span><span class="here">→ <b>Di sini</b>: Anda dan teman jalan-jalan bersama-sama.</span></li><li><span class="s">ルディさん<b>と</b>{料理|りょうり}をします。</span><span class="tag">Bab 11</span><span class="here">→ <b>Di sini</b>: Anda dan Rudi memasak bersama-sama.</span></li></ul>
+
+      </div>
+    </details>
+</section>
+
+<section class="card" id="s3">
+  <div class="sechead">
+    <h2>3. Yang sering tertukar</h2>
+    <span class="en">Bandingkan dua partikel dengan gambarnya.</span>
+  </div>
+    <div class="pair">
+      <h3>に／で — titik atau bingkai?</h3>
+      <div class="maps"><div class="pm"><span class="pt sm">に</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="244" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="245.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="248.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M244.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="262" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">に</text></svg></div><div class="pm"><span class="pt sm">で</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><rect x="2" y="2" width="296" height="136" rx="14" fill="var(--accent-soft)" fill-opacity=".5" stroke="var(--accent)" stroke-width="2.5"/><text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">で</text><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g></svg></div></div>
+      <ul class="cmp"><li><span>{食堂|しょくどう}<b>に</b>います。</span><span>{食堂|しょくどう}<b>で</b>{食|た}べます。</span></li><li><span>{広場|ひろば}<b>に</b>トイレがあります。</span><span>{広場|ひろば}<b>で</b>{夏祭|なつまつ}りがあります。</span></li></ul>
+      <ul class="why"><li>に: tempat benda atau orang berada (titik). で: tempat kegiatan atau acara terjadi (bingkai).</li><li>あります: benda (トイレ) → に, acara (<span class="j">{夏祭|なつまつ}り</span>) → で.</li><li>Bahasa Indonesia: keduanya 「di」. Lihat kata kerjanya dulu.</li></ul>
+    </div>
+    <div class="pair">
+      <h3>に／を — naik dan turun</h3>
+      <div class="maps"><div class="pm"><span class="pt sm">に</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="244" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="245.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="248.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M244.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="262" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">に</text></svg></div><div class="pm"><span class="pt sm">を</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M72 54Q150 14 226 51" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/></g><g style="color:var(--accent)"><path d="M18 84L96 84L108 72L30 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><text x="62" y="104" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">を</text><g opacity=".35"><circle cx="60" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/></g><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g></svg></div></div>
+      <ul class="cmp"><li><span>バス<b>に</b>{乗|の}ります。</span><span>バス<b>を</b>{降|お}ります。</span></li></ul>
+      <ul class="why"><li>{乗|の}ります: Anda datang ke bus, lalu menempel → に.</li><li>{降|お}ります: bus ditinggalkan → を. <span class="ng">✕</span> <span class="j">バスに{降|お}ります</span></li></ul>
+    </div>
+    <div class="pair">
+      <h3>に／で — kendaraan</h3>
+      <div class="maps"><div class="pm"><span class="pt sm">に</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="244" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="245.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="248.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M244.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="262" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">に</text></svg></div><div class="pm"><span class="pt sm">で</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><rect x="2" y="2" width="296" height="136" rx="14" fill="var(--accent-soft)" fill-opacity=".5" stroke="var(--accent)" stroke-width="2.5"/><text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">で</text><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g></svg></div></div>
+      <ul class="cmp"><li><span>バス<b>に</b>{乗|の}ります。</span><span>バス<b>で</b>{来|き}ます。</span></li></ul>
+      <ul class="why"><li>Kata bendanya sama (バス), tetapi kata kerjanya berbeda.</li><li><span class="j">{来|き}ます</span>・<span class="j">{行|い}きます</span> dengan kendaraan → で. <span class="ng">✕</span> <span class="j">バスで{乗|の}ります</span></li></ul>
+    </div>
+    <div class="pair">
+      <h3>まで／までに — terus, atau satu kali?</h3>
+      <div class="maps"><div class="pm"><span class="pt sm">まで</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g><g style="color:var(--accent)"><path d="M60 108V116H244V108" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><text x="110" y="133" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">まで</text></svg></div><div class="pm"><span class="pt sm">までに</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g><g opacity=".35"><path d="M60 108V116H244V108" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><path d="M244 98V126" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="116" r="5" fill="var(--accent)"/><text x="170" y="101" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">までに</text></svg></div></div>
+      <ul class="cmp"><li><span>4{時|じ}<b>まで</b>、{借|か}ります。</span><span>4{時|じ}<b>までに</b>{持|も}って{来|き}てください。</span></li></ul>
+      <ul class="why"><li>まで: kegiatannya terus-menerus sampai jam 4.</li><li>までに: kegiatannya satu kali, sebelum jam 4 (paling lambat).</li></ul>
+    </div>
+    <div class="pair">
+      <h3>に／ごろ — tepat, atau kira-kira?</h3>
+      <div class="maps"><div class="pm"><span class="pt sm">に</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="244" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="245.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="248.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M244.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="262" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">に</text></svg></div><div class="pm"><span class="pt sm">ごろ</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g><circle cx="244" cy="62" r="22" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="5 4"/><text x="244" y="30" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">ごろ</text></svg></div></div>
+      <ul class="cmp"><li><span>6{時|じ}<b>に</b>{起|お}きます。</span><span>6{時|じ}<b>ごろ</b>{起|お}きます。</span></li></ul>
+      <ul class="why"><li>に: tepat jam 6. ごろ: kira-kira jam 6.</li></ul>
+    </div>
+    <div class="pair">
+      <h3>に／へ — keduanya benar</h3>
+      <div class="maps"><div class="pm"><span class="pt sm">に</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="244" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="245.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="248.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M244.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="262" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">に</text></svg></div><div class="pm"><span class="pt sm">へ</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g style="color:var(--accent)"><path d="M72 54Q150 14 226 51" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 4" stroke-linecap="round"/></g><g style="color:var(--accent)"><path d="M222.2 55.5L231 54L227.6 45.7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><text x="150" y="26" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">へ</text><g opacity=".35"><circle cx="60" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/></g><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g></svg></div></div>
+      <ul class="cmp"><li><span>{広島|ひろしま}<b>に</b>{行|い}きます。</span><span>{広島|ひろしま}<b>へ</b>{行|い}きます。</span></li></ul>
+      <ul class="why"><li>に: melihat tempat tiba. へ: hanya arah ke sana.</li><li>Dengan <span class="j">{行|い}きます</span>・<span class="j">{来|き}ます</span>, keduanya bisa dipakai.</li></ul>
+    </div>
+</section>
+
+<section class="card" id="s4">
+  <div class="sechead">
+    <h2>4. Latihan</h2>
+    <span class="en">Pilih partikel yang cocok. Lihat kata kerjanya dulu.</span>
+  </div>
+  <div id="practice-kaku"></div>
+</section>
+</div>
+
+<div class="panel" id="p-s1" role="tabpanel" aria-labelledby="tab-s1" hidden>
+<section class="card" id="n1">
+  <div class="sechead">
+    <h2>1. Arti baru di Shokyu 1</h2>
+    <span class="en">Partikelnya sama, tetapi ada arti baru. Lihat dulu artinya di Pemula, lalu arti barunya. Tekan untuk buka.</span>
+  </div>
+    <details class="pc">
+      <summary><span class="pt">に</span><span class="nm">Hasil perubahan (なります)</span></summary>
+      <div class="pcb">
+        <p class="schema">Di Pemula: {駅|えき}<b>に</b>{行|い}きます (titik tujuan).</p>
+        <p class="schema">Di Bab 1・3, dengan なります, に menunjukkan <b>hasil perubahan</b>: menjadi ~. Perubahannya tiba di titik itu. Juga untuk lama waktu: <span class="j">[lamanya] + になります</span>.</p>
+        <ul class="ex2"><li><span class="s">{日本|にほん}に{来|き}て、{半年|はんとし}<b>に</b>なります。</span><span class="tag">Bab 1</span><span class="here">→ <b>Di sini</b>: sejak datang ke Jepang, waktunya sudah sampai setengah tahun. ({日本|にほん}に = titik tujuan, seperti di Pemula.)</span></li><li><span class="s">{来週|らいしゅう}、{工場|こうじょう}は{休|やす}み<b>に</b>なります。</span><span class="tag">Bab 3</span><span class="here">→ <b>Di sini</b>: pabrik jadi libur (keadaan baru).</span></li><li><span class="s">{公園|こうえん}がきれい<b>に</b>なりました。</span><span class="tag">Bab 3</span><span class="here">→ <b>Di sini</b>: taman menjadi indah. Kata sifat な + に + なります.</span></li></ul>
+        <div class="note">📝 Kata sifat い tanpa に: <span class="j">{寒|さむ}い → {寒|さむ}<b>く</b>なります</span>. <span class="j"><span class="ng">✕</span> {寒|さむ}いになります</span></div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">や・とか</span><span class="nm">Beberapa contoh</span></summary>
+      <div class="pcb">
+        <p class="schema"><b>や</b>: N1やN2 = N1, N2, dan lain-lain. <span class="j">N1とN2</span> = hanya N1 dan N2 (tidak ada yang lain).</p>
+        <p class="schema"><b>とか</b>: misalnya. N1とか、N2とか (boleh di akhir kalimat).</p>
+        <ul class="ex2"><li><span class="s">{夏|なつ}は、{海|うみ}<b>や</b>{山|やま}に{行|い}きます。</span><span class="tag">Bab 3</span><span class="here">→ <b>Di sini</b>: laut, gunung, dan tempat lain juga.</span></li><li><span class="s">{日本|にほん}には、いい{季節|きせつ}もあります。{春|はる}<b>とか</b>、{秋|あき}<b>とか</b>。</span><span class="tag">Bab 3</span><span class="here">→ <b>Di sini</b>: misalnya musim semi, musim gugur.</span></li></ul>
+        <div class="note">📝 <span class="j"><span class="ng">✕</span> {春|はる}や、{秋|あき}や</span> → や tidak dipakai di akhir kalimat.</div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">で</span><span class="nm">Bingkai: sebab</span></summary>
+      <div class="pcb">
+        <p class="schema">で = bingkai tempat sesuatu terjadi. Di Pemula: {公園|こうえん}<b>で</b>テニスをします (bingkai = tempat).</p>
+        <p class="schema">Di Bab 7・14, bingkainya adalah <b>keadaan atau kejadian yang menjadi sebab</b>.</p>
+        <ul class="ex2"><li><span class="s">{台風|たいふう}<b>で</b>、バスが{止|と}まりました。</span><span class="tag">Bab 7</span><span class="here">→ <b>Di sini</b>: di dalam bingkai “topan”, terjadi sesuatu: bus berhenti.</span></li><li><span class="s">{事故|じこ}<b>で</b>、バスが{動|うご}きません。</span><span class="tag">Bab 14</span><span class="here">→ <b>Di sini</b>: kecelakaan = sebab. Karena kecelakaan, bus tidak bergerak.</span></li></ul>
+        <div class="note">📝 <span class="j"><span class="ng">✕</span> {台風|たいふう}から</span> = dari topan. Sebab: <span class="j">{台風|たいふう}で</span>・<span class="j">{台風|たいふう}ですから</span></div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">で</span><span class="nm">Bingkai: alat atau cara</span></summary>
+      <div class="pcb">
+        <p class="schema">で = bingkai. Di Pemula: {公園|こうえん}<b>で</b> (tempat), {電車|でんしゃ}<b>で</b>{来|き}ます (alat, Pemula Bab 13).</p>
+        <p class="schema">Di Bab 9, bingkainya adalah <b>alat atau cara</b> belajar: anime, aplikasi, buku.</p>
+        <ul class="ex2"><li><span class="s">アニメ<b>で</b>{日本語|にほんご}を{勉強|べんきょう}しました。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: anime = cara belajar.</span></li><li><span class="s">スマホのアプリ<b>で</b>{漢字|かんじ}を{勉強|べんきょう}しています。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: aplikasi = alat belajar.</span></li><li><span class="s">{漢字|かんじ}の{意味|いみ}を、{辞書|じしょ}<b>で</b>{見|み}ます。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: kamus = alat.</span></li></ul>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">は・が</span><span class="nm">Topik besar dan bagiannya</span></summary>
+      <div class="pcb">
+        <p class="schema">Di Pemula: {日本語|にほんご}<b>が</b>{好|す}きです (が + {好|す}き).</p>
+        <p class="schema">Di Bab 9: は = topik besar, が = bagian dari topik itu yang dinilai (mudah, sulit).</p>
+        <ul class="ex2"><li><span class="s">{日本語|にほんご}<b>は</b>、{文字|もじ}<b>が</b>{難|むずか}しいです。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: topik = bahasa Jepang. Bagian yang dinilai = huruf (sulit).</span></li><li><span class="s">インドネシア{語|ご}<b>は</b>、{発音|はつおん}<b>が</b>{簡単|かんたん}です。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: topik = bahasa Indonesia. Bagian yang dinilai = pengucapan (mudah).</span></li><li><span class="s">{日本語|にほんご}の{先生|せんせい}<b>は</b>、{説明|せつめい}<b>が</b>{上手|じょうず}です。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: topik = guru bahasa Jepang. Bagian yang dinilai = cara menjelaskan (pandai).</span></li></ul>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">は</span><span class="nm">Membandingkan dua hal</span></summary>
+      <div class="pcb">
+        <p class="schema">Di Pemula: {肉|にく}<b>は</b>、あまり{食|た}べません (は membandingkan, seperti "kalau …").</p>
+        <p class="schema">Di Bab 9: <span class="j">N1は〜。でも、N2は〜。</span> = membandingkan dua hal. Keduanya memakai は.</p>
+        <ul class="ex2"><li><span class="s">{会話|かいわ}<b>は</b>{楽|たの}しいです。でも、{漢字|かんじ}<b>は</b>{難|むずか}しいです。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: percakapan (menyenangkan) ↔ kanji (sulit).</span></li><li><span class="s">{日本語|にほんご}は、{読|よ}むの<b>は</b>{少|すこ}し{難|むずか}しいです。でも、{会話|かいわ}<b>は</b>{得意|とくい}です。</span><span class="tag">Bab 9</span><span class="here">→ <b>Di sini</b>: membaca (agak sulit) ↔ percakapan (pandai). ({日本語|にほんご}は = topik besar.)</span></li></ul>
+        <div class="note">📝 も = "juga" (hal yang sama). Untuk dua hal yang berbeda, pakai は.</div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">に</span><span class="nm">Berapa kali (〜{回|かい})</span></summary>
+      <div class="pcb">
+        <p class="schema">Di Pemula: 6{時|じ}<b>に</b>{起|お}きます (tepat di satu titik waktu).</p>
+        <p class="schema">Di Bab 10: <span class="j">{週|しゅう}に・{月|つき}に + 〜{回|かい}</span> = ~ kali seminggu / sebulan. に boleh dihilangkan: <span class="j">{週|しゅう}1{回|かい}</span>.</p>
+        <ul class="ex2"><li><span class="s">{日本語|にほんご}のクラスは、{週|しゅう}<b>に</b>1{回|かい}です。</span><span class="tag">Bab 10</span><span class="here">→ <b>Di sini</b>: dalam satu minggu, satu kali.</span></li><li><span class="s">{月|つき}<b>に</b>2{回|かい}、{日本語|にほんご}{教室|きょうしつ}に{行|い}きます。</span><span class="tag">Bab 10</span><span class="here">→ <b>Di sini</b>: dalam satu bulan, dua kali.</span></li></ul>
+        <div class="note">📝 <span class="j"><span class="ng">✕</span> {週|しゅう}で{何回|なんかい}</span> → ○ <span class="j">{週|しゅう}に{何回|なんかい}</span></div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">に</span><span class="nm">もらう: orang yang memberi</span></summary>
+      <div class="pcb">
+        <p class="schema">Di Pemula: {駅|えき}<b>に</b>{行|い}きます (titik tujuan).</p>
+        <p class="schema">Di Bab 17, dengan もらう, に menunjukkan <b>orang yang memberi</b>. Artinya sama dengan から (dari).</p>
+        <ul class="ex2"><li><span class="s">これは、インドネシアの{友|とも}だち<b>に</b>もらったコーヒーです。</span><span class="tag">Bab 17</span><span class="here">→ <b>Di sini</b>: teman memberi, saya menerima. <span class="j">{友|とも}だち<b>に</b>もらった ＝ {友|とも}だち<b>から</b>もらった</span></span></li><li><span class="s">{先月|せんげつ}、{会社|かいしゃ}の{先輩|せんぱい}<b>に</b>、{日本語|にほんご}の{辞書|じしょ}をもらいました。</span><span class="tag">Bab 17</span><span class="here">→ <b>Di sini</b>: senior memberi kamus.</span></li></ul>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">が</span><span class="nm">くれる: orang yang memberi</span></summary>
+      <div class="pcb">
+        <p class="schema">Di Pemula: {部屋|へや}にテレビ<b>が</b>あります (が = siapa atau apa yang ada / melakukan).</p>
+        <p class="schema">Di Bab 17, dengan くれる, が menunjukkan <b>orang yang memberi</b>. 「{私|わたし}に」 tidak perlu diucapkan.</p>
+        <ul class="ex2"><li><span class="s">{山田|やまだ}さん<b>が</b>（{私|わたし}に）{野菜|やさい}をくれます。</span><span class="tag">Bab 17</span><span class="here">→ <b>Di sini</b>: Yamada-san memberi sayur kepada saya.</span></li><li><span class="s">これは、{兄|あに}<b>が</b>くれたTシャツです。</span><span class="tag">Bab 17</span><span class="here">→ <b>Di sini</b>: kakak laki-laki saya memberi saya kaus ini.</span></li></ul>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">に</span><span class="nm">あげる: orang yang menerima</span></summary>
+      <div class="pcb">
+        <p class="schema">Di Pemula: {駅|えき}<b>に</b>{行|い}きます (titik tujuan).</p>
+        <p class="schema">Di Bab 18, dengan あげる, barang pergi ke <b>orang yang menerima</b>. Orang itu titik tujuannya.</p>
+        <ul class="ex2"><li><span class="s">リナさん<b>に</b>ハンカチをあげます。</span><span class="tag">Bab 18</span><span class="here">→ <b>Di sini</b>: saputangan pergi ke Rina-san.</span></li><li><span class="s">{誕生日|たんじょうび}に、{私|わたし}はニアさん<b>に</b>{花|はな}をあげました。</span><span class="tag">Bab 18</span><span class="here">→ <b>Di sini</b>: bunga pergi ke Nia-san. ({誕生日|たんじょうび}に = waktu.)</span></li></ul>
+        <div class="note">📝 Lihat kata kerjanya. <span class="j">{友|とも}だち<b>に</b>もらいます</span>: に = orang yang memberi. <span class="j">{友|とも}だち<b>に</b>あげます</span>: に = orang yang menerima.</div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">に・が</span><span class="nm">もらう dan くれる: apa bedanya?</span></summary>
+      <div class="pcb">
+        <p class="schema">Kejadiannya sama: kaus datang dari kakak ke saya. Kedua kalimat ini benar. Bedanya: kalimatnya <b>tentang siapa</b>.</p>
+        <ul class="ex2"><li><span class="s">{私|わたし}は、{兄|あに}<b>に</b>Tシャツを<b>もらいました</b>。</span><span class="tag">Bab 17</span><span class="here">→ <b>Di sini</b>: tentang saya. Saya mendapat kaus dari kakak.</span></li><li><span class="s">{兄|あに}<b>が</b>（{私|わたし}に）Tシャツを<b>くれました</b>。</span><span class="tag">Bab 17</span><span class="here">→ <b>Di sini</b>: tentang kakak. Kakak memberi saya kaus.</span></li></ul>
+        <p class="schema">Orang Jepang memilih begini:</p>
+        <p class="schema">① Bercerita tentang <b>saya</b> (apa yang saya dapat) → biasanya <span class="j">もらう</span> (<span class="j">くれる</span> juga boleh).</p>
+        <ul class="ex2"><li><span class="s">A：{誕生日|たんじょうび}に、{何|なに}かもらいましたか。<br>B：はい、{姉|あね}に{花|はな}を<b>もらいました</b>。</span><span class="tag">Bab 17</span><span class="here">→ <b>Di sini</b>: pertanyaannya もらいましたか, jadi jawabannya juga もらいました.</span></li></ul>
+        <p class="schema">② Bercerita tentang <b>orang yang memberi</b> (misalnya: dia baik kepada saya) → biasanya <span class="j">くれる</span>.</p>
+        <ul class="ex2"><li><span class="s">{先輩|せんぱい}は、{親切|しんせつ}です。{古|ふる}い{自転車|じてんしゃ}を<b>くれました</b>。</span><span class="tag">Bab 17</span><span class="here">→ <b>Di sini</b>: cerita tentang senior. Dia baik kepada saya.</span></li></ul>
+        <p class="schema">③ Kalau yang menerima <b>bukan saya</b> (orang lain) → <span class="j">もらう</span> atau <span class="j">あげる</span>. <span class="j">くれる</span> hanya kalau barangnya datang ke saya (atau keluarga saya).</p>
+        <ul class="ex2"><li><span class="s">アナさんは、{田中|たなか}さんに{花|はな}を<b>もらいました</b>。</span><span class="tag">Bab 17</span></li><li><span class="s">{田中|たなか}さんは、アナさんに{花|はな}を<b>あげました</b>。</span><span class="tag">Bab 18</span></li><li><span class="s"><span class="ng">✕</span> {田中|たなか}さんは、アナさんに{花|はな}をくれました。</span><span class="here">→ Bunganya tidak datang ke saya.</span></li></ul>
+        <div class="note">📝 <span class="ng">✕</span> {兄|あに}が{私|わたし}にTシャツをあげました → <span class="okm">○</span> くれました (orang lain memberi kepada saya → <span class="j">くれる</span>)<br><span class="ng">✕</span> {私|わたし}は、{兄|あに}にTシャツをくれました → <span class="okm">○</span> もらいました (<span class="j">くれる</span>: yang memberi bukan saya)</div>
+      </div>
+    </details>
+    <details class="pc">
+      <summary><span class="pt">と</span><span class="nm">Isi kata-kata atau pikiran</span></summary>
+      <div class="pcb">
+        <p class="schema">と = bersama. Di Pemula: {兄|あに}<b>と</b>テニスをします (bermain bersama kakak).</p>
+        <p class="schema">Di Bab 18, と membawa <b>isi kata-kata atau pikiran</b> bersama {言|い}う・{思|おも}う. Sebelum と pakai bentuk biasa.</p>
+        <ul class="ex2"><li><span class="s">アディさんは、パーティーに{来|く}る<b>と</b>{言|い}っていました。</span><span class="tag">Bab 18</span><span class="here">→ <b>Di sini</b>: isi kata-kata Adi-san = {来|く}る (bentuk biasa).</span></li><li><span class="s">{明日|あした}、デウィさんにプレゼントをあげます。デウィさんは、きっとうれしい<b>と</b>{思|おも}います。</span><span class="tag">Bab 18</span><span class="here">→ <b>Di sini</b>: isi pikiran saya = Dewi-san pasti senang.</span></li><li><span class="s">たぶん、{田中|たなか}さんのお{兄|にい}さんだ<b>と</b>{思|おも}います。</span><span class="tag">Bab 18</span><span class="here">→ <b>Di sini</b>: kata benda + だ + と.</span></li></ul>
+      </div>
+    </details>
+</section>
+
+<section class="card" id="n2">
+  <div class="sechead">
+    <h2>2. Latihan</h2>
+    <span class="en">Pilih partikel yang cocok. Lihat kata kerjanya dulu.</span>
+  </div>
+  <div id="practice-s1"></div>
+</section>
+</div>
+
+<nav class="pagenav"><a class="btn outline" id="backList" href="nyumon.html">← Daftar bab</a><a class="btn outline" href="index.html">⌂ Halaman utama</a></nav>
+
+</main>
+
+<script>
+const R = s => String(s == null ? '' : s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+
+const SETS = {
+  wa: {sec:'w3', el:'practice-wa', items:[
+    {sit:'A dan B berbicara tentang makanan.',
+   lines:[['A','{何|なに}が{好|す}きですか。'],['B','{魚|さかな}（　）{好|す}きです。']], a:'が', p:5,
+   ex:'{魚|さかな}<b>が</b>{好|す}きです。',
+   exId:'Jawaban untuk {何|なに} ada sebelum が. {好|す}き juga memakai が. (Tanda ① dan ②)'},
+  {sit:'Di asrama. A mencari rice cooker.',
+   lines:[['A','{炊飯器|すいはんき}（　）、どこにありますか。'],['B','{食堂|しょくどう}にあります。']], a:'は', p:8,
+   ex:'{炊飯器|すいはんき}<b>は</b>、どこにありますか。',
+   exId:'{炊飯器|すいはんき} sudah diketahui. Yang ditanyakan adalah tempatnya (どこ), setelah は. (Tanda ① dan ③)'},
+  {sit:'Hari pertama di asrama. A bertanya kepada orang asrama.',
+   lines:[['A','{寮|りょう}のキッチンに、{何|なに}（　）ありますか。']], a:'が', p:7,
+   ex:'{何|なに}<b>が</b>ありますか。',
+   exId:'Setelah kata tanya {何|なに} → が. <span class="j">{何|なに}は</span> tidak dipakai. (Tanda ①)'},
+  {sit:'A dan B mencari hari yang cocok.',
+   lines:[['A','いつがいいですか。'],['B','{水曜日|すいようび}の{夜|よる}（　）いいです。']], a:'が', p:9,
+   ex:'{水曜日|すいようび}の{夜|よる}<b>が</b>いいです。',
+   exId:'Pertanyaannya <span class="j">いつがいいですか</span>, jadi jawabannya juga <span class="j">〜がいいです</span>. (Tanda ① dan ②)'},
+  {sit:'A mengajak B. B tidak bisa hari Jumat.',
+   lines:[['A','{金曜日|きんようび}、どうですか。'],['B','{金曜日|きんようび}（　）、ちょっと……。']], a:'は', p:9,
+   ex:'{金曜日|きんようび}<b>は</b>、ちょっと……。',
+   exId:'Untuk menolak dengan sopan, polanya <span class="j">〜は、ちょっと……</span>. (Tanda ④)'},
+  {sit:'Di kelas bahasa Jepang. A bertanya kepada teman baru.',
+   lines:[['A','{趣味|しゅみ}（　）、{何|なん}ですか。']], a:'は', p:11,
+   ex:'{趣味|しゅみ}<b>は</b>、{何|なん}ですか。',
+   exId:'Kata tanya {何|なん} ada di akhir kalimat, jadi pakai は. Yang ditanyakan ada setelah は. (Tanda ①, "tapi")'},
+  {sit:'Di toko. Anda berbicara kepada orang toko.',
+   lines:[['あなた','{電池|でんち}（　）ほしいんですが……。']], a:'が', p:15,
+   ex:'{電池|でんち}<b>が</b>ほしいんですが……。',
+   exId:'ほしい memakai が: <span class="j">Nがほしいです</span>. (Tanda ②)'},
+  {sit:'Di kantor. A mencari Yamada-san.',
+   lines:[['A','{山田|やまだ}さん、どこですか。'],['B','{山田|やまだ}さん（　）、{食堂|しょくどう}にいます。']], a:'は', p:8,
+   ex:'{山田|やまだ}さん<b>は</b>、{食堂|しょくどう}にいます。',
+   exId:'{山田|やまだ}さん sudah dibicarakan. Yang ingin dikatakan adalah tempatnya (<span class="j">{食堂|しょくどう}にいます</span>), setelah は. (Tanda ③)'},
+  {sit:'Di kantor, pagi hari.',
+   lines:[['A','{今日|きょう}、だれ（　）{休|やす}みですか。'],['B','ルディさんです。']], a:'が', p:9,
+   ex:'だれ<b>が</b>{休|やす}みですか。',
+   exId:'Setelah kata tanya だれ → が. <span class="j">だれは</span> tidak dipakai. (Tanda ①)'},
+  {sit:'A bertanya tentang kamar asrama B.',
+   lines:[['A','{部屋|へや}に、{電子|でんし}レンジ、ありますか。'],['B','いいえ、{電子|でんし}レンジ（　）ありません。']], a:'は', p:7,
+   ex:'{電子|でんし}レンジ<b>は</b>ありません。',
+   exId:'Kalimat negatif: biasanya は. (Tanda ④)'}
+  ].map(it => Object.assign(it, {opts:['は','が'], head:it.ex}))},
+  kaku: {sec:'s4', el:'practice-kaku', items:[
+  {sit:'Di asrama.', lines:[['','{寮|りょう}の{食堂|しょくどう}（　）、ご{飯|はん}を{食|た}べます。']], opts:['に', 'で'], a:'で', rule:'{食|た}べます → で', exId:'Makan adalah kegiatan. Ruang makan = bingkai.', p:8},
+  {sit:'Di kantor. A mencari Yamada-san.', lines:[['A','{山田|やまだ}さんは？'], ['B','{会議室|かいぎしつ}（　）います。']], opts:['に', 'で'], a:'に', rule:'います → に', exId:'Tidak ada kegiatan. Yamada-san ada di ruang rapat → menempel di situ.', p:8},
+  {sit:'Di dalam kereta.', lines:[['','{次|つぎ}の{駅|えき}で、{電車|でんしゃ}（　）{降|お}ります。']], opts:['に', 'を', 'で'], a:'を', rule:'{降|お}ります → を', exId:'Kereta ditinggalkan. <span class="ng">✕</span> <span class="j">{電車|でんしゃ}に{降|お}ります</span>', p:13},
+  {sit:'Jam kerja.', lines:[['','{仕事|しごと}は、9{時|じ}から5{時|じ}（　）です。']], opts:['まで', 'までに'], a:'まで', rule:'〜から〜まで', exId:'Kerja terus-menerus sampai jam 5.', p:9},
+  {sit:'Di terminal bus.', lines:[['','ここで、12{番|ばん}のバス（　）{乗|の}ります。']], opts:['に', 'を', 'で'], a:'に', rule:'{乗|の}ります → に', exId:'Anda datang ke bus, lalu naik → menempel di bus.', p:13},
+  {sit:'Hari Minggu.', lines:[['','{友|とも}だち（　）、{公園|こうえん}で{散歩|さんぽ}をします。']], opts:['と', 'に', 'で'], a:'と', rule:'Bersama teman → と', exId:'Anda dan teman jalan-jalan bersama-sama.', p:11},
+  {sit:'Pengumuman di kantor.', lines:[['','{日曜日|にちようび}に、{広場|ひろば}（　）{夏祭|なつまつ}りがあります。']], opts:['に', 'で'], a:'で', rule:'Acara + あります → で', exId:'{夏祭|なつまつ}り adalah acara, bukan benda. Lapangan = bingkai tempat festival terjadi.', p:12},
+  {sit:'Di asrama. Pengumuman tentang sampah.', lines:[['','ごみは、{朝|あさ}8{時|じ}（　）{捨|す}ててください。']], opts:['まで', 'までに'], a:'までに', rule:'Batas waktu → までに', exId:'Membuang satu kali saja, sebelum jam 8 (paling lambat).', p:10},
+  {sit:'Tentang pagi Anda.', lines:[['','{毎朝|まいあさ}、6{時|じ}（　）{起|お}きます。']], opts:['に', 'で', 'を'], a:'に', rule:'Jam yang tepat → に', exId:'Tepat jam 6 → menempel di titik waktu itu.', p:9},
+  {sit:'Rencana liburan.', lines:[['','{夏休|なつやす}みに、{京都|きょうと}（　）{行|い}きたいです。']], opts:['へ', 'を', 'で'], a:'へ', rule:'{行|い}きます → へ／に', exId:'Arah ke Kyoto → へ. <span class="j">{京都|きょうと}に{行|い}きたいです</span> juga benar.', p:18},
+  {sit:'A bertanya cara Anda datang ke kantor.', lines:[['A','{会社|かいしゃ}に、どうやって{来|き}ますか。'], ['B','{自転車|じてんしゃ}（　）{来|き}ます。']], opts:['に', 'で', 'を'], a:'で', rule:'Kendaraan + {来|き}ます → で', exId:'Sepeda adalah bingkai perjalanan: Anda datang dengan sepeda.', p:13},
+  {sit:'Anda tidak tahu jam tepatnya.', lines:[['','{夜|よる}11{時|じ}（　）{寝|ね}ます。']], opts:['に', 'ごろ'], a:'ごろ', rule:'Kira-kira → ごろ', exId:'Tidak tepat jam 11, tetapi kira-kira → ごろ.', p:9},
+  {sit:'Cerita liburan.', lines:[['','{夏休|なつやす}みに、{温泉|おんせん}（　）{入|はい}りました。']], opts:['に', 'を', 'で'], a:'に', rule:'{入|はい}ります → に', exId:'Anda datang ke onsen, lalu masuk → menempel di situ.', p:18}
+  ].map(it => Object.assign(it, {head:'👉 ' + it.rule}))},
+  s1: {sec:'n2', el:'practice-s1', items:[
+  {sit:'A bertanya sudah berapa lama Anda tinggal di asrama.', lines:[['A','この{寮|りょう}に{住|す}んで、どのぐらいですか。'], ['B','2{年|ねん}（　）なります。']], opts:['に', 'で', 'を'], a:'に', rule:'[lamanya] + になります', exId:'Waktunya sudah sampai 2 tahun. Perubahannya tiba di titik itu.', p:1},
+  {sit:'Musim gugur di Jepang.', lines:[['','{秋|あき}は、ぶどう（　）{梨|なし}がおいしいです。']], opts:['や', 'を', 'で'], a:'や', rule:'N1やN2 = N1, N2, dan lain-lain', exId:'Anggur, pir, dan buah lain juga enak.', p:3},
+  {sit:'Anda menelepon kantor. Anda terlambat.', lines:[['あなた','すみません。{雪|ゆき}（　）、バスが{遅|おく}れています。']], opts:['で', 'に', 'を'], a:'で', rule:'Sebab (kata benda) → で', exId:'Salju = sebab. Karena salju, bus terlambat.', p:7},
+  {sit:'A bertanya cara Anda belajar kanji.', lines:[['A','どうやって{漢字|かんじ}を{勉強|べんきょう}していますか。'], ['B','{本|ほん}（　）{漢字|かんじ}を{勉強|べんきょう}しています。']], opts:['で', 'に', 'を'], a:'で', rule:'Alat atau cara → で', exId:'Buku = alat belajar.', p:9},
+  {sit:'Anda bercerita tentang kota Anda.', lines:[['','この{町|まち}は、{公園|こうえん}（　）{多|おお}いです。']], opts:['が', 'を', 'で'], a:'が', rule:'N1は N2が 〜です', exId:'Topik besar = kota ini. Bagian yang dinilai = taman (banyak).', p:9},
+  {sit:'Teman bertanya tentang belajar bahasa Jepang.', lines:[['A','{日本語|にほんご}の{勉強|べんきょう}は、どうですか。'], ['B','{話|はな}すのは{簡単|かんたん}です。でも、{書|か}くの（　）{難|むずか}しいです。']], opts:['は', 'も'], a:'は', rule:'N1は〜。でも、N2は〜。', exId:'Dua hal dibandingkan: berbicara (mudah) ↔ menulis (sulit). も = "juga", tetapi berbicara tidak sulit.', p:9},
+  {sit:'Tentang keluarga Anda di Indonesia.', lines:[['','{月|つき}（　）1{回|かい}、{国|くに}の{家族|かぞく}に{電話|でんわ}します。']], opts:['に', 'で', 'を'], a:'に', rule:'{週|しゅう}に・{月|つき}に + 〜{回|かい}', exId:'Satu kali dalam sebulan. <span class="j"><span class="ng">✕</span> {月|つき}で1{回|かい}</span>', p:10},
+  {sit:'Teman memuji tas Anda.', lines:[['A','いいかばんですね。'], ['B','ありがとうございます。{私|わたし}は{母|はは}（　）このかばんをもらいました。']], opts:['に', 'が', 'を'], a:'に', rule:'もらいます → orang yang memberi + に', exId:'Ibu memberi, saya menerima. に = sama dengan から.', p:17},
+  {sit:'Teman memuji jam tangan Anda.', lines:[['A','いい{時計|とけい}ですね。'], ['B','ありがとうございます。{父|ちち}（　）{私|わたし}にくれました。']], opts:['が', 'に', 'を'], a:'が', rule:'くれます → orang yang memberi + が', exId:'Ayah memberi jam tangan kepada saya. Orang yang memberi + が. 「{私|わたし}に」 boleh tidak diucapkan.', p:17},
+  {sit:'Oleh-oleh dari Indonesia.', lines:[['','{私|わたし}は{友|とも}だち（　）インドネシアのコーヒーをあげました。']], opts:['に', 'が', 'を'], a:'に', rule:'あげます → orang yang menerima + に', exId:'Kopi pergi ke teman. Teman = titik tujuan.', p:18},
+  {sit:'A mencari Rina-san di kantor.', lines:[['A','リナさんは、どこですか。'], ['B','たぶん、{会議室|かいぎしつ}だ（　）{思|おも}います。']], opts:['と', 'を', 'に'], a:'と', rule:'〜と{言|い}っていました・〜と{思|おも}います', exId:'Isi pikiran saya = Rina-san ada di ruang rapat. Kata benda + だ + と.', p:18}
+  ].map(it => Object.assign(it, {head:'👉 ' + it.rule}))},
+};
+
+const BOOK = location.hash === '#shokyu1' ? 's1' : 'nyumon';
+const lesTag = n => (BOOK === 's1' ? 'Pemula ' : '') + 'Bab ' + n;
+if (BOOK === 's1'){
+  const back = document.getElementById('backList');
+  if (back) back.href = 'shokyu1.html';
+  document.querySelectorAll('main .tag').forEach(el => { if (el.closest('#p-s1')) return; el.textContent = el.textContent.replace(/^Bab (\d+(?:・\d+)*)$/, 'Pemula Bab $1'); });
+  document.getElementById('tab-s1').hidden = false;
+  document.querySelector('.ptabs').classList.add('three');
+  document.querySelector('.hero > p').textContent = 'Contoh di tab 「は」と「が」 dan に・で・を・へ… memakai kata dan pola dari Irodori Pemula. Contoh di tab Shokyu 1 memakai kata dan pola dari Irodori Shokyu 1.';
+} else {
+  document.querySelectorAll('#tab-s1, #p-s1, [data-for="p-s1"]').forEach(el => el.remove());
+}
+
+const PICKED = {wa: SETS.wa.items.map(() => null), kaku: SETS.kaku.items.map(() => null), s1: SETS.s1.items.map(() => null)};
+
+function line(sp, tx, fill){
+  const t = R(tx).replace('（　）', fill ? `<span class="blank filled">${fill}</span>` : '<span class="blank" aria-label="kosong"></span>');
+  return sp ? `<div class="ln"><span class="sp">${sp}：</span><span class="tx">${t}</span></div>` : `<div class="ln"><span class="tx">${t}</span></div>`;
+}
+function renderPractice(k){
+  const ITEMS = SETS[k].items, P = PICKED[k];
+  const html = ITEMS.map((it, i) => {
+    const pick = P[i], done = pick !== null, ok = pick === it.a;
+    const btn = c => `<button class="opt${done && c === it.a ? ' right' : ''}${done && c === pick && !ok ? ' wrong' : ''}" data-set="${k}" data-i="${i}" data-c="${c}"${done ? ' disabled' : ''}>${c}</button>`;
+    return `<div class="pq">
+      <div class="num">${i + 1} / ${ITEMS.length}</div>
+      <div class="situ">${R(it.sit)}</div>
+      <div class="talk">${it.lines.map(([sp, tx]) => line(sp, tx, done ? it.a : '')).join('')}</div>
+      <div class="picks" style="grid-template-columns:repeat(${it.opts.length},1fr);max-width:${it.opts.length * 140}px">${it.opts.map(btn).join('')}</div>
+      ${done ? `<div class="verdict ${ok ? 'ok' : 'ng'}">${ok ? '○ Benar!' : '× Belum benar'}</div>
+      <div class="expl">${R(it.head)}<span class="idtext">${R(it.exId)}<br>📖 ${k === 's1' ? 'Bab ' + it.p : lesTag(it.p)}</span></div>` : ''}
+    </div>`;
+  }).join('');
+  const n = P.filter(x => x !== null).length;
+  const c = P.filter((x, i) => x === ITEMS[i].a).length;
+  document.getElementById(SETS[k].el).innerHTML = html +
+    `<div class="score"><span>Benar: <b>${c}</b> / ${ITEMS.length}${n < ITEMS.length ? `<span class="en">Sudah dijawab: ${n} / ${ITEMS.length}</span>` : ''}</span>
+     <button class="btn" data-set="${k}" data-act="redo">Ulangi latihan</button></div>`;
+}
+
+document.querySelectorAll('main > section, main > p, main > .panel > section').forEach(el => { el.innerHTML = R(el.innerHTML); });
+renderPractice('wa');
+renderPractice('kaku');
+if (document.getElementById('practice-s1')) renderPractice('s1');
+
+document.getElementById('app').addEventListener('click', e => {
+  const b = e.target.closest('button[data-set]');
+  if (!b) return;
+  const k = b.dataset.set, P = PICKED[k];
+  if (b.dataset.act === 'redo'){ P.fill(null); renderPractice(k); document.getElementById(SETS[k].sec).scrollIntoView({block:'start'}); return; }
+  const i = +b.dataset.i;
+  if (P[i] !== null) return;
+  const y = window.scrollY;
+  P[i] = b.dataset.c;
+  renderPractice(k);
+  window.scrollTo(0, y);
+});
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function selectPanel(id, focus){
+  tabs.forEach(t => {
+    const on = t.getAttribute('aria-controls') === id;
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    if (on && focus) t.focus();
+  });
+  document.querySelectorAll('[data-for]').forEach(d => { d.hidden = d.dataset.for !== id; });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectPanel(t.getAttribute('aria-controls')));
+  t.addEventListener('keydown', e => {
+    const d = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+    if (!d) return;
+    e.preventDefault();
+    selectPanel(tabs[(i + d + tabs.length) % tabs.length].getAttribute('aria-controls'), true);
+  });
+});
+function openHash(){
+  const h = location.hash.slice(1);
+  selectPanel(/^s\d$/.test(h) ? 'p-kaku' : (/^n\d$/.test(h) && document.getElementById('p-s1') ? 'p-s1' : 'p-wa'));
+  const el = /^[wsn]\d$/.test(h) ? document.getElementById(h) : null;
+  if (el) el.scrollIntoView({block:'start'});
+}
+openHash();
+window.addEventListener('hashchange', openHash);
+
+const furiBtn = document.getElementById('furi');
+furiBtn.addEventListener('click', () => {
+  const on = document.body.classList.toggle('no-furi') === false;
+  furiBtn.setAttribute('aria-pressed', String(on));
+  furiBtn.textContent = on ? 'Furigana ON' : 'Furigana OFF';
+});
+</script>
+</body>
+</html>

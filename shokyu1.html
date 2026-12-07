@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>いろどり初級1 ふくしゅう問題集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#f3f3f6; --surface:#ffffff; --surface-2:#fafafc; --ink:#1a1a1f; --muted:#5b5b67; --line:#e6e6ec;
+  --accent:#986300; --accent-ink:#1a1a1f; --accent-soft:#fdf0d6; --accent-fill:#f59f00; --accent-big:#bf7c00; --line-strong:#b9b9c6; --iro1:#d6336c; --iro2:#e8590c; --iro3:#a57a00; --iro4:#1c7ed6; --ok:#2b7a4b; --ok-soft:#e1f2e7;
+  --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Zen Kaku Gothic New","Yu Gothic","Meiryo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#141414; --surface-2:#0b0b0b; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2b2b2b;
+    --accent:#d98a0b; --accent-ink:#16161a; --accent-soft:#3b2c12; --accent-fill:#d98a0b; --accent-big:#d98a0b; --line-strong:#474747; --iro1:#f783ac; --iro2:#ffa94d; --iro3:#ffd43b; --iro4:#74c0fc; --ok:#6fd49c; --ok-soft:#183927;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#141414; --surface-2:#0b0b0b; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2b2b2b;
+  --accent:#d98a0b; --accent-ink:#16161a; --accent-soft:#3b2c12; --accent-fill:#d98a0b; --accent-big:#d98a0b; --line-strong:#474747; --iro1:#f783ac; --iro2:#ffa94d; --iro3:#ffd43b; --iro4:#74c0fc; --ok:#6fd49c; --ok-soft:#183927;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--font-head);line-height:1.35;margin:0;text-wrap:balance}
+ruby rt{font-size:.5em;opacity:.85;font-weight:500}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding:6px 12px;background:var(--surface);border-bottom:1px solid var(--line);font-family:var(--font-head);font-weight:700;font-size:14px}
+.topbar small{color:var(--muted);font-weight:500;margin-left:6px}
+main{max-width:760px;margin:0 auto;padding:12px 16px 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+
+.card{background:none;border:0;border-radius:0;padding:0}
+
+.hero{overflow:hidden}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12px;font-weight:700;line-height:1.8}
+.kicker .iro{display:flex;padding-right:10px;border-right:1px solid var(--line-strong);font-family:var(--font-head);font-size:19px;font-weight:900;letter-spacing:.02em;line-height:1.2}
+.kicker .iro b{font-weight:900}.kicker .iro b:nth-child(1){color:var(--iro1)}.kicker .iro b:nth-child(2){color:var(--iro2)}.kicker .iro b:nth-child(3){color:var(--iro3)}.kicker .iro b:nth-child(4){color:var(--iro4)}
+.kicker .bk{padding:0 10px;border-radius:999px;background:var(--accent-fill);color:var(--accent-ink);font-weight:800}
+.kicker .tp{color:var(--muted)}
+.hero h1{font-size:22px;margin:8px 0 2px;border-left:2px solid var(--accent-big);padding-left:10px}
+.lead{margin:0;font-size:14px;color:var(--muted)}
+
+.pick{display:grid;gap:6px;margin-top:6px}
+.pick-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:0 4px;font-family:var(--font-head);font-size:15px;font-weight:700;line-height:1.5}
+.pick-h span{font-family:var(--font-body);font-size:12.5px;font-weight:500;color:var(--muted)}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.tabs button{appearance:none;font:inherit;color:var(--ink);background:none;border:0;border-radius:9px;padding:4px 2px;min-height:46px;cursor:pointer;display:grid;place-items:center;min-width:0;transition:background .15s,color .15s}
+.tabs button b{font-family:var(--font-head);font-size:15px;line-height:1.5;white-space:nowrap}
+.tabs button b small{font-size:12px;margin-left:1px}
+.tabs button b ruby rt{font-size:.55em}
+@media (hover:hover){.tabs button[aria-selected="false"]:hover{background:var(--accent-soft)}}
+.tabs button[aria-selected="true"]{background:var(--accent-fill);color:var(--accent-ink)}
+.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.tabs button{transition:none}}
+
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.pnote{margin:0 4px;font-size:14px;color:var(--muted)}
+
+.jhead{display:grid;gap:6px;margin:0 4px}
+.jhead p{margin:0;font-size:14px;line-height:1.7}
+.jhead .jt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.jhead .jt b{font-family:var(--font-head);font-size:17px;color:var(--accent)}
+.jhead .jt span{font-size:14px;color:var(--muted)}
+.jinfo{margin:0 4px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.jinfo summary{cursor:pointer;padding:8px 12px;font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--accent);list-style:none}
+.jinfo summary::-webkit-details-marker{display:none}
+.jinfo summary::after{content:"›";display:inline-block;margin-left:.5em;transition:transform .15s}
+.jinfo[open] summary::after{transform:rotate(90deg)}
+.jinfo summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+.jlist{margin:0;padding:0 12px 12px 30px;display:grid;gap:8px;font-size:14px;line-height:1.7}
+.jlist b{display:block;font-size:15px}
+.jlist span{color:var(--muted)}
+.jgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 4px}
+.jgrid .jcard{grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;gap:2px;padding:12px 6px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);text-align:center}
+@media (hover:hover){.jgrid .jcard:hover{border-color:var(--accent-big)}}
+.jgrid .jcard .no{font-size:34px;line-height:1.1}
+.jgrid .jcard .jk{font-size:12px;color:var(--muted);line-height:1.4}
+.jgrid .jcard .meta{flex-direction:column;justify-content:center;gap:3px}
+.jgrid .jcard .last{font-size:11px;white-space:normal;line-height:1.3}
+
+.jgrid .jcard{min-width:0}
+.jgrid .jcard .pill{font-size:11px;white-space:normal;padding:0 6px}
+.topic{display:grid;gap:6px}
+
+.th{display:grid;gap:0;margin:0 4px;font-size:18px;border-left:3px solid var(--accent-big);padding-left:9px;line-height:1.4}
+.th .tt{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+
+.topic > .rows{margin-left:14px}
+.topic > .pnote{margin-left:16px}
+.th .tt span{font-family:var(--font-body);font-size:13px;font-weight:500;color:var(--muted)}
+.rows{display:grid;gap:6px}
+
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;border:0;border-radius:0;background:none;color:var(--ink);text-decoration:none}
+.row:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.no{font-family:var(--font-head);font-weight:700;font-size:22px;line-height:1;color:var(--accent-big);text-align:center;letter-spacing:-.03em;white-space:nowrap}
+.no i{font-style:normal;font-size:.5em;letter-spacing:0}
+.no small{display:block;font-size:10.5px;line-height:1.3;color:var(--muted);letter-spacing:0;margin-top:3px}
+.no small ruby rt{font-size:.6em}
+.row.sum .no,.row.big .no{font-size:16px}
+.ttl b{display:block;font-size:15px;line-height:1.6}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:12px;color:var(--muted);line-height:1.5}
+.pill{font-weight:700;border-radius:999px;padding:0 8px;border:1px solid var(--line);background:var(--surface-2);white-space:nowrap}
+.pill.doing{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.pill.done{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.last{white-space:nowrap}
+[hidden]{display:none!important}
+.go{font-size:20px;line-height:1;color:var(--muted)}
+.row .go,.notelink .go{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);transition:background .15s,color .15s}
+.row .go svg,.notelink .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.row:hover .go,.notelink:hover .go{background:var(--accent-fill);color:var(--accent-ink)}
+
+.row.big{grid-template-columns:58px minmax(0,1fr) auto}
+.row.big .no{font-size:21px}
+.row.big .no i{font-size:.6em}
+
+.panel > .rows > .row.big{grid-template-columns:auto minmax(0,1fr) auto;margin-left:4px;border-left:3px solid var(--accent-big);padding-left:9px;border-radius:0}
+.panel > .rows > .row.big .no{text-align:left}
+
+.notelink{display:flex;align-items:center;gap:4px 10px;flex-wrap:nowrap;margin-top:8px;padding:4px 40px 4px 0;border:0;border-radius:0;background:none;color:var(--ink);text-decoration:none}
+.notelink:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.notelink b{font-family:var(--font-head);font-size:15px;white-space:nowrap}
+.notelink .nc{font-size:12.5px;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notelink .nn{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:0 8px;white-space:nowrap;margin-left:auto}
+.notelink{position:relative}
+.notelink .go{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+.notelink+.notelink{margin-top:2px}
+.notelink .nn.ok{color:var(--ok);background:var(--ok-soft)}
+
+.info{padding:0}
+.info details+details{border-top:1px solid var(--line)}
+.info summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;font-family:var(--font-head);font-weight:700;font-size:15px}
+.info summary::-webkit-details-marker{display:none}
+.info summary::after{content:"›";font-size:22px;line-height:1;color:var(--muted);transition:transform .15s}
+.info details[open] summary::after{transform:rotate(90deg)}
+.info summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.info .body{padding:0 0 14px}
+.info p{margin:8px 0 0}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px 1fr;column-gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-fill);color:var(--accent-ink);font-weight:700;font-size:14px}
+.steps b{line-height:1.6}
+.steps span:last-child{color:var(--muted);font-size:15px}
+.whys{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.whys li{display:grid;grid-template-columns:28px 1fr;column-gap:12px}
+.whys li::before{content:"?";grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.whys b{line-height:1.6}
+.whys span{color:var(--muted);font-size:15px}
+
+.pagenav{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.pagenav .btn{display:block;width:100%;text-align:center;text-decoration:none;font-family:var(--font-body);font-weight:700;font-size:16px;line-height:1.5;padding:9px 16px;border-radius:10px;border:1.5px solid var(--accent-big);color:var(--accent);background:none}
+.pagenav .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.source{margin:4px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.source span{display:block}
+.source span+span{margin-top:4px}
+@media (prefers-reduced-motion: reduce){.info summary::after,.row .go,.notelink .go{transition:none}}
+</style>
+</head>
+<body>
+
+<main>
+  <section class="card hero">
+    <div class="kicker"><span class="iro"><b>い</b><b>ろ</b><b>ど</b><b>り</b></span><span class="bk"><ruby>初級<rt>しょきゅう</rt></ruby>1</span><span class="tp"><ruby>第<rt>だい</rt></ruby>1〜18<ruby>課<rt>か</rt></ruby></span></div>
+    <h1>ふくしゅう<ruby>問題集<rt>もんだいしゅう</rt></ruby></h1>
+    <p class="lead">Soal latihan ulang Irodori Shokyu 1.</p>
+
+    <a class="notelink" href="S1_latihan_harian.html"><b>きょうの10<ruby>問<rt>もん</rt></ruby></b><span class="nc">Soal hari ini</span><span class="nn" id="dailyState" hidden></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+
+    <a class="notelink" href="S1_catatan_salah.html"><b>まちがいノート</b><span class="nc">Catatan salah</span><span class="nn" id="noteCount" hidden></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+
+    <a class="notelink" href="bunpo_joshi.html#shokyu1"><b><ruby>助詞<rt>じょし</rt></ruby></b><span class="nc">Penjelasan は・が・に・で…</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+
+    <a class="notelink" href="S1_bunpo_katsuyo.html"><b><ruby>活用<rt>かつよう</rt></ruby></b><span class="nc">Latihan bentuk て・た・ない・biasa</span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+  </section>
+
+  <div class="pick">
+  <p class="pick-h" id="pickH"><b><ruby>課<rt>か</rt></ruby>をえらぶ</b><span>Pilih bab</span></p>
+  <nav class="tabs" role="tablist" aria-labelledby="pickH">
+    <button type="button" role="tab" id="tab-p1" aria-controls="p1" aria-selected="true"><b>1〜6<small><ruby>課<rt>か</rt></ruby></small></b></button>
+    <button type="button" role="tab" id="tab-p2" aria-controls="p2" aria-selected="false" tabindex="-1"><b>7〜12<small><ruby>課<rt>か</rt></ruby></small></b></button>
+    <button type="button" role="tab" id="tab-p3" aria-controls="p3" aria-selected="false" tabindex="-1"><b>13〜18<small><ruby>課<rt>か</rt></ruby></small></b></button>
+    <button type="button" role="tab" id="tab-p4" aria-controls="p4" aria-selected="false" tabindex="-1"><b>JFT<small>A2.1</small></b></button>
+  </nav>
+  </div>
+
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="tab-p1">
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b><ruby>今<rt>いま</rt></ruby>の<ruby>私<rt>わたし</rt></ruby></b><span>Saya sekarang</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L01_kit.html" data-key="irodori-s1-l1-kit-v1" data-secs="ABCDEFG"><span class="no">1</span><span class="ttl"><b>レストランで<ruby>働<rt>はたら</rt></ruby>いています</b><span class="meta"><span>48 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L02_kit.html" data-key="irodori-s1-l2-kit-v1" data-secs="ABCDEFG"><span class="no">2</span><span class="ttl"><b>ゲームをするのが<ruby>好<rt>す</rt></ruby>きです</b><span class="meta"><span>53 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M01-02_kit.html" data-key="irodori-s1-m01-02-kit-v1" data-secs="BCDEFG"><span class="no">1・2</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>1・2<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>30 soal · Bab 1 dan 2</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b><ruby>季節<rt>きせつ</rt></ruby>と<ruby>天気<rt>てんき</rt></ruby></b><span>Musim dan cuaca</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L03_kit.html" data-key="irodori-s1-l3-kit-v1" data-secs="ABCDEFG"><span class="no">3</span><span class="ttl"><b><ruby>冬<rt>ふゆ</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>くなります</b><span class="meta"><span>51 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L04_kit.html" data-key="irodori-s1-l4-kit-v1" data-secs="ABCDEFG"><span class="no">4</span><span class="ttl"><b><ruby>昨日<rt>きのう</rt></ruby>はすごい<ruby>雨<rt>あめ</rt></ruby>でしたね</b><span class="meta"><span>49 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M03-04_kit.html" data-key="irodori-s1-m03-04-kit-v1" data-secs="BCDEFG"><span class="no">3・4</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>3・4<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>31 soal · Bab 3 dan 4</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b><ruby>私<rt>わたし</rt></ruby>の<ruby>町<rt>まち</rt></ruby></b><span>Kota saya</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L05_kit.html" data-key="irodori-s1-l5-kit-v1" data-secs="ABCDEFG"><span class="no">5</span><span class="ttl"><b>とてもにぎやかで<ruby>便利<rt>べんり</rt></ruby>です</b><span class="meta"><span>51 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L06_kit.html" data-key="irodori-s1-l6-kit-v1" data-secs="ABCDEFG"><span class="no">6</span><span class="ttl"><b><ruby>郵便局<rt>ゆうびんきょく</rt></ruby>はどう<ruby>行<rt>い</rt></ruby>ったらいいですか？</b><span class="meta"><span>52 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M05-06_kit.html" data-key="irodori-s1-m05-06-kit-v1" data-secs="BCDEFG"><span class="no">5・6</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>5・6<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>34 soal · Bab 5 dan 6</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="rows">
+      <a class="row big" href="S1_MM01-06_kit.html" data-key="irodori-s1-m01-06-kit-v1" data-secs="BCDEF"><span class="no">1<i>〜</i>6</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>1〜6<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>41 soal · Semua bab 1–6 dicampur</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      <a class="row big" href="S1_MM01-06b_kit.html" data-key="irodori-s1-m01-06b-kit-v1" data-secs="BCDEF"><span class="no">1<i>〜</i>6</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>1〜6<ruby>課<rt>か</rt></ruby>のまとめ ②</b><span class="meta"><span>41 soal · Soal baru, bab 1–6</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+    </div>
+  </section>
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="tab-p2">
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b>いっしょに<ruby>出<rt>で</rt></ruby>かける</b><span>Pergi bersama</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L07_kit.html" data-key="irodori-s1-l7-kit-v1" data-secs="ABCDEFG"><span class="no">7</span><span class="ttl"><b><ruby>道<rt>みち</rt></ruby>に<ruby>迷<rt>まよ</rt></ruby>ってちょっと<ruby>遅<rt>おく</rt></ruby>れます</b><span class="meta"><span>46 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L08_kit.html" data-key="irodori-s1-l8-kit-v1" data-secs="ABCDEFG"><span class="no">8</span><span class="ttl"><b><ruby>野球<rt>やきゅう</rt></ruby>、したことありますか？</b><span class="meta"><span>50 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M07-08_kit.html" data-key="irodori-s1-m07-08-kit-v1" data-secs="BCDEFG"><span class="no">7・8</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>7・8<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>34 soal · Bab 7 dan 8</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b><ruby>日本語<rt>にほんご</rt></ruby><ruby>学習<rt>がくしゅう</rt></ruby></b><span>Belajar bahasa Jepang</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L09_kit.html" data-key="irodori-s1-l9-kit-v1" data-secs="ABCDEFG"><span class="no">9</span><span class="ttl"><b><ruby>読<rt>よ</rt></ruby>み<ruby>方<rt>かた</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてもらえませんか？</b><span class="meta"><span>52 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L10_kit.html" data-key="irodori-s1-l10-kit-v1" data-secs="ABCDEFG"><span class="no">10</span><span class="ttl"><b><ruby>日本語<rt>にほんご</rt></ruby><ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>参加<rt>さんか</rt></ruby>したいんですが…</b><span class="meta"><span>49 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M09-10_kit.html" data-key="irodori-s1-m09-10-kit-v1" data-secs="BCDEFG"><span class="no">9・10</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>9・10<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>36 soal · Bab 9 dan 10</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b>おいしい<ruby>料理<rt>りょうり</rt></ruby></b><span>Makanan yang enak</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L11_kit.html" data-key="irodori-s1-l11-kit-v1" data-secs="ABCDEFG"><span class="no">11</span><span class="ttl"><b><ruby>肉<rt>にく</rt></ruby>と<ruby>野菜<rt>やさい</rt></ruby>は<ruby>私<rt>わたし</rt></ruby>が<ruby>買<rt>か</rt></ruby>って<ruby>行<rt>い</rt></ruby>きます</b><span class="meta"><span>48 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L12_kit.html" data-key="irodori-s1-l12-kit-v1" data-secs="ABCDEFG"><span class="no">12</span><span class="ttl"><b>お<ruby>弁当<rt>べんとう</rt></ruby>、おいしそうですね</b><span class="meta"><span>42 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M11-12_kit.html" data-key="irodori-s1-m11-12-kit-v1" data-secs="BCDEFG"><span class="no">11・12</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>11・12<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>33 soal · Bab 11 dan 12</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="rows">
+      <a class="row big" href="S1_MM07-12_kit.html" data-key="irodori-s1-m07-12-kit-v1" data-secs="BCDEF"><span class="no">7<i>〜</i>12</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>7〜12<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>40 soal · Semua bab 7–12 dicampur</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      <a class="row big" href="S1_MM07-12b_kit.html" data-key="irodori-s1-m07-12b-kit-v1" data-secs="BCDEF"><span class="no">7<i>〜</i>12</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>7〜12<ruby>課<rt>か</rt></ruby>のまとめ ②</b><span class="meta"><span>41 soal · Soal baru, bab 7–12</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+    </div>
+  </section>
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="tab-p3">
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b><ruby>仕事<rt>しごと</rt></ruby>の<ruby>連絡<rt>れんらく</rt></ruby></b><span>Komunikasi di tempat kerja</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L13_kit.html" data-key="irodori-s1-l13-kit-v1" data-secs="ABCDEFG"><span class="no">13</span><span class="ttl"><b>あと10<ruby>分<rt>ぷん</rt></ruby>ぐらいで<ruby>終<rt>お</rt></ruby>わりそうです</b><span class="meta"><span>46 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L14_kit.html" data-key="irodori-s1-l14-kit-v1" data-secs="ABCDEFG"><span class="no">14</span><span class="ttl"><b><ruby>休<rt>やす</rt></ruby>みを<ruby>取<rt>と</rt></ruby>ってもいいでしょうか？</b><span class="meta"><span>50 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M13-14_kit.html" data-key="irodori-s1-m13-14-kit-v1" data-secs="BCDEFG"><span class="no">13・14</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>13・14<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>34 soal · Bab 13 dan 14</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b><ruby>健康<rt>けんこう</rt></ruby>な<ruby>生活<rt>せいかつ</rt></ruby></b><span>Hidup sehat</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L15_kit.html" data-key="irodori-s1-l15-kit-v1" data-secs="ABCDEFG"><span class="no">15</span><span class="ttl"><b><ruby>熱<rt>ねつ</rt></ruby>があってのどが<ruby>痛<rt>いた</rt></ruby>いんです</b><span class="meta"><span>55 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L16_kit.html" data-key="irodori-s1-l16-kit-v1" data-secs="ABCDEFG"><span class="no">16</span><span class="ttl"><b><ruby>食<rt>た</rt></ruby>べすぎないようにしています</b><span class="meta"><span>57 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M15-16_kit.html" data-key="irodori-s1-m15-16-kit-v1" data-secs="BCDEFG"><span class="no">15・16</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>15・16<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>34 soal · Bab 15 dan 16</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="topic">
+      <h3 class="th"><span class="tt"><b><ruby>交際<rt>こうさい</rt></ruby></b><span>Pergaulan</span></span></h3>
+      <div class="rows">
+        <a class="row" href="S1_L17_kit.html" data-key="irodori-s1-l17-kit-v1" data-secs="ABCDEFG"><span class="no">17</span><span class="ttl"><b><ruby>兄<rt>あに</rt></ruby>がくれたお<ruby>守<rt>まも</rt></ruby>りです</b><span class="meta"><span>47 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row" href="S1_L18_kit.html" data-key="irodori-s1-l18-kit-v1" data-secs="ABCDEFG"><span class="no">18</span><span class="ttl"><b><ruby>何<rt>なに</rt></ruby>かプレゼントをあげませんか？</b><span class="meta"><span>52 soal</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+        <a class="row sum" href="S1_M17-18_kit.html" data-key="irodori-s1-m17-18-kit-v1" data-secs="BCDEFG"><span class="no">17・18</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>17・18<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>30 soal · Bab 17 dan 18</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      </div>
+    </div>
+    <div class="rows">
+      <a class="row big" href="S1_MM13-18_kit.html" data-key="irodori-s1-m13-18-kit-v1" data-secs="BCDEF"><span class="no">13<i>〜</i>18</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>13〜18<ruby>課<rt>か</rt></ruby>のまとめ</b><span class="meta"><span>41 soal · Semua bab 13–18 dicampur</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+      <a class="row big" href="S1_MM13-18b_kit.html" data-key="irodori-s1-m13-18b-kit-v1" data-secs="BCDEF"><span class="no">13<i>〜</i>18</span><span class="ttl"><b><ruby>第<rt>だい</rt></ruby>13〜18<ruby>課<rt>か</rt></ruby>のまとめ ②</b><span class="meta"><span>43 soal · Soal baru, bab 13–18</span><span class="pill" hidden></span><span class="last" hidden></span></span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+    </div>
+  </section>
+  <section class="panel" id="p4" role="tabpanel" aria-labelledby="tab-p4">
+    <div class="jhead"><p class="jt"><b><ruby>初級<rt>しょきゅう</rt></ruby>1を<ruby>終<rt>お</rt></ruby>えてから</b><span>Setelah selesai Shokyu 1</span></p>
+      <p>Latihan untuk JFT-Basic level A2.1. Semua bab Pemula dan Shokyu 1 dicampur.</p></div>
+    <details class="jinfo"><summary>Tujuan latihan ini</summary><ol class="jlist"><li><b>Tujuan</b><span>Membiasakan diri dengan bentuk soal JFT-Basic, dan mengecek apakah isi Shokyu 1 sudah bisa dipakai.</span></li><li><b>Bentuk soal</b><span>3 bagian seperti JFT-Basic: Huruf dan kosakata, Percakapan dan ungkapan, Membaca. Pilihan ganda 4. Tidak ada soal mendengarkan.</span></li><li><b>Isi</b><span><span style="white-space:nowrap">①–⑥</span> masing-masing 48 soal. Semua topik dan bab dicampur, dan tingkat kesulitan <span style="white-space:nowrap">①–⑥</span> sama.</span></li><li><b>Membaca</b><span>Bacaan dibuat seperti dokumen asli (pengumuman, keterangan obat, pesan). Kanji di dalam bacaan tidak memakai furigana, supaya terbiasa membaca kanji yang belum dikenal. Setelah menjawab 2 soal, Anda bisa melihat bacaan dengan furigana dan terjemahannya.</span></li><li><b>Cara memakai</b><span>Jawaban dan penjelasan langsung muncul. Ini latihan, bukan ujian percobaan. Soal yang salah masuk ke Catatan salah JFT A2.1.</span></li></ol></details>
+    <div class="jgrid">
+      <a class="row jcard" href="S1_JFT1_kit.html" data-key="irodori-s1-jft1-kit-v1" data-secs="BDF" data-jft="1" aria-label="JFT A2.1 ① · 48 soal"><span class="no">①</span><span class="jk">48 soal</span><span class="meta"><span class="pill" hidden></span><span class="last" hidden></span></span></a>
+      <a class="row jcard" href="S1_JFT2_kit.html" data-key="irodori-s1-jft2-kit-v1" data-secs="BDF" data-jft="1" aria-label="JFT A2.1 ② · 48 soal"><span class="no">②</span><span class="jk">48 soal</span><span class="meta"><span class="pill" hidden></span><span class="last" hidden></span></span></a>
+      <a class="row jcard" href="S1_JFT3_kit.html" data-key="irodori-s1-jft3-kit-v1" data-secs="BDF" data-jft="1" aria-label="JFT A2.1 ③ · 48 soal"><span class="no">③</span><span class="jk">48 soal</span><span class="meta"><span class="pill" hidden></span><span class="last" hidden></span></span></a>
+      <a class="row jcard" href="S1_JFT4_kit.html" data-key="irodori-s1-jft4-kit-v1" data-secs="BDF" data-jft="1" aria-label="JFT A2.1 ④ · 48 soal"><span class="no">④</span><span class="jk">48 soal</span><span class="meta"><span class="pill" hidden></span><span class="last" hidden></span></span></a>
+      <a class="row jcard" href="S1_JFT5_kit.html" data-key="irodori-s1-jft5-kit-v1" data-secs="BDF" data-jft="1" aria-label="JFT A2.1 ⑤ · 48 soal"><span class="no">⑤</span><span class="jk">48 soal</span><span class="meta"><span class="pill" hidden></span><span class="last" hidden></span></span></a>
+      <a class="row jcard" href="S1_JFT6_kit.html" data-key="irodori-s1-jft6-kit-v1" data-secs="BDF" data-jft="1" aria-label="JFT A2.1 ⑥ · 48 soal"><span class="no">⑥</span><span class="jk">48 soal</span><span class="meta"><span class="pill" hidden></span><span class="last" hidden></span></span></a>
+    </div>
+    <a class="notelink" href="S1_catatan_salah_jft.html"><b>まちがいノート</b><span class="nc">Catatan salah JFT A2.1</span><span class="nn" id="noteCountJft" hidden></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8h8.5M8.5 4.5 12 8l-3.5 3.5"/></svg></span></a>
+  </section>
+
+  <nav class="pagenav"><a class="btn" href="index.html">⌂ Halaman utama</a></nav>
+
+  <p class="source"><span>出典：国際交流基金『いろどり 生活の日本語』初級1（A2.1）。問題・文章・絵は、教科書の内容をもとに、このアプリのために作ったものです。</span><span>Sumber: The Japan Foundation, 『いろどり 生活の日本語』 (IRODORI: Japanese for Life in Japan) Shokyu 1 (A2.1). Soal, bacaan, dan gambar di sini dibuat khusus untuk aplikasi ini berdasarkan isi buku tersebut.</span></p>
+</main>
+
+<script>
+(function(){
+  function rec(key){
+    try{ return JSON.parse(localStorage.getItem(key) || 'null') || {}; }catch(e){ return {}; }
+  }
+  function res(key){ return rec(key).res || {}; }
+
+  function lastTime(key){
+    try{ return +localStorage.getItem(key + '-last') || 0; }catch(e){ return 0; }
+  }
+  var MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  function lastText(t){
+    if (!t) return '';
+    var d = new Date(t), now = new Date();
+    var day = function(x){ return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var diff = Math.round((day(now) - day(d)) / 86400000);
+    return 'Terakhir dibuka: ' + (diff === 0 ? 'hari ini' : (diff === 1 ? 'kemarin' : d.getDate() + ' ' + MON[d.getMonth()]));
+  }
+  var rows = [].slice.call(document.querySelectorAll('.panel .row[data-key]'));
+  var tabs = [].slice.call(document.querySelectorAll('[role="tab"]'));
+  function panelOf(a){ return a.closest('[role="tabpanel"]').id; }
+  function select(id, focus){
+    tabs.forEach(function(t){
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+    });
+  }
+  function render(){
+    var best = null, bestT = 0;
+    rows.forEach(function(a){
+      var key = a.getAttribute('data-key');
+      var r = res(key), secs = a.getAttribute('data-secs').split('');
+      var c = secs.filter(function(k){ return r[k]; }).length, all = c === secs.length;
+      a.setAttribute('data-done', all ? '1' : '');
+      var pill = a.querySelector('.pill');
+      pill.className = 'pill' + (all ? ' done' : (c ? ' doing' : ''));
+      pill.textContent = all ? 'Selesai' : (c ? c + ' / ' + secs.length + ' bagian' : '');
+
+      if (secs.join('') === 'T'){
+        if (r.T) pill.textContent = 'Hasil pertama ' + r.T.c + ' / ' + r.T.n;
+        else if (rec(key).started){ pill.className = 'pill doing'; pill.textContent = 'Sedang dikerjakan'; }
+      }
+      pill.hidden = !pill.textContent;
+      var t = lastTime(key), last = a.querySelector('.last'), lt = lastText(t);
+      last.textContent = lt; last.hidden = !lt;
+      if (t > bestT){ bestT = t; best = a; }
+    });
+
+    var miss = 0, missJ = 0;
+    rows.forEach(function(a){
+      var j = a.hasAttribute('data-jft');
+      try{ var m = JSON.parse(localStorage.getItem(a.getAttribute('data-key') + '-miss') || 'null') || {}; for (var id in m) if (m[id] && !m[id].r){ if (j) missJ++; else miss++; } }catch(e){}
+    });
+    var nc = document.getElementById('noteCount');
+    nc.textContent = miss + ' soal'; nc.hidden = !miss;
+    var ncj = document.getElementById('noteCountJft');
+    if (ncj){ ncj.textContent = missJ + ' soal'; ncj.hidden = !missJ; }
+
+    var ds = document.getElementById('dailyState'), day = rec('irodori-s1-harian-v1').day, now = new Date();
+    var today = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var dn = day && day.date === today && day.items ? day.items.length : 0, da = 0;
+    if (dn) for (var q in (day.ans || {})) da++;
+    ds.textContent = da >= dn ? 'Selesai' : da + ' / ' + dn;
+    ds.className = 'nn' + (dn && da >= dn ? ' ok' : '');
+    ds.hidden = !dn || !da;
+
+    var target = best;
+    if (best && best.getAttribute('data-done')){
+      var rest = rows.slice(rows.indexOf(best) + 1).filter(function(a){ return !a.getAttribute('data-done'); });
+      if (rest.length) target = rest[0];
+    }
+    return target || rows[0];
+  }
+  select(panelOf(render()));
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t.getAttribute('aria-controls')); });
+    t.addEventListener('keydown', function(e){
+      var k = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+      if (!k) return;
+      e.preventDefault();
+      select(tabs[(i + k + tabs.length) % tabs.length].getAttribute('aria-controls'), true);
+    });
+  });
+
+  window.addEventListener('pageshow', function(e){ var t = render(); if (e.persisted) select(panelOf(t)); });
+})();
+</script>
+
+</body></html>

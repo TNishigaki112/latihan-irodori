@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>いろどり ふくしゅう問題集</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#F3F3F6; --surface:#FFFFFF; --hover:#EDEDF2; --ink:#1A1A1F; --muted:#5B5B67; --line:#E6E6EC; --line-strong:#B9B9C6; --focus:#1C6ED6;
+  --n-card:#A61E4D; --n-ink:#FFFFFF; --n-chip-bg:#FFFFFF; --n-chip-fg:#A61E4D; --n-pill:rgba(0,0,0,0.16);
+  --s-card:#F59F00; --s-ink:#1A1A1F; --s-chip-bg:#1A1A1F; --s-chip-fg:#F59F00; --s-pill:rgba(0,0,0,0.12); --k:#1F6FD1;
+  --logo1:#D6336C; --logo2:#E8590C; --logo3:#A57A00; --logo4:#1C7ED6;
+  --accent:#1A1A1F; --accent-ink:#FFFFFF; --accent-soft:#EDEDF2; --ok:#2b7a4b; --ng:#b3261e;
+  --clock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  --chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E");
+  --font-body:"Plus Jakarta Sans","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#141414; --hover:#1F1F1F; --ink:#F2F2F2; --muted:#A8A8A8; --line:#2B2B2B; --line-strong:#474747; --focus:#74C0FC;
+    --n-card:#8E1E46; --n-ink:#FFFFFF; --n-chip-bg:#FFFFFF; --n-chip-fg:#8E1E46; --n-pill:rgba(0,0,0,0.18);
+    --s-card:#D98A0B; --s-ink:#16161A; --s-chip-bg:#16161A; --s-chip-fg:#D98A0B; --s-pill:rgba(0,0,0,0.14); --k:#7AB0F5;
+    --logo1:#F783AC; --logo2:#FFA94D; --logo3:#FFD43B; --logo4:#74C0FC;
+    --accent:#F2F2F2; --accent-ink:#000000; --accent-soft:#1F1F1F; --ok:#6fd49c; --ng:#ff8f86;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#141414; --hover:#1F1F1F; --ink:#F2F2F2; --muted:#A8A8A8; --line:#2B2B2B; --line-strong:#474747; --focus:#74C0FC;
+  --n-card:#8E1E46; --n-ink:#FFFFFF; --n-chip-bg:#FFFFFF; --n-chip-fg:#8E1E46; --n-pill:rgba(0,0,0,0.18);
+  --s-card:#D98A0B; --s-ink:#16161A; --s-chip-bg:#16161A; --s-chip-fg:#D98A0B; --s-pill:rgba(0,0,0,0.14); --k:#7AB0F5;
+  --logo1:#F783AC; --logo2:#FFA94D; --logo3:#FFD43B; --logo4:#74C0FC;
+  --accent:#F2F2F2; --accent-ink:#000000; --accent-soft:#1F1F1F; --ok:#6fd49c; --ng:#ff8f86;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;text-wrap:balance}
+rt{font-size:.4em;font-weight:700;letter-spacing:.06em}
+main{max-width:720px;margin:0 auto;padding-block:16px 40px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+
+.brand{display:flex;align-items:center;gap:10px;min-height:48px;font-family:var(--font-head)}
+.iro{display:flex;font-size:22px;font-weight:900;letter-spacing:.02em;line-height:1}
+.iro span:nth-child(1){color:var(--logo1)}
+.iro span:nth-child(2){color:var(--logo2)}
+.iro span:nth-child(3){color:var(--logo3)}
+.iro span:nth-child(4){color:var(--logo4)}
+.brand .bar{width:1px;height:16px;background:var(--line-strong)}
+.brand .sub{font-size:14px;font-weight:700;color:var(--muted)}
+
+.hero{margin-top:28px;display:flex;flex-direction:column;gap:6px}
+.hero h1{font-family:var(--font-head);font-size:32px;font-weight:900;line-height:1.5;letter-spacing:.02em}
+.lead{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+
+.books{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.book,.soon{position:relative;overflow:hidden;display:grid;grid-template-columns:88px minmax(0,1fr) 44px;align-items:center;column-gap:14px;row-gap:10px;min-height:112px;padding:14px 16px 14px 18px;border-radius:20px}
+.book{transition:transform .15s ease}
+.book:hover{transform:translateY(-2px)}
+.book:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.book[data-book="nyumon"]{background:var(--n-card);color:var(--n-ink);--chip-bg:var(--n-chip-bg);--chip-fg:var(--n-chip-fg);--pill:var(--n-pill)}
+.book[data-book="s1"]{background:var(--s-card);color:var(--s-ink);--chip-bg:var(--s-chip-bg);--chip-fg:var(--s-chip-fg);--pill:var(--s-pill)}
+.wm{position:absolute;right:-6px;bottom:-34px;font-family:var(--font-head);font-size:118px;font-weight:900;line-height:1;opacity:.12;pointer-events:none}
+.lv,.ti,.go,.last{position:relative}
+.lv{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.lv .name{font-family:var(--font-head);font-size:30px;font-weight:900;line-height:1.45;white-space:nowrap}
+.lv .lvl{padding:2px 9px;border-radius:999px;background:var(--chip-bg);color:var(--chip-fg);font-size:12px;font-weight:800;line-height:1.5}
+.ti{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ti b{font-size:19px;font-weight:800;line-height:1.3}
+.ti span{font-size:14px;font-weight:500;line-height:1.5}
+.go{width:44px;height:44px;border-radius:999px;background:var(--chip-bg);color:var(--chip-fg);display:flex;align-items:center;justify-content:center}
+.go svg{width:22px;height:22px;stroke-width:2.4}
+
+.last{grid-column:1 / -1;justify-self:start;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;background:var(--pill);font-size:13px;font-weight:600;line-height:1.5}
+.last::before{content:"";width:14px;height:14px;flex-shrink:0;background:currentColor;-webkit-mask:var(--clock) center / contain no-repeat;mask:var(--clock) center / contain no-repeat}
+
+.soon{grid-template-columns:88px minmax(0,1fr);border:1.5px dashed var(--line-strong);background:var(--surface)}
+.soon .wm{color:var(--k);opacity:.1}
+.soon .name{color:var(--k)}
+.soon .lvl{padding:1px 8px;border:1.5px solid var(--k);background:none;color:var(--k)}
+.soon .ti{align-items:flex-start}
+.soon .ti .bab{color:var(--muted)}
+.soon .ti .tag{margin-top:6px;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;background:var(--bg);color:var(--muted);font-size:12px;font-weight:700;line-height:1.5}
+.soon .tag svg{width:14px;height:14px;flex-shrink:0;stroke-width:2.4}
+
+.info{margin-top:36px;display:flex;flex-direction:column;gap:10px}
+.info h2{padding:0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.box{background:var(--surface);border-radius:18px;overflow:hidden}
+.box details+details{border-top:1px solid var(--line)}
+.info summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 16px 0 18px;font-size:16px;font-weight:600;transition:background-color .15s ease}
+.info summary::-webkit-details-marker{display:none}
+.info summary:hover{background:var(--hover)}
+.info summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.info summary::after{content:"";width:20px;height:20px;flex-shrink:0;background:var(--muted);-webkit-mask:var(--chev) center / contain no-repeat;mask:var(--chev) center / contain no-repeat;transition:transform .15s}
+.info details[open] summary::after{transform:rotate(90deg)}
+.info .body{padding:2px 18px 18px;display:grid;gap:10px;line-height:1.7}
+.info p{margin:0}
+.tagline{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--accent)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px}
+.steps b{line-height:1.6}
+.steps span{color:var(--muted);font-size:15px}
+.info h3.sub{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:4px 0 0}
+
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.notes li{display:grid;padding-left:12px;border-left:2px solid var(--line-strong)}
+.notes b{line-height:1.6}
+.notes span{color:var(--muted);font-size:15px}
+.whys{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.whys li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px}
+.whys li::before{content:"?";grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.whys b{line-height:1.6}
+.whys span{color:var(--muted);font-size:15px}
+.closing{font-weight:700}
+
+.rec{margin-top:20px;display:grid;gap:12px}
+#bMove{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .15s ease}
+#bMove:hover,#bMove[aria-pressed="true"]{background:var(--hover)}
+#bMove svg{width:20px;height:20px;flex-shrink:0;stroke-width:2}
+#bMove:focus-visible,.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.rec .row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{appearance:none;font:inherit;font-size:15px;font-weight:700;line-height:1.5;padding:9px 16px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);cursor:pointer;text-align:center}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tool{display:grid;gap:8px;padding:16px 18px 18px;background:var(--surface);border-radius:18px}
+.tool p{margin:0;font-size:14px;color:var(--muted)}
+.tool h3{font-size:15px;font-weight:800}
+.tool textarea{width:100%;min-height:96px;resize:vertical;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+.tool textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.msg{font-size:14px;font-weight:700;margin:0}
+.msg.ok{color:var(--ok)}
+.msg.ng{color:var(--ng)}
+
+.source{margin:28px 0 0;font-size:13px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.source span{display:block}
+.source span+span{margin-top:4px}
+@media (prefers-reduced-motion: reduce){.book,.info summary,.info summary::after,#bMove{transition:none}.book:hover{transform:none}}
+</style>
+
+<main>
+  <div class="brand" lang="ja"><span class="iro" role="img" aria-label="いろどり"><span>い</span><span>ろ</span><span>ど</span><span>り</span></span><span class="bar" aria-hidden="true"></span><span class="sub">生活の日本語</span></div>
+  <section class="hero">
+    <h1 lang="ja">ふくしゅう<ruby>問題集<rt>もんだいしゅう</rt></ruby></h1>
+    <p class="lead">Pilih buku yang Anda pelajari.</p>
+  </section>
+
+  <nav class="books" aria-label="Pilih buku">
+    <a class="book" href="nyumon.html" data-book="nyumon"><span class="wm" aria-hidden="true" lang="ja">入</span><span class="lv"><span class="name" lang="ja"><ruby>入門<rt>にゅうもん</rt></ruby></span><span class="lvl">A1</span></span><span class="ti"><b>Pemula</b><span>Bab 1–18</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="last" hidden></span></a>
+    <a class="book" href="shokyu1.html" data-book="s1"><span class="wm" aria-hidden="true" lang="ja">初</span><span class="lv"><span class="name" lang="ja"><ruby>初級<rt>しょきゅう</rt></ruby>1</span><span class="lvl">A2.1</span></span><span class="ti"><b>Shokyu 1</b><span>Bab 1–18</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="last" hidden></span></a>
+
+    <div class="soon"><span class="wm" aria-hidden="true" lang="ja">初</span><span class="lv"><span class="name" lang="ja"><ruby>初級<rt>しょきゅう</rt></ruby>2</span><span class="lvl">A2.2</span></span><span class="ti"><b>Shokyu 2</b><span class="bab">Bab 1–18</span><span class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Segera hadir</span></span></div>
+  </nav>
+
+  <section class="info" aria-labelledby="panduan">
+    <h2 id="panduan">Panduan</h2>
+    <div class="box">
+
+    <details>
+      <summary>Kenapa aplikasi ini dibuat?</summary>
+      <div class="body">
+        <p class="tagline">いつでも、どこでも、<ruby>何度<rt>なんど</rt></ruby>でも</p>
+        <ol class="steps">
+          <li><b>Kapan saja, di mana saja, berapa kali pun</b><span>Anda bisa belajar dengan HP saat istirahat kerja, di perjalanan, atau sebelum tidur. Soal yang sama boleh dikerjakan berkali-kali.</span></li>
+          <li><b>Mengulang adalah cara tercepat untuk maju</b><span>Kalau hanya belajar sekali, biasanya cepat lupa. Kalau sering diulang, Anda ingat lebih lama dan makin lancar berbahasa Jepang sehari-hari. Tidak apa-apa kalau salah.</span></li>
+        </ol>
+        <p class="closing">Sedikit demi sedikit, lama-lama menjadi bukit. Semangat!</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Cara belajar</summary>
+      <div class="body">
+        <h3 class="sub">Urutan yang disarankan</h3>
+        <ol class="steps">
+          <li><b>Soal setiap bab</b><span>Paling mudah. Mengulang isi satu bab: kata, kanji, bentuk kalimat, percakapan, dan bacaan.</span></li>
+          <li><b>まとめ untuk 2 bab</b><span>Sedikit lebih sulit. Isi dua bab dicampur. Pertama kali, 70% sudah bagus. Kalau di bawah 70%, ulangi Bab N dulu.</span></li>
+          <li><b>まとめ untuk 6 bab</b><span>Latihan yang paling menantang. Isi enam bab dicampur, tidak berurutan. Jawaban langsung muncul, jadi jangan takut salah. Pertama kali, 70% sudah bagus. Kalau di bawah 70%, ulangi Bab N dulu.</span></li>
+        </ol>
+        <ul class="notes">
+          <li><b>Shokyu 1</b><span>Bab yang perlu diulang ada di "Ulangi: Bab N" di halaman hasil まとめ. Ada juga まとめ ②: soal baru untuk enam bab yang sama. Kerjakan setelah まとめ yang pertama. Kalau hasil まとめ yang pertama di bawah 70%, ulangi dulu bab yang ada di "Ulangi", lalu kerjakan まとめ ②.</span></li>
+          <li><b>Pemula</b><span>Setelah semua bab, ada 総まとめ dan 力試し. Penjelasannya ada di tab 総まとめ di daftar bab Pemula.</span></li>
+        </ul>
+        <h3 class="sub">Ingat juga</h3>
+        <ul class="notes">
+          <li><b>Tidak perlu benar semua pada kali pertama</b><span>Baca penjelasannya, lalu coba lagi soal yang salah.</span></li>
+          <li><b>Soal yang salah muncul lagi</b><span>Soal yang salah dicatat di まちがいノート (Catatan salah), lalu muncul lagi di きょうの10問 (Soal hari ini) pada hari lain.</span></li>
+          <li><b>Catatan hanya ada di HP ini</b><span>Semua catatan Anda (hasil dan Catatan salah) hanya disimpan di HP ini, di browser ini. Kalau ganti HP atau browser, pakai "Simpan / pindahkan catatan" di bawah.</span></li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Kalau salah, cari tahu kenapa</summary>
+      <div class="body">
+        <p>Yang penting bukan jumlah jawaban yang benar, tetapi mengerti <b>kenapa</b>. Setelah menjawab, selalu baca penjelasan di bawah ○ atau ×.</p>
+        <p>Kalau salah, pikirkan dua hal ini:</p>
+        <ol class="whys">
+          <li><b>Kenapa saya memilih jawaban itu?</b><span>Apa yang saya pikirkan waktu memilih? Bagian mana yang saya salah pahami?</span></li>
+          <li><b>Kenapa jawaban yang benar adalah itu?</b><span>Kata atau petunjuk mana di soal yang menentukan jawabannya?</span></li>
+        </ol>
+        <p>Walaupun jawaban Anda benar, baca juga penjelasannya. Mungkin Anda hanya menebak.</p>
+      </div>
+    </details>
+    </div>
+  </section>
+
+  <section class="rec">
+    <button type="button" id="bMove" aria-pressed="false" aria-controls="tMove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>Simpan / pindahkan catatan</button>
+    <div class="tool" id="tMove" hidden>
+      <h3>1. Di HP lama</h3>
+      <p>Tekan "Salin catatan", lalu kirim teksnya ke diri sendiri (misalnya lewat WhatsApp).</p>
+      <div class="row"><button type="button" class="btn primary" id="bCopyRec">Salin catatan</button></div>
+      <textarea id="recOut" readonly aria-label="Catatan Anda" hidden></textarea>
+      <p class="msg" id="mCopyRec" hidden></p>
+      <h3>2. Di HP baru</h3>
+      <p>Tempel teks catatan di sini, lalu tekan "Masukkan catatan". Kalau di HP ini sudah ada catatan untuk bab yang sama, catatan itu akan diganti. Catatan lain tidak hilang.</p>
+      <textarea id="recIn" aria-label="Tempel catatan di sini" placeholder="Tempel di sini"></textarea>
+      <div class="row"><button type="button" class="btn primary" id="bLoadRec">Masukkan catatan</button></div>
+      <p class="msg" id="mLoadRec" hidden></p>
+    </div>
+  </section>
+
+  <p class="source"><span>出典：国際交流基金『いろどり 生活の日本語』入門（A1）・初級1（A2.1）。問題・文章・絵は、教科書の内容をもとに、このアプリのために作ったものです。</span><span>Sumber: The Japan Foundation, 『いろどり 生活の日本語』 (IRODORI: Japanese for Life in Japan) Pemula (A1) dan Shokyu 1 (A2.1). Soal, bacaan, dan gambar di sini dibuat khusus untuk aplikasi ini berdasarkan isi buku tersebut.</span></p>
+</main>
+<script>
+(function(){
+  var MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function rec(k){ try{ return JSON.parse(get(k) || 'null') || {}; }catch(e){ return {}; } }
+  function keys(){
+    var out = [];
+    try{ for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k && k.indexOf('irodori-') === 0) out.push(k); } }catch(e){}
+    return out.sort();
+  }
+  var isS1 = function(k){ return k.indexOf('irodori-s1-') === 0; };
+  function dayDiff(t){
+    var d = new Date(t), now = new Date();
+    var day = function(x){ return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    return Math.round((day(now) - day(d)) / 86400000);
+  }
+  function dateText(t){ var d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); }
+
+  function renderBooks(){
+    var best = {nyumon: 0, s1: 0};
+    keys().forEach(function(k){
+      if (!/-last$/.test(k)) return;
+      var t = +get(k) || 0, b = isS1(k) ? 's1' : 'nyumon';
+      if (t > best[b]) best[b] = t;
+    });
+    [].forEach.call(document.querySelectorAll('.book'), function(a){
+      var t = best[a.getAttribute('data-book')], el = a.querySelector('.last');
+      if (!t){ el.hidden = true; return; }
+      var n = dayDiff(t), d = new Date(t);
+      el.textContent = 'Terakhir dibuka: ' + (n === 0 ? 'hari ini' : (n === 1 ? 'kemarin' : d.getDate() + ' ' + MON[d.getMonth()]));
+      el.hidden = false;
+    });
+  }
+  renderBooks();
+  window.addEventListener('pageshow', renderBooks);
+
+  var bMove = document.getElementById('bMove'), tMove = document.getElementById('tMove');
+  bMove.addEventListener('click', function(){
+    var m = tMove.hidden;
+    tMove.hidden = !m; bMove.setAttribute('aria-pressed', String(m));
+  });
+
+  function say(id, text, ok){ var el = document.getElementById(id); el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'ng'); el.hidden = !text; }
+
+  function copy(ta, msgId){
+    var done = function(){ say(msgId, 'Sudah disalin.', true); };
+    var fail = function(){ ta.hidden = false; ta.focus(); ta.select(); say(msgId, 'Tidak bisa disalin otomatis. Teksnya sudah dipilih. Tekan lama teksnya, lalu pilih "Salin" (Copy).', false); };
+    try{
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(done, fail);
+      else fail();
+    }catch(e){ fail(); }
+  }
+
+  document.getElementById('bCopyRec').addEventListener('click', function(){
+    var d = {}, n = 0;
+    keys().forEach(function(k){ var v = get(k); if (v != null){ d[k] = v; n++; } });
+    var ta = document.getElementById('recOut');
+    ta.value = JSON.stringify({irodori: 1, t: Date.now(), d: d});
+    if (!n){ ta.hidden = true; say('mCopyRec', 'Belum ada catatan di HP ini.', false); return; }
+    copy(ta, 'mCopyRec');
+  });
+
+  var pending = null;
+  var bLoad = document.getElementById('bLoadRec'), recIn = document.getElementById('recIn');
+  function resetLoad(){ pending = null; bLoad.textContent = 'Masukkan catatan'; }
+  recIn.addEventListener('input', function(){ resetLoad(); say('mLoadRec', '', true); });
+  bLoad.addEventListener('click', function(){
+    if (pending){
+      try{ Object.keys(pending).forEach(function(k){ localStorage.setItem(k, pending[k]); }); }
+      catch(e){ resetLoad(); say('mLoadRec', 'Catatan tidak bisa disimpan di browser ini.', false); return; }
+      resetLoad(); recIn.value = '';
+      say('mLoadRec', 'Selesai. Catatan sudah dimasukkan.', true);
+      renderBooks();
+      return;
+    }
+    var o = null;
+    try{ o = JSON.parse(recIn.value.trim()); }catch(e){}
+    var ok = o && o.irodori === 1 && o.d && typeof o.d === 'object';
+    var d = {};
+    if (ok) Object.keys(o.d).forEach(function(k){ if (k.indexOf('irodori-') === 0 && typeof o.d[k] === 'string') d[k] = o.d[k]; });
+    var n = Object.keys(d).length;
+    if (!ok || !n){ say('mLoadRec', 'Teksnya tidak bisa dibaca. Salin lagi semua teks dari HP lama, lalu tempel di sini.', false); return; }
+    pending = d;
+    bLoad.textContent = 'Yakin? Tekan sekali lagi untuk memasukkan';
+    say('mLoadRec', (o.t ? 'Catatan yang disalin tanggal ' + dateText(o.t) : 'Catatan') + ' akan dimasukkan.', true);
+  });
+
+})();
+</script>

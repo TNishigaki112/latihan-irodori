@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>いろどり初級1 第5・6課 まとめ ふくしゅう問題集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f3f6; --surface:#ffffff; --surface-2:#fafafc; --ink:#1a1a1f; --muted:#5b5b67; --line:#e6e6ec;
+  --accent:#986300; --accent-ink:#1a1a1f; --accent-soft:#fdf0d6; --accent-fill:#f59f00; --accent-big:#bf7c00; --line-strong:#b9b9c6; --iro1:#d6336c; --iro2:#e8590c; --iro3:#a57a00; --iro4:#1c7ed6;
+  --hl:#fff1b8; --ok:#2b7a4b; --ok-soft:#e1f2e7; --ng:#b3261e; --ng-soft:#fbe5e3; --warn:#a36100;
+  --sns:#f08a24;
+  --chat-bg:#dfe7ef; --chat-bub:#ffffff; --chat-head:#f7f9fb; --chat-line:#cfd8e2; --desk:#d4c7b0;
+  --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Zen Kaku Gothic New","Yu Gothic","Meiryo",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#141414; --surface-2:#0b0b0b; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2b2b2b;
+    --accent:#d98a0b; --accent-ink:#16161a; --accent-soft:#3b2c12; --accent-fill:#d98a0b; --accent-big:#d98a0b; --line-strong:#474747; --iro1:#f783ac; --iro2:#ffa94d; --iro3:#ffd43b; --iro4:#74c0fc;
+    --hl:#3e3316; --ok:#6fd49c; --ok-soft:#183927; --ng:#ff8f86; --ng-soft:#421f21; --warn:#f0b35a;
+    --chat-bg:#10161d; --chat-bub:#262e38; --chat-head:#1a2028; --chat-line:#2f3944; --desk:#3a3128;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#141414; --surface-2:#0b0b0b; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2b2b2b;
+  --accent:#d98a0b; --accent-ink:#16161a; --accent-soft:#3b2c12; --accent-fill:#d98a0b; --accent-big:#d98a0b; --line-strong:#474747; --iro1:#f783ac; --iro2:#ffa94d; --iro3:#ffd43b; --iro4:#74c0fc;
+  --hl:#3e3316; --ok:#6fd49c; --ok-soft:#183927; --ng:#ff8f86; --ng-soft:#421f21; --warn:#f0b35a;
+  --chat-bg:#10161d; --chat-bub:#262e38; --chat-head:#1a2028; --chat-line:#2f3944; --desk:#3a3128;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.7;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.hidden{display:none!important}
+ruby rt{font-size:.5em;opacity:.85;font-weight:500}
+body.no-furi rt{display:none}
+h1,h2,h3{font-family:var(--font-head);line-height:1.35;margin:0}
+.en{display:block;font-size:14px;line-height:1.55;color:var(--muted);font-weight:400;font-family:var(--font-body)}
+.muted{color:var(--muted)}
+svg{max-width:100%}
+
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{flex:1;min-width:0;font-family:var(--font-head);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:var(--muted);font-weight:500;margin-left:6px}
+.furi{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.furi[aria-pressed="false"]{color:var(--muted)}
+
+main{max-width:800px;margin:0 auto;padding:20px 16px 72px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:10px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;line-height:1.5;text-align:center}
+.btn:hover{border-color:var(--accent-big)}
+.btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+.btn.big{padding:12px 26px;font-size:19px}
+.btn .en{color:inherit;opacity:.8;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default}
+.linkish{appearance:none;border:0;background:none;color:var(--accent);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.hero{position:relative;overflow:hidden}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;font-weight:700;line-height:1.9}
+.kicker .iro{display:flex;padding-right:10px;border-right:1px solid var(--line-strong);font-family:var(--font-head);font-size:19px;font-weight:900;letter-spacing:.02em;line-height:1.2}
+.kicker .iro b{font-weight:900}.kicker .iro b:nth-child(1){color:var(--iro1)}.kicker .iro b:nth-child(2){color:var(--iro2)}.kicker .iro b:nth-child(3){color:var(--iro3)}.kicker .iro b:nth-child(4){color:var(--iro4)}
+.kicker .bk{padding:0 10px;border-radius:999px;background:var(--accent-fill);color:var(--accent-ink);font-weight:800}
+.kicker .tp{color:var(--muted)}
+.titlerow{display:flex;align-items:center;gap:18px;margin:16px 0 6px}
+.lessonno{font-family:var(--font-head);font-weight:700;font-size:84px;line-height:.9;color:var(--accent-big);letter-spacing:-.04em;flex:none}
+.lessonno small{display:block;font-size:14px;letter-spacing:0;color:var(--muted);text-align:center;margin-top:4px}
+.titlerow h1{font-size:clamp(23px,5vw,32px);border-left:2px solid var(--accent-big);padding-left:18px}
+.titlerow h1 .sub{display:block;font-size:.55em;color:var(--muted);margin-top:4px}
+.stripe{height:16px;margin:20px -22px -22px;background:repeating-linear-gradient(-45deg,var(--accent) 0 1.5px,transparent 1.5px 7px);opacity:.45}
+.seclist{display:grid;gap:10px}
+.seccard{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.seccard:hover{border-color:var(--accent-big)}
+.seccard .letter{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--font-head);font-weight:700;font-size:19px}
+.seccard.done .letter{background:var(--ok-soft);color:var(--ok)}
+.seccard b{font-size:17px;display:block;font-weight:700}
+.seccard .meta{font-size:13px;color:var(--muted)}
+.seccard .meta .nw{white-space:nowrap}
+.seccard .state{font-size:14px;font-weight:700;white-space:nowrap;text-align:right}
+.seccard .state .big{font-size:19px}
+.seccard.done .state{color:var(--ok)}
+.progressline{display:flex;align-items:center;gap:10px;margin:14px 0 0}
+.bar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent-fill)}
+
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:3px solid var(--accent-big);padding-bottom:8px;margin-bottom:12px}
+.qhead .t{display:flex;align-items:center;gap:10px;font-weight:700;font-family:var(--font-head);font-size:17px}
+.letter-sm{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-fill);color:var(--accent-ink);font-weight:700;font-size:15px;font-family:var(--font-body)}
+.prog{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted)}
+.qtype{font-size:13px;color:var(--accent);font-weight:700;margin-bottom:8px}
+.star{display:inline-block;background:var(--hl);color:var(--ink);border-radius:4px;padding:0 6px;margin-left:6px}
+.instr{background:var(--hl);border-radius:8px;padding:8px 12px;font-weight:700;margin-bottom:14px;line-height:2}
+.scene{border-left:4px solid var(--accent-big);padding:4px 12px;margin:0 0 12px;line-height:2}
+.stem{font-size:20px;line-height:2.2;margin:10px 0 16px}
+.blank{display:inline-block;min-width:3.6em;height:1.1em;border-bottom:2px solid currentColor;vertical-align:-.1em;margin:0 .2em}
+u.target{text-decoration-thickness:2px;text-underline-offset:5px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:18px;line-height:2;cursor:pointer}
+.opt:hover{border-color:var(--accent-big)}
+.opt .mark{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);font-size:14px;font-weight:700;line-height:1}
+.opt.chosen{border-color:var(--accent-big);background:var(--accent-soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right .mark{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
+.opt.wrong .mark{background:var(--ng);border-color:var(--ng);color:#fff}
+.opt:disabled{cursor:default}
+.inputrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type="text"]{flex:1;min-width:200px;font:inherit;font-size:19px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+.verdict{display:flex;align-items:center;gap:10px;margin-top:16px;font-weight:700;font-size:19px}
+.verdict.ok{color:var(--ok)} .verdict.ng{color:var(--ng)}
+.expl{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:8px;line-height:2.1}
+.hintbox{background:var(--hl);border-radius:10px;padding:8px 14px;margin-top:10px;line-height:2}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.nav.top{margin-bottom:14px}
+
+.pic{display:grid;place-items:center;width:190px;min-height:130px;margin:0 auto 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.pic .emoji{font-size:80px;line-height:1.1}
+.pic svg{width:140px;color:var(--ink)}
+
+.pic{width:250px;min-height:170px}
+.pic svg{width:200px}
+
+.pic.card{width:auto;min-height:0;padding:0;background:none}
+.pic.card svg{display:block;width:200px}
+
+.pic.card img{display:block;width:200px;height:auto;border-radius:10px}
+.cal{border-collapse:collapse;background:var(--surface)}
+.cal th,.cal td{border:1px solid var(--line);padding:5px 9px;text-align:center;font-size:14px;line-height:1.9}
+.cal .off{background:var(--ng-soft);color:var(--ng);font-weight:700}
+
+.cal .hl{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.cal .today{outline:3px solid var(--ink);outline-offset:-3px;font-weight:700}
+.cal caption{font-size:14px;font-weight:700;padding-bottom:4px}
+
+.cue{background:var(--surface-2);border:1px dashed var(--accent-big);border-radius:10px;padding:8px 14px;margin:0 0 12px;line-height:1.7}
+.cue b{display:block;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:2px}
+p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-weight:700}
+.picdir{text-align:center;margin:0 auto 8px;line-height:1.9;font-size:15px}
+.picdir i{font-style:normal;font-weight:700;color:var(--accent)}
+.ask{background:var(--accent-soft);border-radius:10px;padding:8px 14px;margin:0 0 12px;line-height:2}
+.idtext{display:block;margin-top:6px;font-size:15px;line-height:1.7;color:var(--muted)}
+.expl .idtext{border-top:1px dashed var(--line);padding-top:6px}
+
+.sns{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px;background:var(--surface)}
+.sns-bar{height:10px;background:var(--sns)}
+.sns-body{padding:14px 16px}
+.sns-user{display:flex;gap:10px;align-items:center;margin-bottom:6px;line-height:1.4}
+.sns-user .en{font-size:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:22px;flex:none}
+.sns p{margin:0 0 6px;line-height:2.1;font-size:17px}
+.sns-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sns-photos span{aspect-ratio:4/3;display:grid;place-items:center;font-size:38px;background:var(--surface-2);border-radius:8px;border:1px solid var(--line)}
+.notice{max-width:440px;margin:0 auto 14px;padding:14px 20px;border:4px double var(--ink);border-radius:6px;background:var(--surface);line-height:2}
+.notice h3{text-align:center;font-size:22px;margin-bottom:6px}
+.notice dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:0}
+.notice dt{font-weight:700}
+.notice dd{margin:0;font-variant-numeric:tabular-nums}
+.notice .note{margin:6px 0 0;text-align:center}
+.notice .gw{margin-top:10px;padding-top:8px;border-top:1px dashed var(--muted)}
+.notice .gw b{color:var(--ng)}
+.memo{max-width:460px;margin:0 auto 14px;padding:16px 20px;border:1px solid var(--line);border-left:6px solid var(--accent-big);border-radius:8px;background:var(--surface);line-height:2.1}
+.memo h3{font-size:19px;margin-bottom:8px}
+.memo .rows{display:grid;grid-template-columns:auto 1fr;gap:2px 16px}
+.memo .rows b{white-space:nowrap}
+.memo .p{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line)}
+
+.sns p,.notice,.memo{word-break:auto-phrase}
+
+.stem,.opt{word-break:auto-phrase;overflow-wrap:anywhere}
+
+@media (max-width:359px){.notice{padding:12px 10px;overflow-x:auto}.notice table{font-size:15px;border-spacing:6px 2px!important}}
+
+.pcap{margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.7}
+.sns{max-width:420px;margin:0 auto 14px;border:7px solid #2b2f36;border-radius:24px;background:var(--chat-bg);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.sns-bar{position:relative;height:16px;background:#2b2f36}
+.sns-bar::after{content:"";position:absolute;right:10px;top:4px;width:16px;height:7px;border:1.5px solid #fff;border-radius:2px}
+.sns-body{padding:0 0 2px}
+.sns-user{margin:0 0 8px;padding:8px 12px;background:var(--chat-head);border-bottom:1px solid var(--chat-line)}
+.sns-user .avatar{width:32px;height:32px;font-size:18px}
+.cmsg{margin:0 8px 10px}
+.chead{display:flex;align-items:center;gap:6px;margin:0 0 3px}
+.cava{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px;line-height:1}
+.sns .cname{margin:0;font-size:12px;line-height:1.6;color:var(--muted)}
+.cmsg:not(.solo) .cbub{margin-left:12px}
+.sns .cname b{color:var(--ink)}
+.cbub{padding:8px 10px;border-radius:16px;border-top-left-radius:4px;background:var(--chat-bub);color:var(--ink);font-size:16px;line-height:2.05;box-shadow:0 1px 1px rgba(0,0,0,.08);word-break:auto-phrase}
+.cbar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--chat-head);border-top:1px solid var(--chat-line)}
+.cbar span{flex:1;height:26px;border-radius:999px;background:var(--chat-bub);border:1px solid var(--chat-line)}
+.cbar b{width:26px;height:26px;border-radius:50%;background:#9aa6b4}
+.sns .sns-photos{margin:0 8px 10px}
+.pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
+.pdesk{background:var(--desk)}
+.pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
+.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+  position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
+.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.pin.l{left:14px;background:#e03131}
+.pin.r{right:14px;background:#1c7ed6}
+.psign{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.hanko{display:inline-grid;place-items:center;width:32px;height:32px;border:2px solid #c92a2a;border-radius:50%;color:#c92a2a;font-size:12px;font-weight:700;line-height:1;transform:rotate(-8deg)}
+.pmail{max-width:420px;margin:0 auto 14px;border:7px solid #2b2f36;border-radius:24px;overflow:hidden;background:var(--chat-bg);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.pmail::before{content:"";display:block;height:16px;background:#2b2f36}
+.pmail .memo,.pmail .notice{max-width:none;margin:0;border:0;border-radius:0;background:var(--chat-bub);box-shadow:none}
+.pwb{max-width:470px;margin:0 auto 14px;padding:10px;border-radius:6px;background:#adb5bd;box-shadow:inset 0 0 0 2px #868e96}
+.pwb .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#dee2e6;--surface:#fdfdfd;--surface-2:#f1f3f5;--ng:#b3261e;max-width:none;margin:0;color:#1a1a1f;background:#fdfdfd;border:0;border-radius:2px}
+@media (max-width:359px){.pdesk,.pboard,.pwb{padding:8px 4px}}
+
+.pgroup{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--accent);line-height:1.8}
+.pgroup b{font-size:17px}
+
+.expl.held{color:var(--muted);font-size:15px;line-height:1.8}
+.expl .gq{display:block;color:var(--accent);font-size:15px}
+
+.aid{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.aid summary{cursor:pointer;padding:8px 12px;font-weight:700;color:var(--accent);font-size:16px;line-height:1.8}
+.aidbody{padding:4px 10px 10px;overflow-x:auto}
+
+.aidbody .notice dl{grid-template-columns:auto minmax(0,1fr)}
+.aidbody .notice dd{min-width:0;overflow-wrap:anywhere}
+.aidbody table{border-spacing:6px 4px !important}
+.aidbody td{white-space:normal !important;overflow-wrap:anywhere}
+.aidbody.tr p{margin:0 0 8px;font-size:16px;line-height:1.8}
+.aidbody.tr .tr-intro{color:var(--muted)}
+.passtoggle{display:block;width:100%;text-align:left;padding:10px 14px;margin:0 0 14px;border:1.5px dashed var(--accent-big);border-radius:12px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:17px;font-weight:700;line-height:1.8;cursor:pointer}
+.passtoggle .note{display:block;font-size:15px;font-weight:500;color:var(--muted);line-height:1.6;margin-top:2px}
+.passtoggle .cl{display:none}
+.passtoggle[aria-expanded="true"] .op{display:none}
+.passtoggle[aria-expanded="true"] .cl{display:inline}
+
+.ulangi{margin:10px 0 0;line-height:2}
+.ulangi a{color:var(--accent);font-weight:700;margin-right:10px}
+
+.jftnote{display:inline-block;margin:10px 0 0;padding:2px 10px;border-radius:6px;border:1.5px solid var(--accent-big);color:var(--ink);font-size:14px;font-weight:700;line-height:1.8}
+.lvline{margin:6px 0 0;line-height:1.9}
+.lvline span{display:inline-block;margin-right:14px}
+.lvline b{color:var(--accent)}
+
+textarea{display:block;width:100%;min-height:180px;resize:vertical;font:inherit;font-size:18px;line-height:1.9;padding:4px 2px;border:0;background:transparent;color:var(--ink)}
+.count{text-align:right;font-size:13px;color:var(--muted)}
+.checks{margin-top:16px;padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:3px 0;line-height:2;cursor:pointer}
+.checks input{width:20px;height:20px;margin-top:.5em;accent-color:var(--accent);flex:none}
+.model{border:1px dashed var(--accent-big);border-radius:10px;padding:10px 14px;margin-top:12px;line-height:2.1;background:var(--accent-soft)}
+
+.total{display:flex;align-items:baseline;gap:10px;margin:8px 0}
+.total b{font-family:var(--font-head);font-size:52px;line-height:1;color:var(--accent)}
+.total span{font-size:19px;color:var(--muted)}
+.rv{border-top:1px solid var(--line);padding:12px 0;line-height:2}
+.rv .q{font-size:17px}
+.rv .yours{color:var(--ng)}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:1px 9px;margin:2px 4px 2px 0}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  main{padding:14px 10px 60px}
+  .card{padding:16px}
+  .stripe{margin:18px -16px -16px}
+  .opts.two{grid-template-columns:1fr}
+  .lessonno{font-size:62px}
+  .titlerow{gap:12px}
+  .titlerow h1{padding-left:12px}
+  .brand small{display:none}
+  .en{font-size:15px;line-height:1.6}
+  .idtext{font-size:16px}
+  .btn .en,.sns-user .en{font-size:13px}
+  .picdir .en{font-size:14px}
+  .seccard .meta{font-size:14px}
+  .stem{font-size:18px;line-height:2.1}
+  .opt{font-size:17px}
+}
+@media print{.topbar,.noprint{display:none!important}body{background:#fff}.card{border:0;padding:0}}
+
+.stripe{display:none}
+.qhead{border-bottom:1px solid var(--line)}
+.dir{color:var(--muted);font-size:15px;line-height:1.7;margin:0 0 10px}
+.dir span{display:block}
+.dir i{font-style:normal;color:var(--accent)}
+.star{background:var(--accent-soft);color:var(--accent);margin-left:0}
+.pic{border:0}
+.cue{background:none;border:0;border-left:3px solid var(--line);border-radius:0;padding:2px 0 2px 12px}
+.cue b{color:var(--muted)}
+.expl{line-height:1.9}
+.seccard .state .go{font-size:20px;line-height:1;color:var(--muted);font-weight:400}
+
+@media (max-width:560px){
+  .topbar{padding:6px 12px}
+  .brand{font-size:14px}
+  .furi{font-size:12px;padding:2px 10px}
+  main{padding:10px 8px 48px}
+  .card{padding:12px;border-radius:14px;margin-bottom:10px}
+  .kicker{font-size:12px;line-height:1.8}
+  .titlerow{gap:10px;margin:10px 0 4px}
+  .lessonno{font-size:44px}
+  .lessonno small{font-size:12px}
+  .titlerow h1{font-size:20px;padding-left:10px}
+  .hero p{font-size:15px;line-height:1.6;margin:8px 0 0}
+  .progressline{margin-top:10px}
+  .bar{height:8px}
+  .seclist{gap:6px}
+  .seccard{grid-template-columns:30px 1fr auto;gap:10px;padding:7px 10px;border-radius:10px}
+  .seccard .letter{width:30px;height:30px;font-size:15px}
+  .seccard b{font-size:16px}
+  .seccard .meta{line-height:1.5}
+  .qhead{padding-bottom:6px;margin-bottom:10px}
+  .qhead .t{font-size:16px;gap:8px}
+  .letter-sm{width:24px;height:24px;font-size:13px}
+  .prog{font-size:14px}
+  .instr{padding:6px 10px;line-height:1.8;margin-bottom:10px}
+  .stem{margin:4px 0 10px}
+  .opts{gap:7px}
+  .opt{padding:5px 10px;gap:10px;line-height:1.9;border-radius:10px}
+  .opt .mark{width:26px;height:26px;font-size:13px}
+  .verdict{margin-top:10px;font-size:17px}
+  .expl{padding:8px 10px}
+  .nav{margin-top:12px}
+  .btn{padding:6px 14px;font-size:15px}
+  .pic{width:220px;min-height:150px;padding:6px;margin-bottom:8px}
+  .pic svg{width:190px}
+  .pic.card svg,.pic.card img{width:190px}
+  p.cap{margin-bottom:10px}
+  .sns-body{padding:10px 12px}
+}
+
+:root{--sA:#2e7d57;--sB:#1d7488;--sC:#3a5bb0;--sD:#7449b0;--sE:#b44a1f;--sF:#93650d;--sG:#a32c62}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sA:#6fcf9f;--sB:#62c3d6;--sC:#93abf0;--sD:#bb9af0;--sE:#f2935f;--sF:#e3b75c;--sG:#f08ab8}}
+:root[data-theme="dark"]{--sA:#6fcf9f;--sB:#62c3d6;--sC:#93abf0;--sD:#bb9af0;--sE:#f2935f;--sF:#e3b75c;--sG:#f08ab8}
+[data-sec="A"]{--sec:var(--sA)}[data-sec="B"]{--sec:var(--sB)}[data-sec="C"]{--sec:var(--sC)}[data-sec="D"]{--sec:var(--sD)}
+[data-sec="E"]{--sec:var(--sE)}[data-sec="F"]{--sec:var(--sF)}[data-sec="G"]{--sec:var(--sG)}
+.hero{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 10%,var(--surface)) 0%,var(--surface) 65%)}
+.seccard[data-sec]{border-left:4px solid var(--sec)}
+.seccard[data-sec] .letter{background:color-mix(in srgb,var(--sec) 15%,var(--surface));color:var(--sec)}
+.seccard.done[data-sec] .letter{background:var(--sec);color:var(--surface)}
+.card[data-sec] .qhead{border-bottom:2px solid var(--sec)}
+.card[data-sec] .letter-sm{background:var(--sec);color:var(--surface)}
+
+.ask{background:none;border-radius:0;padding:0;margin:0 0 6px;line-height:1.8}
+
+.pgroup{color:var(--muted);font-size:15px}
+.pgroup b{font-size:15px;color:var(--ink)}
+.passtoggle{border:1.5px solid var(--line);font-size:16px;padding:8px 12px;margin-bottom:10px;background:var(--surface)}
+.passtoggle .op,.passtoggle .cl{color:var(--accent)}
+.passtoggle .note{font-size:14px}
+
+.hintbox{background:none;border-radius:0;border-left:3px solid var(--line);padding:2px 0 2px 12px}
+
+.model{border:0;border-left:3px solid var(--sG);border-radius:0;background:none;padding:2px 0 2px 12px}
+.checks{background:none}
+@media (max-width:560px){
+  .total{margin:4px 0}
+  .total b{font-size:40px}
+  .rv{padding:10px 0}
+  .checks{padding:8px 10px;margin-top:12px}
+  .model{margin-top:10px}
+  .sns{margin-bottom:10px}
+}
+
+body{background:var(--surface)}
+.card{background:none;border:0;border-radius:0;padding:0;margin-bottom:22px}
+.card.hero{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--surface)) 0%,color-mix(in srgb,var(--accent) 3%,var(--surface)) 100%);border-radius:14px;padding:12px}
+.seccard{border:0;background:var(--bg)}
+.opt{border:0;background:var(--bg)}
+.opt .mark{border:0;background:var(--surface)}
+.opt.chosen{background:var(--accent-soft)}
+@media (hover:hover){.opt:not(:disabled):not(.chosen):hover,.seccard:hover{background:var(--accent-soft)}}
+.expl{background:none;border:0;border-radius:0;padding:0;margin-top:6px}
+.btn{border-color:transparent;background:var(--bg)}
+.btn.primary{background:var(--accent-fill);border-color:var(--accent-fill)}
+.passtoggle{border:0;background:var(--bg)}
+.checks{border:0;padding:0;background:none}
+.hist div{border:0;background:var(--bg)}
+.furi{background:var(--bg);border-color:transparent}
+@media (max-width:560px){
+  main{padding:12px 14px 48px}
+  .card{padding:0}
+  .card.hero{padding:12px}
+  .expl{padding:0}
+}
+
+.card.hero{background:none;border-radius:0;padding:0}
+.seccard{background:none}
+.seccard[data-sec]{border-left:0;padding-left:0}
+.opt{background:none}
+.opt .mark{border:2px solid var(--line);background:none}
+.opt.chosen{background:var(--accent-soft)}
+.btn{background:none;border-color:transparent;color:var(--accent)}
+.btn:not(.primary):hover{border-color:transparent;text-decoration:underline}
+.btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+.passtoggle{background:none;padding-left:0;padding-right:0}
+.hist div{background:none;padding-left:0}
+@media (max-width:560px){
+  .card.hero{padding:0}
+}
+
+.btn.outline,.btn.outline:hover{border-color:var(--accent-big);text-decoration:none}
+a.btn{display:inline-block;text-decoration:none}
+
+.pagenav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+
+.card .pagenav{margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+.card .nav{justify-content:flex-end}
+.pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
+
+@media (max-width:360px){.pagenav .btn{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">いろどり初級1 第5・6課 まとめ<small>ふくしゅう問題集</small></div>
+  <button id="furi" class="furi" aria-pressed="true">Furigana ON</button>
+</header>
+<main id="app"></main>
+
+<script>
+const R = s => String(s == null ? '' : s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+const B = s => String(s || '').replace(/（　+）([。、？！?]?)/g, '<span style="white-space:nowrap"><span class="blank" aria-label="空欄"></span>$1</span>').replace(    /（　[アイウ]　）/g, '<span style="white-space:nowrap">$&</span>');
+const esc = s => String(s || '').replace(/[&<>"'{}]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','{':'&#123;','}':'&#125;'}[c])).replace(/\n/g,'<br>');
+const ansText = it => { const a = it.answers || [it.accept[0]]; return a.map((s, i) => `<span style="white-space:nowrap">${s}${i < a.length - 1 ? ' ／' : ''}</span>`).join(' '); };
+const L = ['a','b','c','d'];
+
+const norm = s => String(s||'').replace(/[\s\u3000、。，．]/g,'').normalize('NFKC').replace(/[\s、。]/g,'').trim();
+
+const SVGA = 'viewBox="0 0 120 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const HL = 'style="color:var(--accent)"';
+
+const META = { file:'S1_M05-06_kit.html', key:'irodori-s1-m05-06-kit-v1', d:'S1_M05-06', kind:'M',
+               no:'5・6', title:'まとめ',
+               topic:{jp:'{私|わたし}の{町|まち}', id:'Kota saya'} };
+
+const PIC = {};
+
+const PASSAGES = {
+
+  hirano:`<p style="max-width:460px;margin:0 auto 10px;line-height:2.1;word-break:auto-phrase">{平野|ひらの}さん（会社の{先輩|せんぱい}）から、あなたのスマホに</p>
+    <div class="sns"><div class="sns-bar"></div><div class="sns-body">
+    <div class="sns-user"><div class="avatar" aria-hidden="true">🙂</div><div><b>{平野|ひらの}</b></div></div>
+    <p>{寮|りょう}の近くのことを{書|か}きます。</p>
+    <p>スーパーは、{寮|りょう}の前の道を{渡|わた}って、すぐです。小さいけど、{野菜|やさい}が安くて、新しいです。</p>
+    <p>{駅|えき}の前には、大きいショッピングモールがあります。ここで、インドネシアの{料理|りょうり}も食べることができます。{寮|りょう}から{駅|えき}までは、{自転車|じてんしゃ}で10分です。</p>
+    <p>{病院|びょういん}は、{駅|えき}の近くの「たんぽぽ{病院|びょういん}」がいいです。ちょっと遠いけど、{病院|びょういん}の人が、みんな{親切|しんせつ}です。土曜日も{開|あ}いていますよ。</p>
+  </div></div>`,
+
+  bbq:`<p style="max-width:460px;margin:0 auto 6px;line-height:2.1;word-break:auto-phrase">① たんぽぽ公園のバーベキュー</p>
+    <div class="sns"><div class="sns-bar"></div><div class="sns-body">
+    <p>バーベキューは、土曜日と日曜日の、{午前|ごぜん}11時から{午後|ごご}4時までです。<br>バス：{駅|えき}の前のバス{停|てい}じゃなくて、{郵便局|ゆうびんきょく}の前のバス{停|てい}から乗ってください。公園まで、15分です。</p>
+    </div></div>
+    <p style="max-width:460px;margin:12px auto 6px;line-height:2.1;word-break:auto-phrase">② リザルさんから、あなたのスマホに</p>
+    <div class="sns"><div class="sns-bar"></div><div class="sns-body">
+    <div class="sns-user"><div class="avatar" aria-hidden="true">🙂</div><div><b>リザル（{寮|りょう}の友だち）</b></div></div>
+    <p>来週、いっしょに、たんぽぽ公園でバーベキューをしませんか。私は、土曜日は、夕方5時まで仕事です。日曜日は、12時までです。<br>仕事のあと、バス{停|てい}で会いましょう。公園まで、バスで行きます。{野菜|やさい}は、私が買いますよ。</p>
+    </div></div>`
+};
+
+const SECTIONS = [
+{k:'B', title:'ことば', en:'Kosakata', min:'5{分|ふん}',
+ instr:{jp:'（　　）に{入|はい}ることばや、{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', en:'Pilih kata yang cocok untuk bagian kosong, atau kalimat yang artinya sama.'}, items:[
+ {id:'B1', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、（　　）が{青|あお}になりましたよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{渡|わた}りましょう。</span></span>',
+  opts:['{信号|しんごう}','{横断歩道|おうだんほどう}','{交差点|こうさてん}','{橋|はし}'], a:0,
+  main:['道と場所のことば（信号・交番・角・見える・～つ目・すぐ）'], sub:['信号','横断歩道','交差点','橋','青い','なる','渡る'],
+  ex:'「{信号|しんごう}」です。{信号|しんごう}が{青|あお}になりましたから、{渡|わた}ります。',
+  exId:'👉 {信号|しんごう} = lampu lalu lintas<br>📝 Di Jepang, lampu hijau disebut 「{青|あお}」<br>✕ {横断歩道|おうだんほどう} = zebra cross ・ {交差点|こうさてん} = persimpangan ・ {橋|はし} = jembatan → tidak menjadi {青|あお}<br>📖 Bab 6 ({信号|しんごう})'},
+ {id:'B2', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この町は、何が（　　）ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">たんぽぽ公園の{桜|さくら}です。4月は、たくさんの人が見に来ます。</span></span>',
+  opts:['便利','静か','有名','不便'], a:2,
+  main:['町のことば（有名・都会・便利・緑・遠い・一度）'], sub:['有名（な）','便利（な）','静か（な）','不便（な）','町','何','公園','桜','～月','たくさん','人','見ます','来る／来ます'],
+  ex:'「{有名|ゆうめい}」です。{桜|さくら}を{見|み}に、たくさんの{人|ひと}が{来|き}ます。',
+  exId:'👉 {有名|ゆうめい} = terkenal (banyak orang tahu dan datang)<br>✕ {便利|べんり}・{静|しず}か・{不便|ふべん} → bukan alasan banyak orang datang melihat {桜|さくら}<br>📖 Bab 5 ({有名|ゆうめい})'},
+ {id:'B3', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。たんぽぽ{病院|びょういん}は、どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。私も、わかりません。あ、あそこに（　　）がありますよ。</span></span>',
+  opts:['{公園|こうえん}','お{寺|てら}','{交番|こうばん}','ビル'], a:2,
+  main:['道と場所のことば（信号・交番・角・見える・～つ目・すぐ）'], sub:['交番','公園','お寺','ビル','すみません','病院','どこ','私','わかります','あそこ','あります'],
+  ex:'「{交番|こうばん}」です。{交番|こうばん}の{人|ひと}が、{道|みち}を{教|おし}えます。',
+  exId:'👉 {交番|こうばん} = pos polisi kecil<br>📝 Di Jepang, kalau tidak tahu jalan, Anda bisa bertanya di {交番|こうばん}<br>✕ {公園|こうえん}・お{寺|てら}・ビル → bukan tempat untuk bertanya jalan<br>📖 Bab 6 ({交番|こうばん})'},
+ {id:'B4', stem:'「リザルさんは、{都会|とかい}に{住|す}みたいです。」',
+  opts:['大きい{山|やま}や{川|かわ}が多い町に{住|す}みたいです。','人やみせが少なくて、とても静かな町に{住|す}みたいです。','{海|うみ}の近くの、小さい町に{住|す}みたいです。','大きいビルやみせが多い町に{住|す}みたいです。'], a:3, short:false,
+  ask:'「　」の{文|ぶん}と{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', askId:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.',
+  main:['町のことば（有名・都会・便利・緑・遠い・一度）'], sub:['都会','田舎','住んでいます','V-たいです','人','店','N1やN2','多い','少ない','ビル','大きい','静か（な）','町','山','川','海','近く','小さい','とても'],
+  ex:'「{都会|とかい}」は、{大|おお}きいビルやみせが{多|おお}い{町|まち}です。ほかの3つは、{静|しず}かな{町|まち}や、{小|ちい}さい{町|まち}です。',
+  exId:'👉 {都会|とかい} = kota besar (banyak gedung besar dan toko)<br>✕ {大|おお}きい{山|やま}や{川|かわ}が{多|おお}い{町|まち}に{住|す}みたいです → alam, bukan kota besar<br>✕ {人|ひと}やみせが{少|すく}なくて〜・{海|うみ}の{近|ちか}くの、{小|ちい}さい{町|まち}〜 → bukan kota besar<br>📖 Bab 5 ({都会|とかい})'},
+ {id:'B5', stem:'あの{信号|しんごう}の（　ア　）の店は、夜12時まで買い{物|もの}ができますから、（　イ　）ですよ。',
+  opts:['ア　{間|あいだ}<br>イ　便利','ア　{角|かど}<br>イ　不便','ア　{角|かど}<br>イ　便利','ア　{間|あいだ}<br>イ　不便'], a:2, short:false,
+  ask:'Pilih kata yang cocok untuk ア dan イ.',
+  main:['道と場所のことば（信号・交番・角・見える・～つ目・すぐ）','町のことば（有名・都会・便利・緑・遠い・一度）'], sub:['角','間','便利（な）','不便（な）','信号','店','夜','～時','買い物'],
+  ex:'ア「{信号|しんごう}の{角|かど}の{店|みせ}」。イ「{夜|よる}12{時|じ}まで{買|か}い{物|もの}ができますから、{便利|べんり}です」。',
+  exId:'👉 {角|かど} = sudut (jalan) ・ {便利|べんり} = praktis, mudah<br>✕ ア {間|あいだ} → dipakai dengan 「AとBの{間|あいだ}」<br>✕ イ {不便|ふべん} → bisa belanja sampai jam 12 malam<br>📖 Bab 6 ({角|かど}) & 5 ({便利|べんり})'},
+ {id:'B6', stem:'{寮|りょう}の{窓|まど}から、{山|やま}が（　ア　）。{山|やま}は、（　イ　）が多くて、とてもきれいです。',
+  opts:['ア　見ます<br>イ　{緑|みどり}','ア　見えます<br>イ　{景色|けしき}','ア　見ます<br>イ　{景色|けしき}','ア　見えます<br>イ　{緑|みどり}'], a:3, short:false,
+  ask:'Pilih kata yang cocok untuk ア dan イ.',
+  main:['道と場所のことば（信号・交番・角・見える・～つ目・すぐ）','町のことば（有名・都会・便利・緑・遠い・一度）'], sub:['見える','見ます','緑','景色','寮','窓','山','多い','とても','きれい（な）'],
+  ex:'ア「{山|やま}が{見|み}えます」。イ「{緑|みどり}が{多|おお}い」（{木|き}がたくさんあります）。',
+  exId:'👉 Nが{見|み}えます = N terlihat ・ {緑|みどり}が{多|おお}い = banyak pohon hijau<br>✕ ア {見|み}ます → (saya) {山|やま}を{見|み}ます. {山|やま}が → {見|み}えます<br>✕ イ {景色|けしき} → 「{景色|けしき}がきれい」, tetapi tidak 「{景色|けしき}が{多|おお}い」<br>📖 Bab 6 ({見|み}える) & 5 ({緑|みどり})'},
+ {id:'B7', stem:'たんぽぽ{駅|えき}から、{電車|でんしゃ}で（　ア　）の{駅|えき}の近くに、大きいお寺があります。（　イ　）、見に行きたいです。',
+  opts:['ア　2つ<br>イ　いつも','ア　2つ{目|め}<br>イ　いつも','ア　2つ<br>イ　{一度|いちど}','ア　2つ{目|め}<br>イ　{一度|いちど}'], a:3, short:false,
+  ask:'Pilih kata yang cocok untuk ア dan イ.',
+  main:['道と場所のことば（信号・交番・角・見える・～つ目・すぐ）','町のことば（有名・都会・便利・緑・遠い・一度）'], sub:['～つ目','一度','見ます','行きます','いつも','駅','電車','近く','大きい','お寺','あります','V-たいです'],
+  ex:'ア「2つ{目|め}の{駅|えき}」（{順番|じゅんばん}）。イ「{一度|いちど}、{見|み}に{行|い}きたいです」。',
+  exId:'👉 ア 〜つ{目|め} = ke-~ (urutan) ・ イ {一度|いちど} = sekali<br>✕ ア 2つ → jumlah, bukan urutan. ○ 2つ{目|め}の{駅|えき}<br>✕ イ いつも → tidak cocok dengan 〜に{行|い}きたいです<br>📖 Bab 6 (〜つ{目|め}) & 5 ({一度|いちど})'}
+]},
+{k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'5{分|ふん}',
+ instr:{jp:'{漢字|かんじ}のことばの{問題|もんだい}です。', en:'Soal tentang kata-kata kanji Bab 5 dan 6.'}, items:[
+ {id:'C1', type:'yomi', stem:'{寮|りょう}の近くに、安い<u class="target">食堂</u>があります。',
+  opts:['たべどう','しょくど','たべど','しょくどう'], a:3,
+  main:['第5課の漢字（食堂・店）'], sub:['食堂','寮','近く','安い'],
+  ex:'「食堂」は「しょくどう」です。「食」は、ここでは「しょく」です。「どう」は、のばします。',
+  exId:'✅ 食堂 = しょくどう (kantin)<br>✕ しょくど → どう (panjang)<br>✕ たべどう・たべど → 食 di sini dibaca しょく<br>📖 Bab 5 (食堂)'},
+ {id:'C2', stem:'{郵便局|ゆうびんきょく}の<u class="target">みぎ</u>に、{交番|こうばん}があります。',
+  opts:['友','右','有','左'], a:1,
+  main:['第6課の漢字（右・銀行・道・神社・車）'], sub:['右','左','友だち','有名（な）','郵便局','交番'],
+  ex:'「みぎ」は「右」です。',
+  exId:'✅ みぎ = 右 (kanan)<br>✕ {左|ひだり} = kiri<br>✕ {友|とも}・{有|ゆう} → bagian atasnya mirip 右, tetapi kanji lain ({友|とも}だち・{有名|ゆうめい})<br>📖 Bab 6 (右)'},
+ {id:'C3', type:'yomi', stem:'<u class="target">銀行</u>は、土曜日と日曜日が休みです。',
+  opts:['きんこう','ぎんぎょう','きんぎょう','ぎんこう'], a:3,
+  main:['第6課の漢字（右・銀行・道・神社・車）'], sub:['銀行','土曜日','日曜日','休み'],
+  ex:'「銀行」は「ぎんこう」です。「銀」は「ぎん」、「行」は、ここでは「こう」です。',
+  exId:'✅ 銀行 = ぎんこう (bank)<br>✕ きんこう・きんぎょう → 銀 = ぎん (゛)<br>✕ ぎんぎょう → 行 di sini dibaca こう<br>📖 Bab 6 (銀行)'},
+ {id:'C4', stem:'{寮|りょう}の前の<u class="target">みち</u>は、ちょっとせまいです。',
+  opts:['近','送','道','遠'], a:2,
+  main:['第6課の漢字（右・銀行・道・神社・車）'], sub:['道','近く','送る','遠い','寮','前','ちょっと','せまい'],
+  ex:'「みち」は「道」です。',
+  exId:'✅ みち = 道 (jalan)<br>✕ {近|ちか}・{送|おく}・{遠|とお} → bagian kiri-bawahnya sama dengan 道, tetapi kanji lain ({近|ちか}く・{送|おく}る・{遠|とお}い)<br>📖 Bab 6 (道)'},
+ {id:'C5', type:'yomi', stem:'この町には、古い<u class="target">神社</u>があります。',
+  opts:['じんじゃ','かいしゃ','しんじゃ','おてら'], a:0,
+  main:['第6課の漢字（右・銀行・道・神社・車）'], sub:['神社','会社','お寺','町','古い'],
+  ex:'「神社」は「じんじゃ」です。「{会社|かいしゃ}」と「{社|しゃ}」の{字|じ}が{同|おな}じですが、{読|よ}み{方|かた}がちがいます。',
+  exId:'✅ 神社 = じんじゃ (kuil Shinto)<br>✕ しんじゃ → じん (゛)<br>✕ かいしゃ → {会社|かいしゃ}. Kanji 社 sama, tetapi kata lain<br>✕ おてら → お{寺|てら} (kuil Buddha)<br>📖 Bab 6 (神社)'},
+ {id:'C6', type:'input', cue:'Pegawai toko datang naik mobil.', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「みせの　ひとが、くるまで　きます」',
+  accept:['店の人が車で来ます','店の人が車できます','店のひとが車で来ます','店のひとが車できます'], answers:['店の人が、車で来ます'],
+  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">かいしゃ → 会社</span>',
+  main:['漢字の入力'], sub:['第5課の漢字（食堂・店）','第6課の漢字（右・銀行・道・神社・車）','車','店','人','来る／来ます'],
+  ex:'{正|ただ}しい{入力|にゅうりょく}は「店の人が、車で来ます」です。「ひと」「きます」は、ひらがなでもいいです。',
+  exId:'👉 みせ = 店・くるま = 車<br>✕ みせの人が、車で… → ○ 店<br>✕ 店の人が、くるまで… → ○ 車<br>📝 ひと / 人・きます / 来ます: keduanya benar<br>📖 Bab 6 (車) & 5 (店)'}
+]},
+{k:'D', title:'文法', en:'Tata bahasa', min:'6{分|ぷん}', items:[
+ {id:'D1', stem:'この道は、（　　）、車も多いです。',
+  opts:['せまいで','せまくて','せまいくて','せまくで'], a:1,
+  main:['イA-くて、～'], sub:['道','せまい','車','多い'],
+  ex:'「せまくて」です。「せまい」→「せまくて」。',
+  exId:'👉 kata sifat い: 〜い → 〜くて (せまい → せまくて)<br>✕ せまいで・せまくで → kata sifat い tidak memakai で<br>✕ せまいくて → い hilang: せま + くて<br>📖 Bab 5 (〜くて)'},
+ {id:'D2', stem:'{平野|ひらの}さんの子どもは、とても（　　）、よく公園で{遊|あそ}んでいます。',
+  opts:['元気くて','元気な','元気だ','元気で'], a:3,
+  main:['ナA-で、～'], sub:['子ども','とても','元気（な）','よく','公園','遊ぶ'],
+  ex:'「{元気|げんき}で」です。「{元気|げんき}」＋「で」。',
+  exId:'👉 kata sifat な: 〜で ({元気|げんき} → {元気|げんき}で)<br>✕ {元気|げんき}くて → 〜くて hanya untuk kata sifat い<br>✕ {元気|げんき}な → な sebelum kata benda ({元気|げんき}な{子|こ}ども)<br>✕ {元気|げんき}だ → ○ {元気|げんき}で<br>📖 Bab 5 (〜で)'},
+ {id:'D3', stem:'{交番|こうばん}の{隣|となり}は、銀行（　　）、その{隣|となり}は、{郵便局|ゆうびんきょく}です。',
+  opts:['と','で','だけど','じゃなくて'], a:1,
+  main:['Nで、～'], sub:['交番','隣','銀行','その','郵便局','N1じゃなくて、N2','Nだけど、～'],
+  ex:'「で」です。「{交番|こうばん}の{隣|となり}は、{銀行|ぎんこう}です」と「その{隣|となり}は、{郵便局|ゆうびんきょく}です」を「で」でつなぎます。',
+  exId:'👉 kata benda + で、〜 = ~, dan ~ (menyambung dua kalimat)<br>✕ と → menyambung kata benda saja ({銀行|ぎんこう}と{郵便局|ゆうびんきょく})<br>✕ だけど・じゃなくて → artinya tidak cocok di sini<br>📖 Bab 5 (Nで、〜)'},
+ {id:'D4', type:'input', cue:'Komatsu-san yang tinggal di dekat asrama berumur 80 tahun, tetapi setiap hari pergi berbelanja naik sepeda.', stem:'{寮|りょう}の近くの{小松|こまつ}さんは、80{歳|さい}（　　　）、毎日、{自転車|じてんしゃ}で買い{物|もの}に行きます。',
+  accept:['だけど','だけれど','だけれども','ですけど','ですが','でも'], answers:['だけど'],
+  ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.',
+  main:['Nだけど、～'], sub:['寮','近く','～歳','毎日','自転車','買い物','行きます'],
+  ex:'「だけど」です。「80{歳|さい}」＋「だけど」。80{歳|さい}です。でも、{毎日|まいにち}、{自転車|じてんしゃ}で{行|い}きます。',
+  exId:'👉 kata benda + だけど = ~, tetapi … (80{歳|さい}だけど、〜)<br>✕ 80{歳|さい}けど → ○ 80{歳|さい}だけど (perlu だ)<br>✕ 80{歳|さい}で → artinya di sini berlawanan (tetapi) → だけど<br>📝 ですけど・ですが juga benar<br>📖 Bab 5 (Nだけど)'},
+ {id:'D5', type:'input', cue:'Saya membeli sayur di supermarket, lalu pulang ke asrama.', stem:'スーパーで{野菜|やさい}を（　　　）、{寮|りょう}に{帰|かえ}ります。',
+  accept:['買って','かって','買ってから','かってから'], answers:['{買|か}って'],
+  ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.',
+  main:['V-て、～'], sub:['スーパー','野菜','買います','寮','帰る'],
+  ex:'「{買|か}って」です。「{買|か}う（{買|か}います）」→「{買|か}って」。',
+  exId:'👉 V-て、〜 = (urutan) ~, lalu ~ ・ かう（かいます）→ かって<br>✕ かいて・かて → ○ かって<br>📖 Bab 6 (V-て、〜)'},
+ {id:'D6', stem:'「この町は不便だけど、私は好きです。」',
+  opts:['この町は不便ですから、私は好きです。','この町は不便です。でも、私は好きです。','この町は不便ですから、私は好きじゃないです。','この町は不便です。でも、私は好きじゃないです。'], a:1, short:false,
+  ask:'「　」の{文|ぶん}と{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', askId:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.',
+  main:['ナA-だけど、～'], sub:['町','不便（な）','私','好き（な）','でも','ナA-です／イA-いです から'],
+  ex:'「〜だけど、〜」は「〜です。でも、〜」と{同|おな}じ{意味|いみ}です。',
+  exId:'👉 〜だけど、〜 = 〜です。でも、〜<br>✕ この{町|まち}は{不便|ふべん}ですから、{私|わたし}は{好|す}きです → から = karena (alasan)<br>✕ 〜{好|す}きじゃないです → artinya terbalik<br>📖 Bab 5 (〜だけど)'},
+ {id:'D7', stem:'{駅|えき}の前でバスに（　ア　）、{海|うみ}まで（　イ　）ことができます。',
+  opts:['ア　乗りて<br>イ　行く','ア　乗って<br>イ　行きます','ア　乗って<br>イ　行く','ア　乗りて<br>イ　行きます'], a:2, short:false,
+  ask:'Pilih kata yang cocok untuk ア dan イ.',
+  main:['V-て、～','V-ることができます'], sub:['駅','前','バス','乗ります','海','行きます'],
+  ex:'ア「{乗|の}って」（{乗|の}る → {乗|の}って）。イ「{行|い}くことができます」（{行|い}く＋ことができます）。',
+  exId:'👉 ア のる（のります）→ のって ・ イ bentuk kamus + ことができます<br>✕ ア {乗|の}りて → ○ {乗|の}って<br>✕ イ {行|い}きます → ○ {行|い}く (bentuk kamus)<br>📖 Bab 6 (V-て、〜) & 5 (〜ことができます)'},
+ {id:'D8', stem:'前の{寮|りょう}は、{駅|えき}の前でした。今の{寮|りょう}は、{駅|えき}の前（　ア　）、{山|やま}の近くです。ちょっと（　イ　）、とても静かです。',
+  opts:['ア　じゃなくて<br>イ　寒いけど','ア　じゃなくて<br>イ　寒けど','ア　だけど<br>イ　寒けど','ア　だけど<br>イ　寒いけど'], a:0, short:false,
+  ask:'Pilih kata yang cocok untuk ア dan イ.',
+  main:['N1じゃなくて、N2','イA-いけど、～'], sub:['前','寮','駅','近く','今','山','ちょっと','寒い','とても','静か（な）','Nだけど、～'],
+  ex:'ア「{駅|えき}の{前|まえ}じゃなくて、{山|やま}の{近|ちか}く」（{前|まえ}の{寮|りょう}とちがいます）。イ「{寒|さむ}いけど」（{寒|さむ}い＋けど）。',
+  exId:'👉 ア bukan N1, tetapi N2 ・ イ kata sifat い: 〜い + けど<br>✕ ア だけど → asrama sekarang bukan di depan stasiun → じゃなくて<br>✕ イ {寒|さむ}けど → ○ {寒|さむ}いけど (い tetap ada)<br>📖 Bab 6 (N1じゃなくて、N2) & 5 (〜いけど)'}
+]},
+{k:'E', title:'会話', en:'Percakapan', min:'6{分|ぷん}', items:[
+ {id:'E1', scene:'Hari Minggu, di supermarket. Anda bersama Rizal-san, teman asrama Anda. Anda bertemu Hirano-san, senior Anda di tempat kerja.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{平野|ひらの}さん、こんにちは。こちらは、リザルさんです。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{平野|ひらの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。はじめまして、{平野|ひらの}です。リザルさん、日本の生活は、どうですか。</span></span>',
+  opts:['{寮|りょう}の友だちだけど、インドネシア人です。','{寮|りょう}の友だちで、{日本人|にほんじん}です。','{寮|りょう}の友だちで、インドネシア人です。','{寮|りょう}の友だちだけど、{日本人|にほんじん}です。'], a:2,
+  main:['Nで、～'], sub:['こちら','寮','友だち','インドネシア','日本','～人','はじめまして','生活','どう'],
+  ex:'「{寮|りょう}の{友|とも}だちで、インドネシア{人|じん}です」です。{平野|ひらの}さんは、リザルさんに「{日本|にほん}の{生活|せいかつ}は、どうですか」と{聞|き}きますから、{日本人|にほんじん}ではありません。',
+  exId:'👉 kata benda + で、〜 = ~, dan ~<br>✕ {寮|りょう}の{友|とも}だちだけど、インドネシア{人|じん}です → だけど = tetapi. Di sini tidak berlawanan<br>✕ {日本人|にほんじん} → Hirano-san bertanya: {日本|にほん}の{生活|せいかつ}は、どうですか<br>📖 Bab 5 (Nで、〜)'},
+ {id:'E2', scene:'Hari Jumat, di asrama. Anda mengobrol dengan Rizal-san, teman asrama Anda.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">リザルさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今度の休みの{日|ひ}に、いっしょに、{駅|えき}の前のデパートに行きませんか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。デパートは、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">リザルさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですね。では、温泉に行きませんか。</span></span>',
+  opts:['不便だけど、人がとても多いですから。','便利だけど、人が少ないですから。','不便だけど、人が少ないですから。','便利だけど、人がとても多いですから。'], a:3,
+  main:['ナA-だけど、～'], sub:['今度','休みの日','いっしょに','駅','前','デパート','行きます','V-ませんか？','すみません','便利（な）','不便（な）','人','とても','多い','少ない','ナA-です／イA-いです から','そうですか','温泉'],
+  ex:'「{便利|べんり}だけど、{人|ひと}がとても{多|おお}いですから」です。「{人|ひと}が{多|おお}い」から、{行|い}きたくないです。「{便利|べんり}」（いいこと）と「{人|ひと}が{多|おお}い」（よくないこと）は{反対|はんたい}ですから、「だけど」でつなぎます。',
+  exId:'👉 〜だけど、〜 = ~, tetapi …: yang penting bagian belakang ({人|ひと}が{多|おお}い → menolak)<br>✕ {不便|ふべん}だけど、{人|ひと}がとても{多|おお}いですから → {不便|ふべん} dan {多|おお}い tidak berlawanan<br>✕ 〜{人|ひと}が{少|すく}ないですから → bukan alasan untuk menolak<br>📖 Bab 5 (〜だけど)'},
+ {id:'E3', scene:'Di kafe dekat stasiun. Pelayan membawa minuman ke meja Anda.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">店の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、コーヒーです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">店の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、お{茶|ちゃ}ですね。すみません。</span></span>',
+  opts:['コーヒーじゃなくて、お{茶|ちゃ}です。','コーヒーで、お{茶|ちゃ}です。','お{茶|ちゃ}じゃなくて、コーヒーです。','コーヒーじゃないです。'], a:0,
+  main:['N1じゃなくて、N2'], sub:['店','人','コーヒー','お茶','すみません'],
+  ex:'「コーヒーじゃなくて、お{茶|ちゃ}です」です。お{茶|ちゃ}をたのみました。',
+  exId:'👉 N1じゃなくて、N2 = bukan N1, tetapi N2<br>✕ お{茶|ちゃ}じゃなくて、コーヒーです → terbalik<br>✕ コーヒーで、お{茶|ちゃ}です → で = dan<br>✕ コーヒーじゃないです → pelayan tidak tahu Anda memesan apa<br>📖 Bab 6 (N1じゃなくて、N2)'},
+ {id:'E4', scene:'Di depan stasiun ada toko sepeda. Anda bertanya kepada pegawai toko.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。ここで、{自転車|じてんしゃ}を（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">店の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。1日500円です。</span></span>',
+  opts:['買うことができますか。','{借|か}りることができますか。','買うことができました。','{借|か}りることができました。'], a:1,
+  main:['V-ることができます'], sub:['自転車','借ります','買います','店','人','1日','～円'],
+  ex:'「{借|か}りることができますか」です。「1{日|にち}500{円|えん}」は、{自転車|じてんしゃ}を1{日|にち}{借|か}りるときのねだんです。{今|いま}、{聞|き}きますから「〜ますか」です。',
+  exId:'👉 bentuk kamus + ことができますか = bisakah ~?<br>✕ {買|か}うことができますか → 1{日|にち}500{円|えん} = harga sewa per hari, bukan harga beli<br>✕ 〜ことができました → bentuk lampau, bukan pertanyaan<br>📖 Bab 5 (〜ことができます)'},
+ {id:'E5', scene:'Hari Minggu. Anda berada di depan Stasiun Tanpopo, lalu menelepon Hirano-san, senior Anda di tempat kerja.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし、{平野|ひらの}さん。今、たんぽぽ{駅|えき}の前にいます。たんぽぽ神社に（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{平野|ひらの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{駅|えき}の前ですね。そこから、{郵便局|ゆうびんきょく}が見えますか。</span></span>',
+  opts:['行きませんか。','行きたいんですが…。','もう行きました。','行きましたか。'], a:1,
+  main:['Nに行きたいんですが…'], sub:['もしもし','今','駅','前','います','神社','行きます','郵便局','見える'],
+  ex:'「{行|い}きたいんですが…」です。{道|みち}がわかりませんから、{平野|ひらの}さんに{電話|でんわ}しました。{平野|ひらの}さんは、{道|みち}を{教|おし}えます。',
+  exId:'👉 Nに{行|い}きたいんですが… = cara halus untuk minta tolong (tidak tahu jalannya)<br>✕ {行|い}きませんか → mengajak<br>✕ もう{行|い}きました・{行|い}きましたか → Hirano-san mulai menjelaskan jalan<br>📖 Bab 6 (Nに{行|い}きたいんですが…)'},
+ {id:'E6', scene:'Hari Senin, di asrama. Anda mengobrol dengan Rizal-san, teman asrama Anda.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">リザルさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">昨日、たんぽぽ温泉に行きました。とてもよかったですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">リザルさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{山|やま}の近くです。{駅|えき}から、バスで30分ぐらいです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">リザルさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{風呂|ふろ}が大きくて、{外|そと}にもお{風呂|ふろ}がありますよ。</span></span>',
+  opts:['ア　どんなところですか<br>イ　どの{辺|へん}ですか','ア　どの{辺|へん}ですか<br>イ　どの{辺|へん}ですか','ア　どの{辺|へん}ですか<br>イ　どんなところですか','ア　どんなところですか<br>イ　どんなところですか'], a:2, short:false,
+  ask:'Pilih ucapan yang cocok untuk ア dan イ.',
+  main:['場所をたずねることば（どの辺？・どんなところ）'], sub:['どの辺？','どんな','ところ','昨日','温泉','行きます','とても','いい','山','近く','駅','バス','～分','～ぐらい','お風呂','大きい','外'],
+  ex:'ア「どの{辺|へん}ですか」（{返事|へんじ}は{場所|ばしょ}：{山|やま}の{近|ちか}く）。イ「どんなところですか」（{返事|へんじ}は{温泉|おんせん}のようす）。',
+  exId:'👉 letak → どの{辺|へん}ですか ・ keadaan tempat → どんなところですか<br>✕ ア どんなところですか → jawabannya letak ({山|やま}の{近|ちか}く)<br>✕ イ どの{辺|へん}ですか → jawabannya keadaan onsen<br>📖 Bab 6 (どの{辺|へん}？) & 5 (どんなところ)'}
+]},
+{k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}',
+ instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
+ {id:'F1', passage:'hirano', stem:'スーパーの、よくないところは、何ですか。',
+  opts:['{野菜|やさい}が高いです。','店が小さいです。','{野菜|やさい}が古いです。','土曜日は休みです。'], a:1,
+  main:['イA-いけど、～'], sub:['スーパー','いい','ところ','何','野菜','高い','店','小さい','古い','土曜日','休み'],
+  ex:'「{小|ちい}さいけど、{野菜|やさい}が{安|やす}くて、{新|あたら}しいです」と{書|か}いてあります。「けど」の{前|まえ}の「{小|ちい}さい」が、よくないところです。',
+  exId:'✅ 「{小|ちい}さいけど、{野菜|やさい}が{安|やす}くて、{新|あたら}しいです」: yang kurang baik = sebelum けど<br>✕ {野菜|やさい}が{高|たか}いです → {野菜|やさい}が{安|やす}い<br>✕ {野菜|やさい}が{古|ふる}いです → {野菜|やさい}が{新|あたら}しい<br>✕ {土曜日|どようび}は{休|やす}みです → tidak tertulis<br>📖 Bab 5 (〜いけど)'},
+ {id:'F2', passage:'hirano', stem:'{寮|りょう}からスーパーまで、遠いですか。',
+  opts:['はい。{自転車|じてんしゃ}で10分です。','いいえ。道を{渡|わた}って、すぐです。','はい。ちょっと遠いです。','いいえ。{駅|えき}の前です。'], a:1,
+  main:['道と場所のことば（信号・交番・角・見える・～つ目・すぐ）','町のことば（有名・都会・便利・緑・遠い・一度）'], sub:['寮','スーパー','遠い','すぐ','道','渡る','自転車','～分','ちょっと','駅','前','いえ／いいえ','はい'],
+  ex:'「スーパーは、{寮|りょう}の{前|まえ}の{道|みち}を{渡|わた}って、すぐです」と{書|か}いてあります。',
+  exId:'✅ 「スーパーは、{寮|りょう}の{前|まえ}の{道|みち}を{渡|わた}って、すぐです」<br>✕ はい。{自転車|じてんしゃ}で10{分|ぷん}です → itu {寮|りょう}から{駅|えき}<br>✕ はい。ちょっと{遠|とお}いです → スーパー dekat (すぐ)<br>✕ いいえ。{駅|えき}の{前|まえ}です → スーパー tidak di depan stasiun<br>📖 Bab 6 (すぐ) & 5 ({遠|とお}い)'},
+ {id:'F3', passage:'hirano', stem:'インドネシアの{料理|りょうり}は、どこで食べることができますか。',
+  opts:['{駅|えき}の前のショッピングモールです。','{駅|えき}の前のスーパーです。','{寮|りょう}の前のショッピングモールです。','{寮|りょう}の前のスーパーです。'], a:0,
+  main:['V-ることができます'], sub:['インドネシア','料理','どこ','食べます','駅','前','ショッピングモール','スーパー','寮'],
+  ex:'「{駅|えき}の{前|まえ}には、{大|おお}きいショッピングモールがあります。ここで、インドネシアの{料理|りょうり}も{食|た}べることができます」と{書|か}いてあります。',
+  exId:'✅ 「ここで (ショッピングモール)、インドネシアの{料理|りょうり}も{食|た}べることができます」<br>✕ 〜スーパーです → tidak tertulis masakan Indonesia<br>✕ {寮|りょう}の{前|まえ}のショッピングモールです → ada di depan stasiun<br>📖 Bab 5 (〜ことができます)'},
+ {id:'F4', passage:'hirano', stem:'どうして、たんぽぽ{病院|びょういん}がおすすめですか。',
+  opts:['{寮|りょう}の近くにありますから。','大きくて、新しい{病院|びょういん}ですから。','日曜日も、{病院|びょういん}が{開|あ}いていますから。','{病院|びょういん}の人が、みんな{親切|しんせつ}ですから。'], a:3,
+  main:[], sub:['どうして','病院','おすすめ','寮','近く','大きい','日曜日','開く','人','みんな','親切（な）'],
+  ex:'「ちょっと{遠|とお}いけど、{病院|びょういん}の{人|ひと}が、みんな{親切|しんせつ}です」と{書|か}いてあります。',
+  exId:'✅ 「ちょっと{遠|とお}いけど、{病院|びょういん}の{人|ひと}が、みんな{親切|しんせつ}です」<br>✕ {寮|りょう}の{近|ちか}くにありますから → ちょっと{遠|とお}い<br>✕ {日曜日|にちようび}も、〜 → tertulis {土曜日|どようび}<br>✕ {大|おお}きくて、{新|あたら}しい〜 → tidak tertulis<br>📖 Bab 5 (〜けど)'},
+ {id:'F5', passage:'bbq', stem:'リザルさんは、来週、あなたといっしょに、何をしたいですか。',
+  opts:['{野菜|やさい}を買いたいです。','バーベキューをしたいです。','公園まで{歩|ある}きたいです。','仕事をしたいです。'], a:1,
+  main:[], sub:['来週','何','いっしょに','野菜','買います','バーベキュー','公園','歩いて','仕事','V-たいです'],
+  ex:'②に「{来週|らいしゅう}、いっしょに、たんぽぽ{公園|こうえん}でバーベキューをしませんか」と{書|か}いてあります。',
+  exId:'✅ ②「いっしょに、たんぽぽ{公園|こうえん}でバーベキューをしませんか」<br>✕ {野菜|やさい}を{買|か}いたいです → ② {野菜|やさい}は、{私|わたし}が{買|か}いますよ<br>✕ {公園|こうえん}まで{歩|ある}きたいです → ② バスで{行|い}きます<br>✕ {仕事|しごと}をしたいです → tidak tertulis<br>📖 Bab 5 (membaca)'},
+ {id:'F6', passage:'bbq', stem:'あなたとリザルさんは、いつ、バーベキューをすることができますか。',
+  opts:['{土曜日|どようび}の11{時|じ}ごろです。','{日曜日|にちようび}の{午後|ごご}1{時|じ}ごろです。','{土曜日|どようび}の{夕方|ゆうがた}5{時|じ}ごろです。','{日曜日|にちようび}の11{時|じ}ごろです。'], a:1,
+  main:['V-ることができます'], sub:['いつ','バーベキュー','土曜日','日曜日','午後','夕方','～時','～ごろ'],
+  ex:'②で、リザルさんは、{土曜日|どようび}は{夕方|ゆうがた}5{時|じ}まで、{日曜日|にちようび}は12{時|じ}まで{仕事|しごと}です。①で、バーベキューは{午後|ごご}4{時|じ}までです。ですから、{日曜日|にちようび}の、{仕事|しごと}のあとの{午後|ごご}1{時|じ}ごろです。',
+  exId:'👉 ② Rizal-san bekerja: {土曜日|どようび} sampai jam 5 sore, {日曜日|にちようび} sampai jam 12 ＋ ① バーベキュー sampai jam 4 sore<br>✕ {土曜日|どようび}の11{時|じ}ごろです・{土曜日|どようび}の{夕方|ゆうがた}5{時|じ}ごろ → {土曜日|どようび} tidak bisa<br>✕ {日曜日|にちようび}の11{時|じ}ごろ → masih bekerja<br>📖 Bab 5 (〜ことができます)'},
+ {id:'F7', passage:'bbq', stem:'あなたとリザルさんは、どこで会いますか。',
+  opts:['{駅|えき}の前のバス{停|てい}です。','{郵便局|ゆうびんきょく}の前のバス{停|てい}です。','たんぽぽ公園の前です。','{寮|りょう}の前です。'], a:1,
+  main:['N1じゃなくて、N2'], sub:['どこ','会います','駅','前','バス停','公園','郵便局','寮'],
+  ex:'②に「バス{停|てい}で{会|あ}いましょう」とあります。①に「{駅|えき}の{前|まえ}のバス{停|てい}じゃなくて、{郵便局|ゆうびんきょく}の{前|まえ}のバス{停|てい}から{乗|の}ってください」とあります。',
+  exId:'👉 Gabungkan ② dan ①: ② バス{停|てい}で{会|あ}いましょう → ① bukan {駅|えき}の{前|まえ}, tetapi {郵便局|ゆうびんきょく}の{前|まえ}のバス{停|てい} (じゃなくて)<br>✕ {駅|えき}の{前|まえ}のバス{停|てい}です → ① 〜じゃなくて<br>✕ たんぽぽ{公園|こうえん}の{前|まえ}・{寮|りょう}の{前|まえ} → tidak tertulis<br>📖 Bab 6 (N1じゃなくて、N2)'}
+]},
+{k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
+];
+
+const WRITE = {
+  main:['ナA-で、～','イA-いけど、～','V-ることができます','V-て、～'],
+  sub:['あなた','日本','働く','V-ています ①','先週','来る／来ます','V-たいです','イA-くて、～','ナA-だけど、～','寮','友だち','日曜日','いっしょに','行きます','V-ませんか？','近く','おすすめ','店','道','食堂','静か（な）','とても','きれい（な）','ちょっと','高い','魚','料理','おいしい','～階','川','見ます','前','横断歩道','渡る','右','曲がる','交番','銀行','間','歩いて','～分','～時','～ごろ'],
+  jp:'あなたは、{日本|にほん}で{働|はたら}いています。{寮|りょう}の{友|とも}だちのリザルさんは、{先週|せんしゅう}、{日本|にほん}に{来|き}ました。{日曜日|にちようび}、リザルさんと、{寮|りょう}の{近|ちか}くの{店|みせ}に{行|い}きたいです。リザルさんに、スマホで「{日曜日|にちようび}に、いっしょに〜に{行|い}きませんか」と{書|か}きましょう。おすすめの{店|みせ}のことと、{寮|りょう}からその{店|みせ}までの{道|みち}も{書|か}きましょう。',
+  en:'Anda bekerja di Jepang. Rizal-san, teman asrama Anda, baru datang ke Jepang minggu lalu, jadi dia belum tahu toko di dekat asrama. Ajaklah Rizal-san lewat HP untuk pergi bersama hari Minggu. Tulislah juga tentang tempat itu dan jalan dari asrama ke sana, supaya Rizal-san tahu.<br>Peran Anda: Anda ingin mengajak Rizal-san ke 「たんぽぽ{食堂|しょくどう}」. Tempatnya tenang dan sangat bersih. Agak mahal, tetapi masakan ikannya sangat enak. Dari lantai 2, bisa melihat sungai. Jalan: seberangi {横断歩道|おうだんほどう} di depan asrama, lalu belok kanan. {食堂|しょくどう} itu ada di antara pos polisi ({交番|こうばん}) dan bank, 5 menit jalan kaki dari asrama. Ajak pergi bersama sekitar jam 12.',
+  tip:'「〜ませんか」「〜くて／〜で」「〜けど」「〜ことができます」「〜て、〜てください」を{使|つか}いましょう。',
+  tipId:'Pakailah 〜ませんか, 〜くて／〜で, 〜けど, 〜ことができます, dan 〜て、〜てください.',
+  checks:['Saya menjelaskan tempat itu dengan 「〜くて」 atau 「〜で」 (contoh: {安|やす}くて、おいしいです)',
+    'Saya menulis juga hal yang kurang baik dengan 「〜けど」 (contoh: {小|ちい}さいけど、〜)',
+    'Saya menulis apa yang bisa dilakukan di sana dengan 「〜ことができます」',
+    'Saya menjelaskan jalan dari asrama dengan 「〜て、〜てください」 (contoh: {横断歩道|おうだんほどう}を{渡|わた}って、〜)',
+    'Saya mengajak dengan 「〜ませんか」 dan menulis dengan gaya sopan ({丁寧体|ていねいたい}: です・ます)'],
+  model:'リザルさん、{日曜日|にちようび}に、いっしょに「たんぽぽ{食堂|しょくどう}」に{行|い}きませんか。{静|しず}かで、とてもきれいな{店|みせ}です。ちょっと{高|たか}いけど、{魚|さかな}の{料理|りょうり}がとてもおいしいですよ。2{階|かい}から、{川|かわ}を{見|み}ることができます。<br>{寮|りょう}の{前|まえ}の{横断歩道|おうだんほどう}を{渡|わた}って、{右|みぎ}に{曲|ま}がってください。{食堂|しょくどう}は、{交番|こうばん}と{銀行|ぎんこう}の{間|あいだ}です。{寮|りょう}から{歩|ある}いて5{分|ふん}です。12{時|じ}ごろ、いっしょに{行|い}きましょう。'
+};
+
+const LEX = {
+  sanshutsu:[
+    'イA-くて、～','ナA-で、～','Nで、～',
+    'イA-いけど、～','ナA-だけど、～','Nだけど、～',
+    'V-ることができます','Nに行きたいんですが…','V-て、～',
+    'N1じゃなくて、N2','町のことば（有名・都会・便利・緑・遠い・一度）','道と場所のことば（信号・交番・角・見える・～つ目・すぐ）',
+    '場所をたずねることば（どの辺？・どんなところ）','第5課の漢字（食堂・店）','第6課の漢字（右・銀行・道・神社・車）',
+    '漢字の入力'
+  ],
+  rikai:[
+    '信号','横断歩道','交差点','橋','青い','なる','渡る','有名（な）',
+    '便利（な）','静か（な）','不便（な）','町','何','公園','桜','～月',
+    'たくさん','人','見ます','来る／来ます','都会','田舎','住んでいます','V-たいです',
+    '店','N1やN2','多い','少ない','山','海','近く',
+    '小さい','とても','角','間','コンビニ','寮','歩いて','～分',
+    '見える','緑','景色','窓','きれい（な）','食堂','会社','安い',
+    '右','左','友だち','郵便局','交番','銀行','駅','前',
+    '道','送る','夜','神社','古い','車','行きます',
+    'せまい','子ども','元気（な）','よく','遊ぶ','～歳','毎日','自転車',
+    '買い物','スーパー','野菜','買います','帰る','私','好き（な）','でも',
+    'ナA-です／イA-いです から','バス','乗ります','新しい','ちょっと','寒い','こちら',
+    'インドネシア','～人','はじめまして','日本','仕事','どう',
+    'そうですか','コーヒー','お茶','すみません','借ります',
+    '1日','～円','もしもし','今','います','すぐ',
+    'どの辺？','どんな','ところ','日曜日','温泉','いい','～ぐらい','お風呂',
+    '大きい','外','高い','ショッピングモール','料理','食べます','土曜日',
+    '病院','どうして','開く','みんな','親切（な）','いつ',
+    'バーベキュー','午後','どこ','会います','バス停','おすすめ',
+    'おいしい',
+    '遠い','昨日','夕方','～時','～ごろ','いっしょに','休み',
+    'ビル','お寺','生活','デパート','来週','V-ませんか？',
+    '川','魚','～階','曲がる','今度','休みの日',
+    'わかります','あそこ','あります','～つ目','一度','いつも','電車','隣','その','いえ／いいえ','はい',
+    'あなた','働く','V-ています ①','先週'
+  ],
+  taishogai:['平野・小松・リザル（まとめの人）','たんぽぽ寮・たんぽぽ駅・たんぽぽ公園・たんぽぽ温泉・たんぽぽ神社・たんぽぽ病院・たんぽぽ食堂（まとめの名前）'],
+  c_only:[],
+  yomi_ok:[]
+};
+const WORD_ID = {
+  'イA-くて、～':'kata sifat い → 〜くて、〜 (dan): 安くて、おいしいです',
+  'ナA-で、～':'kata sifat な → 〜で、〜 (dan): きれいで、静かです',
+  'Nで、～':'kata benda → 〜で、〜 (dan): 日曜日で、人が多いです',
+  'イA-いけど、～':'kata sifat い → 〜いけど、〜 (tetapi): 高いけど、おいしいです',
+  'ナA-だけど、～':'kata sifat な → 〜だけど、〜 (tetapi): きれいだけど、ちょっと高いです',
+  'Nだけど、～':'kata benda → 〜だけど、〜 (tetapi): 日曜日だけど、仕事です',
+  'V-ることができます':'V (bentuk kamus) + ことができます = bisa ~ (di tempat itu): ここで写真を撮ることができます',
+  'Nに行きたいんですが…':'Saya ingin pergi ke N, tetapi... (untuk bertanya jalan): 病院に行きたいんですが…',
+  'V-て、～':'V-て、〜 (lalu ...; untuk menjelaskan jalan): まっすぐ行って、右に曲がってください',
+  'N1じゃなくて、N2':'bukan N1, tetapi N2: 右じゃなくて、左です',
+  '町のことば（有名・都会・便利・緑・遠い・一度）':'kata tentang kota: terkenal, kota besar, praktis, pepohonan hijau, jauh, sekali (一度行ってみる)',
+  '道と場所のことば（信号・交番・角・見える・～つ目・すぐ）':'kata tentang jalan dan tempat: lampu lalu lintas, pos polisi kecil, sudut jalan, terlihat, ke-~ (urutan), dekat sekali',
+  '場所をたずねることば（どの辺？・どんなところ）':'menanyakan tempat: di daerah mana? (どの辺？) / tempat yang seperti apa? (どんなところ)',
+  '第5課の漢字（食堂・店）':'kanji Bab 5: kantin, toko',
+  '第6課の漢字（右・銀行・道・神社・車）':'kanji Bab 6: kanan, bank, jalan, kuil Shinto, mobil',
+  '漢字の入力':'mengetik kanji',
+  '信号':'lampu lalu lintas',
+  '横断歩道':'zebra cross, tempat menyeberang jalan',
+  '交差点':'perempatan, persimpangan',
+  '橋':'jembatan',
+  '青い':'biru',
+  'なる':'menjadi. Bentuk ます: なります',
+  '渡る':'menyeberang (jalan, jembatan)',
+  '有名（な）':'terkenal',
+  '便利（な）':'praktis (mudah ke mana-mana)',
+  '静か（な）':'tenang, sepi',
+  '不便（な）':'tidak praktis (susah ke mana-mana)',
+  '町':'kota',
+  '何':'apa',
+  '公園':'taman',
+  '桜':'bunga sakura',
+  '～月':'bulan (8月 = Agustus)',
+  'たくさん':'banyak',
+  '人':'orang',
+  '見ます':'melihat, menonton',
+  '来る／来ます':'datang',
+  '都会':'kota besar',
+  '田舎':'desa, daerah pedesaan',
+  '住んでいます':'tinggal (sekarang)',
+  'V-たいです':'ingin ~',
+  '店':'toko, restoran',
+  'N1やN2':'N1, N2, dan lain-lain (contoh): 部屋に、テレビやエアコンがあります',
+  '多い':'banyak (kata sifat)',
+  '少ない':'sedikit',
+  '山':'gunung',
+  '海':'laut',
+  '近く':'dekat, sekitar',
+  '小さい':'kecil',
+  'とても':'sangat',
+  '角':'sudut (jalan)',
+  '間':'antara (AとBの間 = di antara A dan B)',
+  'コンビニ':'minimarket',
+  '寮':'asrama',
+  '歩いて':'berjalan kaki',
+  '～分':'~ menit',
+  '見える':'kelihatan, terlihat',
+  '緑':'hijau; pohon dan tanaman',
+  '景色':'pemandangan',
+  '窓':'jendela',
+  'きれい（な）':'indah; bersih',
+  '食堂':'kantin, rumah makan',
+  '会社':'perusahaan / tempat kerja',
+  '安い':'murah',
+  '右':'kanan',
+  '左':'kiri',
+  '友だち':'teman',
+  '郵便局':'kantor pos',
+  '交番':'pos polisi kecil',
+  '銀行':'bank',
+  '駅':'stasiun',
+  '前':'depan',
+  '道':'jalan',
+  '送る':'mengirim; mengantar (orang). Bentuk ます: 送ります',
+  '夜':'malam',
+  '神社':'kuil Shinto',
+  '古い':'tua, lama (benda)',
+  '車':'mobil',
+  '行きます':'pergi',
+  'せまい':'sempit',
+  '子ども':'anak',
+  '元気（な）':'sehat, bugar',
+  'よく':'sering',
+  '遊ぶ':'bermain',
+  '～歳':'~ tahun (umur)',
+  '毎日':'setiap hari',
+  '自転車':'sepeda',
+  '買い物':'belanja',
+  'スーパー':'supermarket',
+  '野菜':'sayur',
+  '買います':'membeli',
+  '帰る':'pulang',
+  '私':'saya',
+  '好き（な）':'suka',
+  'でも':'tetapi',
+  'ナA-です／イA-いです から':'karena ~ (alasan di akhir kalimat): 景色がきれいですから',
+  'バス':'bus',
+  '乗ります':'naik (kendaraan). Bentuk kamus: 乗る',
+  '新しい':'baru',
+  'ちょっと':'agak, sedikit',
+  '寒い':'dingin (udara)',
+  'こちら':'ini (sopan, untuk memperkenalkan orang); di sini',
+  'インドネシア':'Indonesia',
+  '～人':'(じん) orang [negara]: ミャンマー人 = orang Myanmar; (にん) jumlah orang: 3人',
+  'はじめまして':'salam saat pertama kali bertemu',
+  '日本':'Jepang',
+  '仕事':'pekerjaan',
+  'どう':'bagaimana',
+  'そうですか':'oh, begitu',
+  'コーヒー':'kopi',
+  'お茶':'teh (Jepang)',
+  'すみません':'maaf; permisi; terima kasih',
+  '借ります':'meminjam; menyewa',
+  '1日':'satu hari; seharian (1日500円 = 500 yen per hari)',
+  '～円':'~ yen',
+  'もしもし':'halo (di telepon)',
+  '今':'sekarang',
+  'います':'ada (orang)',
+  'すぐ':'segera; dekat sekali (すぐそこ)',
+  'どの辺？':'di daerah mana? (kira-kira)',
+  'どんな':'yang seperti apa',
+  'ところ':'tempat',
+  '日曜日':'hari Minggu',
+  '温泉':'onsen, pemandian air panas',
+  'いい':'baik, bagus',
+  '～ぐらい':'sekitar ~',
+  'お風呂':'pemandian, bak untuk berendam',
+  '大きい':'besar',
+  '外':'luar',
+  '高い':'tinggi; mahal',
+  'ショッピングモール':'mal',
+  '料理':'masak, masakan',
+  '食べます':'makan. Bentuk kamus: 食べる',
+  '土曜日':'hari Sabtu',
+  '病院':'rumah sakit, klinik',
+  'どうして':'kenapa',
+  '開く':'buka (toko, rumah sakit)',
+  'みんな':'semua orang, semuanya',
+  '親切（な）':'baik hati, ramah (Bab 1)',
+  'いつ':'kapan',
+  'バーベキュー':'barbeku (memanggang makanan di luar)',
+  '午後':'siang, sore (p.m.)',
+  'どこ':'di mana',
+  '会います':'bertemu',
+  'バス停':'halte bus',
+  'おすすめ':'rekomendasi',
+  'おいしい':'enak',
+  '遠い':'jauh',
+  '昨日':'kemarin',
+  '夕方':'sore',
+  '～時':'jam ~',
+  '～ごろ':'sekitar ~ (waktu)',
+  'いっしょに':'bersama',
+  '休み':'libur',
+  'ビル':'gedung',
+  'お寺':'kuil Buddha',
+  '生活':'kehidupan sehari-hari',
+  'デパート':'department store',
+  '来週':'minggu depan',
+  'V-ませんか？':'bagaimana kalau ~? (mengajak)',
+  '川':'sungai',
+  '魚':'ikan',
+  '～階':'lantai ~ (2階 = lantai 2)',
+  '曲がる':'belok. Bentuk ます: 曲がります',
+  '今度':'nanti, lain kali',
+  '休みの日':'hari libur',
+  'わかります':'mengerti, tahu',
+  'あそこ':'di sana',
+  'あります':'ada (benda, tempat)',
+  '～つ目':'ke-~ (urutan): 2つ目 = yang kedua',
+  '一度':'sekali',
+  'いつも':'selalu',
+  '電車':'kereta',
+  '隣':'sebelah',
+  'その':'itu (yang tadi disebut)',
+  'いえ／いいえ':'tidak; bukan',
+  'はい':'ya',
+  'あなた':'Anda',
+  '働く':'bekerja. Bentuk ます: 働きます',
+  'V-ています ①':'kegiatan atau pekerjaan sekarang: 工場で車を作っています',
+  '先週':'minggu lalu'
+};
+const WORD_READING = {
+  'お茶':'おちゃ',
+  '借ります':'かります',
+  '開く':'あく',
+  '町のことば（有名・都会・便利・緑・遠い・一度）':'ゆうめい・とかい・べんり・みどり・とおい・いちど',
+  '道と場所のことば（信号・交番・角・見える・～つ目・すぐ）':'しんごう・こうばん・かど・みえる・～つめ・すぐ',
+  '場所をたずねることば（どの辺？・どんなところ）':'どのへん？・どんなところ',
+  '第5課の漢字（食堂・店）':'しょくどう・みせ',
+  '第6課の漢字（右・銀行・道・神社・車）':'みぎ・ぎんこう・みち・じんじゃ・くるま',
+  '漢字の入力':'かんじのにゅうりょく',
+  '信号':'しんごう',
+  '横断歩道':'おうだんほどう',
+  '交差点':'こうさてん',
+  '橋':'はし',
+  '青い':'あおい',
+  '渡る':'わたる',
+  '有名（な）':'ゆうめい（な）',
+  '便利（な）':'べんり（な）',
+  '静か（な）':'しずか（な）',
+  '不便（な）':'ふべん（な）',
+  '町':'まち',
+  '何':'なに／なん',
+  '公園':'こうえん',
+  '桜':'さくら',
+  '～月':'～がつ',
+  '人':'ひと',
+  '見ます':'みます',
+  '来る／来ます':'くる／きます',
+  '都会':'とかい',
+  '田舎':'いなか',
+  '住んでいます':'すんでいます',
+  '店':'みせ',
+  '多い':'おおい',
+  '少ない':'すくない',
+  '山':'やま',
+  '海':'うみ',
+  '近く':'ちかく',
+  '小さい':'ちいさい',
+  '角':'かど',
+  '間':'あいだ',
+  '寮':'りょう',
+  '歩いて':'あるいて',
+  '～分':'～ふん',
+  '見える':'みえる',
+  '緑':'みどり',
+  '景色':'けしき',
+  '窓':'まど',
+  '食堂':'しょくどう',
+  '会社':'かいしゃ',
+  '安い':'やすい',
+  '右':'みぎ',
+  '左':'ひだり',
+  '友だち':'ともだち',
+  '郵便局':'ゆうびんきょく',
+  '交番':'こうばん',
+  '銀行':'ぎんこう',
+  '駅':'えき',
+  '前':'まえ',
+  '道':'みち',
+  '送る':'おくる',
+  '夜':'よる',
+  '神社':'じんじゃ',
+  '古い':'ふるい',
+  '車':'くるま',
+  '行きます':'いきます',
+  '子ども':'こども',
+  '元気（な）':'げんき（な）',
+  '遊ぶ':'あそぶ',
+  '～歳':'～さい',
+  '毎日':'まいにち',
+  '自転車':'じてんしゃ',
+  '買い物':'かいもの',
+  '野菜':'やさい',
+  '買います':'かいます',
+  '帰る':'かえる',
+  '私':'わたし',
+  '好き（な）':'すき（な）',
+  '乗ります':'のります',
+  '新しい':'あたらしい',
+  '寒い':'さむい',
+  '～人':'～じん',
+  '日本':'にほん',
+  '仕事':'しごと',
+  '1日':'いちにち',
+  '～円':'～えん',
+  '今':'いま',
+  'どの辺？':'どのへん？',
+  '日曜日':'にちようび',
+  '温泉':'おんせん',
+  'お風呂':'おふろ',
+  '大きい':'おおきい',
+  '外':'そと',
+  '高い':'たかい',
+  '料理':'りょうり',
+  '食べます':'たべます',
+  '土曜日':'どようび',
+  '病院':'びょういん',
+  '親切（な）':'しんせつ（な）',
+  '午後':'ごご',
+  '会います':'あいます',
+  'バス停':'バスてい',
+  '遠い':'とおい',
+  '昨日':'きのう',
+  '夕方':'ゆうがた',
+  '～時':'～じ',
+  '休み':'やすみ',
+  'お寺':'おてら',
+  '生活':'せいかつ',
+  '来週':'らいしゅう',
+  '川':'かわ',
+  '魚':'さかな',
+  '～階':'～かい',
+  '曲がる':'まがる',
+  '今度':'こんど',
+  '休みの日':'やすみのひ',
+  '～つ目':'～つめ',
+  '一度':'いちど',
+  '電車':'でんしゃ',
+  '隣':'となり',
+  '働く':'はたらく',
+  '先週':'せんしゅう'
+};
+
+const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
+
+const JFT = typeof META === 'object' && META && META.kind === 'J';
+const JFT_NO = {B: '1', D: '2', F: '3'};
+const secMark = s => JFT ? (JFT_NO[s.k] || s.k) : s.k;
+const LEVELS = ['A1', 'A2.1'];
+
+function lvTally(list, wrong){
+  const t = {};
+  LEVELS.forEach(lv => { const xs = list.filter(it => it.lv === lv); if (xs.length) t[lv] = [xs.filter(it => wrong.indexOf(it.id) < 0).length, xs.length]; });
+  return t;
+}
+const lvSpans = t => LEVELS.filter(lv => t[lv]).map(lv => `<span>${lv}: <b>${t[lv][0]}</b> / ${t[lv][1]}</span>`).join('');
+
+const pemOf = it => +(((it.exId || '').match(/📖 Pemula Bab (\d+)/) || [])[1] || 0);
+
+const lesOf = it => +(((it.exId || '').match(/📖 Bab (\d+)/) || [])[1] || 0);
+
+function decoPassage(html){
+  const tpl = document.createElement('template');
+  tpl.innerHTML = html;
+  const C = tpl.content;
+
+  const plainOf = el => { const c = el.cloneNode(true); c.querySelectorAll('rt').forEach(r => r.remove()); return c.textContent.replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').trim(); };
+  const isLabel = el => !!el && el.tagName === 'P' && /font-weight:\s*700/.test(el.getAttribute('style') || '') && /^\p{Extended_Pictographic}/u.test(plainOf(el));
+  const lift = (el, box) => { el.classList.add('pcap'); el.removeAttribute('style'); box.before(el); return plainOf(el); };
+  const PAL = ['#d6336c', '#1c7ed6', '#2f9e44', '#e8590c', '#7048e8', '#0c8599', '#ae3ec9', '#5c940d'];
+  const colorOf = s => PAL[[...s].reduce((h, ch) => (h * 31 + ch.codePointAt(0)) >>> 0, 7) % PAL.length];
+  C.querySelectorAll('.sns').forEach(sns => {
+    const body = sns.querySelector('.sns-body');
+    if (!body) return;
+    if (isLabel(body.firstElementChild)) lift(body.firstElementChild, sns);
+    else if (isLabel(sns.previousElementSibling)) lift(sns.previousElementSibling, sns);
+    [...body.children].forEach(p => {
+      if (p.tagName !== 'P') return;
+      const msg = document.createElement('div');
+      const nodes = [...p.childNodes];
+      const i0 = nodes.findIndex(n => !(n.nodeType === 3 && !n.textContent.trim()));
+      const b = nodes[i0];
+      if (b && b.nodeType === 1 && b.tagName === 'B'){
+        const name = plainOf(b);
+        const brAt = nodes.findIndex((n, i) => i > i0 && n.nodeType === 1 && n.tagName === 'BR');
+        const meta = document.createElement('p'), bub = document.createElement('div');
+        meta.className = 'cname'; bub.className = 'cbub';
+        nodes.slice(i0, brAt < 0 ? i0 + 1 : brAt).forEach(n => meta.appendChild(n));
+        nodes.slice(brAt < 0 ? i0 + 1 : brAt + 1).forEach(n => bub.appendChild(n));
+        msg.className = 'cmsg';
+        const head = document.createElement('div');
+        head.className = 'chead';
+        head.innerHTML = `<span class="cava" aria-hidden="true" style="background:${colorOf(name)}">${[...name][0] || ''}</span>`;
+        head.appendChild(meta);
+        msg.append(head, bub);
+      } else {
+        const bub = document.createElement('div');
+        bub.className = 'cbub';
+        nodes.forEach(n => bub.appendChild(n));
+        msg.className = 'cmsg solo';
+        msg.appendChild(bub);
+      }
+      p.replaceWith(msg);
+    });
+    const bar = document.createElement('div');
+    bar.className = 'cbar'; bar.setAttribute('aria-hidden', 'true'); bar.innerHTML = '<span></span><b></b>';
+    sns.appendChild(bar);
+  });
+
+  const placeOf = cap => /メール/.test(cap) ? 'pmail' : /ホワイトボード/.test(cap) ? 'pwb' : /紙|ポスター|お知らせ|掲示|チラシ/.test(cap) ? 'pboard' : 'pdesk';
+  C.querySelectorAll('.memo,.notice').forEach(d => {
+    let cap = '';
+    if (isLabel(d.firstElementChild)) cap = lift(d.firstElementChild, d);
+    else if (isLabel(d.previousElementSibling)) cap = lift(d.previousElementSibling, d);
+    else if (d.previousElementSibling && d.previousElementSibling.classList.contains('pcap')) cap = plainOf(d.previousElementSibling);
+    const place = placeOf(cap);
+    const w = document.createElement('div');
+    w.className = place;
+    d.before(w); w.appendChild(d);
+    if (place === 'pboard') d.insertAdjacentHTML('afterbegin', '<span class="pin l" aria-hidden="true"></span><span class="pin r" aria-hidden="true"></span>');
+    const last = d.lastElementChild;
+    if (d.classList.contains('memo') && last && last.tagName === 'P' && /text-align:\s*right/.test(last.getAttribute('style') || '')){
+      last.classList.add('psign');
+      const nm = plainOf(last);
+      if (place !== 'pmail' && /^[一-鿿]{1,3}$/.test(nm)) last.insertAdjacentHTML('beforeend', `<span class="hanko" aria-hidden="true">${nm}</span>`);
+    }
+  });
+  return tpl.innerHTML;
+}
+if (typeof PASSAGES === 'object' && PASSAGES) for (const k in PASSAGES) PASSAGES[k] = decoPassage(PASSAGES[k]);
+if (typeof PASSAGES_FURI === 'object' && PASSAGES_FURI) for (const k in PASSAGES_FURI) PASSAGES_FURI[k] = decoPassage(PASSAGES_FURI[k]);
+
+let _all = [];
+SECTIONS.forEach(s => s.items.forEach(it => { it.sec = s.k; _all.push(it); }));
+const ALL = _all;
+const byId = id => ALL.find(x => x.id === id);
+
+const KEY = 'irodori-s1-m05-06-kit-v1';
+
+const S = {view:'home', sec:0, list:[], qi:0, answered:false, chosen:null, correct:false, order:[], hint:false, wrong:[], pick:{}, res:{}, first:{}, full:false, words:{}, writing:'', checks:[false,false,false,false,false], showModel:false, confirmReset:false, passOpen:false};
+(function(){ try{ const raw = localStorage.getItem(KEY); if(raw){ const d = JSON.parse(raw); S.res = d.res||{}; S.first = d.first||{}; S.words = d.words||{}; S.writing = d.writing||''; S.checks = d.checks||S.checks; } }catch(e){} })();
+try{ localStorage.setItem(KEY + '-last', String(Date.now())); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({res:S.res, first:S.first, words:S.words, writing:S.writing, checks:S.checks})); }catch(e){} }
+
+function saveCur(){
+  if (S.jump) return;
+  try{ localStorage.setItem(KEY + '-cur', JSON.stringify({sec: curSec().k, ids: S.list.map(it => it.id), qi: S.qi + 1, wrong: S.wrong.slice(), pick: S.pick})); }catch(e){}
+}
+function clearCur(){ try{ localStorage.removeItem(KEY + '-cur'); }catch(e){} }
+function loadCur(){
+  try{
+    const c = JSON.parse(localStorage.getItem(KEY + '-cur') || 'null');
+    if (!c || typeof c !== 'object') return null;
+    const i = SECTIONS.findIndex(s => s.k === c.sec && !s.writing);
+    if (i < 0) return null;
+    const have = new Set(SECTIONS[i].items.map(it => it.id));
+    const ids = (Array.isArray(c.ids) ? c.ids : []).filter(id => have.has(id));
+    if (!ids.length) return null;
+    const wrong = (Array.isArray(c.wrong) ? c.wrong : []).filter(id => ids.includes(id));
+    const qi = Math.max(0, Math.min(ids.length, parseInt(c.qi, 10) || 0));
+    const pick = {};
+    if (c.pick && typeof c.pick === 'object') wrong.forEach(id => { if (id in c.pick) pick[id] = c.pick[id]; });
+    return {i, sec: c.sec, ids, qi, wrong, pick};
+  }catch(e){ return null; }
+}
+
+function noteText(s, max){
+  const t = String(s || '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/[ \t\r\n]+/g, ' ').trim();
+  let out = '', n = 0;
+  for (const m of t.matchAll(/\{[^|{}]+\|[^{}]+\}|[\s\S]/g)){
+    const len = m[0].length > 1 ? m[0].indexOf('|') - 1 : 1;
+    if (n + len > max){ out += '…'; break; }
+    out += m[0]; n += len;
+  }
+  return out;
+}
+
+function noteMiss(it, ok, pick){
+  try{
+    const m = JSON.parse(localStorage.getItem(KEY + '-miss') || '{}'), e = m[it.id];
+    const now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    if (ok){ if (!e || e.r || (e.t || 0) >= day0) return; e.r = 1; }
+    else m[it.id] = {w: (e ? e.w : 0) + 1, t: Date.now(), r: 0,
+      s: noteText(it.stem || it.cap || it.scene || (it.pic ? '🖼 Soal gambar: ' + it.opts.join(' / ') : ''), 80),
+      a: noteText(it.type === 'input' ? (it.answers || [it.accept[0]]).join(' ／ ') : it.opts[it.a], 50),
+      y: noteText(it.type === 'input' ? pick : it.opts[pick], 50)};
+    localStorage.setItem(KEY + '-miss', JSON.stringify(m));
+  }catch(e){}
+}
+
+const app = document.getElementById('app');
+const curSec = () => SECTIONS[S.sec];
+const curQ = () => S.list[S.qi];
+
+const snapQ = () => ({qi: S.qi, answered: S.answered, chosen: S.chosen, correct: S.correct, order: S.order, hint: S.hint});
+function loadQ(o){ S.qi = o.qi; S.answered = o.answered; S.chosen = o.chosen; S.correct = o.correct; S.order = o.order; S.hint = o.hint; S.passOpen = false; }
+function prevQ(){
+  if (S.qi < 1) return;
+  if (!S.live){ const inp = document.getElementById('ans'); S.live = snapQ(); S.live.draft = inp && !S.answered ? inp.value : ''; }
+  loadQ(pastQ(S.qi - 1)); render();
+}
+function fwdQ(){
+  const back = S.qi + 1 >= S.live.qi ? S.live : null;
+  if (back){ S.live = null; loadQ(back); } else loadQ(pastQ(S.qi + 1));
+  render();
+  const inp = back && back.draft ? document.getElementById('ans') : null;
+  if (inp) inp.value = back.draft;
+}
+function pastQ(qi){
+  const it = S.list[qi];
+  return (S.past || {})[qi] || {qi, answered: true, chosen: it.type === 'input' ? '' : null, correct: S.wrong.indexOf(it.id) < 0,
+    order: it.type === 'input' ? [] : [...Array(it.opts.length).keys()], hint: false};
+}
+
+const backNav = () => `<nav class="pagenav">${menuBack()}</nav>`;
+const qNav = () => S.fromNote && S.jump ? backNav()
+  : `<nav class="pagenav"><button class="btn outline" data-act="prev"${S.qi > 0 ? '' : ' disabled'}>← Sebelumnya</button><button class="btn outline" data-act="home">Kembali ke menu</button></nav>`;
+
+const pageNav = back => `<nav class="pagenav">${back}<a class="btn outline" href="index.html">⌂ Halaman utama</a></nav>`;
+
+const menuBack = () => S.fromNote && S.jump
+  ? `<a class="btn ${S.answered ? 'primary' : 'outline'}" href="${JFT ? 'S1_catatan_salah_jft.html' : 'S1_catatan_salah.html'}">← Catatan salah</a>`
+  : '<button class="btn outline" data-act="home">← Kembali ke menu</button>';
+
+let pushed = false;
+function enterInner(){ if (!pushed && !S.jump){ try{ history.pushState({inner: 1}, ''); pushed = true; }catch(e){} } }
+function goHome(){
+  if (pushed){ try{ history.back(); return; }catch(e){} }
+  S.view = 'home'; render();
+}
+window.addEventListener('popstate', () => {
+  if (!pushed) return;
+  pushed = false;
+  if (S.view !== 'home'){ S.view = 'home'; render(); }
+});
+
+function viewHome(){
+  const done = SECTIONS.filter(s => S.res[s.k]).length;
+  const cur = loadCur();
+  const cards = SECTIONS.map((s, i) => {
+    const r = S.res[s.k];
+    const n = s.writing ? 1 : s.items.length;
+
+    const going = cur && cur.i === i;
+    const state = s.writing
+      ? (r ? 'Sudah ditulis' : '<span class="go">›</span>')
+      : (going ? `<span style="color:var(--accent)">Lanjutkan ${cur.qi}/${cur.ids.length}</span>` : (r ? `<span class="big">${r.c}</span> / ${r.n}` : '<span class="go">›</span>'));
+
+    const f = s.writing ? null : S.first[s.k];
+    const hist = f ? `<span class="meta" style="display:block">Hasil pertama ${f.c} / ${f.n}${r && (r.c !== f.c || r.n !== f.n) ? `<span class="nw"> · Hasil terakhir ${r.c} / ${r.n}</span>` : ''}</span>` : '';
+    return `<button class="seccard${r ? ' done' : ''}" data-act="open" data-i="${i}" data-sec="${s.k}">
+      <span class="letter">${secMark(s)}</span>
+      <span><b>${s.title}</b><span class="meta">${s.en}　<span class="nw">${s.writing ? '' : n + ' soal · '}sekitar ${parseInt(s.min)} menit</span></span>${hist}</span>
+      <span class="state">${state}</span></button>`;
+  }).join('');
+
+  return `<section class="card hero">
+    <div class="kicker"><span class="iro"><b>い</b><b>ろ</b><b>ど</b><b>り</b></span><span class="bk">{初級|しょきゅう}1</span><span class="tp">{私|わたし}の{町|まち}</span></div>
+    <div class="titlerow"><div class="lessonno">5<span style="font-size:.45em;letter-spacing:0">・</span>6<small>{課|か}</small></div>
+      <h1>まとめ<span class="sub">ふくしゅう{問題集|もんだいしゅう}</span></h1></div>
+    ${JFT ? '<p class="jftnote">{初級|しょきゅう}1を{終|お}えてから ・ Setelah selesai Shokyu 1</p>' : ''}
+    <p>Mulai dari bagian mana saja, ulangi kapan saja. Jawabannya langsung muncul.</p>
+    <div class="progressline"><div class="bar"><i style="width:${Math.round(done / SECTIONS.length * 100)}%"></i></div><b>${done} / ${SECTIONS.length}</b></div>
+  </section>
+  <div class="seclist">${cards}</div>
+  ${pageNav('<a class="btn outline" href="shokyu1.html">← Daftar bab</a>')}
+  <p class="actions" style="margin-top:10px"><button class="linkish" data-act="reset">${S.confirmReset ? 'Yakin? Tekan sekali lagi untuk menghapus' : 'Hapus semua catatan'}</button></p>
+  <p style="margin:18px 0 0;font-size:13px;line-height:1.6;color:var(--muted)"><span style="display:block">出典：国際交流基金『いろどり 生活の日本語』初級1（A2.1）。問題・文章・絵は、教科書の内容をもとに、このアプリのために作ったものです。</span><span style="display:block;margin-top:4px">Sumber: The Japan Foundation, 『いろどり 生活の日本語』 (IRODORI: Japanese for Life in Japan) Shokyu 1 (A2.1). Soal, bacaan, dan gambar di sini dibuat khusus untuk aplikasi ini berdasarkan isi buku tersebut.</span></p>`;
+}
+
+const sceneInBox = it => !!it.scene && !(SECTIONS.find(s => s.k === it.sec) || {}).instr;
+
+function passageGroup(){
+  const L2 = S.list, key = L2[S.qi].passage;
+  let a = S.qi, b = S.qi;
+  while (a > 0 && L2[a - 1].passage === key) a--;
+  while (b < L2.length - 1 && L2[b + 1].passage === key) b++;
+  return {pos: S.qi - a + 1, n: b - a + 1};
+}
+
+function heldGroup(it){
+  if (!JFT || !it.passage || S.jump) return null;
+  const g = passageGroup();
+  if (g.n < 2) return null;
+  const a = S.qi - g.pos + 1, b = a + g.n - 1, cur = S.live || {qi: S.qi, answered: S.answered};
+  return {a, b, done: b < cur.qi || (b === cur.qi && cur.answered)};
+}
+function groupExpl(g){
+  let h = '';
+  for (let i = g.a; i <= g.b; i++){
+    const q = S.list[i], ok = S.wrong.indexOf(q.id) < 0;
+    h += `<div class="expl"><b class="gq">Pertanyaan ${i - g.a + 1} ${ok ? '○' : '×'}</b>${i === S.qi ? '' : `${B(q.stem)}<br>Jawaban yang benar: <b>${q.opts[q.a]}</b><br>`}${q.exId || q.ex}</div>`;
+  }
+  return h;
+}
+
+function passAids(it){
+  if (!JFT || !it.passage) return '';
+  const f = typeof PASSAGES_FURI === 'object' && PASSAGES_FURI[it.passage];
+  const t = typeof PASSAGES_ID === 'object' && PASSAGES_ID[it.passage];
+  return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
+    + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
+}
+function qBody(it){
+  let h = '';
+  if (it.passage && MATOME){
+    const g = passageGroup();
+    if (g.n > 1) h += `<p class="pgroup">Pertanyaan <b>${g.pos} / ${g.n}</b> untuk bacaan ini</p>`;
+    if (g.pos > 1){
+
+      h += `<button class="passtoggle" data-act="passage" aria-expanded="${S.passOpen}"><span class="op">▼ Tekan di sini untuk melihat bacaannya</span><span class="cl">▲ Tekan di sini untuk menutup bacaannya</span>
+        <span class="note">Bacaannya sama dengan soal sebelumnya. Tidak perlu kembali ke halaman sebelumnya.</span></button>
+        <div class="passwrap"${S.passOpen ? '' : ' hidden'}>${PASSAGES[it.passage]}</div>`;
+    } else h += PASSAGES[it.passage];
+  }
+  else if (it.passage) h += PASSAGES[it.passage];
+  if (it.pic) h += it.pic;
+  if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
+  if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
+  if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
+  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  return h;
+}
+function viewQuestion(){
+  const s = curSec(), it = curQ();
+  let body = '';
+  if (it.type === 'input'){
+    body = `<div class="inputrow"><input type="text" id="ans" autocomplete="off" autocapitalize="off" ${S.answered ? 'disabled' : ''} placeholder="Tulis di sini" aria-label="こたえ"${S.answered ? ` value="${esc(S.chosen)}"` : ''}>
+      ${S.answered ? '' : '<button class="btn primary" data-act="submit">Jawab</button>'}</div>`;
+  } else {
+    body = `<div class="opts${it.short === false ? '' : (it.opts.every(o => o.length < 14) ? ' two' : '')}">` + S.order.map(oi => {
+      const chosen = S.chosen === oi;
+      let cls = '';
+      if (S.answered) cls = oi === it.a ? ' right' : (chosen ? ' wrong' : '');
+      else if (chosen) cls = ' chosen';
+      return `<button class="opt${cls}" data-act="choose" data-i="${oi}" ${S.answered ? 'disabled' : ''}><span class="mark">${S.answered && oi === it.a ? '○' : (S.answered && chosen ? '×' : L[S.order.indexOf(oi)])}</span><span>${it.opts[oi]}</span></button>`;
+    }).join('') + `</div>`;
+  }
+  let verdict = '', fb = '';
+  if (S.answered){
+    verdict = `<div class="verdict ${S.correct ? 'ok' : 'ng'}">${S.correct ? '○ Benar!' : '× Belum benar'}</div>`;
+    const hg = heldGroup(it);
+    fb = hg && !hg.done ? '<div class="expl held">Penjelasan akan muncul setelah kamu menjawab semua pertanyaan untuk bacaan ini.</div>'
+      : hg ? groupExpl(hg) + passAids(it)
+      : `${S.correct || it.type !== 'input' ? '' : `<div class="expl">Jawaban yang benar: <b>${ansText(it)}</b></div>`}
+      <div class="expl">${it.exId || it.ex}</div>${passAids(it)}`;
+  } else if (it.hint && S.hint){
+    fb = `<div class="hintbox">Petunjuk: ${it.hint}</div>`;
+  }
+
+  const navTop = S.answered && S.correct;
+
+  const nav = `<div class="nav${navTop ? ' top' : ''}">
+      ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
+      ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
+    </div>`;
+  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  return `<section class="card" data-sec="${s.k}">
+    <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
+    ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
+    ${dir ? `<p class="dir">${dir}</p>` : ''}
+    ${it.scene ? `<div class="instr">Situasi: <span style="font-weight:400">${it.scene}</span>${it.sceneEn ? `<span class="en">${it.sceneEn}</span>` : ''}</div>` : ''}
+    ${qBody(it)}
+    ${body}
+    ${verdict}
+    ${navTop ? nav + fb : fb + nav}
+    ${qNav()}
+  </section>`;
+}
+function viewSecResult(){
+  const s = curSec(), r = S.res[s.k], f = S.first[s.k];
+
+  const yours = it => {
+    if (!(it.id in S.pick)) return '';
+    const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
+    return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
+  };
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+
+  const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
+  const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];
+  const ulangi = les.length || nyu.length ? `<p class="ulangi">Ulangi: ${nyu.map(n => `<a href="L${String(n).padStart(2, '0')}_kit.html">Pemula Bab ${n}</a>`).join('')}${les.map(n => `<a href="S1_L${String(n).padStart(2, '0')}_kit.html">Bab ${n}</a>`).join('')}</p>` : '';
+
+  let lv = '';
+  if (JFT){
+    lv = `<p class="lvline">${lvSpans(lvTally(S.list, S.wrong))}</p>`;
+    const fs = SECTIONS.filter(x => !x.writing).map(x => S.first[x.k]);
+    if (fs.every(x => x && x.lv)){
+      const t = {};
+      fs.forEach(x => LEVELS.forEach(k => { if (x.lv[k]){ t[k] = t[k] || [0, 0]; t[k][0] += x.lv[k][0]; t[k][1] += x.lv[k][1]; } }));
+      lv += `<p class="lvline" style="color:var(--muted)">Hasil pertama ${fs.length} bagian: ${lvSpans(t)}</p>`;
+    }
+  }
+
+  return `<section class="card" data-sec="${s.k}">
+    <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div></div>
+    <div class="total"><b>${r.c}</b><span>/ ${r.n}</span></div>
+    ${f && (f.c !== r.c || f.n !== r.n) ? `<p style="margin:0;color:var(--muted)">Hasil pertama: ${f.c} / ${f.n}</p>` : ''}
+    ${lv}
+    <p>${r.c === r.n ? 'Semua benar!' : 'Coba lagi soal yang salah.'}</p>
+    ${ulangi}
+    ${wrongs ? `<h2 style="font-size:19px;margin-top:18px">Soal yang salah</h2>${wrongs}` : ''}
+    <div class="actions">
+      ${S.wrong.length ? '<button class="btn primary" data-act="redo-wrong">Ulangi soal yang salah saja</button>' : ''}
+      <button class="btn outline" data-act="redo-all">Ulangi dari awal</button>
+    </div>
+    ${backNav()}
+  </section>`;
+}
+
+function viewResume(){
+  const s = curSec(), c = S.resume, all = c.qi >= c.ids.length;
+  return `<section class="card" data-sec="${s.k}">
+    <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div></div>
+    <p>${all ? `Anda sudah menjawab semua soal (${c.ids.length}).` : `Anda berhenti di soal ${c.qi + 1} dari ${c.ids.length}.`}</p>
+    <div class="actions">
+      <button class="btn primary" data-act="resume">${all ? 'Lihat hasil' : `Lanjutkan dari soal ${c.qi + 1}`}</button>
+      <button class="btn outline" data-act="restart">Mulai dari awal</button>
+    </div>
+    ${backNav()}
+  </section>`;
+}
+
+function viewWrite(){
+  const checks = WRITE.checks.map((c, i) => `<label><input type="checkbox" data-ci="${i}"><span>${c}</span></label>`).join('');
+  return `<section class="card" data-sec="G">
+    <div class="qhead"><div class="t"><span class="letter-sm">G</span>{書|か}く</div></div>
+    <div class="instr">${WRITE.jp}<span class="en">${WRITE.en}</span></div>
+    <p>${WRITE.tip || ''}<span class="en">${WRITE.tipId || ''}</span></p>
+    <div class="sns"><div class="sns-bar"></div><div class="sns-body">
+      <div class="sns-user"><div class="avatar" aria-hidden="true">✏️</div><div><b>Anda</b><span class="en">tulisan baru</span></div></div>
+      <textarea id="wtext" aria-label="SNSの書きこみ" placeholder="Tulis di sini"></textarea>
+      <div class="count"><span id="wcount">0</span> huruf</div></div></div>
+    ${S.showModel ? `<div class="checks"><p style="margin:0 0 4px"><b>Baca lagi tulisan Anda, lalu centang yang sudah ada.</b></p>${checks}</div>
+    <div class="model"><b>Contoh</b><br>${WRITE.model}</div>` : ''}
+    <div class="actions">
+      ${S.showModel ? '<button class="btn primary" data-act="write-finish">Selesai</button>' : '<button class="btn primary" data-act="write-done">Sudah selesai menulis</button>'}
+    </div>
+    ${backNav()}
+  </section>`;
+}
+
+function shuffle(n){ const a = [...Array(n).keys()]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startSection(i, list){
+  S.sec = i;
+  const s = SECTIONS[i];
+  if (s.writing){ S.view = 'write'; S.showModel = false; return render(); }
+  S.list = list || s.items.slice();
+  S.qi = 0; S.wrong = []; S.pick = {}; S.view = 'q'; S.jump = false; S.past = {}; S.live = null;
+  S.full = !list;
+  prepQ(); render();
+}
+
+function resumeSection(c){
+  S.sec = c.i; S.list = c.ids.map(byId); S.wrong = c.wrong.slice(); S.pick = Object.assign({}, c.pick); S.jump = false; S.past = {}; S.live = null;
+  S.full = c.ids.length === SECTIONS[c.i].items.length;
+  if (c.qi >= S.list.length){ S.qi = S.list.length - 1; finishSection(); return render(); }
+  S.qi = c.qi; S.view = 'q';
+  prepQ(); render();
+}
+
+function finishSection(){
+  const s = curSec(), c = S.list.length - S.wrong.length, n = S.list.length;
+  S.res[s.k] = {c, n};
+
+  if (S.full && !S.first[s.k]) S.first[s.k] = JFT ? {c, n, t: Date.now(), lv: lvTally(S.list, S.wrong)} : {c, n, t: Date.now()};
+  save(); clearCur(); S.view = 'result';
+}
+
+function afterAnswer(it){
+  if (S.past) S.past[S.qi] = snapQ();
+  if (!S.correct) S.pick[it.id] = S.chosen;
+  if (!(S.jump && !S.fromNote)) noteMiss(it, S.correct, S.chosen);
+  saveCur();
+}
+function prepQ(){ const it = curQ(); S.answered = false; S.chosen = null; S.correct = false; S.hint = false; S.passOpen = false; S.order = it.type === 'input' ? [] : shuffle(it.opts.length); }
+function answerChoice(i){
+  if (S.answered) return;
+  const it = curQ();
+  S.chosen = i; S.answered = true; S.correct = (i === it.a);
+  if (!S.correct) S.wrong.push(it.id);
+  afterAnswer(it);
+  render();
+}
+function answerInput(){
+  const el = document.getElementById('ans');
+  const it = curQ();
+
+  if (S.answered) return;
+  if (el) el.blur();
+  const v = el ? el.value : '';
+  S.chosen = v; S.answered = true;
+  S.correct = it.accept.some(a => norm(a) === norm(v));
+  if (!S.correct) S.wrong.push(it.id);
+  afterAnswer(it);
+  render();
+}
+function nextQ(){
+  if (S.live) return fwdQ();
+  if (S.qi < S.list.length - 1){ S.qi++; prepQ(); S.view = 'q'; }
+  else {
+    const s = curSec();
+    if (S.jump){ S.jump = false; return goHome(); }
+    finishSection();
+  }
+  render();
+}
+let lastScreen = '';
+function render(){
+  let h = '';
+  try { if (S.jump && S.view === 'q') history.replaceState(null, '', '#' + curQ().id); else if (location.hash) history.replaceState(pushed ? {inner: 1} : null, '', location.href.split('#')[0]); } catch(e){}
+  if (S.view !== 'home') enterInner();
+  if (S.view === 'home') h = viewHome();
+  else if (S.view === 'q') h = viewQuestion();
+  else if (S.view === 'result') h = viewSecResult();
+  else if (S.view === 'write') h = viewWrite();
+  else if (S.view === 'resume') h = viewResume();
+
+  const screen = S.view === 'q' ? 'q:' + S.sec + ':' + S.qi + ':' + curQ().id : S.view;
+  const old = document.getElementById('ans'), draft = old && !S.answered && screen === lastScreen ? old.value : '';
+  if (document.activeElement && document.activeElement !== document.body && document.activeElement.blur) document.activeElement.blur();
+  app.innerHTML = R(h);
+  if (S.view === 'q'){
+    const inp = document.getElementById('ans');
+
+    if (inp && !S.answered){ if (draft) inp.value = draft; inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); answerInput(); } }); }
+  }
+  if (S.view === 'write'){
+    const ta = document.getElementById('wtext'), wc = document.getElementById('wcount');
+    ta.value = S.writing; wc.textContent = S.writing.length;
+    ta.addEventListener('input', () => { S.writing = ta.value; wc.textContent = ta.value.length; save(); });
+    document.querySelectorAll('.checks input').forEach(cb => { const i = +cb.dataset.ci; cb.checked = S.checks[i]; cb.addEventListener('change', () => { S.checks[i] = cb.checked; save(); }); });
+  }
+
+  if (screen !== lastScreen) window.scrollTo(0, 0);
+  lastScreen = screen;
+}
+
+app.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+
+  if (S.confirmReset && !(b && b.dataset.act === 'reset')){ S.confirmReset = false; if ((!b || b.disabled) && S.view === 'home') render(); }
+  if (!b || b.disabled) return;
+  const a = b.dataset.act;
+
+  if (a === 'open'){ const c = loadCur(), i = +b.dataset.i; if (c && c.i === i){ S.sec = i; S.resume = c; S.view = 'resume'; render(); } else startSection(i); }
+  else if (a === 'resume') resumeSection(S.resume);
+  else if (a === 'restart') startSection(S.sec);
+  else if (a === 'choose') answerChoice(+b.dataset.i);
+  else if (a === 'submit') answerInput();
+  else if (a === 'hint'){ S.hint = true; render(); }
+
+  else if (a === 'passage'){
+    S.passOpen = !S.passOpen;
+    b.setAttribute('aria-expanded', String(S.passOpen));
+    const w = document.querySelector('.passwrap'); if (w) w.hidden = !S.passOpen;
+  }
+  else if (a === 'next') nextQ();
+  else if (a === 'prev') prevQ();
+  else if (a === 'home') goHome();
+  else if (a === 'redo-wrong') startSection(S.sec, S.wrong.map(byId));
+  else if (a === 'redo-all') startSection(S.sec);
+  else if (a === 'write-done'){ S.showModel = true; render(); const c = document.querySelector('.checks'); if (c) c.scrollIntoView({block:'start'}); }
+  else if (a === 'write-finish'){ S.res.G = {c:1, n:1, written:true}; save(); S.showModel = false; goHome(); }
+
+  else if (a === 'reset'){
+    if (!S.confirmReset){ S.confirmReset = true; return render(); }
+    S.confirmReset = false;
+    S.res = {}; S.first = {}; S.words = {}; S.writing = ''; S.checks = [false,false,false,false,false]; save(); try{ localStorage.removeItem(KEY + '-miss'); }catch(e){} clearCur(); render();
+  }
+});
+
+const furiBtn = document.getElementById('furi');
+furiBtn.addEventListener('click', () => {
+  const on = document.body.classList.toggle('no-furi') === false;
+  furiBtn.setAttribute('aria-pressed', String(on));
+  furiBtn.textContent = on ? 'Furigana ON' : 'Furigana OFF';
+});
+
+function jumpTo(id){
+  const i = SECTIONS.findIndex(s => !s.writing && s.items.some(it => it.id === id));
+  if (i < 0) return false;
+  const items = SECTIONS[i].items;
+  startSection(i, items.slice(items.findIndex(it => it.id === id)));
+  S.jump = true; render();
+  return true;
+}
+
+(function(){
+  try{ history.scrollRestoration = 'manual'; }catch(e){}
+  const t0 = Date.now();
+  let touched = false;
+  ['pointerdown','touchstart','wheel','keydown'].forEach(t => window.addEventListener(t, () => { touched = true; }, {passive:true, capture:true}));
+  const top = () => { if (!touched && !S.jump && Date.now() - t0 < 5000 && window.scrollY > 0) window.scrollTo(0, 0); };
+  window.addEventListener('scroll', top, {passive:true});
+  window.addEventListener('load', top);
+})();
+
+S.fromNote = location.hash.indexOf('#note:') === 0;
+if (!jumpTo(decodeURIComponent(location.hash.slice(1)).replace(/^note:/, ''))) render();
+</script>
+</body>
+</html>
