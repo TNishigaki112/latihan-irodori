@@ -621,7 +621,13 @@ const SECTIONS = [
   ask:'Pilih ucapan yang cocok untuk ア dan イ.',
   main:['場所をたずねることば（どの辺？・どんなところ）'], sub:['どの辺？','どんな','ところ','昨日','温泉','行きます','とても','いい','山','近く','駅','バス','～分','～ぐらい','お風呂','大きい','外'],
   ex:'ア「どの{辺|へん}ですか」（{返事|へんじ}は{場所|ばしょ}：{山|やま}の{近|ちか}く）。イ「どんなところですか」（{返事|へんじ}は{温泉|おんせん}のようす）。',
-  exId:'👉 letak → どの{辺|へん}ですか ・ keadaan tempat → どんなところですか<br>✕ ア どんなところですか → jawabannya letak ({山|やま}の{近|ちか}く)<br>✕ イ どの{辺|へん}ですか → jawabannya keadaan onsen<br>📖 Bab 6 (どの{辺|へん}？) & 5 (どんなところ)'}
+  exId:'👉 letak → どの{辺|へん}ですか ・ keadaan tempat → どんなところですか<br>✕ ア どんなところですか → jawabannya letak ({山|やま}の{近|ちか}く)<br>✕ イ どの{辺|へん}ですか → jawabannya keadaan onsen<br>📖 Bab 6 (どの{辺|へん}？) & 5 (どんなところ)'},
+ {id:'E7', scene:'Di asrama. Anda mau berenang di Pusat Olahraga Tanpopo, tetapi belum tahu jalannya. Anda menelepon pusat olahraga itu.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">スポーツセンターの人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、たんぽぽスポーツセンターです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">スポーツセンターの人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こちらは、{駅|えき}から{歩|ある}いて20分ぐらいです。{駅|えき}の前の道を、まっすぐ来てください。</span></span>',
+  opts:['そちらまで、どうやって行きますか。','あちらまで、どうやって来ますか。','そちらまで、どうやって来ますか。','あちらまで、どうやって行きますか。'], a:0,
+  main:['電話のことば（そちら）'], sub:['そちら','あちら','～まで','どうやって','行きます','来る／来ます','スポーツセンター','人','はい','すみません','こちら','駅','歩いて','～分','～ぐらい','前','道','まっすぐ','V-てください／V-て'],
+  ex:'「そちらまで、どうやって{行|い}きますか」です。スポーツセンターの{人|ひと}には、スポーツセンターは「こちら」です。あなたには「そちら」です。スポーツセンターの{人|ひと}には「{来|き}てください」ですが、あなたは{寮|りょう}からスポーツセンターに{行|い}きますから、「{行|い}きます」です。',
+  exId:'👉 Di telepon: tempat lawan bicara = そちら (walaupun jauh)<br>✕ あちら〜 → tempat lain<br>✕ そちらまで、どうやって{来|き}ますか → petugas: {来|き}てください. Anda: {行|い}く<br>📖 Bab 6 (そちら) & 5 ({行|い}く・{来|く}る)'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -685,7 +691,8 @@ const LEX = {
     'イA-いけど、～','ナA-だけど、～','Nだけど、～',
     'V-ることができます','Nに行きたいんですが…','V-て、～',
     'N1じゃなくて、N2','町のことば（有名・都会・便利・緑・遠い・一度）','道と場所のことば（信号・交番・角・見える・～つ目・すぐ）',
-    '場所をたずねることば（どの辺？・どんなところ）','第5課の漢字（食堂・店）','第6課の漢字（右・銀行・道・神社・車）'
+    '場所をたずねることば（どの辺？・どんなところ）','第5課の漢字（食堂・店）','第6課の漢字（右・銀行・道・神社・車）',
+    '電話のことば（そちら）'
   ],
   rikai:[
     '信号','横断歩道','交差点','橋','青い','なる','渡る','有名（な）',
@@ -712,8 +719,11 @@ const LEX = {
     '川','魚','～階','曲がる','今度','休みの日',
     'わかります','あそこ','あります','～つ目','一度','いつも','電車','隣','その','いえ／いいえ','はい',
     'あなた','働く','V-ています ①','先週',
-    '広い','東','スマホ','冷蔵庫'],
-  taishogai:['平野・小松・リザル（まとめの人）','たんぽぽ寮・たんぽぽ駅・たんぽぽ公園・たんぽぽ温泉・たんぽぽ神社・たんぽぽ病院・たんぽぽ食堂（まとめの名前）'],
+    '広い','東','スマホ','冷蔵庫','そちら',
+    'V-てください／V-て',
+    'あちら','～まで','どうやって',
+    'スポーツセンター','まっすぐ'],
+  taishogai:['平野・小松・リザル（まとめの人）','たんぽぽ寮・たんぽぽ駅・たんぽぽ公園・たんぽぽ温泉・たんぽぽ神社・たんぽぽ病院・たんぽぽ食堂・たんぽぽスポーツセンター（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
 };
@@ -731,6 +741,7 @@ const WORD_ID = {
   '町のことば（有名・都会・便利・緑・遠い・一度）':'kata tentang kota: terkenal, kota besar, praktis, pepohonan hijau, jauh, sekali (一度行ってみる)',
   '道と場所のことば（信号・交番・角・見える・～つ目・すぐ）':'kata tentang jalan dan tempat: lampu lalu lintas, pos polisi kecil, sudut jalan, terlihat, ke-~ (urutan), dekat sekali',
   '場所をたずねることば（どの辺？・どんなところ）':'menanyakan tempat: di daerah mana? (どの辺？) / tempat yang seperti apa? (どんなところ)',
+  '電話のことば（そちら）':'kata di telepon: そちら = tempat lawan bicara',
   '第5課の漢字（食堂・店）':'kanji Bab 5: kantin, toko',
   '第6課の漢字（右・銀行・道・神社・車）':'kanji Bab 6: kanan, bank, jalan, kuil Shinto, mobil',
   '信号':'lampu lalu lintas',
@@ -897,7 +908,11 @@ const WORD_ID = {
   '働く':'bekerja. Bentuk ます: 働きます',
   'V-ています ①':'kegiatan atau pekerjaan sekarang: 工場で車を作っています',
   '先週':'minggu lalu',
-'広い':'luas','東':'timur','スマホ':'ponsel (smartphone)','冷蔵庫':'kulkas'};
+'広い':'luas','東':'timur','スマホ':'ponsel (smartphone)','冷蔵庫':'kulkas',
+  'そちら':'tempat Anda (lawan bicara), sopan. Di telepon: tempat lawan bicara',
+'V-てください／V-て':'tolong ~',
+'あちら':'di sana (sopan)','～まで':'sampai ~','どうやって':'bagaimana (cara pergi)',
+'スポーツセンター':'pusat olahraga','まっすぐ':'lurus'};
 const WORD_READING = {
   'お茶':'おちゃ',
   '借ります':'かります',
@@ -905,6 +920,7 @@ const WORD_READING = {
   '町のことば（有名・都会・便利・緑・遠い・一度）':'ゆうめい・とかい・べんり・みどり・とおい・いちど',
   '道と場所のことば（信号・交番・角・見える・～つ目・すぐ）':'しんごう・こうばん・かど・みえる・～つめ・すぐ',
   '場所をたずねることば（どの辺？・どんなところ）':'どのへん？・どんなところ',
+  '電話のことば（そちら）':'そちら',
   '第5課の漢字（食堂・店）':'しょくどう・みせ',
   '第6課の漢字（右・銀行・道・神社・車）':'みぎ・ぎんこう・みち・じんじゃ・くるま',
   '信号':'しんごう',
