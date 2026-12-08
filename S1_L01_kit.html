@@ -588,18 +588,12 @@ const SECTIONS = [
   opts:['学生','学校','生活','仕事'], a:1, main:['学校'], sub:['学生','生活','仕事','子ども','家','通う','V-ています ①'],
   ex:'「学校」です。「〜に{通|かよ}います」の「〜」は{場所|ばしょ}です。',
   exId:'👉 Tempat + に{通|かよ}います (pergi rutin ke ~)<br>✅ {子|こ}ども (anak) → 学校 (がっこう, sekolah)<br>✕ {学生|がくせい} → pelajar (orang), bukan tempat<br>✕ {生活|せいかつ} (kehidupan), {仕事|しごと} (pekerjaan) → bukan tempat<br>📝 学校・{学生|がくせい}: kanji 学 sama, hati-hati'},
- {id:'C11', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「しごと」',
-  accept:['仕事'], answers:['仕事'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  main:['仕事'], sub:[],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「仕事」です。',
-  exId:'👉 しごと = 仕事 (2 kanji)<br>✅ 仕事 (pekerjaan)<br>✕ 仕ごと → ○ 仕事'},
- {id:'C12', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「がくせいの　せいかつ」',
-  accept:['学生の生活'], answers:['学生の生活'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  main:['学生','生活'], sub:[],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「学生の生活」です。「学生」の「生」と「生活」の「生」は、{同|おな}じ{字|じ}です。',
-  exId:'👉 学生・生活: kanji 生 sama (せい)<br>✅ 学生の生活 (kehidupan pelajar). の tetap hiragana<br>✕ がくせいの生活 → ○ 学生の生活<br>✕ 学生のせいかつ → ○ 学生の生活'}
+ {id:'C13', stem:'（メールで）<br>{土曜日|どようび}も<u>しごと</u>があります。',
+  opts:['作事','働事','仕事','休事'], a:2,
+  ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.',
+  main:['仕事'], sub:['土曜日','作る','働く','休み'],
+  ex:'「しごと」は「仕事」です。「{作|つく}る」「{働|はたら}く」「{休|やす}み」の{漢字|かんじ}と、{形|かたち}が{少|すこ}しにています。',
+  exId:'👉 しごと = 仕事 (pekerjaan)<br>✅ 仕事<br>✕ {作|つく} → {作|つく}る<br>✕ {働|はたら} → {働|はたら}く<br>✕ {休|やす} → {休|やす}み<br>💡 bentuknya mirip'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'9{分|ふん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[
@@ -770,6 +764,7 @@ const LEX = {
     'ゆっくり','英語','日本語','家族／ご家族','電子レンジ','月曜日','日曜日','～時','電話します','勉強します','話します',
     '食べます','コンビニ','会社','倉庫','事務室','お店','駅','友だち','使います','会います','寝ます','だいじょうぶですか？','あ','みんなで','いっしょに','いつ','どのぐらい','たくさん','乗ります',
     'ラーメン屋','居酒屋','アパート','空港','病院','駐車場','ガソリンスタンド','造船','引っ越し','売ります','洗います',
+    '土曜日','休み','妹',
     '★【場所】に住んでいます','★【場所】から来ました','★ナA-です／イA-いです','元気（な）'],
   taishogai:['日本語学校・専門学校（不要。先生 2026-10-14「日本語学校、専門学校は不要」。「日本語学校に通う」の場面は「学校に通っています」にする）',
     '主夫（不要。先生の判断 2026-10-14。場面は 主婦 で作る）',
@@ -793,6 +788,7 @@ const WORD_ID = {'あまり':'jarang, tidak begitu (dengan bentuk negatif)',
 'ゆっくり':'pelan-pelan','英語':'bahasa Inggris','日本語':'bahasa Jepang','家族／ご家族':'keluarga / keluarga (Anda, sopan)','電子レンジ':'microwave','月曜日':'hari Senin','日曜日':'hari Minggu','～時':'jam ~','電話します':'menelepon','勉強します':'belajar','話します':'berbicara',
 '食べます':'makan. Bentuk kamus: 食べる','コンビニ':'minimarket','会社':'kantor, perusahaan','倉庫':'gudang','事務室':'ruang kantor','お店':'toko','駅':'stasiun','友だち':'teman','使います':'memakai, menggunakan','会います':'bertemu','寝ます':'tidur','だいじょうぶですか？':'tidak apa-apa? bisa?','あ':'ah (seruan kecil saat melihat seseorang)','みんなで':'bersama-sama (semua orang melakukan sesuatu)','いっしょに':'bersama','いつ':'kapan','どのぐらい':'berapa lama; seberapa','たくさん':'banyak','乗ります':'naik (kendaraan). Bentuk kamus: 乗る',
 'ラーメン屋':'kedai ramen','居酒屋':'izakaya (kedai minum ala Jepang)','アパート':'apartemen','空港':'bandara','病院':'rumah sakit','駐車場':'tempat parkir','ガソリンスタンド':'pom bensin, SPBU','造船':'pembuatan kapal','引っ越し':'pindahan (rumah)','売ります':'menjual. Bentuk kamus: 売る','洗います':'mencuci. Bentuk kamus: 洗う',
+'土曜日':'hari Sabtu','休み':'libur, hari libur','妹':'adik perempuan (saya)',
 '★【場所】に住んでいます':'tinggal di ~ (partikel に) (Pemula Bab 4)','★【場所】から来ました':'datang dari [tempat]: ジャカルタから来ました (Pemula Bab 3)','★ナA-です／イA-いです':'kalimat kata sifat: 静かです / 広いです (Pemula Bab 7)'};
 const WORD_READING = {
   'ラーメン屋':'ラーメンや','居酒屋':'いざかや','空港':'くうこう','病院':'びょういん','駐車場':'ちゅうしゃじょう','造船':'ぞうせん','引っ越し':'ひっこし','売ります':'うります','洗います':'あらいます',
@@ -806,7 +802,8 @@ const WORD_READING = {
   'お疲れさま（でした）':'おつかれさま（でした）','来る／来ます':'くる／きます','～月':'～がつ','～日':'～にち','子ども':'こども','住んでいます':'すんでいます','住む':'すむ',
   '寮':'りょう','家':'いえ','新しい':'あたらしい','部屋':'へや','少し':'すこし','～時間':'～じかん','料理':'りょうり','掃除':'そうじ','大変（な）':'たいへん（な）','買います':'かいます',
   '英語':'えいご','日本語':'にほんご','家族／ご家族':'かぞく／ごかぞく','電子レンジ':'でんしレンジ','月曜日':'げつようび','日曜日':'にちようび','～時':'～じ','電話します':'でんわします','勉強します':'べんきょうします','話します':'はなします',
-  '食べます':'たべます','会社':'かいしゃ','倉庫':'そうこ','事務室':'じむしつ','お店':'おみせ','駅':'えき','友だち':'ともだち','使います':'つかいます','会います':'あいます','寝ます':'ねます','乗ります':'のります'};
+  '食べます':'たべます','会社':'かいしゃ','倉庫':'そうこ','事務室':'じむしつ','お店':'おみせ','駅':'えき','友だち':'ともだち','使います':'つかいます','会います':'あいます','寝ます':'ねます','乗ります':'のります',
+  '土曜日':'どようび','休み':'やすみ','妹':'いもうと'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

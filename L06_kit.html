@@ -496,12 +496,7 @@ const SECTIONS = [
  {id:'C6', pic:PIC.niku, cap:'B memilih makanan di gambar ini.', capId:'', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{何|なに}にしますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）にします。</span></span>',
   opts:['水','肉','日本','魚'], a:1, main:['肉'], sub:['Nにします'],
   ex:'「{肉|にく}」<br>{肉|にく}にします。', exId:'✅ 肉（にく） = daging → gambar<br>✕ 魚（さかな） = ikan<br>✕ 水（みず） = air<br>✕ 日本（にほん） = Jepang'},
- {id:'C7', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「さかなと　にく」',
-  accept:['魚と肉'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：わたし → {私|わたし}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: わたし → 私', hint:'「さかな」も「にく」も、{漢字|かんじ}1{字|じ}です。', main:['魚','肉'], sub:[],
-  ex:'{魚|さかな}と{肉|にく}', exId:'✅ 魚（さかな）と肉（にく） = ikan dan daging<br>✕ さかなとにく → ○ 魚（さかな）・肉（にく） (kanji)'},
- {id:'C8', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「コーヒーが　すきです」',
-  accept:['コーヒーが好きです'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：わたし → {私|わたし}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: わたし → 私', hint:'「す」は{漢字|かんじ}1{字|じ}です。', main:['好き'], sub:[],
-  ex:'コーヒーが{好|す}きです。', exId:'✅ コーヒーが好（す）きです = saya suka kopi<br>✕ …がすきです → ○ 好（す）き (す = kanji, き = hiragana)'}
+ {id:'C9', stem:'（メッセージで）<br>コーヒーが<u>すき</u>です。よく<u>のみます</u>。', opts:['好き／<br>食みます','子き／<br>飲みます','好き／<br>飲みます','子き／<br>食みます'], a:2, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['好き'], sub:[], ex:'「すき」は「{好|す}き」、「のみます」は「{飲|の}みます」です。「{好|す}」と「{子|こ}」、「{飲|の}」と「{食|た}」は、{形|かたち}がにています。', exId:'👉 すき = 好（す）き (suka) ・ のみます = 飲（の）みます (minum)<br>✅ 好き／飲みます<br>✕ 子き → 子 = こ (子（こ）ども). Bentuknya mirip 好<br>✕ 食みます → 食 = た (食（た）べます). Bentuknya mirip 飲<br>📝 飲（の）みます: kanji dari Bab 5'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'5{分|ふん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[

@@ -531,12 +531,11 @@ const SECTIONS = [
   main:['第15課の漢字（医者）'], sub:['医者','メッセージ','今','クリニック','帰る','とても','やさしい','今日','寮','休む'],
   ex:'「医者」は「いしゃ」です。「しゃ」は、にごりません。',
   exId:'✅ 医者 = いしゃ (dokter)<br>✕ いじゃ・はいじゃ → し, bukan じ<br>✕ はいしゃ・はいじゃ → {歯医者|はいしゃ} (dokter gigi). Di sini tidak ada 「{歯|は}」<br>📖 Bab 15 (医者)'},
- {id:'C6', type:'input', stem:'ギタさんへの、あなたのメッセージ：<br>「お姉さんの<u class="target">けっこん</u>、おめでとうございます。」',
-  accept:['結婚'], answers:['結婚'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">かいしゃ → 会社</span>',
-  main:['第18課の漢字（結婚）'], sub:['結婚（する）','メッセージ','お姉さん','おめでとう（ございます）'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「結婚」です。',
-  exId:'👉 けっこん = 結婚 (pernikahan)<br>✅ お{姉|ねえ}さんの結婚、おめでとうございます。<br>✕ けっこん → ketik dengan kanji: 結婚<br>📖 Bab 18 (結婚)'}
+ {id:'C7', stem:'ギタさんへの、あなたのメッセージ：<br>「お姉さんの<u class="target">けっこん</u>、おめでとうございます。」',
+  opts:['結婚','絡妹','絡婚','結妹'], a:0,
+  main:['第18課の漢字（結婚）'], sub:['結婚（する）','連絡先','妹','メッセージ','お姉さん','おめでとう（ございます）'],
+  ex:'「けっこん」は「結婚」です。「{絡|らく}」は「{連絡先|れんらくさき}」の{字|じ}で、{左|ひだり}が「結」と{同|おな}じです。「{妹|いもうと}」は、{左|ひだり}が「婚」と{同|おな}じです。',
+  exId:'✅ けっこん = 結婚 (pernikahan)<br>✕ {絡|らく}婚・{絡|らく}{妹|いもうと} → {連絡先|れんらくさき} (mirip 結)<br>✕ 結{妹|いもうと} → {妹|いもうと} (mirip 婚)<br>📖 Bab 18 (結婚)'}
 ]},
 {k:'D', title:'文法', en:'Tata bahasa', min:'10{分|ぷん}', items:[
  {id:'D1', stem:'<span style="display:inline-flex"><span style="flex:none">{谷口|たにぐち}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">テディさん、{部屋|へや}のごみは、{掃除|そうじ}のあとで、1階に（　　）なりません。</span></span>',
@@ -759,8 +758,8 @@ const LEX = {
     '熱','聞く','学校','やり方','習う','本当','どれ','公園',
     'テニス','健康','毎日','する','写真','朝ご飯','しっかりと','お母さん',
     '熱がある','調子が悪い','薬','飲む','痛い','だるい','なる','やむ',
-    '映画','V-ています ②'
-  ],
+    '映画','V-ています ②',
+    '連絡先'],
   taishogai:['水野・谷口・ギタ・テディ（まとめの人）','なずな町・なずな駅・なずなホテル・なずな寮・なずなクリニック（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
@@ -1035,8 +1034,8 @@ const WORD_ID = {
   'なる':'menjadi. Bentuk ます: なります',
   'やむ':'(hujan, salju) berhenti. Bentuk ます: やみます',
   '映画':'film',
-  'V-ています ②':'kebiasaan atau kegiatan rutin sampai sekarang: 毎週、テニスをしています'
-};
+  'V-ています ②':'kebiasaan atau kegiatan rutin sampai sekarang: 毎週、テニスをしています',
+'連絡先':'kontak (alamat yang bisa dihubungi)'};
 const WORD_READING = {
   'ゆるし・おねがい・すすめの言い方：てもいいですか・てもいいでしょうか・なければなりません（14課）・ないでください（15課）・るといいです（16課）':'ゆるし・おねがい・すすめのいいかた',
   'わけを言う言い方：んですが…（13課）・んです・原因・理由・それで（14課）・んです（15課）':'わけをいういいかた',
@@ -1192,8 +1191,8 @@ const WORD_READING = {
   '薬':'くすり',
   '飲む':'のむ',
   '痛い':'いたい',
-  '映画':'えいが'
-};
+  '映画':'えいが',
+  '連絡先':'れんらくさき'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

@@ -488,13 +488,7 @@ const SECTIONS = [
   ex:'「{私|わたし}」は「わたし」', exId:'✅ 私 = わたし (saya)<br>✕ わだし → ○ た (tanpa titik dua)<br>✕ わたしい → tidak ada bunyi panjang<br>✕ わした → ○ わたし'},
  {id:'C4', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お（　　）は？</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ブラジルです。</span></span>',
   opts:['名前','私','国','会社'], a:2, main:['国／お国'], sub:['Nは？','名前','私','会社'],
-  ex:'「{国|くに}」<br>A：お{国|くに}は？<br>B：ブラジルです。', exId:'👉 B: ブラジル (nama negara)<br>✅ 国（くに） = negara → お国（くに）は？<br>✕ 名前（なまえ） = nama<br>✕ 私（わたし） = saya<br>✕ 会社（かいしゃ） = perusahaan'},
- {id:'C5', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「おくには？」',
-  accept:['お国は？','お国は?','お国は'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：にほんご → {日本語|にほんご}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: にほんご → 日本語', hint:'「くに」は、{漢字|かんじ}1{字|じ}です。「お」は、ひらがなです。', main:['国／お国'], sub:['Nは？'],
-  ex:'お{国|くに}は？', exId:'✅ お国（くに）は？ = negara Anda?<br>✕ おくには？ → ○ 国（くに） (kanji)<br>✕ お国（くに）わ？ → ○ は'},
- {id:'C6', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「わたしも　インドネシアからきました」',
-  accept:['私もインドネシアから来ました','私もインドネシアからきました'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：にほんご → {日本語|にほんご}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: にほんご → 日本語', hint:'「わたし」は、{漢字|かんじ}1{字|じ}です。', main:['私'], sub:['Nも','インドネシア','【場所】から来ました'],
-  ex:'{私|わたし}も、インドネシアから{来|き}ました。', exId:'✅ 私（わたし）もインドネシアから来（き）ました<br>✕ わたしも… → ○ 私（わたし） (kanji)<br>📝 来（き）ました・きました: keduanya benar'}
+  ex:'「{国|くに}」<br>A：お{国|くに}は？<br>B：ブラジルです。', exId:'👉 B: ブラジル (nama negara)<br>✅ 国（くに） = negara → お国（くに）は？<br>✕ 名前（なまえ） = nama<br>✕ 私（わたし） = saya<br>✕ 会社（かいしゃ） = perusahaan'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'6{分|ぷん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[

@@ -512,12 +512,11 @@ const SECTIONS = [
   main:['第9課の漢字（高校・大学・説明）'], sub:['説明する','先生','スマホ','来週','教室','こと','土曜日'],
   ex:'「説明」は「せつめい」です。「せつ」と「めい」です。',
   exId:'✅ 説明 = せつめい (menjelaskan)<br>✕ わめい・わみょう → 「説」 = せつ. わ = 「{話|わ}」 ({会話|かいわ}): mirip, tapi kanji lain<br>✕ せつみょう・わみょう → 「明」 = めい di sini<br>📖 Bab 9 (説明する)'},
- {id:'C6', type:'input', stem:'<span style="display:inline-flex"><span style="flex:none">イクバル：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今、どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こすもす<u class="target">えき</u>の前にいますよ。</span></span>',
-  accept:['駅'], answers:['駅'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">かいしゃ → 会社</span>',
-  main:['第7課の漢字（駅）'], sub:['駅','今','どこ','前','います'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「駅」です。',
-  exId:'👉 えき = 駅 (stasiun)<br>✅ こすもす駅の{前|まえ}にいます。<br>✕ えき → ketik dengan kanji: 駅<br>📖 Bab 7 (駅)'}
+ {id:'C7', stem:'友だちに、スマホで書きます：<br>「雨ですから、<u class="target">えき</u>まで車で送りますよ。」',
+  opts:['昼','魚','駅','無'], a:2,
+  main:['第7課の漢字（駅）'], sub:['駅','昼','魚','無料','友だち','スマホ','書く','雨','S1から、S2','～まで','車','送る'],
+  ex:'「えき」は「駅」です。「{昼|ひる}」は、{上|うえ}が「駅」の{右|みぎ}とにています。「{魚|さかな}」と「{無|む}」は、{下|した}の{点|てん}が「駅」の{左|ひだり}とにています。',
+  exId:'✅ えき = 駅 (stasiun)<br>✕ {昼|ひる} → bagian atasnya mirip bagian kanan 駅<br>✕ {魚|さかな}・{無|む} ({無料|むりょう}) → bagian bawahnya mirip<br>📖 Bab 7 (駅)'}
 ]},
 {k:'D', title:'文法', en:'Tata bahasa', min:'10{分|ぷん}', items:[
  {id:'D1', stem:'<span style="display:inline-flex"><span style="flex:none">イクバル：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">メリアさんは、{工場|こうじょう}で、{桜井|さくらい}さんと、インドネシア{語|ご}を話しますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">メリア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ。日本語（　　）話しています。{桜井|さくらい}さんは、インドネシア{語|ご}ができませんから。</span></span>',
@@ -737,8 +736,8 @@ const LEX = {
     '上手（な）','どうして','少ない','昼','スープ','しょっぱい','サテ','ナシゴレン',
     '3人','その','金曜日','木曜日','多い','どれ','～半','会います',
     '仕事','～まで','～か月','何回','いつも','どうやって','自転車','バス',
-    '歩いて','電車','あまり','もう','おにぎり','去年','～月'
-  ],
+    '歩いて','電車','あまり','もう','おにぎり','去年','～月',
+    '無料','友だち','雨','車','送る'],
   taishogai:['桜井・浜田・イクバル・メリア（まとめの人）','こすもす町・こすもす駅・こすもす公園・こすもす山・こすもす博物館・こすもす公民館・こすもす寮・ラサ（まとめの名前）','サンバル（E8：インドネシアの料理の名前。Claude 追加の rikai）'],
   c_only:[],
   yomi_ok:[]
@@ -1014,8 +1013,8 @@ const WORD_ID = {
   'もう':'sudah',
   'おにぎり':'nasi kepal (onigiri)',
   '去年':'tahun lalu',
-  '～月':'bulan (12月 = Desember)'
-};
+  '～月':'bulan (12月 = Desember)',
+'無料':'gratis','友だち':'teman','雨':'hujan','車':'mobil','送る':'mengirim'};
 const WORD_READING = {
   '同じ':'おなじ', '雪':'ゆき', '止まる':'とまる',
   '相手にはたらきかける言い方：てもらえませんか（9課）・ましょうか（10課）・に行きませんか（8課）・たいんですが…（8・10課）':'あいてにはたらきかけるいいかた',
@@ -1180,8 +1179,8 @@ const WORD_READING = {
   '歩いて':'あるいて',
   '電車':'でんしゃ',
   '去年':'きょねん',
-  '～月':'～がつ'
-};
+  '～月':'～がつ',
+  '無料':'むりょう','友だち':'ともだち','雨':'あめ','車':'くるま','送る':'おくる'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

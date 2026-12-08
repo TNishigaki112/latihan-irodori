@@ -576,12 +576,12 @@ const SECTIONS = [
   main:['秋'], sub:['もみじ','とても','きれい（な）','私','火曜日','夏'],
   ex:'「秋」です。「{私|わたし}」と「{火|ひ}」は、「秋」と{形|かたち}が{少|すこ}しにています。',
   exId:'👉 あき = 秋 (musim gugur)<br>✅ 秋は、もみじがきれいです<br>✕ {私|わたし} → bagian kiri sama dengan 秋. Hati-hati!<br>✕ {火|ひ} ({火曜日|かようび}) → bagian kanan 秋<br>✕ {夏|なつ} → musim panas'},
- {id:'C8', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「はるが　すきです」',
-  accept:['春が好きです','春がすきです'], answers:['春が{好|す}きです'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  main:['春'], sub:['好き（な）'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「春が好きです」です。「春がすきです」もいいです。',
-  exId:'👉 はる = 春 (1 kanji)<br>✅ 春が{好|す}きです (すき boleh hiragana)<br>✕ はるが好きです → ○ 春'}
+ {id:'C10', stem:'（メールで）<br>{日本|にほん}の<u class="target">はる</u>は、{何月|なんがつ}からですか。',
+  opts:['寒','東','春','暑'], a:2,
+  ask:'<u>はる</u>は、{漢字|かんじ}でどれですか。', askId:'Pilih tulisan kanji untuk kata yang bergaris bawah.',
+  main:['春'], sub:['日本','何月','寒い','東','暑い'],
+  ex:'「春」です。「{寒|さむ}い」の「{寒|さむ}」、「{東|ひがし}」、「{暑|あつ}い」の「{暑|あつ}」は、「春」と{形|かたち}が{少|すこ}しにています。',
+  exId:'👉 はる = 春 (musim semi)<br>✅ 春<br>✕ {寒|さむ} → {寒|さむ}い (dingin)<br>✕ {東|ひがし} = timur<br>✕ {暑|あつ} → {暑|あつ}い (panas)<br>💡 bentuknya mirip'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'9{分|ふん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[
@@ -797,6 +797,7 @@ const LEX = {
     'とても','多い','大きい','安い','低い','いつも','よく','あまり','少し','まだ','先週','それに','いえ／いいえ','こんにちは',
     '休み','果物','夏祭り','楽しい','V-ませんか？',
     'いちょう','つばき','走る','踊る','手紙','新聞','スマホ','長靴','タオル',
+    '東',
     '★どうして','★V-るのが好きです','★V-たいです','★丁寧体・普通体','★もう',
     '★本','★傘','ペン','帽子','本','暑い','寒い','ブルーベリー','さくらんぼ'],
   taishogai:['セミ・鳴く（不要。先生 2026-10-14〈2回目〉。教科書では、梅雨・夏のナレーションと、ことばの準備の中だけの語）',
@@ -831,6 +832,7 @@ const WORD_ID = {
 'とても':'sangat','多い':'banyak (kata sifat)','大きい':'besar','安い':'murah','低い':'rendah','いつも':'selalu','よく':'sering','あまり':'tidak begitu (dengan bentuk negatif)','少し':'sedikit','まだ':'belum; masih','先週':'minggu lalu','それに':'selain itu','いえ／いいえ':'tidak, bukan','こんにちは':'selamat siang, halo',
 '休み':'libur','果物':'buah-buahan','夏祭り':'festival musim panas','楽しい':'menyenangkan','V-ませんか？':'bagaimana kalau ~? (mengajak)',
 'いちょう':'pohon ginkgo (daunnya kuning di musim gugur)','つばき':'bunga kamelia','走る':'berlari. Bentuk ます: 走ります','踊る':'menari. Bentuk ます: 踊ります','手紙':'surat','新聞':'koran','スマホ':'HP, smartphone','長靴':'sepatu bot (untuk hujan)','タオル':'handuk',
+'東':'timur',
 '★本':'buku (Pemula Bab 11)','★傘':'payung (Pemula Bab 2)','ペン':'pulpen','帽子':'topi','本':'buku',
 '★どうして':'kenapa (Pemula Bab 18)','★V-るのが好きです':'suka melakukan ~ (V bentuk kamus + のが好きです): 映画を見るのが好きです (Bab 2)','★V-たいです':'ingin melakukan ~ (Pemula Bab 18)','★丁寧体・普通体':'gaya sopan (丁寧体) dan gaya santai (普通体): kepada senior, pakai gaya sopan (Bab 1)','★もう':'sudah (Bab 1)','ブルーベリー':'blueberry','さくらんぼ':'ceri'};
 const WORD_READING = {
@@ -846,7 +848,8 @@ const WORD_READING = {
   '昨日':'きのう','今日':'きょう','今':'いま','朝':'あさ','夜':'よる','来週':'らいしゅう','先週':'せんしゅう','日曜日':'にちようび','土曜日':'どようび','火曜日':'かようび','1年':'いちねん',
   '入ります':'はいります','降りる':'おりる','聞きます':'ききます','弾く':'ひく','行きます':'いきます','見ます':'みます','会います':'あいます','働く':'はたらく',
   '日本':'にほん','公園':'こうえん','山':'やま','海':'うみ','夕方':'ゆうがた','昼':'ひる','駅':'えき','寮':'りょう','会社':'かいしゃ','工場':'こうじょう','前':'まえ','上':'うえ','人':'ひと','私':'わたし','妹':'いもうと','家族':'かぞく',
-  '多い':'おおい','大きい':'おおきい','安い':'やすい','低い':'ひくい','少し':'すこし','休み':'やすみ','果物':'くだもの','夏祭り':'なつまつり','楽しい':'たのしい'};
+  '多い':'おおい','大きい':'おおきい','安い':'やすい','低い':'ひくい','少し':'すこし','休み':'やすみ','果物':'くだもの','夏祭り':'なつまつり','楽しい':'たのしい',
+  '東':'ひがし'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

@@ -624,12 +624,12 @@ const SECTIONS = [
   opts:['ひしょうしょく','ひじょしょく','ひしょしょく','ひじょうしょく'], a:3, main:['非常食'], sub:['会社','倉庫','水','置く','V-てあります'],
   ex:'「非常食」は「ひじょうしょく」です。じしんなどのときのために、{準備|じゅんび}しておく{食|た}べ{物|もの}です。',
   exId:'✅ 非常食 = ひじょうしょく (makanan darurat untuk bencana)<br>✕ ひしょうしょく・ひしょしょく → じょ, bukan しょ<br>✕ ひじょしょく・ひしょしょく → じょう (panjang)'},
- {id:'C8', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「じしんの　ニュース」',
-  accept:['地震のニュース'], answers:['{地震|じしん}のニュース'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  main:['地震'], sub:['ニュース'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「地震のニュース」です。',
-  exId:'👉 じしん = 地震 (gempa bumi)<br>✅ 地震のニュース<br>✕ {自信|じしん}・{自身|じしん} → artinya lain (percaya diri・diri sendiri)'}
+ {id:'C9', stem:'きのう、スマホで<u>じしん</u>のニュースを{見|み}ました。',
+  opts:['自震','地震','自電','地電'], a:1,
+  ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.',
+  main:['地震'], sub:['昨日','スマホ','ニュース','見る','自分','電気'],
+  ex:'「じしん」は「地震」です。「{自分|じぶん}」の「{自|じ}」は{読|よ}み{方|かた}が{同|おな}じで、「{電気|でんき}」の「{電|でん}」は{形|かたち}がにています。',
+  exId:'👉 じしん = 地震 (gempa bumi)<br>✅ 地震<br>✕ {自|じ}震・{自|じ}{電|でん} → {自|じ}：{自分|じぶん}の「{自|じ}」. Bunyinya sama (じ)<br>✕ 地{電|でん} → {電|でん}：{電気|でんき}の「{電|でん}」. Bentuknya mirip 震'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'9{分|ふん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[

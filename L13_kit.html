@@ -541,14 +541,8 @@ const SECTIONS = [
  {id:'C8', stem:'<span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日曜日|にちようび}、{私|わたし}の{寮|りょう}に（　　）か？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{行|い}きます。</span></span>', opts:['{行|い}きます','{来|き}ます','{乗|の}ります','{降|お}ります'], a:1,
   main:['来ます'], sub:['行きます','乗ります','降ります'],
   ex:'{友|とも}だちは「{私|わたし}の{寮|りょう}に{来|き}ますか？」と{聞|き}きます。あなたは「はい、{行|い}きます」と{答|こた}えます。「{来|き}ます」と「{行|い}きます」に{注意|ちゅうい}しましょう。', exId:'👉 友（とも）だち：私（わたし）の寮（りょう）に → 来（き）ます<br>✅ 来（き）ます = datang<br>✕ 行（い）きます → jawaban Anda (pergi ke sana)<br>✕ 乗（の）ります = naik<br>✕ 降（お）ります = turun'},
- {id:'C9', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「みなみぐちで、バスにのります」', accept:['南口で、バスに乗ります'],
-  hint:'「みなみ」は「{南|みなみ}」、「のります」は「{乗|の}ります」です。「ぐち」は「{出口|でぐち}」の「{口|ぐち}」です。',
-  main:['南'], sub:['乗ります','【場所】で【乗り物】に乗ります'], ex:'{正|ただ}しい{入力|にゅうりょく}は「{南口|みなみぐち}で、バスに{乗|の}ります」です。', exId:'✅ 南口（みなみぐち）で、バスに乗（の）ります<br>✕ みなみぐちで… → ○ 南口（みなみぐち） (kanji)<br>✕ …のります → ○ 乗（の）ります (kanji)',
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: まいにち → 毎日'},
- {id:'C10', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「かいしゃまで、どうやってきますか」', accept:['会社まで、どうやって来ますか','会社まで、どうやって来ますか？'],
-  hint:'「かいしゃ」は「{会社|かいしゃ}」、「きます」は「{来|き}ます」です。',
-  main:['会社'], sub:['来ます','どうやって'], ex:'{正|ただ}しい{入力|にゅうりょく}は「{会社|かいしゃ}まで、どうやって{来|き}ますか」です。「きます」は「{来|き}ます」です。「{着|き}ます」ではありません。', exId:'✅ 会社（かいしゃ）まで、どうやって来（き）ますか<br>✕ …着（き）ますか → 着（き）ます = memakai (baju)<br>✕ かいしゃまで… → ○ 会社（かいしゃ） (kanji)',
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: まいにち → 毎日'}
+ {id:'C11', stem:'（メッセージで）<br>{駅|えき}の<u>みなみぐち</u>で、バスに<u>のります</u>。', opts:['南口／<br>来ります','西口／<br>乗ります','西口／<br>来ります','南口／<br>乗ります'], a:3, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['南'], sub:['乗ります','【場所】で【乗り物】に乗ります','駅','バス','西','来ます'], ex:'「みなみぐち」は「{南口|みなみぐち}」、「のります」は「{乗|の}ります」です。「{西|にし}」は「{西口|にしぐち}」の「にし」、「{来|き}」は「{来|き}ます」の「き」で、{形|かたち}がにています。', exId:'👉 みなみぐち = 南口 (pintu selatan) ・ のります = 乗ります (naik)<br>✅ 南口／乗ります<br>✕ 西口／乗ります → 西（にし） = barat, bentuknya mirip 南（みなみ）<br>✕ 南口／来ります → 来（き）ます = datang, bentuknya mirip 乗（の）<br>✕ 西口／来ります → 西（にし）・来（き）: dua-duanya salah'},
+ {id:'C12', stem:'（メッセージで）<br>{明日|あした}は、{電車|でんしゃ}で<u>かいしゃ</u>に{行|い}きます。', opts:['会礼','今社','今礼','会社'], a:3, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['会社'], sub:['電車'], ex:'「かいしゃ」は「{会社|かいしゃ}」です。「{今|こん}」は「{今度|こんど}」の「こん」、「{礼|れい}」は「{失礼|しつれい}します」の「れい」で、{形|かたち}がにています。', exId:'👉 かいしゃ = 会社 (kantor, perusahaan)<br>✅ 会社<br>✕ 今社 → 今（こん） (今度（こんど）), bentuknya mirip 会（かい）<br>✕ 会礼 → 礼（れい） (失礼（しつれい）します), bentuknya mirip 社（しゃ）<br>✕ 今礼 → 今（こん）・礼（れい）: dua-duanya salah'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'9{分|ふん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[

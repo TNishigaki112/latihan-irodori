@@ -526,12 +526,7 @@ const SECTIONS = [
  {id:'C7', stem:'（　　）で、ご{飯|はん}を{食|た}べます。',
   opts:['倉庫','会議室','食堂','喫煙所'], a:2, main:[], sub:['ご飯を食べます','倉庫','会議室','喫煙所'],
   ex:'「{食堂|しょくどう}」です。{第|だい}7{課|か}のことばです。{食堂|しょくどう}で、ご{飯|はん}を{食|た}べます。', exId:'👉 ご飯（はん）を食（た）べます (Bab 7)<br>✅ 食堂（しょくどう） = kantin, ruang makan<br>✕ 倉庫（そうこ） = gudang<br>✕ 会議室（かいぎしつ） = ruang rapat<br>✕ 喫煙所（きつえんじょ） = tempat merokok'},
- {id:'C8', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「つくえの　した」',
-  accept:['机の下','つくえの下'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: かいしゃ → 会社', hint:'「つくえ」は1{字|じ}、「した」も1{字|じ}です。', main:['下','机'], sub:[],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「{机|つくえ}の{下|した}」です。', exId:'✅ 机（つくえ）の下（した） = di bawah meja<br>✕ つくえのした → ○ 机（つくえ）・下（した） (kanji)<br>📝 つくえの下（した） juga benar'},
- {id:'C9', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「へやの　なか」',
-  accept:['部屋の中','へやの中'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: かいしゃ → 会社', hint:'「へや」は2{字|じ}、「なか」は1{字|じ}です。', main:['中'], sub:[],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「{部屋|へや}の{中|なか}」です。', exId:'✅ 部屋（へや）の中（なか） = di dalam kamar<br>✕ へやのなか → ○ 部屋（へや）・中（なか） (kanji)<br>📝 へやの中（なか） juga benar'}
+ {id:'C10', stem:'（メッセージで）<br>{会議室|かいぎしつ}の<u>つくえ</u>の<u>した</u>に、はさみがありました。', opts:['本／<br>上','机／<br>下','本／<br>下','机／<br>上'], a:1, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['下','机'], sub:['上','会議室','はさみ','ありました','Nの【位置】にあります'], ex:'「つくえ」は「{机|つくえ}」、「した」は「{下|した}」です。「{上|うえ}」は「うえ」です。「{本|ほん}」は「{日本|にほん}」の「ほん」で、「{机|つくえ}」と{形|かたち}が{少|すこ}しにています。', exId:'👉 つくえ = 机（つくえ） (meja) ・ した = 下（した） (bawah)<br>✅ 机／下<br>✕ 上 → 上（うえ） = atas. Bentuknya mirip 下<br>✕ 本 → 本（ほん） (日本（にほん）). Bentuknya mirip 机 (ada 木)'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'8{分|ぷん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[

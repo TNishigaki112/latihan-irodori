@@ -586,12 +586,12 @@ const SECTIONS = [
   opts:['習慣','週間','習間','週慣'], a:0, main:['習慣'], sub:['～週間'],
   ex:'「しゅうかん」は「習慣」です。「1{週間|しゅうかん}」の「{週間|しゅうかん}」とは、ちがいます。',
   exId:'✅ しゅうかん (kebiasaan, adat) = 習慣<br>✕ {週間|しゅうかん} → 1{週間|しゅうかん} (minggu). Bunyinya sama, artinya lain.<br>✕ {習|しゅう}{間|かん}・{週|しゅう}{慣|かん} → tidak ada kata ini'},
- {id:'C7', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「にゅういんしました」',
-  accept:['入院しました'], answers:['入院しました'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  main:['入院する'], sub:[],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「入院しました」です。',
-  exId:'👉 にゅういん = 入院 (2 kanji) + しました<br>✅ 入院しました<br>✕ 入いんしました → ○ 入院しました'}
+ {id:'C8', stem:'（メッセージで）<br>{父|ちち}が{病気|びょうき}で<u>にゅういん</u>しました。',
+  opts:['人院','入員','人員','入院'], a:3,
+  ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.',
+  main:['入院する'], sub:['父','病気','人','全員','病院'],
+  ex:'「にゅういん」は「入院」です。「{院|いん}」は「{病院|びょういん}」の「{院|いん}」です。「{人|ひと}」は{形|かたち}がにていて、「{全員|ぜんいん}」の「{員|いん}」は{読|よ}み{方|かた}が{同|おな}じです。',
+  exId:'👉 にゅういん = 入院 (dirawat di rumah sakit)<br>✅ 入院 (院 = {病院|びょういん}の「{院|いん}」)<br>✕ {人|ひと}院・{人|ひと}{員|いん} → {人|ひと}の{字|じ}. Bentuknya mirip 入<br>✕ 入{員|いん} → {員|いん}：{全員|ぜんいん}の「{員|いん}」. Bunyinya sama (いん)'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'12{分|ふん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[
@@ -748,6 +748,7 @@ const LEX = {
     '白','電話','ルール','マナー','捨てる','守る','ひどい','普通',
     '空く','管理人',
     'S1ので、S2','V-たいです','V-てみます','V-てもいいですか？','V-るようにしています','V-（られ）ます ＜可能形①＞','お世話になりました','お先に失礼します','お客さん','お店','お疲れさま（でした）','お腹がすく','ごみ','ごめん','すぐに','だいたい','ちょうど','ときどき','とても','のど','もう','パーティー','並べる','仕事','先輩','入る','入れる','冷蔵庫','切る','困る','好き（な）','寒い','寮','少し','帰る','平日','得意（な）','撮る','明るい','暑い','書く','棚','止まる','気をつける','洗う','混んでいる','紙','背中','胸','遅れる','食べすぎる','食べる','食器','～ずつ','～たら、～','～枚','～週間','先生','使う','大丈夫（な）','医者','葬式','見舞い','きれい（な）','泣く','寝る','掃除',
+    '父','病気','人','病院',
     '★申し訳ありません','★お大事に'],
   taishogai:['香典（不要。先生（2026-12-03 の見なおし） 2026-11-30）',
     '香典袋（不要。Claude の案 2026-11-30）',
@@ -778,6 +779,7 @@ const WORD_ID = {
 '白':'putih','電話':'telepon','ルール':'aturan','マナー':'tata krama','捨てる':'membuang','守る':'menaati, menjaga','ひどい':'parah, keterlaluan','普通':'biasa',
 '空く':'kosong (tempat duduk). Shokyu 1 Bab 10: まだ空いていますか？','管理人':'pengelola (asrama, gedung)',
 'S1ので、S2':'karena S1, S2: 雨なので、行きません','V-たいです':'ingin V','V-てみます':'mencoba V','V-てもいいですか？':'bolehkah V?','V-るようにしています':'selalu berusaha V (kebiasaan)','V-（られ）ます ＜可能形①＞':'bisa V (bentuk potensial)','お世話になりました':'terima kasih atas bantuannya (saat berhenti, pindah)','お先に失礼します':'saya pulang duluan (di tempat kerja)','お客さん':'tamu, pelanggan','お店':'toko','お疲れさま（でした）':'terima kasih atas kerja kerasnya','お腹がすく':'lapar','ごみ':'sampah','ごめん':'maaf (santai)','すぐに':'segera','だいたい':'kira-kira','ちょうど':'tepat','ときどき':'kadang-kadang','とても':'sangat','のど':'tenggorokan','もう':'sudah','パーティー':'pesta','並べる':'menata, menjajarkan','仕事':'pekerjaan','先輩':'senior','入る':'masuk','入れる':'memasukkan, mengisi','冷蔵庫':'kulkas','切る':'memotong','困る':'kesulitan, bingung','好き（な）':'suka','寒い':'dingin','寮':'asrama','少し':'sedikit','帰る':'pulang','平日':'hari kerja (Senin–Jumat)','得意（な）':'pandai, mahir','撮る':'memotret','明るい':'terang','暑い':'panas (udara)','書く':'menulis','棚':'rak','止まる':'berhenti','気をつける':'berhati-hati','洗う':'mencuci','混んでいる':'ramai, penuh orang','紙':'kertas','背中':'punggung','胸':'dada','遅れる':'terlambat','食べすぎる':'makan terlalu banyak','食べる':'makan','食器':'piring, alat makan','～ずつ':'masing-masing ~, ~ demi ~','～たら、～':'kalau/setelah ~, ~','～枚':'~ lembar (benda tipis)','～週間':'~ minggu (1週間)','先生':'guru','使う':'memakai, menggunakan','大丈夫（な）':'tidak apa-apa, tidak masalah','医者':'dokter','きれい（な）':'bersih, rapi; cantik','泣く':'menangis','寝る':'tidur','掃除':'bersih-bersih, membersihkan (tempat)',
+'父':'ayah (saya)','病気':'sakit, penyakit','人':'orang','病院':'rumah sakit',
 '★申し訳ありません':'mohon maaf (sangat sopan) (Shokyu 1 Bab 14)','★お大事に':'semoga lekas sembuh (Shokyu 1 Bab 15)'};
 const WORD_READING = {
   '葬式':'そうしき','暗い':'くらい','白':'しろ','見舞い':'みまい','同僚':'どうりょう','骨':'ほね','折る':'おる','入院する':'にゅういんする',
@@ -787,6 +789,7 @@ const WORD_READING = {
   '本人':'ほんにん','くり返す':'くりかえす','不思議（な）':'ふしぎ（な）','普通に':'ふつうに','空':'から','泥棒':'どろぼう','直接':'ちょくせつ','信じる':'しんじる',
   '持ち上げる':'もちあげる','確かにねえ':'たしかにねえ','待つ':'まつ',
   '空く':'あく','管理人':'かんりにん','お世話になりました':'おせわになりました','お先に失礼します':'おさきにしつれいします','お客さん':'おきゃくさん','お店':'おみせ','お疲れさま（でした）':'おつかれさま（でした）','お腹がすく':'おなかがすく','並べる':'ならべる','仕事':'しごと','先輩':'せんぱい','入る':'はいる','入れる':'いれる','冷蔵庫':'れいぞうこ','切る':'きる','困る':'こまる','好き（な）':'すき（な）','寒い':'さむい','寮':'りょう','少し':'すこし','帰る':'かえる','平日':'へいじつ','得意（な）':'とくい（な）','撮る':'とる','明るい':'あかるい','暑い':'あつい','書く':'かく','棚':'たな','止まる':'とまる','気をつける':'きをつける','洗う':'あらう','混んでいる':'こんでいる','紙':'かみ','背中':'せなか','胸':'むね','遅れる':'おくれる','食べすぎる':'たべすぎる','食べる':'たべる','食器':'しょっき','～枚':'～まい','～週間':'～しゅうかん','先生':'せんせい','使う':'つかう','大丈夫（な）':'だいじょうぶ（な）','医者':'いしゃ','泣く':'なく','寝る':'ねる','掃除':'そうじ',
+  '父':'ちち','病気':'びょうき','人':'ひと','病院':'びょういん',
   '★申し訳ありません':'もうしわけありません','★お大事に':'おだいじに'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');

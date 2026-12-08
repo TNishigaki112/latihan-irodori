@@ -539,18 +539,8 @@ const SECTIONS = [
  {id:'C8', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{駅|えき}は、{大|おお}きいですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、（　　）です。</span></span>', opts:['{高|たか}い','{後|うし}ろ','{小|ちい}さい','{低|ひく}い'], a:2,
   main:['小さい'], sub:['大きい','高い','低い','後ろ'],
   ex:'「{小|ちい}さい」<br>{大|おお}きい／{小|ちい}さい　　{高|たか}い／{低|ひく}い', exId:'👉 大（おお）きいですか？ → いえ、+ lawan kata<br>✅ 小（ちい）さい = kecil<br>✕ 高（たか）い = tinggi (lawan: 低（ひく）い)<br>✕ 後（うし）ろ = belakang<br>✕ 低（ひく）い = rendah (lawan: 高（たか）い)'},
- {id:'C9', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「くるまのうしろにいます」',
-  accept:['車の後ろにいます','くるまの後ろにいます'],
-  hint:'「くるま」は「{車|くるま}」、「うしろ」は「{後|うし}ろ」です。{漢字|かんじ}のあとに「ろ」があります。',
-  main:['後ろ','Nの【位置】にいます'], sub:[],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「{車|くるま}の{後|うし}ろにいます」です。「{後|うし}ろ」は、{漢字|かんじ}のあとに「ろ」を{書|か}きます。', exId:'✅ 車（くるま）の後（うし）ろにいます<br>✕ 車（くるま）の後（うし）にいます → ○ 後（うし）ろ (+ ろ)<br>✕ …のうしろにいます → ○ 後（うし）ろ (kanji)',
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: まいにち → 毎日'},
- {id:'C10', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「たかいビルとひくいビル」',
-  accept:['高いビルと低いビル'],
-  hint:'「たかい」は「{高|たか}い」、「ひくい」は「{低|ひく}い」です。',
-  main:['高い','低い'], sub:['ビル'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「{高|たか}いビルと{低|ひく}いビル」です。スマートフォンやキーボードで、へんかんの{練習|れんしゅう}もしましょう。', exId:'✅ 高（たか）いビルと低（ひく）いビル<br>✕ …ひくいビル → ○ 低（ひく）い (kanji juga)<br>✕ たかいビル… → ○ 高（たか）い (kanji)',
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: まいにち → 毎日'}
+ {id:'C11', stem:'（メッセージで）<br>{私|わたし}は、{大|おお}きい{車|くるま}の<u>うしろ</u>にいます。', opts:['行ろ','語ろ','後ろ','前ろ'], a:2, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['後ろ','Nの【位置】にいます'], sub:['大きい','前'], ex:'「うしろ」は「{後|うし}ろ」です。「{行|い}」は「{行|い}きます」の{漢字|かんじ}で、{形|かたち}がにています。「{語|ご}」は「{英語|えいご}」の「ご」で、「{午後|ごご}」の「{後|ご}」と{読|よ}みが{同|おな}じです。「{前|まえ}」は「まえ」です。', exId:'👉 うしろ = 後ろ (belakang)<br>✅ 後ろ<br>✕ 行ろ → 行（い）きます (pergi), bentuknya mirip 後（うし）<br>✕ 語ろ → 語（ご） (英語（えいご）), bacaannya ご seperti 後（ご） di 午後（ごご）<br>✕ 前ろ → 前（まえ） = depan (まえ), bukan うしろ'},
+ {id:'C12', stem:'（メッセージで）<br>{私|わたし}の{会社|かいしゃ}は、<u>たかい</u>ビルの{横|よこ}の、<u>ひくい</u>ビルです。', opts:['高い／<br>低い','南い／<br>何い','高い／<br>何い','南い／<br>低い'], a:0, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['高い','低い'], sub:['ビル','横'], ex:'「たかい」は「{高|たか}い」、「ひくい」は「{低|ひく}い」です。「{南|みなみ}」は「{南口|みなみぐち}」、「{何|なに}」は「{何|なに}」の{漢字|かんじ}で、{形|かたち}がにています。', exId:'👉 たかい = 高い (tinggi) ・ ひくい = 低い (rendah)<br>✅ 高い／低い<br>✕ 南い／低い → 南（みなみ） = selatan, bentuknya mirip 高（たか）<br>✕ 高い／何い → 何（なに） = apa, bentuknya mirip 低（ひく）<br>✕ 南い／何い → 南（みなみ）・何（なに）: dua-duanya salah'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'9{分|ふん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[

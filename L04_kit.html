@@ -492,12 +492,7 @@ const SECTIONS = [
  {id:'C4', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">これ、だれですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{姉|あね}の（　　）です。3{歳|さい}です。</span></span>',
   opts:['父','子ども','母','日本'], a:1, main:['子ども'], sub:['N1のN2','～歳','だれ','父','母','日本'],
   ex:'「{子|こ}ども」<br>{姉|あね}の{子|こ}どもです。3{歳|さい}です。', exId:'👉 3歳（さい） → anak<br>✅ 子（こ）ども = anak → 姉（あね）の子（こ）ども = keponakan<br>✕ 父（ちち） = ayah (saya)<br>✕ 母（はは） = ibu (saya)<br>✕ 日本（にほん） = Jepang'},
- {id:'C5', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「ちちと　はは」',
-  accept:['父と母'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：くに → {国|くに}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: くに → 国', hint:'「ちち」も「はは」も、{漢字|かんじ}1{字|じ}です。', main:['父','母'], sub:['N1とN2'],
-  ex:'{父|ちち}と{母|はは}', exId:'✅ 父（ちち）と母（はは） = ayah dan ibu (saya)<br>✕ 母と父 → 父 = ちち・母 = はは (jangan tertukar)<br>✕ ちちとはは → ○ 父（ちち）・母（はは） (kanji)'},
- {id:'C6', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「わたしの　こども」',
-  accept:['私の子ども','私の子供'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：くに → {国|くに}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: くに → 国', hint:'「わたし」は{漢字|かんじ}1{字|じ}です。「こども」は「こ」だけが{漢字|かんじ}です。', main:['子ども'], sub:['N1のN2'],
-  ex:'{私|わたし}の{子|こ}ども', exId:'✅ 私（わたし）の子（こ）ども = anak saya<br>✕ わたしの子（こ）ども → ○ 私（わたし） (kanji)<br>✕ 私（わたし）のこども → ○ 子（こ）ども (hanya こ kanji)<br>📝 私（わたし）の子供（こども） juga benar'},
+ {id:'C8', stem:'（メッセージで）<br><u>はは</u>は、インドネシアに{住|す}んでいます。', opts:['父','私','母','国'], a:2, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['母'], sub:['父','【場所】に住んでいます','住んでいます'], ex:'「はは」は「{母|はは}」です。「{父|ちち}」は「ちち」です。', exId:'👉 はは = 母（はは） (ibu saya)<br>✅ 母<br>✕ 父 = ちち (ayah saya). Jangan tertukar<br>✕ 私 = わたし (saya)<br>✕ 国 = くに (negara)'},
  {id:'C7', star:true, type:'yomi', stem:'お<u class="target">名前</u>は？',
   opts:['なまえ','なまい','なまへ','なあまえ'], a:0, main:['★名前'], sub:[],
   ex:'「{名前|なまえ}」は「なまえ」', exId:'✅ 名前 = なまえ (nama) (Bab 3)<br>✕ なまい → ○ なまえ<br>✕ なまへ → ○ え (へ = "e" hanya partikel)<br>✕ なあまえ → tidak ada bunyi panjang'}

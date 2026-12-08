@@ -484,9 +484,7 @@ const SECTIONS = [
  {id:'C6', type:'yomi', stem:'{夏休|なつやす}みの<u class="target">旅行の予定</u>を、{会社|かいしゃ}の{人|ひと}に{話|はな}しました。', opts:['りょうこうのよてい','りょこうのようてい','りょうこうのようてい','りょこうのよてい'], a:3,
   main:['長音の読み（来週・旅行・予定）'], sub:[],
   ex:'「旅行の予定」は「りょこうのよてい」です。', exId:'✅ 旅行の予定 = りょこうのよてい<br>✕ りょうこうのよてい → ○ りょ (pendek)<br>✕ りょこうのようてい → ○ よ (pendek)<br>✕ りょうこうのようてい → ○ りょ・よ (pendek)'},
- {id:'C7', type:'input', stem:'つぎの{文|ぶん}を、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「らいしゅうのやすみに、おんせんにはいりたいです」', accept:['来週の休みに、温泉に入りたいです','来週の休みに温泉に入りたいです'],
-  hint:'「らいしゅう」「やすみ」「おんせん」「はいり」を、{漢字|かんじ}にします。',
-  main:['漢字の入力'], sub:['長音の読み（来週・旅行・予定）','温泉'], ex:'「来週の休みに、温泉に入りたいです」', exId:'✅ 来週（らいしゅう）の休（やす）みに、温泉（おんせん）に入（はい）りたいです<br>✕ らいしゅうの… → ○ 来週（らいしゅう） (kanji)<br>✕ …おんせんに… → ○ 温泉（おんせん） (kanji)', ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: まいにち → 毎日'}
+ {id:'C8', stem:'（メッセージで）<br><u>らいしゅう</u>の{休|やす}みに、<u>おんせん</u>に{入|はい}りたいです。', opts:['東週／<br>温千','来週／<br>温泉','東週／<br>温泉','来週／<br>温千'], a:1, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['長音の読み（来週・旅行・予定）'], sub:['温泉','〜ました／〜たいです／〜ます','休みのことば（週末・連休・夏休み・予定・お土産・景色）','入口・入ります'], ex:'「らいしゅう」は「{来週|らいしゅう}」、「おんせん」は「{温泉|おんせん}」です。「{東|ひがし}」は「{東口|ひがしぐち}」の{漢字|かんじ}で、{形|かたち}がにています。「{千|せん}」は「{千円|せんえん}」の「せん」で、{読|よ}みが{同|おな}じです。', exId:'👉 らいしゅう = 来週 (minggu depan) ・ おんせん = 温泉 (pemandian air panas)<br>✅ 来週／温泉<br>✕ 東週／温泉 → 東（ひがし） = timur, bentuknya mirip 来（らい）<br>✕ 来週／温千 → 千（せん） = seribu, bacaannya juga せん<br>✕ 東週／温千 → 東（ひがし）・千（せん）: dua-duanya salah'}
 ]},
 {k:'D', title:'文法', en:'Tata bahasa', min:'6{分|ぷん}', items:[
  {id:'D1', scene:'Anda menulis di media sosial tentang hari libur Anda.', sceneEn:'',
@@ -621,13 +619,13 @@ const WRITE = {
  
  
 const LEX = {
-  sanshutsu:['〜ました／〜たいです／〜ます','〜かったです／〜でした（感想）','つなぐことば（そして・それから・それに・でも・あと）','よかったですね・大変でしたね・いいですね・楽しみですね','何も／どこにも／どこか','また・はじめて・もうすぐ・まだまだ','ぜひ・ほかに・どうして','休みのことば（週末・連休・夏休み・予定・お土産・景色）','会います・買います','入口・入ります','長音の読み（来週・旅行・予定）','漢字のことば（意味と用法）','漢字の入力','助詞（に・へ・が・と）','料金・大人・〜歳以上','千・百・万','お土産をわたす（職場）','一日中'],
+  sanshutsu:['〜ました／〜たいです／〜ます','〜かったです／〜でした（感想）','つなぐことば（そして・それから・それに・でも・あと）','よかったですね・大変でしたね・いいですね・楽しみですね','何も／どこにも／どこか','また・はじめて・もうすぐ・まだまだ','ぜひ・ほかに・どうして','休みのことば（週末・連休・夏休み・予定・お土産・景色）','会います・買います','入口・入ります','長音の読み（来週・旅行・予定）','漢字のことば（意味と用法）','助詞（に・へ・が・と）','料金・大人・〜歳以上','千・百・万','お土産をわたす（職場）','一日中'],
   rikai:['富士山','京都','広島','神社','新幹線','ディズニーランド','温泉','水族館','映画','勉強','日本語'],
   taishogai:['シティ・ルディ（まとめの人）','みどり温泉（まとめの掲示）','読解文だけの語（山・恥ずかしい・気持ちよかった・本当に・いつもどおり）']
 };
 const WORD_ID = {
 '〜ました／〜たいです／〜ます':'sudah (〜ました) / ingin (〜たいです) / akan (〜ます)','〜かったです／〜でした（感想）':'kesan dalam bentuk lampau (positif dan negatif)','つなぐことば（そして・それから・それに・でも・あと）':'kata sambung: lalu, setelah itu, selain itu, tetapi, dan juga','よかったですね・大変でしたね・いいですね・楽しみですね':'tanggapan: syukurlah / pasti berat ya / bagus ya / pasti menyenangkan ya','何も／どこにも／どこか':'tidak ~ apa pun / tidak ke mana pun / ke suatu tempat','また・はじめて・もうすぐ・まだまだ':'lagi / untuk pertama kali / sebentar lagi / masih','ぜひ・ほかに・どうして':'sungguh (anjuran, keinginan) / selain itu / kenapa','休みのことば（週末・連休・夏休み・予定・お土産・景色）':'akhir pekan, libur panjang, libur musim panas, rencana, oleh-oleh, pemandangan',
-'会います・買います':'bertemu / membeli','入口・入ります':'pintu masuk / masuk','長音の読み（来週・旅行・予定）':'cara baca vokal panjang dan pendek','漢字のことば（意味と用法）':'arti dan pemakaian kata kanji','漢字の入力':'mengetik dengan kanji','助詞（に・へ・が・と）':'partikel','料金・大人・〜歳以上':'tarif, dewasa, ~ tahun ke atas','千・百・万':'1.000 / 100 / 10.000','お土産をわたす（職場）':'memberi oleh-oleh di tempat kerja','一日中':'sepanjang hari',
+'会います・買います':'bertemu / membeli','入口・入ります':'pintu masuk / masuk','長音の読み（来週・旅行・予定）':'cara baca vokal panjang dan pendek','漢字のことば（意味と用法）':'arti dan pemakaian kata kanji','助詞（に・へ・が・と）':'partikel','料金・大人・〜歳以上':'tarif, dewasa, ~ tahun ke atas','千・百・万':'1.000 / 100 / 10.000','お土産をわたす（職場）':'memberi oleh-oleh di tempat kerja','一日中':'sepanjang hari',
 '富士山':'Gunung Fuji','京都':'Kyoto','広島':'Hiroshima','神社':'kuil Shinto','新幹線':'shinkansen','ディズニーランド':'Disneyland','温泉':'onsen, pemandian air panas','水族館':'akuarium','映画':'film','勉強':'belajar','日本語':'bahasa Jepang'};
 const WORD_READING = {
   '休みのことば（週末・連休・夏休み・予定・お土産・景色）':'しゅうまつ・れんきゅう・なつやすみ・よてい・おみやげ・けしき','よかったですね・大変でしたね・いいですね・楽しみですね':'よかったですね・たいへんでしたね・いいですね・たのしみですね','会います・買います':'あいます・かいます','入口・入ります':'いりぐち・はいります','長音の読み（来週・旅行・予定）':'らいしゅう・りょこう・よてい','料金・大人・〜歳以上':'りょうきん・おとな・〜さいいじょう','千・百・万':'せん・ひゃく・まん','お土産をわたす（職場）':'おみやげをわたす','一日中':'いちにちじゅう',

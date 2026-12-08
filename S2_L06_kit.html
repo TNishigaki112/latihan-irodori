@@ -585,12 +585,12 @@ const SECTIONS = [
   main:['事故'], sub:['電車','遅れる','V-ています ③','漢字','仕事','時間','自分'],
   ex:'「事故」です。「事」は「{仕事|しごと}」の「事」です。',
   exId:'👉 じこ = 事故 (kecelakaan)<br>✅ 事故 (事 = 事 pada {仕事|しごと})<br>✕ {字|じ}{故|こ} → {字|じ} = huruf ({漢字|かんじ})<br>✕ {時|じ}{故|こ} → {時|じ} = waktu ({時間|じかん}) ／ {自|じ}{故|こ} → {自|じ} = diri ({自分|じぶん})'},
- {id:'C8', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「やまの　え」',
-  accept:['山の絵','やまの絵'], answers:['山の絵'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  main:['絵'], sub:['山'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「山の絵」です。',
-  exId:'👉 え = 絵 (gambar, lukisan)<br>✅ 山の絵 (やま boleh hiragana)<br>✕ 山のえ → ○ 絵'}
+ {id:'C9', stem:'（SNSで）<br>{山|やま}の<u>え</u>をかきました。',
+  opts:['経','絵','終','結'], a:1,
+  ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.',
+  main:['絵'], sub:['SNS','山','描く','経験','終わる','結婚'],
+  ex:'「え」は「絵」です。「{経|けい}」は「{経験|けいけん}」、「{終|お}」は「{終|お}わる」、「{結|けっ}」は「{結婚|けっこん}」の{漢字|かんじ}です。{左|ひだり}が{同|おな}じです。',
+  exId:'👉 え = 絵 (gambar, lukisan)<br>✅ 絵<br>✕ {経|けい} → {経験|けいけん}の「{経|けい}」<br>✕ {終|お} → {終|お}わるの「{終|お}」<br>✕ {結|けっ} → {結婚|けっこん}の「{結|けっ}」<br>💡 Bagian kirinya sama. Lihat bagian kanan'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'10{分|ぷん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[
@@ -751,6 +751,7 @@ const LEX = {
     '人身事故','影響','ご利用ください','驚く','鳥','あきらめる','ショー','インスタントラーメン','～番乗り場','～番線','～線','乗り換える','信号','感動する','疲れる',
     'びっくりする','あげる','つり','歩く','泊まる','泳ぐ','よかった','登る',
     'なくなる',
+    '経験','終わる','結婚',
     '★改札','★信号','★つり','何','写真','撮る','漢字','書く',
     '見る','上','青い','ところ','海','湖','星','電気',
     'たくさん','V-ています ③','止まる','咲く','降る','これ','踏切','横断歩道',
@@ -824,6 +825,7 @@ const WORD_ID = {
 'びっくりする':'terkejut, kaget','あげる':'memberi','つり':'memancing','歩く':'berjalan kaki',
 '泊まる':'menginap','泳ぐ':'berenang','よかった':'bagus, menyenangkan (lampau)','登る':'naik (gunung)',
 'なくなる':'habis, hilang',
+'経験':'pengalaman','終わる':'selesai','結婚':'pernikahan, menikah',
 '★改札':'gerbang tiket stasiun (Pemula Bab 13)','★信号':'lampu lalu lintas, sinyal (Shokyu 1 Bab 6)','★つり':'memancing (Shokyu 1 Bab 2)','何':'apa',
 '写真':'foto','撮る':'memotret','漢字':'kanji','書く':'menulis',
 '見る':'melihat, menonton','上':'atas','青い':'biru; hijau (buah yang belum matang)','ところ':'tempat; bagian, segi (sifat orang atau benda)',
@@ -943,7 +945,8 @@ const WORD_READING = {
 '働く':'はたらく','この前':'このまえ','庭':'にわ','赤い':'あかい',
 '紅葉':'こうよう','店':'みせ','多い':'おおい','春':'はる',
 '桜':'さくら','広島':'ひろしま',
-'汚れる':'よごれる'};
+'汚れる':'よごれる',
+  '経験':'けいけん','終わる':'おわる','結婚':'けっこん'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

@@ -571,12 +571,12 @@ const SECTIONS = [
   opts:['りよう','りょう','りゆう','りゅう'], a:0, main:['利用する'], sub:['駐輪場','会社','～だけ','寮','理由','在留カード'],
   ex:'「利用」は「りよう」です。',
   exId:'✅ 利用 = りよう (memakai fasilitas)<br>✕ りょう → {料金|りょうきん}・{寮|りょう}の りょう<br>✕ りゆう → {理由|りゆう} (alasan)<br>✕ りゅう → {在留|ざいりゅう}カードの りゅう'},
- {id:'C6', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br><span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あした、どこに{行|い}きますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「としょかん」に{行|い}きます。</span></span>',
-  accept:['図書館'], answers:['図書館'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  main:['図書館'], sub:['あした','どこ','行く'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「図書館」です。',
-  exId:'👉 としょかん = 図書館 (3 kanji)<br>✅ 図書館<br>✕ としょかん → ○ 図書館 (tulis dengan kanji)'}
+ {id:'C7', stem:'{市|し}の<u>としょかん</u>で、{本|ほん}を{借|か}りました。',
+  opts:['国書館','図所館','図書館','国所館'], a:2,
+  ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.',
+  main:['図書館'], sub:['市','本','借りる','国','場所'],
+  ex:'「としょかん」は「図書館」です。「{国|くに}」は{形|かたち}がにていて、「{場所|ばしょ}」の「{所|しょ}」は{読|よ}み{方|かた}が{同|おな}じです。',
+  exId:'👉 としょかん = 図書館 (perpustakaan)<br>✅ 図書館<br>✕ {国|くに}書館・{国|くに}{所|しょ}館 → {国|くに}の{字|じ}. Bentuknya mirip 図<br>✕ 図{所|しょ}館 → {所|しょ}：{場所|ばしょ}の「{所|しょ}」. Bunyinya sama (しょ)'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'10{分|ぷん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[
@@ -750,6 +750,7 @@ const LEX = {
     '席','予約','終わる','バドミントン','ラケット','入る','住所',
     'ホームページ','DVD','ポスト','くつ','撮影','写真','後輩','階段','大きい','かばん','帰る','止める','文化',
     'サッカー','グラウンド','雨','～大会','いる',
+    '国','場所',
     '★体育館','★ついている','★～んですが…'],
   taishogai:['民俗資料館・入浴施設・インフォメーションコーナー・プラネタリウム・物産コーナー（不要。Claude の案 2026-11-30）',
     'CD（不要。Claude の案（2026-12-03 の見なおし。先生「その案でOK」） 2026-11-30）',
@@ -801,6 +802,7 @@ const WORD_ID = {
 '席':'kursi, tempat duduk','予約':'pemesanan','終わる':'selesai','バドミントン':'badminton','ラケット':'raket','入る':'masuk','住所':'alamat',
 'ホームページ':'situs web','DVD':'DVD','ポスト':'kotak pengembalian (buku)','くつ':'sepatu','撮影':'memotret, merekam video','写真':'foto','後輩':'junior di tempat kerja','階段':'tangga','大きい':'besar','かばん':'tas','帰る':'pulang','止める':'menghentikan, memarkir','文化':'budaya',
 'サッカー':'sepak bola','グラウンド':'lapangan (olahraga)','雨':'hujan','～大会':'lomba, turnamen …','いる':'ada, berada (orang)',
+'国':'negara','場所':'tempat',
 '★体育館':'gedung olahraga (Shokyu 1 Bab 2)',
 '★ついている':'menempel, terpasang; termasuk (〜がついている) (Bab 11)',
 '★～んですが…':'pembuka sebelum bertanya atau meminta: …んですが… (Shokyu 1 Bab 13)'};
@@ -821,7 +823,8 @@ const WORD_READING = {
   '月曜日':'げつようび','休み':'やすみ',
   '降りる':'おりる','倉庫':'そうこ','～円':'～えん','駐輪場':'ちゅうりんじょう','行く':'いく','区':'く','道':'みち','理由':'りゆう','料理':'りょうり','値段':'ねだん',
   '描く':'かく','使う':'つかう','開ける':'あける','並べる':'ならべる','並ぶ':'ならぶ','教室':'きょうしつ','習う':'ならう','聞く':'きく','教える':'おしえる','受付':'うけつけ','無料':'むりょう','来る':'くる','働く':'はたらく',
-  '席':'せき','予約':'よやく','終わる':'おわる','入る':'はいる','住所':'じゅうしょ','撮影':'さつえい','写真':'しゃしん','後輩':'こうはい','階段':'かいだん','大きい':'おおきい','帰る':'かえる','止める':'とめる','文化':'ぶんか','雨':'あめ','～大会':'～たいかい'};
+  '席':'せき','予約':'よやく','終わる':'おわる','入る':'はいる','住所':'じゅうしょ','撮影':'さつえい','写真':'しゃしん','後輩':'こうはい','階段':'かいだん','大きい':'おおきい','帰る':'かえる','止める':'とめる','文化':'ぶんか','雨':'あめ','～大会':'～たいかい',
+  '国':'くに','場所':'ばしょ'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

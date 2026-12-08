@@ -573,12 +573,12 @@ const SECTIONS = [
   opts:['るがく','りゅうがく','りゅうかく','るかく'], a:1, main:['留学する'], sub:['妹','来年','日本','予定'],
   ex:'「留学」は「りゅうがく」です。ほかの{国|くに}の{学校|がっこう}に{行|い}って、{勉強|べんきょう}することです。',
   exId:'✅ 留学 = りゅうがく (belajar di luar negeri)<br>✕ るがく・るかく → 留 di sini dibaca りゅう<br>✕ りゅうかく → bukan かく, tapi がく'},
- {id:'C5', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「こうこうを　そつぎょうしました」',
-  accept:['高校を卒業しました','こうこうを卒業しました'], answers:['{高校|こうこう}を卒業しました'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  main:['卒業する'], sub:['高校'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「高校を卒業しました」です。「こうこうを卒業しました」もいいです。',
-  exId:'👉 そつぎょう = 卒業 (lulus)<br>✅ {高校|こうこう}を卒業しました (こうこう boleh hiragana)<br>✕ こうこうをそつぎょうしました → ○ 卒業'}
+ {id:'C6', stem:'{私|わたし}は、2020{年|ねん}に{高校|こうこう}を<u>そつぎょう</u>しました。',
+  opts:['辛業','卒集','辛集','卒業'], a:3,
+  ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.',
+  main:['卒業する'], sub:['私','～年','高校','辛い','募集'],
+  ex:'「そつぎょう」は「卒業」です。「{辛|から}」は「{辛|から}い」、「{集|しゅう}」は「{募集|ぼしゅう}」の{漢字|かんじ}です。{形|かたち}がにています。',
+  exId:'👉 そつぎょう = 卒業 (lulus)<br>✅ 卒業 (業 = {授業|じゅぎょう}の「{業|ぎょう}」)<br>✕ {辛|から}業・{辛|から}{集|しゅう} → {辛|から}いの「{辛|から}」. Bentuknya mirip 卒<br>✕ 卒{集|しゅう} → {集|しゅう}：{募集|ぼしゅう}の「{集|しゅう}」. Bentuknya mirip 業'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'8{分|ぷん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[
@@ -724,6 +724,7 @@ const LEX = {
     '掃除','テスト','受ける','落ちる','遅刻する','昨日','雨','駅','V-ませんか？','日本人',
     '誕生日','かばん',
     '町',
+    '～年','辛い',
     '★建てる','★結婚（する）','★お世話になりました'],
   taishogai:['日本語教師（不要。先生（2026-12-03 の見なおし） 2026-11-30）',
     '整備・若者・広げる（不要。Claude の案 2026-11-30）',
@@ -760,6 +761,7 @@ const WORD_ID = {
 '掃除':'bersih-bersih, membersihkan (tempat)','テスト':'tes, ujian','受ける':'menerima, mengikuti (penjelasan, tes, pemeriksaan)','落ちる':'jatuh','遅刻する':'terlambat (datang)','昨日':'kemarin','雨':'hujan','駅':'stasiun','V-ませんか？':'bagaimana kalau ~? (mengajak)','日本人':'orang Jepang',
 '誕生日':'hari ulang tahun','かばん':'tas',
 '町':'kota kecil (lebih kecil dari 市)',
+'～年':'… tahun','辛い':'pedas',
 '★建てる':'membangun (gedung, rumah) (Bab 13)','★結婚（する）':'menikah (Shokyu 1 Bab 18)',
 '★お世話になりました':'terima kasih atas bantuan selama ini (saat berpisah) (Shokyu 1 Bab 18)'};
 const WORD_READING = {
@@ -772,6 +774,7 @@ const WORD_READING = {
   '掃除':'そうじ','受ける':'うける','落ちる':'おちる','遅刻する':'ちこくする','昨日':'きのう','雨':'あめ','駅':'えき','日本人':'にほんじん',
   '誕生日':'たんじょうび',
   '町':'まち',
+  '～年':'～ねん','辛い':'からい',
   '★建てる':'たてる','★結婚（する）':'けっこん（する）','★お世話になりました':'おせわになりました'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');

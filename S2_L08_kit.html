@@ -572,12 +572,12 @@ const SECTIONS = [
   main:['国際交流'], sub:['町','祭り','行く'],
   ex:'「こくさいこうりゅう」は「国際交流」です。',
   exId:'✅ こくさいこうりゅう = 国際交流 (pertukaran internasional)<br>✕ {国|こく}{祭|さい}{交流|こうりゅう}・{国|こく}{祭|さい}{校|こう}{流|りゅう} → {祭|さい} = {祭|まつ}り (bukan 際)<br>✕ {国際|こくさい}{校|こう}{流|りゅう} → {校|こう} = {学校|がっこう} (bukan 交)'},
- {id:'C7', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「らいねんの　まつり」',
-  accept:['来年のまつり','来年の祭り','来年の祭'], answers:['来年のまつり','来年の{祭|まつ}り'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：まいにち → {毎日|まいにち}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">まいにち → 毎日</span>',
-  hint:'らいねん = 2 kanji. まつり boleh hiragana.', main:['来年'], sub:['祭り'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「来年のまつり」です。「来年の{祭|まつ}り」もいいです。',
-  exId:'👉 らいねん = 来年 (tahun depan)<br>✅ 来年のまつり (まつり boleh 祭り)<br>✕ {来月|らいげつ}のまつり → bulan depan<br>✕ らいねんのまつり → ○ 来年'}
+ {id:'C8', stem:'（メッセージで）<br><u>らいねん</u>の{祭|まつ}りも、いっしょに{行|い}きましょう。',
+  opts:['来年','東年','来午','東午'], a:0,
+  ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.',
+  main:['来年'], sub:['祭り','いっしょに','行く','東','午後'],
+  ex:'「らいねん」は「来年」です。「{東|ひがし}」と、「{午後|ごご}」の「{午|ご}」は、{形|かたち}がにています。',
+  exId:'👉 らいねん = 来年 (tahun depan)<br>✅ 来年<br>✕ {東|ひがし}年・{東|ひがし}{午|ご} → {東|ひがし}の{字|じ}. Bentuknya mirip 来<br>✕ 来{午|ご} → {午|ご}：{午後|ごご}の「{午|ご}」. Bentuknya mirip 年'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'8{分|ぷん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[
@@ -721,6 +721,7 @@ const LEX = {
     '皆様にお願いいたします','お見えです','ご遠慮ください（ませ）','ご協力よろしくお願いいたします','おいでくださって、ありがとうございます','かまいません','お並びください',
     'やっている','受け付け','たぶん',
     '始まる','申し込む','カラオケ','携帯電話','つきあたり',
+    '東',
     '★受付','★歌う','★踊る',
     'カフェ','フードコート','食堂','レジ','交番','あいさつ','運動する','ストレッチ','昨日','娘',
     '学校','ダンス','スマホ','撮る','～分','～ぐらい','見る','写真','映画','テレビ',
@@ -775,6 +776,7 @@ const WORD_ID = {
 '皆様にお願いいたします':'mohon kepada semua (pengumuman)','お見えです':'datang (bahasa sopan)','ご遠慮ください（ませ）':'mohon jangan …','ご協力よろしくお願いいたします':'mohon kerja samanya','おいでくださって、ありがとうございます':'terima kasih sudah datang','かまいません':'tidak apa-apa, boleh','お並びください':'silakan mengantre',
 'やっている':'(toko, acara) buka, sedang berlangsung','受け付け':'meja pendaftaran, resepsionis','たぶん':'mungkin',
 '始まる':'mulai','申し込む':'mendaftar','カラオケ':'karaoke',
+'東':'timur',
 '★受付':'meja pendaftaran, resepsionis (Shokyu 1 Bab 7)','★歌う':'menyanyi (Shokyu 1 Bab 18)','★踊る':'menari (Shokyu 1 Bab 18)',
 'カフェ':'kafe','フードコート':'food court','食堂':'warung makan, kedai makan (restoran sederhana); kantin','レジ':'kasir','交番':'pos polisi kecil','あいさつ':'salam, sambutan','運動する':'berolahraga','ストレッチ':'peregangan (stretching)','昨日':'kemarin','娘':'anak perempuan (saya)','学校':'sekolah','ダンス':'tarian, dansa','スマホ':'HP (smartphone)','撮る':'memotret','～分':'… menit','～ぐらい':'kira-kira ~','見る':'melihat, menonton','写真':'foto','映画':'film','テレビ':'televisi','みなさん':'semuanya, Anda sekalian','今日':'hari ini','ごみ':'sampah','持って帰る':'membawa pulang','お願いします':'tolong, mohon','参加する':'ikut, berpartisipasi','案内する':'memandu, mengantar','連絡する':'menghubungi, memberi kabar','入れる':'memasukkan','止める':'menghentikan (mobil, mesin)','閉める':'menutup','来月':'bulan depan','町':'kota','日本語':'bahasa Jepang','いちばん':'paling','上手（な）':'pandai, mahir (untuk memuji orang lain)','もらえる':'bisa mendapat','教室':'kelas','名前':'nama','呼ぶ':'memanggil','上がる':'naik','歌う':'menyanyi','～だけ':'hanya 〜','いっしょに':'bersama','歌手':'penyanyi','今':'sekarang','～も':'~ juga','これから':'mulai sekarang, sebentar lagi','終わる':'selesai','料理':'masakan','食べられる':'bisa makan (食べられない: tidak bisa makan)','浴衣':'yukata (pakaian musim panas Jepang)','～回':'~ kali','～円':'~ yen','ボール':'bola','コップ':'gelas, cangkir','絵':'gambar','約':'kira-kira, sekitar','祭り':'festival','行く':'pergi','する':'melakukan','いいえ':'tidak; bukan','あとで':'nanti','近く':'dekat','人':'orang','トイレ':'toilet','どこ':'di mana','ある':'ada (benda)','わかる':'mengerti, tahu','公民館':'balai warga (gedung pertemuan warga)','中':'dalam','決まる':'sudah diputuskan','友だち':'teman','話す':'berbicara','帰る':'pulang','何時':'jam berapa','～まで':'sampai ~','知る':'jadi tahu, mengetahui (bentuk kamus). "Tahu" = 知っています','～時':'jam …','思う':'berpikir, merasa','係':'petugas, panitia','ここ':'di sini','聞く':'bertanya, mendengar','大丈夫（な）':'tidak apa-apa, baik-baik saja','明日':'besok','来る':'datang','店':'toko, restoran','あちら':'di sana (sopan)','いす':'kursi','座る':'duduk','お金':'uang','払う':'membayar','並ぶ':'antre, berbaris','もう少し':'sedikit lagi','待つ':'menunggu','～人':'~ orang','決める':'memutuskan, menentukan','書く':'menulis','どう':'bagaimana','早く':'lebih awal, cepat','また':'lagi','当日':'pada hari itu (hari acara)','～までに':'paling lambat ~','半':'setengah (8時半 = jam 8.30)','前':'depan; dulu','～月':'bulan ~','～日':'… hari, tanggal …','何':'apa','こと':'hal','メール':'email','送る':'mengirim','電話する':'menelepon','言う':'berkata, menyebut','ナシゴレン':'nasi goreng','売る':'menjual','食べる':'makan','どうして':'kenapa','あと':'setelah (N のあと); tinggal ~ lagi','すぐ':'segera','～歳':'~ tahun (umur)','何か':'sesuatu','自分で':'sendiri (tanpa bantuan orang lain)','やる':'melakukan (bahasa lisan dari する)','～から':'dari ~, mulai ~','広場':'lapangan, alun-alun','だめ（な）':'tidak boleh, tidak bisa','日本':'Jepang','働く':'bekerja','先週':'minggu lalu','日曜日':'hari Minggu','メッセージ':'pesan','返事':'jawaban, balasan','いつ':'kapan','楽しい':'menyenangkan','今度':'(yang) akan datang, lain kali',
 '休み':'libur; tutup (toko, kios)','駅':'stasiun','歩く':'berjalan kaki','～たち':'(jamak untuk orang)','遊ぶ':'bermain','あそこ':'di sana',
@@ -793,7 +795,8 @@ const WORD_READING = {
   '休み':'やすみ','駅':'えき','歩く':'あるく','遊ぶ':'あそぶ','公民館':'こうみんかん',
   '開く':'あく','使う':'つかう','捨てる':'すてる','考える':'かんがえる','お子さん':'おこさん','青い':'あおい','建物':'たてもの','大きい':'おおきい','後ろ':'うしろ','午後':'ごご',
   '私':'わたし','机':'つくえ',
-  '車':'くるま','止まる':'とまる','入る':'はいる','国':'くに','歌':'うた'};
+  '車':'くるま','止まる':'とまる','入る':'はいる','国':'くに','歌':'うた',
+  '東':'ひがし'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

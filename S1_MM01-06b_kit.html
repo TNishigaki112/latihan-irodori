@@ -510,12 +510,11 @@ const SECTIONS = [
   main:['第6課の漢字（左・近く）'], sub:['左','右','友だち','有名','ホテル','エレベーター','前','トイレ'],
   ex:'「ひだり」は「左」です。「{右|みぎ}」と{形|かたち}がにています。',
   exId:'✅ ひだり = 左 (kiri)<br>✕ {右|みぎ} → kanan. Bentuknya mirip!<br>✕ {友|とも} → {友|とも}だち<br>✕ {有|ゆう} → {有名|ゆうめい}<br>📖 Bab 6 (左)'},
- {id:'C6', type:'input', stem:'<span style="display:inline-flex"><span style="flex:none">ハリムさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">パンの店は、どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ホテルの<u class="target">ちかく</u>にありますよ。</span></span>',
-  accept:['近く'], answers:['近く'],
-  ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: <span style="white-space:nowrap">かいしゃ → 会社</span>',
-  main:['第6課の漢字（左・近く）'], sub:['近く','パン','店','どこ','ホテル','あります'],
-  ex:'{正|ただ}しい{入力|にゅうりょく}は「近く」です。',
-  exId:'👉 ちかく = 近く (dekat; tulis 近 + く)<br>✅ ホテルの近くにあります。<br>✕ ちかく → ketik dengan kanji: 近く<br>✕ 近 saja → tambahkan く<br>📖 Bab 6 (近く)'}
+ {id:'C7', stem:'ハリムさんに、スマホで{書|か}きます：<br>「パンの店は、ホテルの<u class="target">ちかく</u>にありますよ。」',
+  opts:['遠く','新く','近く','送く'], a:2,
+  main:['第6課の漢字（左・近く）'], sub:['近く','遠い','新しい','送る','スマホ','パン','店','ホテル','あります'],
+  ex:'「ちかく」は「近く」です。「{遠|とお}く」は、{反対|はんたい}の{意味|いみ}のことばです。「{新|あたら}」は「{新|あたら}しい」、「{送|おく}」は「{送|おく}る」の{字|じ}で、{形|かたち}がにています。',
+  exId:'✅ ちかく = 近く (dekat)<br>✕ {遠|とお}く = jauh<br>✕ {新|あたら}く・{送|おく}く → {新|あたら}しい・{送|おく}る (mirip 近)<br>📖 Bab 6 (近く)'}
 ]},
 {k:'D', title:'文法', en:'Tata bahasa', min:'10{分|ぷん}', items:[
  {id:'D1', stem:'<span style="display:inline-flex"><span style="flex:none">テレビ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日の夜は、{雷|かみなり}が{鳴|な}る（　　）。</span></span>',
@@ -735,8 +734,8 @@ const LEX = {
     '今度','V-ましょう','もみじ','何月','桜','教える','学校','暑い',
     '子ども','あまり','公園','それから','文','どのぐらい','書く','朝',
     'いちばん','日本語','勉強','写真','買い物','中','午前','午後',
-    '土曜日','1人','撮る'
-  ],
+    '土曜日','1人','撮る',
+    '遠い','送る','スマホ'],
   taishogai:['村井・岡本・ハリム・リスナ・ティアラ・ナンダ・レニ・ハディ（まとめの人）','あかね町・あかね駅・あかね寺・あかね公園・あかね山・あかねホテル（まとめの名前）','北海道・東京・ジャカルタ（アプリの地名）'],
   c_only:[],
   yomi_ok:[]
@@ -982,8 +981,8 @@ const WORD_ID = {
   '午後':'siang/sore (p.m.)',
   '土曜日':'hari Sabtu',
   '1人':'satu orang. 1人で = sendirian',
-  '撮る':'memotret (写真を撮る). Bentuk ます: 撮ります'
-};
+  '撮る':'memotret (写真を撮る). Bentuk ます: 撮ります',
+'遠い':'jauh','送る':'mengantar (orang): 駅まで送ります','スマホ':'ponsel (smartphone)'};
 const WORD_READING = {
   '丁寧体・普通体':'ていねいたい・ふつうたい',
   'つなぐ言い方：から（3課）・けど（5課）・くて／で（5課）・て（2・6課）・じゃなくて（6課）':'つなぐいいかた',
@@ -1134,8 +1133,8 @@ const WORD_READING = {
   '午後':'ごご',
   '土曜日':'どようび',
   '1人':'ひとり',
-  '撮る':'とる'
-};
+  '撮る':'とる',
+  '遠い':'とおい','送る':'おくる'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

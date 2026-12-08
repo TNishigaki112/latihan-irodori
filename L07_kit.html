@@ -529,16 +529,7 @@ const SECTIONS = [
   ex:'「{広|ひろ}い」<br>いえ、{広|ひろ}いです。', exId:'👉 せまいですか？ → いえ → kebalikannya<br>✅ 広（ひろ）い = luas<br>✕ 古（ふる）い = tua<br>✕ 新（あたら）しい = baru<br>✕ 小（ちい）さい = kecil'},
  {id:'C7', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）は、どうですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アパートです。ちょっとせまいです。</span></span>',
   opts:['会社','学校','公園','家'], a:3, main:['家'], sub:['どう','アパート','せまい','学校','公園'],
-  ex:'「{家|いえ}」<br>{家|いえ}は、どうですか？', exId:'👉 B：アパートです → tempat tinggal<br>✅ 家（いえ） = rumah<br>✕ 会社（かいしゃ） = perusahaan<br>✕ 学校（がっこう） = sekolah<br>✕ 公園（こうえん） = taman'},
- {id:'C8', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「いえは　ふるいです」',
-  accept:['家は古いです'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: かいしゃ → 会社', hint:'「いえ」も「ふる」も、{漢字|かんじ}1{字|じ}です。', main:['家','古い'], sub:[],
-  ex:'{家|いえ}は{古|ふる}いです。', exId:'✅ 家（いえ）は古（ふる）いです = rumahnya tua<br>✕ いえはふるいです → ○ 家（いえ）・古（ふる）い (kanji)'},
- {id:'C9', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「へやは　あたらしいです」',
-  accept:['部屋は新しいです','へやは新しいです'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: かいしゃ → 会社', hint:'「へや」は{漢字|かんじ}2{字|じ}、「あたら」は{漢字|かんじ}1{字|じ}です。', main:['新しい'], sub:[],
-  ex:'{部屋|へや}は{新|あたら}しいです。', exId:'✅ 部屋（へや）は新（あたら）しいです = kamarnya baru<br>✕ …あたらしいです → ○ 新（あたら）しい (kanji)<br>📝 へやは新（あたら）しいです juga benar'},
- {id:'C10', type:'input', stem:'つぎのことばを、{漢字|かんじ}で{入力|にゅうりょく}しましょう。<br>「りょうは　ひろくないです」',
-  accept:['寮は広くないです','りょうは広くないです'], ask:'ひらがなを{漢字|かんじ}にして、{入力|にゅうりょく}しましょう。<br>れい：かいしゃ → {会社|かいしゃ}', askId:'Ubah hiragana menjadi kanji, lalu ketik. Contoh: かいしゃ → 会社', hint:'「ひろ」は{漢字|かんじ}1{字|じ}です。', main:['広い','ナA-じゃないです／イA-くないです'], sub:['寮'],
-  ex:'{寮|りょう}は{広|ひろ}くないです。', exId:'✅ 寮（りょう）は広（ひろ）くないです = asramanya tidak luas<br>✕ …ひろくないです → ○ 広（ひろ）くない (kanji tetap)<br>📝 りょうは広（ひろ）くないです juga benar'}
+  ex:'「{家|いえ}」<br>{家|いえ}は、どうですか？', exId:'👉 B：アパートです → tempat tinggal<br>✅ 家（いえ） = rumah<br>✕ 会社（かいしゃ） = perusahaan<br>✕ 学校（がっこう） = sekolah<br>✕ 公園（こうえん） = taman'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'8{分|ぷん}',
  instr:{jp:'インドネシア{語|ご}の{文|ぶん}を{読|よ}んで、{同|おな}じ{意味|いみ}になるように、{日本語|にほんご}の{文|ぶん}を{完成|かんせい}させましょう。', en:'Baca kalimat bahasa Indonesia, lalu lengkapi kalimat bahasa Jepang agar artinya sama.'}, items:[
