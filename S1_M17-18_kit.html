@@ -576,10 +576,10 @@ const SECTIONS = [
 {k:'E', title:'会話', en:'Percakapan', min:'3{分|ぷん}', items:[
  {id:'E1', scene:'Di pabrik. Seorang tamu dari perusahaan lain datang.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">ほかの会社の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こんにちは。いつもお{世話|せわ}になっています。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
-  opts:['こちらこそ、{本当|ほんとう}にお{世話|せわ}になりました。','こちらこそ、いつもお{世話|せわ}になっています。','おかげさまで、いつも元気にしています。','いえ、けっこうです。'], a:1,
-  main:['人に会う・人の家のあいさつ（こちらこそ・お世話になっています・ごちそうさまでした・おじゃましました）'], sub:['こちらこそ','お世話になっています','お世話になりました','本当に','おかげさまで','元気（な）','いえ、けっこうです','会社','人','こんにちは','いつも'],
-  ex:'「こちらこそ、いつもお{世話|せわ}になっています」です。{仕事|しごと}で、いつもいっしょにしている{会社|かいしゃ}の{人|ひと}に{言|い}います。',
-  exId:'👉 balasan 「いつもお{世話|せわ}になっています」<br>✕ 〜{本当|ほんとう}にお{世話|せわ}になりました → saat berpisah<br>✕ おかげさまで、〜 → jawaban 「お{元気|げんき}ですか」<br>✕ いえ、けっこうです → menolak tawaran<br>📖 Bab 17 (こちらこそ)'},
+  opts:['{本当|ほんとう}にお{世話|せわ}になりました。','こちらこそ、いつもお{世話|せわ}になっています。','おかげさまで、いつも元気にしています。','これからお{世話|せわ}になります。'], a:1,
+  main:['人に会う・人の家のあいさつ（こちらこそ・お世話になっています・ごちそうさまでした・おじゃましました）'], sub:['こちらこそ','お世話になっています','お世話になりました','本当に','おかげさまで','元気（な）','これから','お世話になります','会社','人','こんにちは','いつも'],
+  ex:'「こちらこそ、いつもお{世話|せわ}になっています」です。{仕事|しごと}で、いつもいっしょにしている{会社|かいしゃ}の{人|ひと}に{言|い}います。「お{世話|せわ}になりました」は{最後|さいご}の{日|ひ}、「お{世話|せわ}になります」は{始|はじ}めるときのあいさつです。「おかげさまで」は「お{元気|げんき}ですか」の{返事|へんじ}です。',
+  exId:'👉 balasan 「いつもお{世話|せわ}になっています」<br>✕ {本当|ほんとう}にお{世話|せわ}になりました → saat berpisah<br>✕ おかげさまで、〜 → jawaban 「お{元気|げんき}ですか」<br>✕ これからお{世話|せわ}になります → saat mulai<br>📖 Bab 17 (こちらこそ)'},
  {id:'E2', scene:'Di tempat kerja. Atasan Anda, Ikeda-san, mengajak Anda ke rumahnya.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{池田|いけだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今度の日曜日、うちに{遊|あそ}びに来ませんか。お昼ご{飯|はん}を、いっしょに食べましょう。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。（　　）</span></span>',
   opts:['いらっしゃい。','楽しみです。','お{先|さき}に{失礼|しつれい}します。','お{大事|だいじ}に。'], a:1,
@@ -680,7 +680,8 @@ const LEX = {
     'V-に行きます','丁寧体・普通体'
   ,
     'お土産',
-    '妹','学校'],
+    '妹','学校',
+    'お世話になります'],
   taishogai:['池田・太田・カルティカ・ヨハン（まとめの人）','ききょう寮・ききょう工場・ききょう駅・ききょう町（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
@@ -922,7 +923,8 @@ const WORD_ID = {
   'V-に行きます':'pergi untuk ~',
   '丁寧体・普通体':'gaya sopan・gaya santai',
   'お土産':'oleh-oleh',
-'妹':'adik perempuan (saya)','学校':'sekolah'};
+'妹':'adik perempuan (saya)','学校':'sekolah',
+'お世話になります':'mohon bantuannya (kepada orang yang akan mengurus Anda)'};
 const WORD_READING = {
   '家族と人の家のことば（米・調味料・息子・経験・といいます）':'かぞくとひとのいえのことば（こめ・ちょうみりょう・むすこ・けいけん・といいます）',
   'お祝いと別れのことば（相手・これまで・あいさつ・帰国）':'おいわいとわかれのことば（あいて・これまで・あいさつ・きこく）',
@@ -1060,7 +1062,8 @@ const WORD_READING = {
   '使う':'つかう',
   '丁寧体・普通体':'ていねいたい・ふつうたい',
   'お土産':'おみやげ',
-  '妹':'いもうと','学校':'がっこう'};
+  '妹':'いもうと','学校':'がっこう',
+  'お世話になります':'おせわになります'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

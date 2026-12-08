@@ -604,10 +604,10 @@ const SECTIONS = [
 
  {id:'E4', scene:'Di depan asrama, Anda dan Kitagawa-san, kenalan Anda yang lebih tua, mengobrol tentang keluarga masing-masing.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{北川|きたがわ}さん、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{北川|きたがわ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">4人家族です。{妻|つま}と、{娘|むすめ}が2人います。</span></span>',
-  opts:['何人家族ですか。','お子さんは、何人ですか。','ご家族は、どこですか。','{何歳|なんさい}ですか。'], a:0,
-  main:['家族と人の数（何人・～人家族・娘）'], sub:['何人','～人家族','妻','娘','2人','お子さん','家族／ご家族','何歳'],
+  opts:['何人家族ですか。','お子さんは、何人ですか。','ご家族は、どこにいますか。','ご家族は、お元気ですか。'], a:0,
+  main:['家族と人の数（何人・～人家族・娘）'], sub:['何人','～人家族','妻','娘','2人','お子さん','家族／ご家族','どこ','います','元気（な）'],
   ex:'{北川|きたがわ}さんの{返事|へんじ}は「4{人|にん}{家族|かぞく}です」です。「{何人|なんにん}{家族|かぞく}ですか」と{聞|き}きます。',
-  exId:'👉 4{人|にん}{家族|かぞく}です → {何人|なんにん}{家族|かぞく}ですか<br>✕ お{子|こ}さんは、{何人|なんにん}ですか → menanyakan jumlah anak (jawabannya {2人|ふたり})<br>✕ ご{家族|かぞく}は、どこですか・{何歳|なんさい}ですか → tempat・umur<br>📖 Bab 2 (〜{人|にん}{家族|かぞく})'}
+  exId:'👉 4{人|にん}{家族|かぞく}です → {何人|なんにん}{家族|かぞく}ですか<br>✕ お{子|こ}さんは、{何人|なんにん}ですか → menanyakan jumlah anak (jawabannya {2人|ふたり})<br>✕ ご{家族|かぞく}は、どこにいますか・お{元気|げんき}ですか → tempat・kabar<br>📖 Bab 2 (〜{人|にん}{家族|かぞく})'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -687,7 +687,8 @@ const LEX = {
     '3年','かわいい','買います',
     '千','旅行します',
     'スマホ',
-    'お土産'],
+    'お土産',
+    'どこ','います'],
   taishogai:['中島・北川・アグン・ラトナ・ラン・ニナ（まとめの人）','ゆり寮・ゆり工場・ゆり公園・ジャカルタ（まとめの名前）'],
   c_only:[],
   yomi_ok:['2人','1年','2年','10か月','3年']
@@ -833,7 +834,8 @@ const WORD_ID = {
   '買います':'membeli',
 '千':'1.000','旅行します':'berwisata, bepergian',
 'スマホ':'HP, smartphone',
-'お土産':'oleh-oleh'};
+'お土産':'oleh-oleh',
+'どこ':'di mana','います':'ada (untuk orang dan hewan)'};
 const WORD_READING = {
   '第1課の漢字（学生・学校・生活・去年・先週）':'がくせい・がっこう・せいかつ・きょねん・せんしゅう',
   '第2課の漢字（～人・家族・夕方・音楽）':'～にん・かぞく・ゆうがた・おんがく',
