@@ -503,7 +503,12 @@ const SECTIONS = [
   opts:['いろいろ','ちょうど','まだ','{特|とく}に'], a:3,
   main:['趣味と休みの日のことば（つり・おしゃべり・特に・もの・こと）'], sub:['特に','いろいろ（な）','ちょうど','まだ','インドネシア','料理','みんな','おいしいです','母','ナシゴレン'],
   ex:'「{特|とく}に」です。みんなおいしいです。その{中|なか}で、{母|はは}のナシゴレンがとてもおいしいです。',
-  exId:'👉 {特|とく}に = terutama (satu yang paling ~ dari semuanya)<br>✕ いろいろ = macam-macam<br>✕ ちょうど = tepat (ちょうど1{年|ねん})<br>✕ まだ = masih / belum<br>📖 Bab 2 ({特|とく}に)'}
+  exId:'👉 {特|とく}に = terutama (satu yang paling ~ dari semuanya)<br>✕ いろいろ = macam-macam<br>✕ ちょうど = tepat (ちょうど1{年|ねん})<br>✕ まだ → tidak cocok di sini<br>📖 Bab 2 ({特|とく}に)'},
+ {id:'B8', stem:'{寮|りょう}に、ベトナムから新しい人が来ました。日本語は、（　　）よくわかりません。でも、{寮|りょう}の人は、みんな{親切|しんせつ}です。',
+  opts:['もう','まだ','ちょうど','なんとか'], a:1,
+  main:['今のようすのことば（まだ・疲れる）'], sub:['まだ','もう','ちょうど','なんとか','ベトナム','新しい','来る／来ます','日本語','わかります','でも','寮','人','みんな','親切（な）'],
+  ex:'「まだ」です。{新|あたら}しく{来|き}た{人|ひと}は、{日本語|にほんご}が、まだよくわかりません。',
+  exId:'👉 まだ〜ません = belum ~<br>✅ orang baru → まだよくわかりません<br>✕ もう〜ません = sudah tidak ~ lagi<br>✕ ちょうど = tepat・なんとか = bisa, walau susah<br>📖 Bab 1 (まだ)'}
 ]},
 {k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'5{分|ふん}',
  instr:{jp:'{漢字|かんじ}のことばの{問題|もんだい}です。', en:'Soal tentang kata-kata kanji Bab 1 dan 2.'}, items:[
@@ -607,7 +612,14 @@ const SECTIONS = [
   opts:['何人家族ですか。','お子さんは、何人ですか。','ご家族は、どこにいますか。','ご家族は、お元気ですか。'], a:0,
   main:['家族と人の数（何人・～人家族・娘）'], sub:['何人','～人家族','妻','娘','2人','お子さん','家族／ご家族','どこ','います','元気（な）'],
   ex:'{北川|きたがわ}さんの{返事|へんじ}は「4{人|にん}{家族|かぞく}です」です。「{何人|なんにん}{家族|かぞく}ですか」と{聞|き}きます。',
-  exId:'👉 4{人|にん}{家族|かぞく}です → {何人|なんにん}{家族|かぞく}ですか<br>✕ お{子|こ}さんは、{何人|なんにん}ですか → menanyakan jumlah anak (jawabannya {2人|ふたり})<br>✕ ご{家族|かぞく}は、どこにいますか・お{元気|げんき}ですか → tempat・kabar<br>📖 Bab 2 (〜{人|にん}{家族|かぞく})'}
+  exId:'👉 4{人|にん}{家族|かぞく}です → {何人|なんにん}{家族|かぞく}ですか<br>✕ お{子|こ}さんは、{何人|なんにん}ですか → menanyakan jumlah anak (jawabannya {2人|ふたり})<br>✕ ご{家族|かぞく}は、どこにいますか・お{元気|げんき}ですか → tempat・kabar<br>📖 Bab 2 (〜{人|にん}{家族|かぞく})'},
+
+ {id:'E5', scene:'Senin pagi, di depan asrama, Anda bertemu Kitagawa-san, kenalan Anda yang lebih tua.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{北川|きたがわ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{昨日|きのう}は、{山|やま}に行って、たくさん{写真|しゃしん}を{撮|と}りました。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{北川|きたがわ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ、{少|すこ}し。でも、とても{楽|たの}しかったです。</span></span>',
+  opts:['{慣|な}れましたか。','{疲|つか}れましたか。','出かけましたか。','{通|かよ}いましたか。'], a:1,
+  main:['今のようすのことば（まだ・疲れる）'], sub:['疲れる','慣れる','出かける','通う','昨日','山','行きます','写真','撮る','少し','楽しい','たくさん'],
+  ex:'{北川|きたがわ}さんの{返事|へんじ}は「ええ、{少|すこ}し。でも、とても{楽|たの}しかったです」です。{山|やま}に{行|い}って、{少|すこ}し{疲|つか}れました。',
+  exId:'👉 でも、{楽|たの}しかった → {疲|つか}れましたか<br>✕ {慣|な}れましたか → baru 1 kali pergi<br>✕ {出|で}かけましたか → sudah pergi<br>✕ {通|かよ}いましたか = pergi rutin<br>📖 Bab 1 ({疲|つか}れる)'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -667,7 +679,8 @@ const LEX = {
     '【人】と【場所】でV-ます','V1-て、V2','V-ています ②',
     'Nができます','仕事と生活のことば（建設・先輩・勉強になる）','趣味と休みの日のことば（つり・おしゃべり・特に・もの・こと）',
     'あいさつと返事（お久しぶりです・おかげさまで）','家族と人の数（何人・～人家族・娘）','第1課の漢字（学生・学校・生活・去年・先週）',
-    '第2課の漢字（～人・家族・夕方・音楽）'],
+    '第2課の漢字（～人・家族・夕方・音楽）',
+    '今のようすのことば（まだ・疲れる）'],
   rikai:[
     'つり','キャンプ','おしゃべり','旅行','日曜日','川','魚','でも',
     '建設','介護','工場','ホテル','父','インドネシア','仕事','大きい',
@@ -688,12 +701,15 @@ const LEX = {
     '千','旅行します',
     'スマホ',
     'お土産',
-    'どこ','います'],
+    'どこ','います',
+    'なんとか','弟','親切（な）','疲れる','出かける','通う','昨日','たくさん',
+    'ベトナム'],
   taishogai:['中島・北川・アグン・ラトナ・ラン・ニナ（まとめの人）','ゆり寮・ゆり工場・ゆり公園・ジャカルタ（まとめの名前）'],
   c_only:[],
   yomi_ok:['2人','1年','2年','10か月','3年']
 };
 const WORD_ID = {
+  '今のようすのことば（まだ・疲れる）':'kata tentang keadaan sekarang: masih / belum, lelah',
   '丁寧体・普通体':'gaya sopan / gaya santai (pilih sesuai lawan bicara)',
   '【期間】になります':'(sudah) [lama waktu]: 日本に住んで、〜になります',
   '【時点】（に）来ました':'datang pada [waktu]: 〜月に来ました',
@@ -835,8 +851,11 @@ const WORD_ID = {
 '千':'1.000','旅行します':'berwisata, bepergian',
 'スマホ':'HP, smartphone',
 'お土産':'oleh-oleh',
-'どこ':'di mana','います':'ada (untuk orang dan hewan)'};
+'どこ':'di mana','います':'ada (untuk orang dan hewan)',
+'なんとか':'lumayan, sudah bisa walaupun belum sepenuhnya (はい、なんとか)','弟':'adik laki-laki (saya)','親切（な）':'baik hati, ramah','疲れる':'lelah, capek. Bentuk ます: 疲れます','出かける':'keluar rumah, pergi keluar. Bentuk ます: 出かけます','通う':'pergi secara rutin (ke sekolah, dll.). Bentuk ます: 通います','昨日':'kemarin','たくさん':'banyak',
+'ベトナム':'Vietnam (nama negara)'};
 const WORD_READING = {
+  '今のようすのことば（まだ・疲れる）':'まだ・つかれる',
   '第1課の漢字（学生・学校・生活・去年・先週）':'がくせい・がっこう・せいかつ・きょねん・せんしゅう',
   '第2課の漢字（～人・家族・夕方・音楽）':'～にん・かぞく・ゆうがた・おんがく',
   '仕事と生活のことば（建設・先輩・勉強になる）':'けんせつ・せんぱい・べんきょうになる',
@@ -939,7 +958,8 @@ const WORD_READING = {
   '3年':'さんねん',
   '買います':'かいます',
   '千':'せん','旅行します':'りょこうします',
-  'お土産':'おみやげ'};
+  'お土産':'おみやげ',
+  '弟':'おとうと','親切（な）':'しんせつ（な）','疲れる':'つかれる','出かける':'でかける','通う':'かよう','昨日':'きのう'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
