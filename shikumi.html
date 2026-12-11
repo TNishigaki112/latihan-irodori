@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>いろどり 日本語のしくみ</title>
+<meta name="claude:search" content="Halaman belajar untuk orang Indonesia: kenapa bahasa Jepang begitu? Satu halaman menjawab satu pertanyaan (urutan kata seperti cermin, dua jenis kata sifat), dengan cek sebelum dan sesudah membaca, latihan singkat, dan hasil untuk guru. Bagian dari aplikasi latihan Irodori.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#f3f3f6; --surface:#ffffff; --surface-2:#fafafc; --ink:#1a1a1f; --muted:#5b5b67; --line:#e6e6ec; --line-strong:#b9b9c6;
+  --accent:#1864ab; --accent-ink:#ffffff; --accent-soft:#e7f0fb; --accent-fill:#1c7ed6; --accent-big:#1c7ed6;
+  --c1:#c2255c; --c1s:#fde8ef; --c2:#d9480f; --c2s:#fff0e6; --c3:#8a6500; --c3s:#fbf3d9;
+  --hl:#fff1b8; --ok:#2b7a4b; --ok-soft:#e1f2e7; --ng:#b3261e; --ng-soft:#fbe5e3; --pick:#eef1f6;
+  --iro1:#d6336c; --iro2:#e8590c; --iro3:#a57a00; --iro4:#1c7ed6;
+  --font-body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Zen Kaku Gothic New","Yu Gothic","Meiryo",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#141414; --surface-2:#0b0b0b; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2b2b2b; --line-strong:#474747;
+    --accent:#74c0fc; --accent-ink:#ffffff; --accent-soft:#132536; --accent-fill:#1864ab; --accent-big:#4dabf7;
+    --c1:#f783ac; --c1s:#3a1726; --c2:#ffa94d; --c2s:#3a2412; --c3:#ffd43b; --c3s:#3a3212;
+    --hl:#3e3316; --ok:#6fd49c; --ok-soft:#183927; --ng:#ff8f86; --ng-soft:#421f21; --pick:#1f2630;
+    --iro1:#f783ac; --iro2:#ffa94d; --iro3:#ffd43b; --iro4:#74c0fc;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#141414; --surface-2:#0b0b0b; --ink:#f2f2f2; --muted:#a8a8a8; --line:#2b2b2b; --line-strong:#474747;
+  --accent:#74c0fc; --accent-ink:#ffffff; --accent-soft:#132536; --accent-fill:#1864ab; --accent-big:#4dabf7;
+  --c1:#f783ac; --c1s:#3a1726; --c2:#ffa94d; --c2s:#3a2412; --c3:#ffd43b; --c3s:#3a3212;
+  --hl:#3e3316; --ok:#6fd49c; --ok-soft:#183927; --ng:#ff8f86; --ng-soft:#421f21; --pick:#1f2630;
+  --iro1:#f783ac; --iro2:#ffa94d; --iro3:#ffd43b; --iro4:#74c0fc;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--surface);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.75;-webkit-text-size-adjust:100%;overflow-x:clip}
+ruby rt{font-size:.5em;opacity:.85;font-weight:500}
+body.no-furi rt{display:none}
+h1,h2,h3{font-family:var(--font-head);line-height:1.35;margin:0;text-wrap:balance}
+p{margin:8px 0}
+b{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{flex:1;font-family:var(--font-head);font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.furi{appearance:none;border:0;background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.furi[aria-pressed="false"]{color:var(--muted)}
+main{max-width:760px;margin:0 auto;padding:16px 16px 64px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{appearance:none;display:inline-block;border:1.5px solid var(--accent-big);background:none;color:var(--accent);padding:9px 16px;border-radius:10px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;line-height:1.5;text-align:center;text-decoration:none}
+.btn.primary{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+.btn.quiet{border-color:transparent;color:var(--muted);font-size:14px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;font-weight:700;line-height:1.9}
+.kicker .iro{display:flex;padding-right:10px;border-right:1px solid var(--line-strong);font-family:var(--font-head);font-size:19px;font-weight:900;line-height:1.2}
+.kicker .iro b:nth-child(1){color:var(--iro1)}.kicker .iro b:nth-child(2){color:var(--iro2)}.kicker .iro b:nth-child(3){color:var(--iro3)}.kicker .iro b:nth-child(4){color:var(--iro4)}
+.kicker .bk{padding:0 10px;border-radius:999px;background:var(--accent-fill);color:var(--accent-ink);font-weight:800}
+.kicker .tp{color:var(--muted)}
+.hero h1{font-size:clamp(26px,6.5vw,36px);margin:12px 0 2px}
+.hero .sub{display:block;font-size:17px;color:var(--muted);font-family:var(--font-body);font-weight:500;margin-top:4px}
+.steps{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.steps a{color:var(--accent);font-size:14px;font-weight:700;text-underline-offset:3px}
+.steps a.off{color:var(--muted);pointer-events:none;text-decoration:none}
+
+section{margin-top:30px;scroll-margin-top:56px}
+.sechead{border-bottom:3px solid var(--accent-big);padding-bottom:6px;margin-bottom:12px}
+.sechead h2{font-size:21px}
+.sechead .en{display:block;font-size:14px;color:var(--muted);line-height:1.55;margin-top:2px}
+.kind{display:inline-block;margin-left:6px;padding:0 9px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.8;white-space:nowrap;vertical-align:3px}
+.kind.pola{background:var(--accent-soft);color:var(--accent)}
+.kind.hafal{background:var(--surface-2);color:var(--muted);border:1px solid var(--line-strong)}
+p .kind{margin-left:0;margin-right:4px;vertical-align:1px}
+.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:0 9px;line-height:1.8;white-space:nowrap;vertical-align:2px}
+.ex{list-style:none;margin:8px 0;padding:0}
+.ex li{padding:6px 0;border-top:1px dashed var(--line)}
+.ex li:first-child{border-top:0}
+.ex .s{font-size:19px;line-height:2.1}
+.ex .id{display:block;font-size:15px;color:var(--muted);line-height:1.6}
+.ask{margin:14px 0 4px;padding:10px 14px;border-radius:12px;background:var(--hl);font-weight:700}
+.note{margin:12px 0;padding:2px 0 2px 12px;border-left:3px solid var(--line-strong);font-size:15px;line-height:1.8;color:var(--muted)}
+.ngm{color:var(--ng);font-weight:700}.okm{color:var(--ok);font-weight:700}
+.j{white-space:nowrap}
+
+.mirror{margin:14px 0;display:grid;gap:10px}
+.mhead,.mrow{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr);align-items:center;column-gap:8px}
+.mhead span{font-size:13px;font-weight:700;color:var(--muted)}
+.mhead span:first-child{text-align:right}
+.side{display:flex;gap:6px;align-items:center}
+.side.id{justify-content:flex-end}
+.glass{align-self:stretch;min-height:44px;border-radius:6px;background:linear-gradient(90deg,transparent,var(--accent-soft) 30%,var(--accent-big) 50%,var(--accent-soft) 70%,transparent)}
+.ck{display:inline-block;padding:2px 9px;border-radius:8px;font-size:18px;line-height:2;font-weight:700;white-space:nowrap;border-bottom:3px solid}
+.ck.c1{background:var(--c1s);border-color:var(--c1);color:var(--ink)}
+.ck.c2{background:var(--c2s);border-color:var(--c2);color:var(--ink)}
+.ck.c3{background:var(--c3s);border-color:var(--c3);color:var(--ink)}
+.ck.core{box-shadow:0 0 0 2px var(--accent-big)}
+.mlab{font-size:13px;color:var(--muted);text-align:center}
+
+.core-rows{display:grid;gap:8px;margin:12px 0}
+.crow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.crow .who{flex:0 0 7.5em;font-size:14px;font-weight:700;color:var(--muted)}
+.crow .arrow{color:var(--muted);font-weight:700}
+.star{color:var(--accent-big);font-size:13px;font-weight:700;white-space:nowrap}
+
+.back{margin:12px 0;padding:12px 14px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.back .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0}
+.back .lab{flex:0 0 100%;font-size:13px;font-weight:700;color:var(--muted)}
+.end{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:10px 0}
+.end .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:19px;line-height:2.1}
+.end .row .id{flex-basis:100%;font-size:15px;line-height:1.5;color:var(--muted);margin-top:-4px}
+
+.fam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.fbox{border-radius:14px;padding:12px 14px;border:2px solid}
+.fbox.i{border-color:var(--c2);background:var(--c2s)}
+.fbox.na{border-color:var(--c1);background:var(--c1s)}
+.fbox h3{font-size:18px}
+.fbox .ws{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:18px;line-height:2.1;margin-top:4px}
+.fbox p{font-size:15px;line-height:1.6;margin:6px 0 0}
+.chg{display:grid;gap:4px;margin:12px 0;font-size:20px;line-height:2.1}
+.chg .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.chg .arrow{color:var(--muted);font-weight:700}
+.tail{background:var(--c2s);border-bottom:3px solid var(--c2);border-radius:6px;padding:0 4px}
+.tail.na{background:var(--c1s);border-bottom-color:var(--c1)}
+.same{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:4px 12px;align-items:baseline;margin:12px 0;font-size:18px;line-height:2.1}
+.same .h{font-size:13px;font-weight:700;color:var(--muted);line-height:1.5}
+.same > span{white-space:nowrap}
+
+.box{margin:12px 0;padding:14px 16px;border-radius:14px;background:var(--accent-soft)}
+.box p{margin:4px 0}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q:first-child{border-top:0;padding-top:4px}
+.q .num{font-size:13px;font-weight:700;color:var(--accent)}
+.q .prompt{font-weight:700;line-height:1.7}
+.talk{font-size:19px;line-height:2.1;margin:6px 0}
+.ln{display:flex}.ln .sp{flex:none}
+.blank{display:inline-block;min-width:3em;border-bottom:2px solid currentColor;margin:0 .2em;text-align:center}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{appearance:none;display:block;width:100%;text-align:left;padding:6px 14px;border:1.5px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:18px;line-height:2;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent-big)}
+.opt:disabled{cursor:default}
+.opt.picked{border-color:var(--accent-big);background:var(--pick);font-weight:700}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--ng);background:var(--ng-soft)}
+.verdict{margin-top:8px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.ng{color:var(--ng)}
+.expl{margin-top:4px;font-size:16px;line-height:1.9}
+.done{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--ok-soft);font-weight:700}
+.submit{margin:14px 0 0}
+.submit .left{font-size:14px;color:var(--muted);font-weight:700}
+
+.result{margin-top:14px;border:2px solid var(--accent-big);border-radius:16px;overflow:hidden}
+.result .top{background:var(--accent-fill);color:var(--accent-ink);padding:10px 16px;font-family:var(--font-head);font-weight:700}
+.result .top small{display:block;font-family:var(--font-body);font-weight:500;font-size:13px;opacity:.9}
+.result dl{margin:0;padding:6px 16px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}
+.result dt,.result dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}
+.result dt:first-of-type,.result dd:first-of-type{border-top:0}
+.result dd{text-align:right;font-weight:700;white-space:nowrap}
+.result dd big{font-family:var(--font-head);font-size:24px;color:var(--accent)}
+.feel{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.feel .lab{flex-basis:100%;font-size:14px;font-weight:700}
+.feel button{appearance:none;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.feel button[aria-pressed="true"]{background:var(--accent-fill);border-color:var(--accent-fill);color:var(--accent-ink)}
+.feel.parts button{border-radius:12px;text-align:left}
+
+.lead{color:var(--muted);font-size:16px}
+.group{margin-top:26px}
+.group h2{font-size:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.group h2 small{font-size:13px;color:var(--muted);font-family:var(--font-body)}
+.tlist{list-style:none;margin:8px 0 0;padding:0}
+.tlist li{border-top:1px solid var(--line)}
+.tlist li:first-child{border-top:0}
+.titem{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;color:var(--ink);text-decoration:none}
+.titem .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent-fill);color:var(--accent-ink);font-weight:700;font-size:14px}
+.titem .t{font-weight:700;line-height:1.45}
+.titem .t small{display:block;font-weight:500;font-size:14px;color:var(--muted)}
+.titem .w{font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap}
+.titem.soon{color:var(--muted)}
+.titem.soon .n{background:none;border:1.5px solid var(--line-strong);color:var(--muted)}
+.titem.soon .w{color:var(--muted)}
+a.titem:hover .t{text-decoration:underline;text-underline-offset:3px}
+.pagenav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:36px;padding-top:14px;border-top:1px solid var(--line)}
+.pagenav .btn{width:100%;padding-left:8px;padding-right:8px}
+.reset{margin-top:20px;font-size:14px;color:var(--muted)}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  main{padding:12px 14px 56px}
+  .ck{font-size:16px;padding:1px 7px}
+  .mhead,.mrow{column-gap:5px;grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr)}
+  .side{gap:4px}
+  .fam{grid-template-columns:minmax(0,1fr)}
+  .same{grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:17px;gap:0 10px}
+  .same .h0{display:none}
+  .same .rl{grid-column:1/-1;margin-top:6px}
+  .ex .s,.talk{font-size:18px}
+  .opt{font-size:17px}
+  .crow .who{flex-basis:100%}
+}
+@media (max-width:360px){.ck{font-size:15px}.pagenav .btn{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">いろどり　{日本語|にほんご}のしくみ</div>
+  <button id="furi" class="furi" type="button" aria-pressed="true">Furigana ON</button>
+</header>
+<main id="app">
+
+<div class="view" id="v-daftar">
+  <section class="hero" style="margin-top:4px">
+    <div class="kicker"><span class="iro"><b>い</b><b>ろ</b><b>ど</b><b>り</b></span><span class="bk">Kenapa?</span><span class="tp">Cara kerja bahasa Jepang</span></div>
+    <h1>{日本語|にほんご}のしくみ<span class="sub">Kenapa bahasa Jepang begitu?</span></h1>
+    <p class="lead">Bahasa Jepang sangat berbeda dari bahasa Indonesia. Di sini, satu halaman menjawab satu pertanyaan "kenapa?". Setelah itu ada latihan singkat.</p>
+    <p class="lead">Halaman ini tidak wajib. Kalau Anda bingung "kenapa begini?", baca di sini.</p>
+    <p class="lead">Kadang jawabannya: tidak ada alasan. Lihat tandanya di penjelasan: <span class="kind pola">Ada polanya</span> = ada aturan yang bisa Anda pakai. <span class="kind hafal">Memang begitu</span> = tidak ada alasan, hafalkan saja.</p>
+  </section>
+  <div id="topicList"></div>
+  <div class="group">
+    <h2>Halaman lain</h2>
+    <ul class="tlist">
+      <li><a class="titem" href="bunpo_joshi.html"><span class="n">は</span><span class="t">Partikel<small>{助詞|じょし}：は・が・に・で・を…</small></span><span class="w">Pemula</span></a></li>
+      <li><a class="titem" href="S1_bunpo_katsuyo.html"><span class="n">て</span><span class="t">Bentuk kata kerja<small>{活用|かつよう}：て・た・ない・bentuk biasa</small></span><span class="w">Shokyu 1</span></a></li>
+    </ul>
+  </div>
+  <nav class="pagenav"><span></span><a class="btn" href="index.html">⌂ Halaman utama</a></nav>
+</div>
+
+<div class="view" id="v-cermin" data-topic="cermin" hidden>
+  <section class="hero" style="margin-top:4px">
+    <div class="kicker"><span class="iro"><b>い</b><b>ろ</b><b>ど</b><b>り</b></span><span class="bk">Pemula</span><span class="tp">Setelah Bab 5</span></div>
+    <h1>Urutan kata bahasa Jepang: seperti cermin<span class="sub">{日本語|にほんご}の{順番|じゅんばん}は、インドネシア{語|ご}の{鏡|かがみ}</span></h1>
+    <nav class="steps" data-steps></nav>
+  </section>
+
+  <div data-body>
+  <section id="cermin-1">
+    <div class="sechead"><h2>1. Kalimat yang sudah Anda pakai</h2></div>
+    <ul class="ex">
+      <li><span class="s">インドネシアから{来|き}ました。</span> <span class="tag">Bab 3</span><span class="id">Saya datang dari Indonesia.</span></li>
+      <li><span class="s">{私|わたし}の{母|はは}です。</span> <span class="tag">Bab 4</span><span class="id">Ini ibu saya.</span></li>
+      <li><span class="s">お{茶|ちゃ}を{飲|の}みます。</span> <span class="tag">Bab 5</span><span class="id">(Saya) minum teh.</span></li>
+    </ul>
+    <p class="ask">Coba lihat urutan kata Jepang dan Indonesia. Apa yang aneh?</p>
+  </section>
+
+  <section id="cermin-2">
+    <div class="sechead"><h2>2. Urutannya terbalik, seperti cermin <span class="kind pola">Ada polanya</span></h2></div>
+    <div class="mirror" aria-label="dari Indonesia — インドネシアから, ibu saya — 私の母, minum teh — お茶を飲みます">
+      <div class="mhead"><span>Bahasa Indonesia</span><span></span><span>{日本語|にほんご}</span></div>
+      <div class="mrow"><div class="side id"><span class="ck c1">dari</span><span class="ck c2">Indonesia</span></div><div class="glass"></div><div class="side jp"><span class="ck c2">インドネシア</span><span class="ck c1">から</span></div></div>
+      <div class="mrow"><div class="side id"><span class="ck c1">ibu</span><span class="ck c2">saya</span></div><div class="glass"></div><div class="side jp"><span class="ck c2">{私|わたし}の</span><span class="ck c1">{母|はは}</span></div></div>
+      <div class="mrow"><div class="side id"><span class="ck c1">minum</span><span class="ck c2">teh</span></div><div class="glass"></div><div class="side jp"><span class="ck c2">お{茶|ちゃ}を</span><span class="ck c1">{飲|の}みます</span></div></div>
+      <div class="mlab">↑ cermin</div>
+    </div>
+    <p>Lihat warnanya. Kata dengan warna yang sama punya arti yang sama. Urutan bahasa Jepang terbalik, seperti bayangan di cermin.</p>
+    <p>Kata kecil seperti から・の・を selalu ada <b>di belakang</b> kata benda. Dalam bahasa Indonesia, "dari" ada di depan.</p>
+  </section>
+
+  <section id="cermin-3">
+    <div class="sechead"><h2>3. Kenapa terbalik?</h2></div>
+    <p>Dalam setiap contoh, ada satu <b>kata inti</b> (★). Kata lain menjelaskan kata inti itu.</p>
+    <div class="core-rows">
+      <div class="crow"><span class="who">Bahasa Indonesia</span><span class="ck c1 core">ibu</span><span class="ck c2">saya</span><span class="star">★ inti di depan</span></div>
+      <div class="crow"><span class="who">{日本語|にほんご}</span><span class="ck c2">{私|わたし}の</span><span class="ck c1 core">{母|はは}</span><span class="star">★ inti di akhir</span></div>
+    </div>
+    <p>Bahasa Indonesia: kata inti datang <b>dulu</b>. Penjelasannya di belakang (ibu siapa? → saya).</p>
+    <p>Bahasa Jepang: penjelasan datang dulu. Kata inti datang <b>terakhir</b>.</p>
+    <p class="note">Di sekolah, mungkin Anda belajar hukum D-M (Diterangkan–Menerangkan): ibu (D) saya (M). Bahasa Jepang kebalikannya: M-D.</p>
+    <div class="core-rows">
+      <div class="crow"><span class="who">Bahasa Indonesia</span><span class="ck c1 core">minum</span><span class="ck c2">teh</span></div>
+      <div class="crow"><span class="who">{日本語|にほんご}</span><span class="ck c2">お{茶|ちゃ}を</span><span class="ck c1 core">{飲|の}みます</span></div>
+    </div>
+    <p>Kata kerja juga begitu. Kata kerja (minum) adalah inti kalimat, jadi dalam bahasa Jepang kata kerja ada <b>di akhir</b>.</p>
+  </section>
+
+  <section id="cermin-4">
+    <div class="sechead"><h2>4. Yang tetap di depan <span class="kind pola">Ada polanya</span></h2></div>
+    <p>Tidak semua kata terbalik. Ada kata yang tetap di depan, sama seperti bahasa Indonesia.</p>
+    <p><b>"Siapa"</b> (Ibu, saya, …) tetap di depan:</p>
+    <div class="back">
+      <div class="row"><span class="lab">Bahasa Indonesia</span><span class="ck">Ibu</span><span class="ck c1">tidak</span><span class="ck c2">minum</span><span class="ck c3">kopi</span></div>
+      <div class="row"><span class="lab">{日本語|にほんご}</span><span class="ck">{母|はは}は</span><span class="ck c3">コーヒーを</span><span class="ck c2">{飲|の}み</span><span class="ck c1">ません</span></div>
+    </div>
+    <p><b>あまり</b> (tidak terlalu sering) juga tetap di depan kata kerja. Yang pindah ke akhir hanya ません (Bab 5):</p>
+    <div class="back">
+      <div class="row"><span class="lab">Bahasa Indonesia</span><span class="ck c1">tidak</span><span class="ck c3">terlalu sering</span><span class="ck c2">makan</span><span class="ck">sarapan</span></div>
+      <div class="row"><span class="lab">{日本語|にほんご}</span><span class="ck">{朝|あさ}ご{飯|はん}は</span><span class="ck c3">あまり</span><span class="ck c2">{食|た}べ</span><span class="ck c1">ません</span></div>
+    </div>
+    <p>Hati-hati: kata pertama tidak selalu "siapa". Di sini, {朝|あさ}ご{飯|はん}は artinya "tentang sarapan". Yang makan adalah saya.</p>
+    <p class="note">Jadi, jangan menerjemahkan kata per kata dari belakang. Cermin ini membantu Anda <b>membaca</b> dan mengerti kalimat Jepang. Untuk membuat kalimat, ikuti contoh kalimat di buku Irodori.</p>
+  </section>
+
+  <section id="cermin-5">
+    <div class="sechead"><h2>5. Jadi: dengarkan sampai akhir <span class="kind pola">Ada polanya</span></h2></div>
+    <p>Dalam bahasa Indonesia, "tidak" ada di depan kata kerja. Kita cepat tahu artinya.</p>
+    <p>Dalam bahasa Jepang, "ya" atau "tidak" baru muncul <b>di akhir</b>:</p>
+    <div class="end">
+      <div class="row"><span>{私|わたし}は、{肉|にく}を{食|た}べ<b>ます</b>。</span><span class="id">Saya makan daging.</span></div>
+      <div class="row"><span>{私|わたし}は、{肉|にく}を{食|た}べ<b>ません</b>。</span><span class="id">Saya tidak makan daging.</span></div>
+    </div>
+    <p>Kalimatnya sama sampai {食|た}べ…. Bedanya hanya di akhir.</p>
+    <p>"Bukan" dan "apakah" juga ada di akhir:</p>
+    <div class="end">
+      <div class="row"><span>ベトナム<b>じゃないです</b>。</span><span class="id">Bukan Vietnam.</span></div>
+      <div class="row"><span>お{茶|ちゃ}、{飲|の}みます<b>か</b>？</span><span class="id">Apakah Anda minum teh?</span></div>
+    </div>
+    <p>ません menempel pada kata kerja ({食|た}べ＋ません). Kata kerja ada di akhir, jadi ません juga di akhir. Karena itu, dengarkan dan baca kalimat Jepang <b>sampai akhir</b>.</p>
+  </section>
+
+  <section id="cermin-lat">
+    <div class="sechead"><h2>6. Latihan</h2><span class="en">Setelah menjawab, Anda langsung melihat jawabannya.</span></div>
+    <div data-quiz="lat"></div>
+  </section>
+
+  <section data-part="post" id="cermin-post">
+    <div class="sechead"><h2>Cek pemahaman</h2><span class="en">Setelah membaca</span></div>
+    <div class="box"><p>Apakah Anda sudah paham? Ada 6 soal. Setelah menjawab semua, tekan <b>Selesai</b> untuk melihat hasil.</p></div>
+    <div data-quiz="post"></div>
+  </section>
+  </div>
+
+  <section data-part="hasil" id="cermin-hasil" hidden>
+    <div class="sechead"><h2>Hasil</h2><span class="en">Tunjukkan layar ini kepada guru Anda.</span></div>
+    <div data-result></div>
+    <div data-review></div>
+  </section>
+
+  <p class="reset" data-reset></p>
+  <nav class="pagenav"><a class="btn" href="#daftar">← Daftar topik</a><a class="btn" href="index.html">⌂ Halaman utama</a></nav>
+</div>
+
+<div class="view" id="v-kata-sifat" data-topic="kata-sifat" hidden>
+  <section class="hero" style="margin-top:4px">
+    <div class="kicker"><span class="iro"><b>い</b><b>ろ</b><b>ど</b><b>り</b></span><span class="bk">Pemula</span><span class="tp">Setelah Bab 7</span></div>
+    <h1>Kenapa ada dua jenis kata sifat?<span class="sub">{形容詞|けいようし}は、なぜ2つ？</span></h1>
+    <nav class="steps" data-steps></nav>
+  </section>
+
+  <div data-body>
+  <section id="kata-sifat-1">
+    <div class="sechead"><h2>1. Kalimat yang sudah Anda pakai</h2></div>
+    <ul class="ex">
+      <li><span class="s">{寮|りょう}は{広|ひろ}<b>くない</b>です。</span> <span class="tag">Bab 7</span><span class="id">Asramanya tidak luas.</span></li>
+      <li><span class="s">アパートは、あまり{静|しず}か<b>じゃない</b>です。</span> <span class="tag">Bab 7</span><span class="id">Apartemennya tidak terlalu tenang.</span></li>
+    </ul>
+    <p class="ask">{広|ひろ}い dan {静|しず}か sama-sama kata sifat. Tetapi bentuk "tidak"-nya berbeda: <span class="j">{広|ひろ}くない</span> dan <span class="j">{静|しず}かじゃない</span>. Kenapa?</p>
+  </section>
+
+  <section id="kata-sifat-2">
+    <div class="sechead"><h2>2. Ada dua keluarga</h2></div>
+    <div class="fam">
+      <div class="fbox i"><h3>Keluarga い</h3><div class="ws"><span>{広|ひろ}い</span><span>せまい</span><span>{大|おお}きい</span><span>{古|ふる}い</span><span>うるさい</span></div><p>Ujungnya い. Ujung ini <b>berubah</b>.</p></div>
+      <div class="fbox na"><h3>Keluarga な</h3><div class="ws"><span>{静|しず}か</span><span>{好|す}き</span><span>きれい</span></div><p>Kata ini <b>tidak berubah</b>. Caranya sama dengan kata benda.</p></div>
+    </div>
+    <p class="note">Kenapa namanya "な"? Nanti di Bab 14 Anda akan melihat な: {静|しず}かな…. Sekarang belum perlu.</p>
+  </section>
+
+  <section id="kata-sifat-3">
+    <div class="sechead"><h2>3. Keluarga い: ujungnya berubah <span class="kind pola">Ada polanya</span></h2></div>
+    <div class="chg">
+      <div class="row"><span>{広|ひろ}<span class="tail">い</span>です</span><span class="arrow">→</span><span>{広|ひろ}<span class="tail">くない</span>です</span></div>
+      <div class="row"><span>せま<span class="tail">い</span>です</span><span class="arrow">→</span><span>せま<span class="tail">くない</span>です</span></div>
+    </div>
+    <p>い di ujung berubah menjadi <b>くない</b>. Kata sifat ini berubah sendiri, seperti kata kerja.</p>
+  </section>
+
+  <section id="kata-sifat-4">
+    <div class="sechead"><h2>4. Keluarga な: sama seperti kata benda <span class="kind pola">Ada polanya</span></h2></div>
+    <p>Anda sudah tahu cara membuat "bukan" untuk kata benda (Bab 3):</p>
+    <div class="same">
+      <span class="h h0"></span><span class="h">Biasa</span><span class="h">Tidak / bukan</span>
+      <span class="h rl">Kata benda</span><span>{日本|にほん}です</span><span>{日本|にほん}<span class="tail na">じゃない</span>です</span>
+      <span class="h rl">Keluarga な</span><span>{静|しず}かです</span><span>{静|しず}か<span class="tail na">じゃない</span>です</span>
+    </div>
+    <p>Caranya sama! {静|しず}か tidak berubah. Kita hanya menambahkan <b>じゃないです</b>.</p>
+    <p>{好|す}き juga keluarga な (Bab 5): <span class="j">{魚|さかな}は{好|す}き<b>じゃない</b>です。</span></p>
+  </section>
+
+  <section id="kata-sifat-5">
+    <div class="sechead"><h2>5. Hati-hati: きれい <span class="kind hafal">Memang begitu</span></h2></div>
+    <p>きれい berakhir dengan い, tetapi <b>keluarga な</b>.</p>
+    <div class="end">
+      <div class="row"><span class="okm">○</span><span>きれい<b>じゃない</b>です</span></div>
+      <div class="row"><span class="ngm">✕</span><span>きれくないです</span></div>
+    </div>
+    <p>い di きれい bukan ujung yang berubah. Ingat きれい sebagai kata khusus.</p>
+    <p>Untuk kata baru: kalau ujungnya bukan い (seperti {静|しず}か), pasti keluarga な. Kalau ujungnya い, biasanya keluarga い. Tetapi ada kata seperti きれい.</p>
+  </section>
+
+  <section id="kata-sifat-6">
+    <div class="sechead"><h2>6. Jadi, kenapa ada dua?</h2></div>
+    <p>Karena cara berubahnya berbeda. Keluarga い berubah sendiri: {広|ひろ}い → {広|ひろ}くない. Keluarga な tidak berubah, seperti kata benda: {静|しず}か → {静|しず}かじゃない.</p>
+    <p><span class="kind hafal">Memang begitu</span> Kata ini keluarga mana? Tidak ada alasan yang bisa Anda pakai. Hafalkan keluarganya bersama katanya.</p>
+    <p>Bandingkan dengan bahasa Indonesia: kata sifat tidak berubah. luas → tidak luas, tenang → tidak tenang. Kita hanya menambah "tidak" di depan.</p>
+    <p>Dalam bahasa Jepang, "tidak" datang <b>di akhir</b>: {広|ひろ}くない・{静|しず}かじゃない.</p>
+    <p class="note">Info tambahan: banyak kata keluarga な berasal dari bahasa Cina. きれい juga. Tetapi Anda tidak perlu tahu asal katanya.</p>
+  </section>
+
+  <section id="kata-sifat-lat">
+    <div class="sechead"><h2>7. Latihan</h2><span class="en">Setelah menjawab, Anda langsung melihat jawabannya.</span></div>
+    <div data-quiz="lat"></div>
+  </section>
+
+  <section data-part="post" id="kata-sifat-post">
+    <div class="sechead"><h2>Cek pemahaman</h2><span class="en">Setelah membaca</span></div>
+    <div class="box"><p>Apakah Anda sudah paham? Ada 6 soal. Setelah menjawab semua, tekan <b>Selesai</b> untuk melihat hasil.</p></div>
+    <div data-quiz="post"></div>
+  </section>
+  </div>
+
+  <section data-part="hasil" id="kata-sifat-hasil" hidden>
+    <div class="sechead"><h2>Hasil</h2><span class="en">Tunjukkan layar ini kepada guru Anda.</span></div>
+    <div data-result></div>
+    <div data-review></div>
+  </section>
+
+  <p class="reset" data-reset></p>
+  <nav class="pagenav"><a class="btn" href="#daftar">← Daftar topik</a><a class="btn" href="index.html">⌂ Halaman utama</a></nav>
+</div>
+
+</main>
+
+<script type="application/json" id="shikumi-data">
+{
+"list": [
+  {"group": "Sebelum Bab 1", "jp": "いろどりの{前|まえ}（ひらがな・カタカナの1{週間|しゅうかん}）", "items": [
+    {"n": 1, "t": "Bahasa Jepang dan bahasa Indonesia: mirip dan beda", "jp": "にているところ・ちがうところ", "w": "Hari pertama"},
+    {"n": 2, "t": "Bunyi dan ketukan", "jp": "{音|おと}とリズム", "w": "Hiragana"},
+    {"n": 3, "t": "Tiga jenis huruf", "jp": "3つの{文字|もじ}", "w": "Katakana"},
+    {"n": 4, "t": "Kata dari bahasa lain", "jp": "カタカナのことば", "w": "Katakana"},
+    {"n": 5, "t": "Bentuk sopan dan bentuk biasa ①", "jp": "ていねいな{形|かたち}とふつうの{形|かたち}（あいさつ）", "w": "Bab 1"}
+  ]},
+  {"group": "Pemula", "jp": "{入門|にゅうもん}", "items": [
+    {"n": 6, "t": "Apa itu kalimat です?", "jp": "「です」の{文|ぶん}とは", "w": "Bab 3"},
+    {"n": 7, "t": "Apa itu partikel?", "jp": "{助詞|じょし}とは", "w": "Bab 3–5"},
+    {"n": 8, "t": "Yang sudah jelas, tidak diucapkan", "jp": "{言|い}わなくてもわかることは{言|い}わない", "w": "Bab 3・5"},
+    {"n": 9, "t": "Satu kata Indonesia, bukan satu kata Jepang", "jp": "ことばは1{対|たい}1で{置|お}きかえられない", "w": "Setelah Bab 4"},
+    {"n": 10, "t": "Bentuk sopan dan bentuk biasa ②", "jp": "ていねいな{形|かたち}とふつうの{形|かたち}", "w": "Bab 5"},
+    {"n": 11, "t": "Urutan kata: seperti cermin", "jp": "{日本語|にほんご}の{順番|じゅんばん}は{鏡|かがみ}", "w": "Setelah Bab 5", "id": "cermin"},
+    {"n": 12, "t": "Jenis kata", "jp": "ことばの{種類|しゅるい}", "w": "Setelah Bab 7"},
+    {"n": 13, "t": "Kenapa ada dua jenis kata sifat?", "jp": "{形容詞|けいようし}は、なぜ2つ？", "w": "Setelah Bab 7", "id": "kata-sifat"},
+    {"n": 14, "t": "Dua kata untuk \"ada\"", "jp": "あります と います", "w": "Bab 7・8"},
+    {"n": 15, "t": "Cara menghitung benda", "jp": "{数|かぞ}え{方|かた}", "w": "Setelah Bab 10"},
+    {"n": 16, "t": "Satu kanji, banyak cara baca", "jp": "{漢字|かんじ}の{読|よ}み{方|かた}", "w": "Setelah Bab 12"},
+    {"n": 17, "t": "Tidak ada alasan: memang begitu", "jp": "{理由|りゆう}はない、{覚|おぼ}えるだけ", "w": "Setelah Bab 12"},
+    {"n": 18, "t": "Penjelasan ada di depan kata benda ①", "jp": "{名詞|めいし}をくわしくすることばは{前|まえ}", "w": "Bab 14"},
+    {"n": 19, "t": "Kata tunjuk: tiga, bukan dua", "jp": "こ・そ・あ・ど", "w": "Bab 16"},
+    {"n": 20, "t": "Ada bentuk lampau, tidak ada bentuk \"akan\"", "jp": "{時|とき}の{形|かたち}", "w": "Bab 17"},
+    {"n": 21, "t": "Arti ditambahkan di belakang kata kerja ①", "jp": "{動詞|どうし}の{後|うし}ろに{意味|いみ}がつく", "w": "Setelah Bab 18"}
+  ]},
+  {"group": "Shokyu 1", "jp": "{初級|しょきゅう}1", "items": [
+    {"n": 22, "t": "Bentuk sopan dan bentuk biasa ③", "jp": "ていねいな{形|かたち}とふつうの{形|かたち}", "w": "Bab 1"},
+    {"n": 23, "t": "Bentuk sopan dan bentuk biasa ④: keigo", "jp": "ていねいな{形|かたち}とふつうの{形|かたち}（{敬語|けいご}）", "w": "Setelah Bab 1"},
+    {"n": 24, "t": "Kata kerja menjadi kata benda", "jp": "{動詞|どうし}を{名詞|めいし}にする（の・こと）", "w": "Bab 2・5"},
+    {"n": 25, "t": "〜ています: bukan hanya \"sedang\"", "jp": "「ています」", "w": "Setelah Bab 4"},
+    {"n": 26, "t": "Kata penghubung juga di belakang", "jp": "つなぐことばも{後|うし}ろ", "w": "Setelah Bab 5"},
+    {"n": 27, "t": "Arti ditambahkan di belakang kata kerja ②", "jp": "{動詞|どうし}の{後|うし}ろに{意味|いみ}がつく", "w": "Setelah Bab 8"},
+    {"n": 28, "t": "Kata kerja berpasangan: {開|あ}く dan {開|あ}ける", "jp": "{自動詞|じどうし}と{他動詞|たどうし}", "w": "Bab 12"},
+    {"n": 29, "t": "Kenapa memakai 〜んです?", "jp": "「〜んです」のわけ", "w": "Setelah Bab 15"},
+    {"n": 30, "t": "Penjelasan ada di depan kata benda ②", "jp": "{名詞|めいし}をくわしくすることばは{前|まえ}", "w": "Bab 15・17"},
+    {"n": 31, "t": "Memberi dan menerima", "jp": "あげる・くれる・もらう", "w": "Bab 17・18"},
+    {"n": 32, "t": "Kalimat di dalam kalimat", "jp": "{文|ぶん}の{中|なか}の{文|ぶん}は、ふつうの{形|かたち}", "w": "Bab 18"}
+  ]},
+  {"group": "Shokyu 2", "jp": "{初級|しょきゅう}2", "items": [
+    {"n": 33, "t": "ね dan よ di akhir kalimat", "jp": "{文|ぶん}の{最後|さいご}の ね・よ・よね", "w": "Bab 3"},
+    {"n": 34, "t": "Apa itu bentuk pasif?", "jp": "{受身|うけみ}とは", "w": "Bab 7"},
+    {"n": 35, "t": "Rangkuman: bentuk potensial dan bentuk pasif", "jp": "{整理|せいり}：{可能|かのう}と{受身|うけみ}", "w": "Setelah Bab 7"},
+    {"n": 36, "t": "まだ〜ていません = belum", "jp": "「まだ〜ていません」", "w": "Bab 8"},
+    {"n": 37, "t": "Bahasa sehari-hari dan dialek", "jp": "{教科書|きょうかしょ}とちがう{日本語|にほんご}", "w": "Setelah Bab 10"},
+    {"n": 38, "t": "Arti ditambahkan di belakang kata kerja ③", "jp": "{動詞|どうし}の{後|うし}ろに{意味|いみ}がつく", "w": "Setelah Bab 11"}
+  ]},
+  {"group": "Setelah Irodori", "jp": "いろどりのあと", "items": [
+    {"n": 39, "t": "Belajar sendiri setelah Irodori", "jp": "ひとりで{学|まな}ぶための{道|みち}すじ", "w": "Setelah Bab 18"}
+  ]}
+],
+"topics": {
+"cermin": {
+  "name": "Urutan kata: seperti cermin",
+  "jp": "日本語の順番は鏡",
+  "lat": [
+    {"q": "Pilih bahasa Jepang yang benar untuk: <b>anak kakak perempuan saya</b>", "opts": ["{子|こ}どもの{姉|あね}の{私|わたし}", "{私|わたし}の{姉|あね}の{子|こ}ども", "{姉|あね}の{私|わたし}の{子|こ}ども", "{私|わたし}の{子|こ}どもの{姉|あね}"], "a": 1, "ex": "Kata inti (anak = {子|こ}ども) ada di akhir. Penjelasannya (kakak perempuan saya = {私|わたし}の{姉|あね}) datang dulu: {私|わたし}の{姉|あね}の{子|こ}ども."},
+    {"q": "Pilih bahasa Jepang yang benar untuk: <b>Ayah minum susu.</b>", "opts": ["{父|ちち}は を {牛乳|ぎゅうにゅう} {飲|の}みます。", "{父|ちち}は {飲|の}みます {牛乳|ぎゅうにゅう}を。", "{父|ちち}は {飲|の}みます を {牛乳|ぎゅうにゅう}。", "{父|ちち}は {牛乳|ぎゅうにゅう}を {飲|の}みます。"], "a": 3, "ex": "\"Ayah\" ({父|ちち}は) tetap di depan. Lalu baca dari belakang: susu → minum = {牛乳|ぎゅうにゅう}を・{飲|の}みます."},
+    {"q": "Teman Anda berkata: <span class=\"j\">「{私|わたし}は、{魚|さかな}は……{食|た}べません。」</span><br>Apakah teman Anda makan ikan?", "opts": ["Ya, makan.", "Tidak makan."], "a": 1, "ex": "Lihat akhir kalimat: ません = tidak. Dengarkan sampai akhir!"}
+  ],
+  "post": [
+    {"q": "Pilih bahasa Jepang yang benar untuk: <b>kantor ayah saya</b>", "opts": ["{会社|かいしゃ}の{父|ちち}の{私|わたし}", "{父|ちち}の{私|わたし}の{会社|かいしゃ}", "{私|わたし}の{父|ちち}の{会社|かいしゃ}", "{私|わたし}の{会社|かいしゃ}の{父|ちち}"], "a": 2, "ex": "Kata inti (kantor = {会社|かいしゃ}) ada di akhir. Penjelasannya (ayah saya = {私|わたし}の{父|ちち}) datang dulu: {私|わたし}の{父|ちち}の{会社|かいしゃ}."},
+    {"q": "Pilih bahasa Jepang yang benar untuk: <b>Kakak laki-laki saya datang dari Jakarta.</b>", "opts": ["{私|わたし}の{兄|あに}は ジャカルタから {来|き}ました。", "{私|わたし}の{兄|あに}は からジャカルタ {来|き}ました。", "{私|わたし}の{兄|あに}は {来|き}ました ジャカルタから。", "{私|わたし}の{兄|あに}は {来|き}ました からジャカルタ。"], "a": 0, "ex": "\"Kakak laki-laki saya\" ({私|わたし}の{兄|あに}は) tetap di depan. から ada di belakang ジャカルタ. Kata kerja {来|き}ました ada di akhir."},
+    {"q": "Pilih bahasa Jepang yang benar untuk: <b>Adik laki-laki makan telur.</b>", "opts": ["{弟|おとうと}は を {卵|たまご} {食|た}べます。", "{弟|おとうと}は {食|た}べます {卵|たまご}を。", "{弟|おとうと}は {食|た}べます を {卵|たまご}。", "{弟|おとうと}は {卵|たまご}を {食|た}べます。"], "a": 3, "ex": "を ada di belakang {卵|たまご}. Kata kerja {食|た}べます ada di akhir."},
+    {"q": "Teman Anda berkata: <span class=\"j\">「{父|ちち}は、{野菜|やさい}を{食|た}べます。{卵|たまご}は{食|た}べません。」</span><br>Ayah teman Anda makan apa?", "opts": ["Sayur dan telur.", "Sayur saja.", "Telur saja.", "Tidak makan keduanya."], "a": 1, "ex": "Lihat akhir setiap kalimat: {食|た}べ<b>ます</b> = makan, {食|た}べ<b>ません</b> = tidak makan. Jadi ayahnya makan sayur saja."}
+  ],
+  "why": [
+    {"q": "Kenapa <span class=\"j\">インドネシアから</span>, bukan <span class=\"j\">からインドネシア</span>?", "opts": ["Dalam bahasa Jepang, kata kecil seperti から boleh di depan atau di belakang.", "Dalam bahasa Jepang, kata kecil seperti から ada di belakang kata benda.", "Dalam bahasa Jepang, kata kecil seperti から ada di belakang nama negara saja."], "a": 1, "ex": "Kata kecil (から・の・を) selalu ada di belakang kata benda. Bahasa Indonesia kebalikannya: \"dari Indonesia\"."},
+    {"q": "Kenapa ません ada di akhir kalimat?", "opts": ["ません menempel pada kata kerja ({飲|の}み＋ません), dan kata kerja ada di akhir.", "ません menempel pada kata benda (コーヒー＋ません), dan kata benda ada di akhir.", "ません boleh ada di mana saja, tetapi orang Jepang biasanya menaruhnya di akhir."], "a": 0, "ex": "Kata kerja adalah inti kalimat, jadi ada di akhir. ません menempel pada kata kerja, jadi ません juga di akhir."}
+  ]
+},
+"kata-sifat": {
+  "name": "Kenapa ada dua jenis kata sifat?",
+  "jp": "形容詞はなぜ2つ",
+  "lat": [
+    {"q": "Pilih jawaban yang benar.", "lines": [["A", "{寮|りょう}は、{新|あたら}しいですか。"], ["B", "いいえ、（　）。"]], "opts": ["{新|あたら}しいくないです", "{新|あたら}しいじゃないです", "{新|あたら}しくないです", "{新|あたら}しじゃないです"], "a": 2, "ex": "{新|あたら}しい = keluarga い → い berubah menjadi くない: {新|あたら}しくないです."},
+    {"q": "Teman Anda berkata: <span class=\"j\">「{会社|かいしゃ}は、{古|ふる}いです。{静|しず}かじゃないです。」</span><br>Kantornya bagaimana?", "opts": ["Tua dan tenang.", "Tua dan tidak tenang.", "Tidak tua dan tenang.", "Tidak tua dan tidak tenang."], "a": 1, "ex": "{古|ふる}いです = tua. {静|しず}か<b>じゃない</b>です = tidak tenang (keluarga な). Lihat akhir setiap kalimat!"},
+    {"q": "Pilih jawaban yang benar.", "lines": [["A", "{部屋|へや}は、きれいですか。"], ["B", "いいえ、あまり（　）。"]], "opts": ["きれいくないです", "きれくないです", "きれじゃないです", "きれいじゃないです"], "a": 3, "ex": "きれい = keluarga な (hati-hati!). い di きれい tidak berubah → きれいじゃないです."}
+  ],
+  "post": [
+    {"q": "Pilih jawaban yang benar.", "lines": [["A", "{冷蔵庫|れいぞうこ}は、{大|おお}きいですか。"], ["B", "いいえ、（　）。"]], "opts": ["{大|おお}きいくないです", "{大|おお}きいじゃないです", "{大|おお}きじゃないです", "{大|おお}きくないです"], "a": 3, "ex": "{大|おお}きい = keluarga い → い berubah menjadi くない: {大|おお}きくないです."},
+    {"q": "Pilih jawaban yang benar.", "lines": [["A", "{寮|りょう}は、{静|しず}かですか。"], ["B", "いいえ、あまり（　）。"]], "opts": ["{静|しず}かくないです", "{静|しず}かじゃないです", "{静|しず}くないです", "{静|しず}じゃないです"], "a": 1, "ex": "{静|しず}か = keluarga な → sama seperti kata benda: {静|しず}かじゃないです."},
+    {"q": "Pilih jawaban yang benar.", "lines": [["A", "お{風呂|ふろ}は、きれいですか。"], ["B", "いいえ、あまり（　）。"]], "opts": ["きれいくないです", "きれくないです", "きれいじゃないです", "きれじゃないです"], "a": 2, "ex": "きれい = keluarga な (hati-hati!). い di きれい tidak berubah → きれいじゃないです."},
+    {"q": "Teman Anda berkata: <span class=\"j\">「{部屋|へや}は、せまくないです。{静|しず}かです。」</span><br>Kamarnya bagaimana?", "opts": ["Sempit dan tenang.", "Sempit dan tidak tenang.", "Tidak sempit dan tenang.", "Tidak sempit dan tidak tenang."], "a": 2, "ex": "せま<b>くない</b>です = tidak sempit (keluarga い). {静|しず}かです = tenang. Kalau tidak tenang: {静|しず}か<b>じゃない</b>です."}
+  ],
+  "why": [
+    {"q": "Kenapa <span class=\"j\">{静|しず}かじゃないです</span>, bukan <span class=\"j\">{静|しず}かくないです</span>?", "opts": ["{静|しず}か keluarga い. Keluarga い memakai じゃないです, sama seperti kata benda.", "{静|しず}か keluarga な. Keluarga な memakai じゃないです, sama seperti kata benda.", "{静|しず}か keluarga な. Keluarga な memakai くないです, sama seperti kata kerja."], "a": 1, "ex": "Keluarga な tidak berubah. Sama seperti kata benda ({日本|にほん}じゃないです), kita tambahkan じゃないです."},
+    {"q": "Kenapa <span class=\"j\">{広|ひろ}くないです</span>?", "opts": ["{広|ひろ}い keluarga い. い di ujung berubah menjadi くない.", "{広|ひろ}い keluarga な. い di ujung berubah menjadi くない.", "{広|ひろ}い keluarga い. Kita menambahkan くない setelah い."], "a": 0, "ex": "Keluarga い berubah sendiri: い → くない. Kalau ditambah setelah い, menjadi {広|ひろ}いくない (salah)."}
+  ]
+}
+}
+}
+</script>
+
+<script>
+{
+const R = s => String(s == null ? '' : s).replace(/\{([^|{}]+)\|([^{}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+const DATA = JSON.parse(document.getElementById('shikumi-data').textContent);
+const KEY = 'irodori-shikumi-v1';
+const MON = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmt = t => { const d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear(); };
+const view = id => document.getElementById('v-' + id);
+const itemsOf = (T, part) => part === 'post' ? T.post.concat(T.why) : T[part];
+
+const VER = {};
+Object.keys(DATA.topics).forEach(id => {
+  const T = DATA.topics[id];
+  const str = JSON.stringify(['post', 'why'].map(k => T[k].map(it => [it.q, it.lines || '', it.opts, it.a])));
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) | 0;
+  VER[id] = (h >>> 0).toString(36);
+});
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save(st){ try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+let ST = load();
+if (typeof ST !== 'object' || ST === null) ST = {};
+{ let gone = false;
+  Object.keys(ST).forEach(id => { if (!DATA.topics[id] || !ST[id] || ST[id].v !== VER[id]){ delete ST[id]; gone = true; } });
+  if (gone) save(ST); }
+const rec = id => (ST[id] = ST[id] || {v: VER[id]});
+
+const DRAFT = {};
+
+function count(items, ans){ return items.reduce((n, it, i) => n + (ans && ans[i] === it.a ? 1 : 0), 0); }
+
+function itemHTML(id, part, it, i, pick, mode, total){
+  const done = pick != null, show = done && mode === 'open';
+  const lines = it.lines ? '<div class="talk">' + it.lines.map(([sp, tx]) => '<div class="ln"><span class="sp">' + sp + '：</span><span class="tx">' + R(tx).replace('（　）', '<span class="blank" aria-label="kosong">' + (show ? R(it.opts[it.a]) : '') + '</span>') + '</span></div>').join('') + '</div>' : '';
+  const off = mode === 'saved' || show;
+  const opts = it.opts.map((o, k) => {
+    let cls = 'opt';
+    if (show){ if (k === it.a) cls += ' right'; else if (k === pick) cls += ' wrong'; }
+    else if (done && k === pick) cls += ' picked';
+    return '<button type="button" class="' + cls + '" data-id="' + id + '" data-part="' + part + '" data-i="' + i + '" data-k="' + k + '"' + (off ? ' disabled' : '') + (!show && done && k === pick ? ' aria-pressed="true"' : '') + '>' + R(o) + '</button>';
+  }).join('');
+  const fb = show ? '<div class="verdict ' + (pick === it.a ? 'ok">○ Benar!' : 'ng">× Belum benar') + '</div><div class="expl">' + R(it.ex) + '</div>' : '';
+  return '<div class="q"><div class="num">' + (i + 1) + ' / ' + total + '</div><div class="prompt">' + R(it.q) + '</div>' + lines + '<div class="opts">' + opts + '</div>' + fb + '</div>';
+}
+
+const NEXT = {post: 'Selesai → lihat hasil'};
+function renderQuiz(id, part){
+  const el = view(id).querySelector('[data-quiz="' + part + '"]');
+  if (!el) return;
+  const T = DATA.topics[id], r = rec(id), items = itemsOf(T, part);
+  if (part === 'lat'){
+    const ans = DRAFT[id + ':lat'] = DRAFT[id + ':lat'] || items.map(() => null);
+    el.innerHTML = items.map((it, i) => itemHTML(id, 'lat', it, i, ans[i], 'open', items.length)).join('') +
+      (ans.every(x => x != null) ? '<p><button type="button" class="btn quiet" data-redo="' + id + '">Ulangi latihan</button></p>' : '');
+    return;
+  }
+  const saved = r[part];
+  const ans = saved || (DRAFT[id + ':' + part] = DRAFT[id + ':' + part] || items.map(() => null));
+  let foot;
+  if (saved) foot = '<div class="done">✓ Sudah selesai (' + fmt(r[part + 'At']) + ').</div>';
+  else {
+    const left = ans.filter(x => x == null).length;
+    foot = '<p class="submit">' + (left ? '<span class="left">Belum dijawab: ' + left + ' soal</span>'
+      : '<button type="button" class="btn primary" data-submit="' + part + '" data-id="' + id + '">' + NEXT[part] + '</button>') + '</p>';
+  }
+  const mode = saved ? 'saved' : 'closed';
+  el.innerHTML = items.map((it, i) => itemHTML(id, part, it, i, ans[i], mode, items.length)).join('') + foot;
+}
+
+const DEEP = [['ya', 'Ya, lebih paham'], ['sedikit', 'Sedikit'], ['tidak', 'Tidak'], ['tahu', 'Sudah tahu sebelumnya']];
+function askHTML(id, key, label, opts, isOn, cls){
+  return '<div class="feel' + (cls ? ' ' + cls : '') + '" role="group" aria-label="' + label + '"><span class="lab">' + label + '</span>' +
+    opts.map(([k, t]) => '<button type="button" data-' + key + '="' + k + '" data-id="' + id + '" aria-pressed="' + isOn(k) + '">' + t + '</button>').join('') + '</div>';
+}
+
+function partsOf(id){
+  return [...view(id).querySelectorAll('[data-body] > section')].filter(x => /-\d+$/.test(x.id)).map((x, i) => {
+    const h = x.querySelector('.sechead h2').cloneNode(true);
+    h.querySelectorAll('.kind').forEach(k => k.remove());
+    return [String(i + 1), h.textContent.trim()];
+  });
+}
+function renderResult(id){
+  const v = view(id), T = DATA.topics[id], r = rec(id);
+  const box = v.querySelector('[data-result]'), rv = v.querySelector('[data-review]');
+  box.innerHTML = R('<div class="result"><div class="top">' + T.name + '<small>{日本語|にほんご}のしくみ · ' + fmt(r.postAt) + '</small></div><dl>' +
+    '<dt>Cek pemahaman</dt><dd><big>' + count(T.post, r.post) + '</big> / ' + T.post.length + '</dd>' +
+    '<dt>Soal "kenapa?"</dt><dd><big>' + count(T.why, r.post.slice(T.post.length)) + '</big> / ' + T.why.length + '</dd>' +
+    '</dl>' + askHTML(id, 'deep', 'Setelah membaca, apakah Anda lebih paham?', DEEP, k => r.deep === k) +
+    askHTML(id, 'hard', 'Bagian mana yang sulit dimengerti? (boleh pilih lebih dari satu)', partsOf(id).concat([['none', 'Semua jelas']]), k => (r.hard || []).indexOf(k) >= 0, 'parts') + '</div>');
+  const items = itemsOf(T, 'post');
+  rv.innerHTML = '<h3 style="margin-top:22px;font-size:18px">Jawaban Anda (cek pemahaman)</h3>' +
+    items.map((it, i) => itemHTML(id, 'post', it, i, r.post[i], 'open', items.length)).join('');
+}
+
+function renderReset(id){
+  view(id).querySelector('[data-reset]').innerHTML = rec(id).post ? '<button type="button" class="btn quiet" data-reset-ask="' + id + '">Hapus hasil halaman ini</button>' : '';
+}
+
+function renderTopic(id){
+  const v = view(id), r = rec(id);
+  const postDone = !!r.post;
+  ['lat', 'post'].forEach(p => renderQuiz(id, p));
+  v.querySelector('[data-part="hasil"]').hidden = !postDone;
+  if (postDone) renderResult(id);
+  const steps = [['1', 'Penjelasan', true], ['lat', 'Latihan', true], ['post', 'Cek pemahaman', true], ['hasil', 'Hasil', postDone]];
+  v.querySelector('[data-steps]').innerHTML = steps.map(([h, t, ok]) => '<a href="#' + id + '-' + h + '"' + (ok ? '' : ' class="off" tabindex="-1"') + '>' + t + '</a>').join('');
+  renderReset(id);
+}
+
+function renderList(){
+  document.getElementById('topicList').innerHTML = DATA.list.map(g =>
+    '<div class="group"><h2>' + g.group + ' <small>' + R(g.jp) + '</small></h2><ul class="tlist">' + g.items.map(it => {
+      const inner = '<span class="n">' + it.n + '</span><span class="t">' + R(it.t) + '<small>' + R(it.jp) + (it.id ? '' : ' · segera hadir') + '</small></span><span class="w">' + it.w + '</span>';
+      return '<li>' + (it.id ? '<a class="titem" href="#' + it.id + '">' + inner + '</a>' : '<div class="titem soon">' + inner + '</div>') + '</li>';
+    }).join('') + '</ul></div>').join('');
+}
+
+const VIEWS = ['daftar'].concat(Object.keys(DATA.topics));
+function route(){
+  const h = location.hash.slice(1);
+  const id = VIEWS.find(x => h === x || h.indexOf(x + '-') === 0) || 'daftar';
+  VIEWS.forEach(x => { view(x).hidden = x !== id; });
+  if (id !== 'daftar') renderTopic(id);
+  const target = h && h !== id ? document.getElementById(h) : null;
+  if (target && !target.closest('[hidden]')) target.scrollIntoView({block: 'start'});
+  else window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('.view section, .view p.lead, .topbar .brand, .view .group').forEach(el => { el.innerHTML = R(el.innerHTML); });
+renderList();
+route();
+window.addEventListener('hashchange', route);
+
+document.getElementById('app').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled) return;
+  const d = b.dataset;
+  if (d.redo){ DRAFT[d.redo + ':lat'] = null; renderQuiz(d.redo, 'lat'); return; }
+  if (d.deep || d.hard){
+    const r = rec(d.id);
+    if (d.deep) r.deep = d.deep;
+    else if (d.hard === 'none') r.hard = (r.hard || []).indexOf('none') >= 0 ? [] : ['none'];
+    else { const h = (r.hard || []).filter(x => x !== 'none'); r.hard = h.indexOf(d.hard) >= 0 ? h.filter(x => x !== d.hard) : h.concat(d.hard).sort(); }
+    save(ST); renderResult(d.id); return;
+  }
+  if (d.resetAsk){ b.parentElement.innerHTML = 'Semua jawaban di halaman ini akan dihapus. <button type="button" class="btn quiet" data-reset-yes="' + d.resetAsk + '">Ya, hapus</button> <button type="button" class="btn quiet" data-reset-no="' + d.resetAsk + '">Batal</button>'; return; }
+  if (d.resetNo){ renderReset(d.resetNo); return; }
+  if (d.resetYes){
+    const id = d.resetYes;
+    delete ST[id]; save(ST);
+    Object.keys(DRAFT).forEach(k => { if (k.indexOf(id + ':') === 0) delete DRAFT[k]; });
+    renderTopic(id); window.scrollTo(0, 0); return;
+  }
+  if (d.submit){
+    const id = d.id, part = d.submit, r = rec(id), ans = DRAFT[id + ':' + part];
+    if (r[part] || !ans || ans.some(x => x == null)) return;
+    r[part] = ans.slice(); r[part + 'At'] = Date.now(); delete DRAFT[id + ':' + part]; save(ST);
+    renderTopic(id);
+    const el = document.getElementById(id + '-hasil');
+    if (el) el.scrollIntoView({block: 'start'});
+    return;
+  }
+  if (d.part == null) return;
+  const id = d.id, part = d.part, i = +d.i, k = +d.k, y = window.scrollY;
+  if (part === 'lat'){
+    const ans = DRAFT[id + ':lat'];
+    if (!ans || ans[i] != null) return;
+    ans[i] = k;
+  } else {
+    if (rec(id)[part]) return;
+    const ans = DRAFT[id + ':' + part];
+    if (!ans) return;
+    ans[i] = k;
+  }
+  renderQuiz(id, part);
+  window.scrollTo(0, y);
+});
+
+const furiBtn = document.getElementById('furi');
+furiBtn.addEventListener('click', () => {
+  const on = document.body.classList.toggle('no-furi') === false;
+  furiBtn.setAttribute('aria-pressed', String(on));
+  furiBtn.textContent = on ? 'Furigana ON' : 'Furigana OFF';
+});
+}
+</script>
+</body>
+</html>
