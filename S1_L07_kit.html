@@ -466,12 +466,12 @@ const PASSAGES = {
   </div></div>`,
 
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {会社|かいしゃ}から</p><h3>さくら{公園|こうえん}の{掃除|そうじ}</h3>
-    <p class="note" style="margin:0 0 6px">11{月|がつ}{8日|ようか}（{日|にち}）　9{時|じ}{半|はん}〜11{時|じ}{半|はん}</p>
-    <table style="margin:0 auto;border-spacing:12px 0;text-align:center;font-variant-numeric:tabular-nums">
-    <tr><th></th><th>{集合|しゅうごう}の{時間|じかん}</th><th>{集合|しゅうごう}の{場所|ばしょ}</th></tr>
-    <tr><th>バスの{人|ひと}</th><td>9{時|じ}</td><td>{工場|こうじょう}の{門|もん}の{前|まえ}</td></tr>
-    <tr><th>{自転車|じてんしゃ}の{人|ひと}</th><td>9{時|じ}20{分|ぷん}</td><td>{公園|こうえん}の{入口|いりぐち}</td></tr></table>
-    <p class="note" style="margin:6px 0 0">・{雨|あめ}の{日|ひ}は、ありません。</p></div>
+    <dl style="margin:0 0 8px"><dt>いつ</dt><dd>11{月|がつ}{8日|ようか}（{日|にち}）<br>9:30〜11:30</dd></dl>
+    <table style="margin:0 auto;border-spacing:10px 0;text-align:center;font-variant-numeric:tabular-nums">
+    <tr><th></th><th>{集合|しゅうごう}の<br>{時間|じかん}</th><th>{集合|しゅうごう}の<br>{場所|ばしょ}</th></tr>
+    <tr><th>バスの{人|ひと}</th><td>9:00</td><td>{工場|こうじょう}の{門|もん}の{前|まえ}</td></tr>
+    <tr><th>{自転車|じてんしゃ}の{人|ひと}</th><td>9:20</td><td>{公園|こうえん}の{入口|いりぐち}</td></tr></table>
+    <p class="note" style="margin:8px 0 0;text-align:left">※{雨|あめ}の{日|ひ}は、ありません。</p></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>デウィ</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 デウィさんから</span></div>
     <p>{日曜日|にちようび}の{掃除|そうじ}、{私|わたし}は{自転車|じてんしゃ}で{行|い}きます。リナさんは、バスですか？</p>
@@ -725,8 +725,8 @@ const SECTIONS = [
  {id:'F5', passage:'notice', stem:'バスの{人|ひと}は、{何時|なんじ}に{集合|しゅうごう}しますか。',
   opts:['9{時|じ}です。','9{時|じ}20{分|ぷん}です。','9{時|じ}{半|はん}です。','11{時|じ}{半|はん}です。'], a:0,
   main:[], sub:['バス','人','何時','集合（する）','～時','～分','半'],
-  ex:'「バスの{人|ひと}」は、9{時|じ}です。',
-  exId:'👉 Lihat tabel: baris バスの{人|ひと}<br>✅ 9{時|じ}です。<br>✕ 9{時|じ}20{分|ぷん}です。 → bukan baris バスの{人|ひと}<br>✕ 9{時|じ}{半|はん} → {掃除|そうじ} mulai<br>✕ 11{時|じ}{半|はん} → {掃除|そうじ} selesai'},
+  ex:'「バスの{人|ひと}」の「{集合|しゅうごう}の{時間|じかん}」は、9:00です。',
+  exId:'👉 Lihat tabel: baris バスの{人|ひと}<br>✅ 9{時|じ}です。<br>✕ 9{時|じ}20{分|ぷん}です。 → bukan baris バスの{人|ひと}<br>✕ 9{時|じ}{半|はん} → 9:30〜 = {掃除|そうじ} mulai<br>✕ 11{時|じ}{半|はん} → 〜11:30 = {掃除|そうじ} selesai'},
  {id:'F6', passage:'notice', stem:'{雨|あめ}の{日|ひ}は、どうなりますか。',
   opts:['バスで{行|い}きます。','{公園|こうえん}の{入口|いりぐち}に{集合|しゅうごう}します。','{掃除|そうじ}は11{時|じ}{半|はん}までです。','{掃除|そうじ}はありません。'], a:3,
   main:[], sub:['雨の日','なる','バス','行きます','公園','入口','集合（する）','掃除','～時','半','～まで','あります'],

@@ -444,23 +444,28 @@ const PASSAGES = {
   walk:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Ini poster dari Kota Satsuki.</p>
     <div class="notice"><h3>さつき{市|し}を歩く{日|ひ}</h3>
     <p style="margin:0 0 8px;text-align:left">さつき{市|し}には、きれいな{川|かわ}も、古い町も、{山|やま}もあります。でも、1人で歩くのは、つまらないですね。みなさん、いっしょに歩きませんか。</p>
-    <p style="margin:0 0 8px;text-align:center;font-weight:bold">11月28日（土）朝8:30<br>さつき駅の前に{集合|しゅうごう}</p>
-    <p style="margin:0 0 8px;text-align:left">● 公園のコース（8:30〜9:30）<br>● {川|かわ}のコース（8:30〜10:00）<br>子どもも、だいじょうぶです。<br>● 町のコース（8:30〜11:30）<br>古い町を歩きます。<br>● {山|やま}のコース（8:30〜13:30）<br>少し{大変|たいへん}です。昼ご{飯|はん}を持って来てください。</p>
-    <p style="margin:0;text-align:left">・飲み物とタオルを持って来てください。<br>・雨の{日|ひ}は、{次|つぎ}の土曜日（12月5日）にします。</p></div>`,
+    <dl><dt>いつ</dt><dd>11月28日（土）</dd>
+    <dt>{集合|しゅうごう}</dt><dd>8:30　さつき駅の前</dd></dl>
+    <dl style="margin:8px 0;padding:8px 0;border-top:1px dashed var(--muted);border-bottom:1px dashed var(--muted);grid-template-columns:auto minmax(0,1fr);gap:4px 14px"><dt style="white-space:nowrap">公園のコース</dt><dd>8:30〜9:30</dd>
+    <dt>{川|かわ}のコース</dt><dd>8:30〜10:00<br>子どもも、だいじょうぶです。</dd>
+    <dt>町のコース</dt><dd>8:30〜11:30<br>古い町を歩きます。</dd>
+    <dt>{山|やま}のコース</dt><dd>8:30〜13:30<br>少し{大変|たいへん}です。昼ご{飯|はん}を持って来てください。</dd></dl>
+    <dl><dt>持って来る物</dt><dd>飲み物、タオル</dd></dl>
+    <p style="margin:8px 0 0;text-align:left">※ 雨の{日|ひ}は、{次|つぎ}の土曜日（12月5日）にします。</p></div>`,
 
   kenko:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Ini ① hasil pemeriksaan kesehatan Anda di perusahaan, dan ② kertas dari kantor (jimushitsu).</p>
-    <p style="max-width:460px;margin:0 auto 6px;line-height:2.1;word-break:auto-phrase">📋 ① あなたの{健康|けんこう}チェック</p>
+    <p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ① あなたの{健康|けんこう}チェック</p>
     <div class="notice"><table style="margin:0 auto;border-spacing:18px 4px;text-align:center">
     <tr><th>チェック</th><th>11月10日</th><th>去年</th></tr>
     <tr><td>目</td><td>―</td><td>○</td></tr>
     <tr><td>耳</td><td>△</td><td>△</td></tr>
     <tr><td>{歯|は}</td><td>○</td><td>△</td></tr>
     <tr><td>{胸|むね}</td><td>△</td><td>―</td></tr></table></div>
-    <p style="max-width:460px;margin:12px auto 6px;line-height:2.1;word-break:auto-phrase">📋 ② {事務室|じむしつ}の{紙|かみ}</p>
+    <p style="margin:12px 0 4px;font-size:15px;font-weight:700">📋 ② {事務室|じむしつ}の{紙|かみ}</p>
     <div class="notice"><h3>11月10日の{健康|けんこう}チェックの ○・△・―</h3>
-    <p style="margin:0 0 8px;text-align:left">○：だいじょうぶです。</p>
-    <p style="margin:0 0 8px;text-align:left">△：少し{気|き}をつけてください。でも、体の同じところが、去年も △ の人は、病院に行ってください。病院でもらった{紙|かみ}を、12月18日までに、{事務室|じむしつ}に{出|だ}してください。</p>
-    <p style="margin:0;text-align:left">―：チェックの{日|ひ}に、しませんでした。12月4日（金）の朝10時に、{会議室|かいぎしつ}に来てください。{会議室|かいぎしつ}で、そのチェックをします。</p></div>`
+    <dl style="grid-template-columns:auto minmax(0,1fr);gap:6px 14px"><dt>○</dt><dd>だいじょうぶです。</dd>
+    <dt>△</dt><dd>少し{気|き}をつけてください。でも、体の同じところが、去年も △ の人は、病院に行ってください。病院でもらった{紙|かみ}を、12月18日までに、{事務室|じむしつ}に{出|だ}してください。</dd>
+    <dt>―</dt><dd>チェックの{日|ひ}に、しませんでした。そのチェックをしますから、来てください。<br>いつ：12月4日（金）　10:00<br>どこ：{会議室|かいぎしつ}</dd></dl></div>`
 };
 
 const SECTIONS = [
@@ -658,7 +663,7 @@ const SECTIONS = [
  {id:'F5', passage:'kenko', stem:'12月4日の朝、あなたは、{会議室|かいぎしつ}で、何をしますか。',
   opts:['{胸|むね}のチェックをします。','目のチェックをします。','耳のチェックをします。','{歯|は}のチェックをします。'], a:1,
   main:[], sub:['～日','朝','あなた','会議室','何','します','胸','目','耳','歯','チェックする'],
-  ex:'②に「―：チェックの{日|ひ}に、しませんでした。12{月|がつ}{4日|よっか}（{金|きん}）の{朝|あさ}10{時|じ}に、{会議室|かいぎしつ}に{来|き}てください」と{書|か}いてあります。②は、11{月|がつ}{10日|とおか}のチェックの{紙|かみ}です。①の11{月|がつ}{10日|とおか}で、― は、{目|め}です。{胸|むね}の ― は、{去年|きょねん}です。',
+  ex:'②の ― に、「チェックの{日|ひ}に、しませんでした。そのチェックをしますから、{来|き}てください」と{書|か}いてあります。12{月|がつ}{4日|よっか}（{金|きん}）の10:00に、{会議室|かいぎしつ}に{行|い}きます。②は、11{月|がつ}{10日|とおか}のチェックの{紙|かみ}です。①の11{月|がつ}{10日|とおか}で、― は、{目|め}です。{胸|むね}の ― は、{去年|きょねん}です。',
   exId:'👉 ② ― = tidak diperiksa pada hari pemeriksaan (11{月|がつ}{10日|とおか}) → 12{月|がつ}{4日|よっか}、{会議室|かいぎしつ} ＋ ① 11{月|がつ}{10日|とおか}：{目|め} ―<br>✕ {胸|むね}のチェックをします → ― {胸|むね} ada di kolom {去年|きょねん} (tahun lalu), bukan 11{月|がつ}{10日|とおか}<br>✕ {耳|みみ}のチェックをします・{歯|は}のチェックをします → 11{月|がつ}{10日|とおか} bukan ―<br>📖 Bab 15 ({目|め})'},
  {id:'F6', passage:'kenko', stem:'あなたは、何のことで、病院に行きますか。',
   opts:['{耳|みみ}と{胸|むね}のことです。','{胸|むね}のことです。','{歯|は}のことです。','{耳|みみ}のことです。'], a:3,

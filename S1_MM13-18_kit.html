@@ -442,19 +442,27 @@ const PIC = {};
 const PASSAGES = {
 
   soudan:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Ini halaman konsultasi di situs Kota Mokuren.</p>
-    <p style="max-width:460px;margin:0 auto 6px;line-height:2.1;word-break:auto-phrase">📋 もくれん町のサイト：{相談|そうだん}コーナー</p>
-    <div class="notice"><p class="note" style="margin:0;text-align:left;line-height:2.1"><b>【{相談|そうだん}】ラフィ（インドネシア）</b><br>休み時間に、{工場|こうじょう}の{先輩|せんぱい}と話したいんですが…。{先輩|せんぱい}は、いつもたばこを吸ったり、{野球|やきゅう}のことを話したりしています。でも、私は{野球|やきゅう}がぜんぜんわかりません。それで、いつも1人で、スマホを見ています。何を話すといいですか。</p>
+    <p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 もくれん町のサイト</p>
+    <div class="notice"><h3>{相談|そうだん}コーナー</h3><p class="note" style="margin:0;text-align:left;line-height:2.1"><b>【{相談|そうだん}】ラフィ（インドネシア）</b><br>休み時間に、{工場|こうじょう}の{先輩|せんぱい}と話したいんですが…。{先輩|せんぱい}は、いつもたばこを吸ったり、{野球|やきゅう}のことを話したりしています。でも、私は{野球|やきゅう}がぜんぜんわかりません。それで、いつも1人で、スマホを見ています。何を話すといいですか。</p>
     <p class="note" style="margin:10px 0 0;text-align:left;line-height:2.1"><b>【{答|こた}え】{菅原|すがわら}</b><br>{先輩|せんぱい}と話したいときは、スマホをかばんに{入|い}れるといいですよ。スマホを見ている人には、みんな、あまり話しませんから。それから、{野球|やきゅう}のことがわからないときは、{先輩|せんぱい}に聞くといいです。好きなことを話すと、みんな楽しいですから。休み時間は、{先輩|せんぱい}の近くにいるといいですよ。きっと、{先輩|せんぱい}も話したいと思います。</p></div>`,
 
   inori:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Ini ① e-mail dari Fujiwara-san, atasan di pabrik, kepada Indra-san, dan ② kertas di depan kantor pabrik.</p>
-    <p style="max-width:460px;margin:0 auto 6px;line-height:2.1;word-break:auto-phrase">📋 ① {藤原|ふじわら}さんから、インドラさんへのメール</p>
-    <div class="notice"><p class="note" style="margin:0;text-align:left;line-height:2.1">インドラさん<br>{来月|らいげつ}から、食堂の{隣|となり}の小さい{部屋|へや}で、お{祈|いの}りをすることができます。{休憩|きゅうけい}の時間に使ってください。でも、水曜日の12時から1時までは、この{部屋|へや}で{会議|かいぎ}がありますから、使うことができません。<br>インドラさんは、{来月|らいげつ}から、Bチームで仕事をします。{休憩|きゅうけい}の時間は、{事務室|じむしつ}の前の{紙|かみ}を見てください。<br>仕事の時間にお{祈|いの}りに行きたいときは、はじめに、チームの{先輩|せんぱい}に話してください。</p><p class="note" style="margin:6px 0 0;text-align:right">{藤原|ふじわら}</p></div>
-    <p style="max-width:460px;margin:12px auto 6px;line-height:2.1;word-break:auto-phrase">📋 ② {事務室|じむしつ}の前の{紙|かみ}</p>
-    <div class="notice"><table style="margin:0 auto 8px;border-spacing:14px 4px;text-align:left;font-variant-numeric:tabular-nums">
-    <tr><th>チーム</th><th>チームの{先輩|せんぱい}</th><th>昼の{休憩|きゅうけい}</th></tr>
-    <tr><td>A</td><td>{岡野|おかの}さん</td><td>11:30〜12:15</td></tr>
-    <tr><td>B</td><td>{荒木|あらき}さん</td><td>12:30〜1:15</td></tr>
-    <tr><td>C</td><td>{星野|ほしの}さん</td><td>1:30〜2:15</td></tr></table></div>`
+    <p style="margin:0 0 4px;font-size:15px;font-weight:700">📧 ① {藤原|ふじわら}さんから、インドラさんへのメール</p>
+    <div class="memo">
+    <div style="font-size:19px;font-weight:700;line-height:1.45;margin:0 0 12px">お{祈|いの}りの{部屋|へや}のこと</div>
+    <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)"><span aria-hidden="true" style="flex:none;width:38px;height:38px;border-radius:50%;background:#e7f5ff;display:flex;align-items:center;justify-content:center;font-size:20px">👤</span><div style="flex:1;min-width:0;font-size:14px;line-height:1.6"><b>{藤原|ふじわら}</b><div style="color:var(--muted)">インドラさんへ</div></div></div>
+    <p style="margin:12px 0 8px">インドラさん</p>
+    <p style="margin:8px 0">{来月|らいげつ}から、食堂の{隣|となり}の小さい{部屋|へや}で、お{祈|いの}りをすることができます。{休憩|きゅうけい}の時間に使ってください。でも、水曜日の12時から1時までは、この{部屋|へや}で{会議|かいぎ}がありますから、使うことができません。</p>
+    <p style="margin:8px 0">インドラさんは、{来月|らいげつ}から、Bチームで仕事をします。{休憩|きゅうけい}の時間は、{事務室|じむしつ}の前の{紙|かみ}を見てください。</p>
+    <p style="margin:8px 0">仕事の時間にお{祈|いの}りに行きたいときは、はじめに、チームの{先輩|せんぱい}に話してください。</p>
+    <p style="margin:10px 0 0;text-align:right">{藤原|ふじわら}</p></div>
+    <p style="margin:12px 0 4px;font-size:15px;font-weight:700">📋 ② {事務室|じむしつ}の前の{紙|かみ}</p>
+    <div class="notice"><h3>昼の{休憩|きゅうけい}</h3>
+    <table style="margin:0 auto;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums">
+    <tr><th style="border:1px solid #999;padding:4px 8px">チーム</th><th style="border:1px solid #999;padding:4px 8px">チームの<br>{先輩|せんぱい}</th><th style="border:1px solid #999;padding:4px 8px">時間</th></tr>
+    <tr><td style="border:1px solid #999;padding:4px 8px">A</td><td style="border:1px solid #999;padding:4px 8px">{岡野|おかの}さん</td><td style="border:1px solid #999;white-space:nowrap;padding:4px 8px">11:30〜12:15</td></tr>
+    <tr><td style="border:1px solid #999;padding:4px 8px">B</td><td style="border:1px solid #999;padding:4px 8px">{荒木|あらき}さん</td><td style="border:1px solid #999;white-space:nowrap;padding:4px 8px">12:30〜13:15</td></tr>
+    <tr><td style="border:1px solid #999;padding:4px 8px">C</td><td style="border:1px solid #999;padding:4px 8px">{星野|ほしの}さん</td><td style="border:1px solid #999;white-space:nowrap;padding:4px 8px">13:30〜14:15</td></tr></table></div>`
 };
 
 const SECTIONS = [
@@ -691,8 +699,8 @@ const SECTIONS = [
   opts:['30分ぐらいです。','60分ぐらいです。','15分ぐらいです。','45分ぐらいです。'], a:2, short:false,
   ask:'①と②を{読|よ}んで、{答|こた}えましょう。', askId:'Baca ① dan ②, lalu jawab.',
   main:[], sub:['来月','水曜日','昼','休憩（する）','お祈り','部屋','使う','V-たいです','どのぐらい','V-ることができます','～分','～ぐらい'],
-  ex:'①で、{水曜日|すいようび}の12{時|じ}から1{時|じ}までは、{部屋|へや}で{会議|かいぎ}がありますから、{使|つか}うことができません。インドラさんは、{来月|らいげつ}からBチームです。②で、Bチームの{昼|ひる}の{休憩|きゅうけい}は12:30〜1:15です。それで、1{時|じ}から1:15までの15{分|ふん}ぐらいです。',
-  exId:'👉 ① {水曜日|すいようび} 12{時|じ}〜1{時|じ}: {会議|かいぎ} ＋ ② tim B: 12:30〜1:15 → bisa 1{時|じ}〜1:15 = 15{分|ふん}<br>✕ 30{分|ぷん}ぐらいです → itu untuk tim A (11:30〜12:00)<br>✕ 60{分|ぷん}ぐらいです → itu lamanya {会議|かいぎ} (12{時|じ}〜1{時|じ}); istirahat siang hanya 45{分|ふん}<br>✕ 45{分|ふん}ぐらいです → itu seluruh istirahat siang; tetapi 12:30〜1{時|じ} masih {会議|かいぎ}<br>📖 Bab 14 ({休憩|きゅうけい})'}
+  ex:'①で、{水曜日|すいようび}の12{時|じ}から1{時|じ}までは、{部屋|へや}で{会議|かいぎ}がありますから、{使|つか}うことができません。インドラさんは、{来月|らいげつ}からBチームです。②で、Bチームの{昼|ひる}の{休憩|きゅうけい}は12:30〜13:15です。1{時|じ}は、13:00です。それで、13:00から13:15までの15{分|ふん}ぐらいです。',
+  exId:'👉 ① {水曜日|すいようび} 12{時|じ}〜1{時|じ}: {会議|かいぎ} ＋ ② tim B: 12:30〜13:15 → 1{時|じ} = 13:00, jadi bisa 13:00〜13:15 = 15{分|ふん}<br>✕ 30{分|ぷん}ぐらいです → itu untuk tim A (11:30〜12:00)<br>✕ 60{分|ぷん}ぐらいです → itu lamanya {会議|かいぎ} (12{時|じ}〜1{時|じ}); istirahat siang hanya 45{分|ふん}<br>✕ 45{分|ふん}ぐらいです → itu seluruh istirahat siang; tetapi 12:30〜13:00 masih {会議|かいぎ}<br>📖 Bab 14 ({休憩|きゅうけい})'}
 ]}
 ];
 

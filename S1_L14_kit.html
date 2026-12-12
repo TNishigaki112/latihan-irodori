@@ -461,12 +461,13 @@ const PASSAGES = {
     <p class="p">16{日|にち}に、{母|はは}と{妹|いもうと}が{国|くに}に{帰|かえ}ります。{午前|ごぜん}は、{空港|くうこう}に{行|い}きます。{午後|ごご}から、{会社|かいしゃ}に{来|き}ます。</p>
     <p class="p">よろしくお{願|ねが}いします。</p>
     <p class="p" style="text-align:right">ニア</p></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {工場|こうじょう}のホワイトボード</p><h3>10{月|がつ}21{日|にち}（{水|すい}）</h3>
-    <table style="margin:0 auto;border-spacing:18px 2px;text-align:left;font-variant-numeric:tabular-nums">
-    <tr><th>{名前|なまえ}</th><th></th><th>{時間|じかん}</th></tr>
-    <tr><td>{山田|やまだ}</td><td>{休|やす}み</td><td></td></tr>
-    <tr><td>リナ</td><td>{遅刻|ちこく}</td><td>10{時|じ}から</td></tr>
-    <tr><td>ニア</td><td>{早退|そうたい}</td><td>2{時|じ}まで</td></tr></table></div>
+    <table style="margin:0 auto;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums">
+    <tr><th style="padding:2px 14px;border-bottom:1px solid #868e96">{名前|なまえ}</th><th style="padding:2px 14px;border-bottom:1px solid #868e96"></th><th style="padding:2px 14px;border-bottom:1px solid #868e96">{時間|じかん}</th></tr>
+    <tr><td style="padding:2px 14px;border-bottom:1px solid #868e96">{山田|やまだ}</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">{休|やす}み</td><td style="padding:2px 14px;border-bottom:1px solid #868e96"></td></tr>
+    <tr><td style="padding:2px 14px;border-bottom:1px solid #868e96">リナ</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">{遅刻|ちこく}</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">10:00〜</td></tr>
+    <tr><td style="padding:2px 14px;border-bottom:1px solid #868e96">ニア</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">{早退|そうたい}</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">〜14:00</td></tr></table></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>{田中|たなか}</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 {田中|たなか}さんから、デウィさんへ</span></div>
     <p>デウィさん、おはようございます。{今日|きょう}は、ニアさんが{役所|やくしょ}に{行|い}かなければならないんです。それで、{早退|そうたい}します。そのあとで、ニアさんの{仕事|しごと}をお{願|ねが}いします。リナさんは、{午前|ごぜん}、{病院|びょういん}に{行|い}きます。</p>
@@ -755,8 +756,8 @@ const SECTIONS = [
   opts:['10{時|じ}からです。','2{時|じ}からです。','{朝|あさ}からです。','4{時|じ}からです。'], a:1, short:false,
   ask:'ホワイトボードと{田中|たなか}さんの{文|ぶん}を{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca papan tulis dan pesan Tanaka-san, lalu jawab.',
   main:[], sub:['何時','仕事','～時','朝'],
-  ex:'{田中|たなか}さんの{文|ぶん}は「それで、{早退|そうたい}します。そのあとで、ニアさんの{仕事|しごと}をお{願|ねが}いします」です。ホワイトボードに「ニア　{早退|そうたい}　2{時|じ}まで」とあります。2{時|じ}からです。',
-  exId:'👉 Baca pesan + papan tulis<br>✅ ニアさんの{早退|そうたい} = 2{時|じ} → そのあとで = 2{時|じ}から<br>✕ 10{時|じ}からです。 → Rina datang<br>✕ {朝|あさ}からです。 → pagi, ニアさん masih bekerja (sampai jam 2)<br>✕ 4{時|じ}からです。 → tidak tertulis'}
+  ex:'{田中|たなか}さんの{文|ぶん}は「それで、{早退|そうたい}します。そのあとで、ニアさんの{仕事|しごと}をお{願|ねが}いします」です。ホワイトボードに「ニア　{早退|そうたい}　〜14:00」とあります。14:00は、{午後|ごご}2{時|じ}です。2{時|じ}からです。',
+  exId:'👉 Baca pesan + papan tulis<br>✅ ニア: 〜14:00 → そのあとで = 2{時|じ}から<br>✕ 10{時|じ}からです。 → Rina datang<br>✕ {朝|あさ}からです。 → pagi, ニアさん masih bekerja (sampai jam 2)<br>✕ 4{時|じ}からです。 → 14:00 = jam 2, bukan jam 4'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

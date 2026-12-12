@@ -466,8 +466,10 @@ const PASSAGES = {
   </div></div>`,
 
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ポスター</p><h3>ひかり{博物館|はくぶつかん}<br>「{古|ふる}い{町|まち}の{写真|しゃしん}」</h3>
-    <p class="note" style="margin:0 0 6px">11{月|がつ}{1日|ついたち}〜11{月|がつ}30{日|にち}　9{時|じ}〜17{時|じ}（{月曜日|げつようび}は{休|やす}み）</p>
-    <p class="note" style="margin:6px 0 0">・{土曜日|どようび}と{日曜日|にちようび}は、2{時|じ}から、スタッフが{案内|あんない}します（30{分|ぷん}）。<br>・1{階|かい}に、カフェがあります。</p></div>
+    <dl><dt>いつ</dt><dd>11{月|がつ}{1日|ついたち}〜11{月|がつ}30{日|にち}<br>9:00〜17:00</dd>
+    <dt>{休|やす}み</dt><dd>{月曜日|げつようび}</dd>
+    <dt>スタッフの<br>{案内|あんない}</dt><dd>{土曜日|どようび}・{日曜日|にちようび}<br>14:00〜（30{分|ぷん}）</dd>
+    <dt>カフェ</dt><dd>1{階|かい}</dd></dl></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>{佐藤|さとう}</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 {佐藤|さとう}さんから</span></div>
     <p>みなさん、{今度|こんど}の{土曜日|どようび}、いっしょにひかり{博物館|はくぶつかん}に{行|い}きませんか。1{時|じ}{半|はん}に、{博物館|はくぶつかん}の{入口|いりぐち}で{会|あ}いましょう。スタッフの{案内|あんない}を{聞|き}いて、そのあとで、カフェでお{茶|ちゃ}を{飲|の}みましょう。</p>
@@ -754,8 +756,8 @@ const SECTIONS = [
   opts:['1{時|じ}{半|はん}ごろです。','2{時|じ}ごろです。','2{時|じ}{半|はん}ごろです。','1{時|じ}ごろです。'], a:2, short:false,
   ask:'ポスターと{佐藤|さとう}さんの{文|ぶん}を{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca poster dan tulisan Sato-san, lalu jawab.',
   main:[], sub:['何時','～ごろ','カフェ','行きます','～時','半'],
-  ex:'{佐藤|さとう}さんの{文|ぶん}は「{案内|あんない}を{聞|き}いて、そのあとで、カフェ」です。ポスターに「2{時|じ}から（30{分|ぷん}）」とあります。2{時|じ}{半|はん}ごろです。',
-  exId:'👉 Baca 2 informasi: tulisan Sato-san + poster<br>✅ Sato-san: {案内|あんない}…そのあとで、カフェ. Poster: {案内|あんない} 2{時|じ}から (30{分|ぷん}) → 2{時|じ}{半|はん}ごろ<br>✕ 1{時|じ}{半|はん} → waktu bertemu<br>✕ 2{時|じ} → {案内|あんない} baru mulai<br>✕ 1{時|じ} → tidak ada di poster dan tulisan'}
+  ex:'{佐藤|さとう}さんの{文|ぶん}は「{案内|あんない}を{聞|き}いて、そのあとで、カフェ」です。ポスターに「14:00〜（30{分|ぷん}）」とあります。14:00は、{午後|ごご}2{時|じ}です。それで、2{時|じ}{半|はん}ごろです。',
+  exId:'👉 Baca 2 informasi: tulisan Sato-san + poster<br>✅ Sato-san: {案内|あんない}…そのあとで、カフェ. Poster: {案内|あんない} 14:00〜 (30{分|ぷん}) → 2{時|じ}{半|はん}ごろ<br>✕ 1{時|じ}{半|はん} → waktu bertemu<br>✕ 2{時|じ} → 14:00 = {案内|あんない} baru mulai<br>✕ 1{時|じ} → tidak ada di poster dan tulisan'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

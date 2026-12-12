@@ -455,16 +455,15 @@ const PASSAGES = {
     <p><b>ニア</b>　20:15<br>{私|わたし}は、{何|なに}も……。{最近|さいきん}、{夜|よる}{遅|おそ}く、お{菓子|かし}を{食|た}べすぎるんです。</p>
     <p><b>リナ</b>　20:20<br>ニアさん、お{菓子|かし}は、{部屋|へや}に{置|お}かないようにするといいですよ。</p>
   </div></div>`,
-  notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {寮|りょう}の{食堂|しょくどう}にある{紙|かみ}</p><h3>インフルエンザが{増|ふ}えています！</h3>
-    <p class="p">・{寮|りょう}に{帰|かえ}ったときと、ご{飯|はん}の{前|まえ}は、{石|せっ}けんでしっかりと{手|て}を{洗|あら}って、うがいをしましょう。</p>
-    <p class="p">・せきやくしゃみが{出|で}るときは、マスクをしてください。</p>
-    <p class="p">・{熱|ねつ}が38{度|ど}{以上|いじょう}あるときは、{仕事|しごと}を{休|やす}んで、クリニックに{行|い}ってください。</p>
-    <p class="p">・{寮|りょう}の{前|まえ}の「さくらクリニック」：{月曜日|げつようび}〜{土曜日|どようび}　9:00〜18:00（{日曜日|にちようび}は{休|やす}み）</p></div>`,
-  memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📝 アディさんが、さくらクリニックの{先生|せんせい}にもらった{紙|かみ}</p>
-    <p class="p"><b>よく{眠|ねむ}れないとき</b></p>
-    <p class="p">①{夜|よる}7{時|じ}からあとは、コーヒーを{飲|の}まないようにしてください。</p>
-    <p class="p">②{寝|ね}る{前|まえ}の1{時間|じかん}は、スマホを{見|み}ないようにしましょう。</p>
-    <p class="p">③1{週間|しゅうかん}に3{回|かい}ぐらい、30{分|ぷん}{以上|いじょう}、{歩|ある}いたり{走|はし}ったりするといいですよ。</p></div>
+
+  notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {寮|りょう}の{食堂|しょくどう}にある{紙|かみ}</p><h3>インフルエンザが<br>{増|ふ}えています！</h3>
+    <p class="note" style="margin:0;text-align:left;line-height:2">・{寮|りょう}に{帰|かえ}ったときと、ご{飯|はん}の{前|まえ}は、{石|せっ}けんでしっかりと{手|て}を{洗|あら}って、うがいをしましょう。<br>・せきやくしゃみが{出|で}るときは、マスクをしてください。<br>・{熱|ねつ}が38{度|ど}{以上|いじょう}あるときは、{仕事|しごと}を{休|やす}んで、クリニックに{行|い}ってください。</p>
+    <p style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:1.9"><b>さくらクリニック</b>（{寮|りょう}の{前|まえ}）<br>{月曜日|げつようび}〜{土曜日|どようび}　9:00〜18:00<br>{日曜日|にちようび}は{休|やす}み</p></div>`,
+
+  memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📝 さくらクリニックの{先生|せんせい}から、アディさんへ</p><h3 style="text-align:center">よく{眠|ねむ}れないとき</h3>
+    <p style="margin:0 0 6px;text-align:left">①19:00からあとは、コーヒーを{飲|の}まないようにしてください。</p>
+    <p style="margin:0 0 6px;text-align:left">②{寝|ね}る{前|まえ}の1{時間|じかん}は、スマホを{見|み}ないようにしましょう。</p>
+    <p style="margin:0;text-align:left">③1{週間|しゅうかん}に3{回|かい}ぐらい、30{分|ぷん}{以上|いじょう}、{歩|ある}いたり{走|はし}ったりするといいですよ。</p></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>アディ</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 アディさんから、デウィさんへ</span></div>
     <p>デウィさん、{今日|きょう}、クリニックに{行|い}きました。ぼくは、いつも11{時|じ}ごろ{寝|ね}ます。でも、{寝|ね}る{前|まえ}に、ベッドでゲームをしすぎて、よく{眠|ねむ}れないんです。{明日|あした}から、もらった{紙|かみ}を{見|み}て、がんばります。</p>
@@ -793,7 +792,7 @@ const SECTIONS = [
   ask:'{先生|せんせい}にもらった{紙|かみ}と、アディさんがデウィさんに{書|か}いた{文|ぶん}を{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca kertas dari dokter dan pesan Adi-san, lalu jawab.',
   main:[], sub:['何時','スマホ','見ます','V-ないように しています','夜','～時'],
   ex:'アディさんは11{時|じ}ごろ{寝|ね}ます。②に「{寝|ね}る{前|まえ}の1{時間|じかん}は、スマホを{見|み}ない」とあります。11{時|じ}の1{時間|じかん}{前|まえ}は、10{時|じ}です。',
-  exId:'👉 Baca kertas dari dokter + pesan Adi-san<br>✅ Adi tidur sekitar jam 11 + ② 1 jam sebelum tidur → jam 10<br>✕ 7{時|じ} → aturan kopi (①)<br>✕ 11{時|じ} → jam tidur Adi<br>✕ 12{時|じ} → tidak ada di teks'}
+  exId:'👉 Baca kertas dari dokter + pesan Adi-san<br>✅ Adi tidur sekitar jam 11 + ② 1 jam sebelum tidur → jam 10<br>✕ 7{時|じ} → ① 19:00 = aturan kopi<br>✕ 11{時|じ} → jam tidur Adi<br>✕ 12{時|じ} → tidak ada di teks'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

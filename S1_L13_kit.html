@@ -526,9 +526,10 @@ const PASSAGES = {
     <p><b>デウィ</b><br>ありがとう。{仕事|しごと}のあとで、すぐ{行|い}くね。カフェには、6{時|じ}ごろ{着|つ}きそう。</p>
     <p><b>ニア</b><br>うん。ゆっくりでいいよ。</p>
   </div></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {寮|りょう}のお{知|し}らせ（{洗濯機|せんたくき}のところにあります）</p><h3>{洗濯機|せんたくき}の{使|つか}い{方|かた}</h3>
-    <p class="note" style="margin:0">① フタを{開|あ}けて、{服|ふく}を{入|い}れます。<br>② {時間|じかん}のボタン（30{分|ぷん}・45{分|ふん}・60{分|ぷん}）を{押|お}します。<br>③ {緑|みどり}のボタンを{押|お}すと、{洗濯|せんたく}が{始|はじ}まります。</p>
-    <p class="note" style="margin:6px 0 0">・{夜|よる}10{時|じ}から{朝|あさ}7{時|じ}までは、{使|つか}うことができません。<br>・{洗濯|せんたく}のあとで、すぐ{服|ふく}を{出|だ}してください。</p></div>
+    <p class="note" style="margin:0;text-align:left">① フタを{開|あ}けて、{服|ふく}を{入|い}れます。<br>② {時間|じかん}のボタン（30{分|ぷん}・45{分|ふん}・60{分|ぷん}）を{押|お}します。<br>③ {緑|みどり}のボタンを{押|お}すと、{洗濯|せんたく}が{始|はじ}まります。</p>
+    <p class="note" style="margin:8px 0 0;padding-top:6px;border-top:1px dashed var(--muted);text-align:left">・22:00〜7:00は、{使|つか}うことができません。<br>・{洗濯|せんたく}のあとで、すぐ{服|ふく}を{出|だ}してください。</p></div>
     <p style="margin:12px 0 4px;font-size:15px;font-weight:700">💬 SNS：{寮|りょう}の{友|とも}だちのリナさんから、あなたへ</p><div class="sns"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>リナ</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 リナさんから</span></div>
     <p>{今日|きょう}は{服|ふく}がたくさんありますから、いちばん{長|なが}い{時間|じかん}で{洗濯|せんたく}します。8{時|じ}{半|はん}から{洗濯機|せんたくき}を{使|つか}いますね。</p>
@@ -806,7 +807,7 @@ const SECTIONS = [
   ask:'お{知|し}らせとリナさんの{文|ぶん}を{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca pengumuman dan pesan Rina-san, lalu jawab.',
   main:[], sub:['洗濯','何時','～ごろ','終わる','～時','～分','半'],
   ex:'リナさんは「いちばん{長|なが}い{時間|じかん}で」「8{時|じ}{半|はん}から」{洗濯|せんたく}します。いちばん{長|なが}いのは60{分|ぷん}です。8{時|じ}{半|はん}＋60{分|ぷん}で、9{時|じ}{半|はん}です。',
-  exId:'👉 Rina: 8{時|じ}{半|はん}から, paling lama + pengumuman: paling lama 60{分|ぷん}<br>✅ 9{時|じ}{半|はん}ごろです (8:30 + 60 menit)<br>✕ 9{時|じ}ごろです → 30{分|ぷん} ・ 9{時|じ}15{分|ふん}ごろ → 45{分|ふん}<br>✕ 10{時|じ}ごろ → batas pemakaian malam'}
+  exId:'👉 Rina: 8{時|じ}{半|はん}から, paling lama + pengumuman: paling lama 60{分|ぷん}<br>✅ 9{時|じ}{半|はん}ごろです (8:30 + 60 menit)<br>✕ 9{時|じ}ごろです → 30{分|ぷん} ・ 9{時|じ}15{分|ふん}ごろ → 45{分|ふん}<br>✕ 10{時|じ}ごろ → 22:00 = jam 10 malam, batas pemakaian'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

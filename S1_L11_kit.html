@@ -457,9 +457,14 @@ const PASSAGES = {
     <p><b>ニア</b><br>{私|わたし}は、{焼|や}きそばの{材料|ざいりょう}を{持|も}って{行|い}きます。みんなで{作|つく}りましょう。</p>
     <p><b>{鈴木|すずき}</b><br>ありがとうございます。では、{肉|にく}は{私|わたし}が{買|か}って{行|い}きますね。{紙|かみ}のお{皿|さら}とごみ{袋|ぶくろ}も、{会社|かいしゃ}の{近|ちか}くのコンビニで{買|か}って{行|い}きます。</p>
   </div></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 スーパーのおにぎり</p><h3>からあげおにぎり</h3>
-    <p class="note" style="margin:0 0 6px">{原材料名|げんざいりょうめい}：ご{飯|はん}、{鶏肉|とりにく}、{小麦粉|こむぎこ}、しょうゆ、{塩|しお}<br>アレルギー{物質|ぶっしつ}：{小麦|こむぎ}・{大豆|だいず}・{鶏肉|とりにく}<br>{消費期限|しょうひきげん}：10{月|がつ}20{日|はつか}　{午後|ごご}8{時|じ}<br>{保存方法|ほぞんほうほう}：すずしいところに{置|お}いてください。</p>
-    <p style="margin:8px 0 0;font-size:17px;font-weight:700">🏷 {午後|ごご}6{時|じ}から{半額|はんがく}</p></div>`,
+    <table style="width:100%;table-layout:fixed;margin:0;border-collapse:collapse;text-align:left;line-height:1.9;word-break:normal;font-variant-numeric:tabular-nums">
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;width:93px;box-sizing:border-box;white-space:nowrap;font-size:15px">{原材料名|げんざいりょうめい}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">ご{飯|はん}、{鶏肉|とりにく}、{小麦粉|こむぎこ}、しょうゆ、{塩|しお}</td></tr>
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">アレルギー<br>{物質|ぶっしつ}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">{小麦|こむぎ}・{大豆|だいず}・{鶏肉|とりにく}</td></tr>
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">{消費期限|しょうひきげん}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">10{月|がつ}20{日|はつか}　20:00</td></tr>
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">{保存方法|ほぞんほうほう}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">すずしいところに{置|お}いてください。</td></tr></table>
+    <p style="margin:10px 0 0;text-align:right"><span style="display:inline-block;padding:2px 14px;border:2px solid #b3261e;border-radius:8px;background:#ffec99;color:#b3261e;font-weight:700">18:00〜　{半額|はんがく}</span></p></div>`,
   memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📝 {木村|きむら}さんから</p><h3>デウィさんへ</h3>
     <p class="p">{明日|あした}、{私|わたし}の{家|いえ}でパーティーをします。{飲|の}み{物|もの}を{買|か}って{来|き}てください。{大|おお}きいお{茶|ちゃ}を1つと、{小|ちい}さいジュースを1つ、お{願|ねが}いします。パーティーは6{時|じ}からですが、{準備|じゅんび}がありますから、5{時|じ}{半|はん}ごろ{来|き}てください。お{金|かね}は、パーティーのときに{払|はら}いますね。</p>
     <p class="p" style="text-align:right">{木村|きむら}</p></div>
@@ -734,8 +739,8 @@ const SECTIONS = [
  {id:'F4', passage:'notice', stem:'このおにぎりは、いつまでに{食|た}べますか。',
   opts:['10{月|がつ}20{日|はつか}の{午後|ごご}6{時|じ}までです。','10{月|がつ}20{日|はつか}の{午前|ごぜん}8{時|じ}までです。','10{月|がつ}20{日|はつか}の{午後|ごご}8{時|じ}までです。','10{月|がつ}20{日|はつか}の{午前|ごぜん}6{時|じ}までです。'], a:2,
   main:[], sub:['おにぎり','いつ','～までに','食べます','～月','～日','午後','午前','～時'],
-  ex:'「{消費期限|しょうひきげん}：10{月|がつ}20{日|はつか}　{午後|ごご}8{時|じ}」です。{午後|ごご}6{時|じ}は、{半額|はんがく}になる{時間|じかん}です。',
-  exId:'👉 Lihat {消費期限|しょうひきげん}<br>✅ {午後|ごご}8{時|じ} (jam 8 malam)<br>✕ 10{月|がつ}20{日|はつか}の{午後|ごご}6{時|じ}までです → jam mulai {半額|はんがく} (setengah harga)<br>✕ 10{月|がつ}20{日|はつか}の{午前|ごぜん}8{時|じ}までです → {午前|ごぜん} = pagi<br>✕ 10{月|がつ}20{日|はつか}の{午前|ごぜん}6{時|じ}までです → tidak tertulis'},
+  ex:'{消費期限|しょうひきげん}に「10{月|がつ}20{日|はつか}　20:00」とあります。20:00は、{午後|ごご}8{時|じ}です。18:00（{午後|ごご}6{時|じ}）は、{半額|はんがく}になる{時間|じかん}です。',
+  exId:'👉 Lihat {消費期限|しょうひきげん}<br>✅ 20:00 = {午後|ごご}8{時|じ} (jam 8 malam)<br>✕ 10{月|がつ}20{日|はつか}の{午後|ごご}6{時|じ}までです → 18:00 = jam mulai {半額|はんがく} (setengah harga)<br>✕ 10{月|がつ}20{日|はつか}の{午前|ごぜん}8{時|じ}までです → {午前|ごぜん} = pagi<br>✕ 10{月|がつ}20{日|はつか}の{午前|ごぜん}6{時|じ}までです → tidak tertulis'},
  {id:'F5', passage:'memo', stem:'デウィさんは、{何時|なんじ}ごろ{木村|きむら}さんの{家|いえ}に{行|い}きますか。',
   opts:['5{時|じ}{半|はん}ごろです。','5{時|じ}ごろです。','6{時|じ}ごろです。','6{時|じ}{半|はん}ごろです。'], a:0,
   main:[], sub:['何時','～ごろ','家','行きます','～時','半'],

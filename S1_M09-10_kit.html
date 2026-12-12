@@ -442,25 +442,31 @@ const PIC = {};
 const PASSAGES = {
 
   mail:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Anda menulis kertas ajakan dalam bahasa Jepang, lalu meminta Ōno-san di asrama untuk memeriksanya. Ini email balasannya.</p>
-    <div class="sns"><div class="sns-bar"></div><div class="sns-body">
-    <div class="sns-user"><div class="avatar" aria-hidden="true">✉️</div><div><b>{大野|おおの}（{寮|りょう}）</b></div></div>
-    <p>「アニメを見ませんか」の{紙|かみ}、読みました。日本語が、とても{上手|じょうず}ですね。説明も、よくわかります。私も、アニメが{大好|だいす}きです！</p>
-    <p>でも、2つ、ちがいます。<br>①「11月21日（日）」：21日は、土曜日です。「（日）」じゃなくて、「（土）」です。<br>②「しょくど」：「しょくどう」です。「う」を書いてください。</p>
-    <p>もう{一度|いちど}書いて、送ってもらえませんか。それから、{寮|りょう}の人は、たくさんいますね。私から、みんなにメールしましょうか。</p>
-    </div></div>`,
+    <p style="margin:0 0 4px;font-size:15px;font-weight:700">📧 メール</p>
+    <div class="memo">
+    <div style="font-size:19px;font-weight:700;line-height:1.45;margin:0 0 12px">Re：アニメの{紙|かみ}</div>
+    <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)"><span aria-hidden="true" style="flex:none;width:38px;height:38px;border-radius:50%;background:#1c7ed6;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></span><b>{大野|おおの}（{寮|りょう}）</b></div>
+    <p style="margin:12px 0 8px">「アニメを見ませんか」の{紙|かみ}、読みました。日本語が、とても{上手|じょうず}ですね。説明も、よくわかります。私も、アニメが{大好|だいす}きです！</p>
+    <p style="margin:8px 0">でも、2つ、ちがいます。<br>①「11月21日（日）」：21日は、土曜日です。「（日）」じゃなくて、「（土）」です。<br>②「しょくど」：「しょくどう」です。「う」を書いてください。</p>
+    <p style="margin:8px 0">もう{一度|いちど}書いて、送ってもらえませんか。それから、{寮|りょう}の人は、たくさんいますね。私から、みんなにメールしましょうか。</p>
+    <p style="margin:10px 0 0;text-align:right">{大野|おおの}</p></div>`,
 
   dare:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Ini ① kertas dari perusahaan, dan ② jadwal orang-orang di kantor (jimushitsu) hari ini.</p>
-    <p style="max-width:460px;margin:0 auto 6px;line-height:2.1;word-break:auto-phrase">📋 ① 会社の{紙|かみ}</p>
+    <p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ① 会社の{紙|かみ}</p>
     <div class="notice"><h3>日本語の{質問|しつもん}は、だれに？</h3>
-    <p style="margin:0 0 8px;text-align:left">● 仕事のことば：{工場|こうじょう}の{先輩|せんぱい}<br>● 会社の{書類|しょるい}：{事務室|じむしつ}の{竹下|たけした}さん（インドネシア{語|ご}ができます）<br>● {病院|びょういん}・{市役所|しやくしょ}：{事務室|じむしつ}の{山下|やました}さん（いっしょに行きます）<br>● {寮|りょう}のこと：{事務室|じむしつ}の{金子|かねこ}さん</p>
-    <p style="margin:0;text-align:left">ことばの{意味|いみ}が、わかりませんか。「すみません、〜は、どういう{意味|いみ}ですか」と聞いてください。何回も聞いてください。みんな、ゆっくり説明します。</p></div>
-    <p style="max-width:460px;margin:12px auto 6px;line-height:2.1;word-break:auto-phrase">📋 ② {事務室|じむしつ}の人の今日の予定（12月15日）</p>
-    <div class="notice"><table style="margin:0 auto;border-spacing:14px 4px;text-align:left;font-variant-numeric:tabular-nums">
-    <tr><th>名前</th><th>{電話|でんわ}</th><th>今日</th></tr>
-    <tr><td>{竹下|たけした}</td><td>201</td><td>午前：{工場|こうじょう}<br>午後：{事務室|じむしつ}</td></tr>
-    <tr><td>{上田|うえだ}</td><td>204</td><td>午前：{事務室|じむしつ}<br>午後：{市役所|しやくしょ}</td></tr>
-    <tr><td>{金子|かねこ}</td><td>203</td><td>休み</td></tr>
-    <tr><td>{山下|やました}</td><td>202</td><td>{事務室|じむしつ}</td></tr></table></div>`
+    <dl style="margin:0 0 8px;grid-template-columns:auto minmax(0,1fr);gap:0 10px"><dt>仕事のことば</dt><dd>{工場|こうじょう}の{先輩|せんぱい}</dd>
+    <dt>会社の{書類|しょるい}</dt><dd>{事務室|じむしつ}の{竹下|たけした}さん<br>（インドネシア{語|ご}ができます）</dd>
+    <dt>{病院|びょういん}・{市役所|しやくしょ}</dt><dd>{事務室|じむしつ}の{山下|やました}さん<br>（いっしょに行きます）</dd>
+    <dt>{寮|りょう}のこと</dt><dd>{事務室|じむしつ}の{金子|かねこ}さん</dd></dl>
+    <p style="margin:0;padding-top:6px;border-top:1px dashed var(--muted);text-align:left">ことばの{意味|いみ}が、わかりませんか。「すみません、〜は、どういう{意味|いみ}ですか」と聞いてください。何回も聞いてください。みんな、ゆっくり説明します。</p></div>
+    <p style="margin:12px 0 4px;font-size:15px;font-weight:700">📋 ② {事務室|じむしつ}の人の予定</p>
+    <div class="notice"><h3>今日の予定　12月15日</h3>
+    <table style="margin:0 auto;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums">
+    <tr><th style="border:1px solid #999;padding:4px 8px">名前</th><th style="border:1px solid #999;padding:4px 8px">{電話|でんわ}</th><th style="border:1px solid #999;padding:4px 8px">今日</th></tr>
+    <tr><td style="border:1px solid #999;padding:4px 8px">{竹下|たけした}</td><td style="border:1px solid #999;padding:4px 8px">201</td><td style="border:1px solid #999;padding:4px 8px">午前：{工場|こうじょう}<br>午後：{事務室|じむしつ}</td></tr>
+    <tr><td style="border:1px solid #999;padding:4px 8px">{上田|うえだ}</td><td style="border:1px solid #999;padding:4px 8px">204</td><td style="border:1px solid #999;padding:4px 8px">午前：{事務室|じむしつ}<br>午後：{市役所|しやくしょ}</td></tr>
+    <tr><td style="border:1px solid #999;padding:4px 8px">{金子|かねこ}</td><td style="border:1px solid #999;padding:4px 8px">203</td><td style="border:1px solid #999;padding:4px 8px">休み</td></tr>
+    <tr><td style="border:1px solid #999;padding:4px 8px">{山下|やました}</td><td style="border:1px solid #999;padding:4px 8px">202</td><td style="border:1px solid #999;padding:4px 8px">{事務室|じむしつ}</td></tr></table></div>`
 };
 
 const SECTIONS = [
@@ -664,7 +670,7 @@ const SECTIONS = [
  {id:'F4', passage:'dare', stem:'{寮|りょう}のことで、日本語の{質問|しつもん}があります。あした、{事務室|じむしつ}で、だれに聞きますか。',
   opts:['{竹下|たけした}さんです。','{上田|うえだ}さんです。','{金子|かねこ}さんです。','{山下|やました}さんです。'], a:2,
   main:[], sub:['寮','日本語','質問','あります','明日','事務室','だれ','聞く'],
-  ex:'①に「{寮|りょう}のこと：{事務室|じむしつ}の{金子|かねこ}さん」と{書|か}いてあります。{上田|うえだ}さんは、①にいません。',
+  ex:'①の「{寮|りょう}のこと」の{所|ところ}に、「{事務室|じむしつ}の{金子|かねこ}さん」と{書|か}いてあります。{上田|うえだ}さんは、①にいません。',
   exId:'👉 ① {寮|りょう}のこと → {金子|かねこ}さん<br>✕ {竹下|たけした}さんです・{山下|やました}さんです → bukan untuk urusan asrama<br>✕ {上田|うえだ}さんです → tidak ada di ①<br>📖 Bab 9 (membaca)'},
  {id:'F5', passage:'dare', stem:'今日、会社の{書類|しょるい}の日本語に、{質問|しつもん}があります。いつ、{事務室|じむしつ}に行きますか。',
   opts:['午前に行きます。','午後に行きます。','午前も午後も、いいです。','今日は行きません。あした行きます。'], a:1,

@@ -456,20 +456,25 @@ const PASSAGES = {
     <p><b>{田中|たなか}</b>　7:30<br>わかりました。ゆっくり{休|やす}んでください。お{大事|だいじ}に。</p>
     <p><b>リナ</b>　14:30<br>{病院|びょういん}に{行|い}きました。インフルエンザでした。{木曜日|もくようび}まで、{仕事|しごと}を{休|やす}まなければなりません。</p>
   </div></div>`,
-  memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📝 {病院|びょういん}の{受付|うけつけ}で、ニアさんが{書|か}いた{紙|かみ}</p>
-    <p class="p">{記入日|きにゅうび}：10{月|がつ}19{日|にち}<br>{氏名|しめい}：ニア・プトリ（22{才|さい}）　{性別|せいべつ}：{女性|じょせい}</p>
-    <p class="p">①{今日|きょう}はどうしましたか？<br>　→ <b>おなかが{痛|いた}くて、{吐|は}き{気|け}がする。{食欲|しょくよく}がない。</b></p>
-    <p class="p">②いつからですか？<br>　→ <b>おとといの{夜|よる}から</b></p>
-    <p class="p">③{今|いま}までに{大|おお}きな{病気|びょうき}にかかったことはありますか？<br>　→ <b>いいえ</b></p>
-    <p class="p">④アレルギーはありますか？<br>　→ <b>はい（{食|た}べ{物|もの}：エビ）</b></p>
-    <p class="p">⑤{現在|げんざい}、{薬|くすり}を{飲|の}んでいますか？<br>　→ <b>はい（{頭|あたま}が{痛|いた}いときの{薬|くすり}）</b></p></div>`,
+
+  memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📝 {病院|びょういん}の{受付|うけつけ}で、ニアさんが{書|か}きました</p>
+    <table style="width:100%;table-layout:fixed;margin:0;border-collapse:collapse;text-align:left;line-height:1.9">
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 10px;width:78px;box-sizing:border-box;white-space:nowrap">{記入日|きにゅうび}</th><td style="border:1px solid #1a1a1f;padding:2px 10px;color:#1c4fa3">10{月|がつ}19{日|にち}</td></tr>
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 10px;white-space:nowrap">{氏名|しめい}</th><td style="border:1px solid #1a1a1f;padding:2px 10px;color:#1c4fa3">ニア・プトリ（22{才|さい}）</td></tr>
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 10px;white-space:nowrap">{性別|せいべつ}</th><td style="border:1px solid #1a1a1f;padding:2px 10px;color:#1c4fa3">{女性|じょせい}</td></tr>
+    <tr><td colspan="2" style="border:1px solid #1a1a1f;padding:2px 10px">①{今日|きょう}はどうしましたか？<br><span style="color:#1c4fa3">　おなかが{痛|いた}くて、{吐|は}き{気|け}がする。{食欲|しょくよく}がない。</span></td></tr>
+    <tr><td colspan="2" style="border:1px solid #1a1a1f;padding:2px 10px">②いつからですか？<br><span style="color:#1c4fa3">　おとといの{夜|よる}から</span></td></tr>
+    <tr><td colspan="2" style="border:1px solid #1a1a1f;padding:2px 10px">③{今|いま}までに{大|おお}きな{病気|びょうき}にかかったことはありますか？<br><span style="color:#1c4fa3">　いいえ</span></td></tr>
+    <tr><td colspan="2" style="border:1px solid #1a1a1f;padding:2px 10px">④アレルギーはありますか？<br><span style="color:#1c4fa3">　はい（{食|た}べ{物|もの}：エビ）</span></td></tr>
+    <tr><td colspan="2" style="border:1px solid #1a1a1f;padding:2px 10px">⑤{現在|げんざい}、{薬|くすり}を{飲|の}んでいますか？<br><span style="color:#1c4fa3">　はい（{頭|あたま}が{痛|いた}いときの{薬|くすり}）</span></td></tr></table></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {薬局|やっきょく}でもらった{薬|くすり}の{説明|せつめい}（アディさん）</p><h3>アディさんのお{薬|くすり}</h3>
-    <table style="margin:0 auto;border-spacing:12px 2px;text-align:left;font-variant-numeric:tabular-nums">
+    <table style="margin:0 auto;border-spacing:8px 2px;text-align:left;font-variant-numeric:tabular-nums">
     <tr><th>{薬|くすり}</th><th>{何|なん}の{薬|くすり}</th><th>いつ{飲|の}む</th></tr>
     <tr><td>{白|しろ}い{薬|くすり}</td><td>せきの{薬|くすり}</td><td>{毎食後|まいしょくご}</td></tr>
-    <tr><td>{青|あお}い{薬|くすり}</td><td>{熱|ねつ}を{下|さ}げる</td><td>38{度|ど}5{分|ぶ}{以上|いじょう}</td></tr>
+    <tr><td>{青|あお}い{薬|くすり}</td><td>{熱|ねつ}を{下|さ}げる</td><td>38{度|ど}5{分|ぶ}<br>{以上|いじょう}</td></tr>
     <tr><td>{小|ちい}さい{薬|くすり}</td><td>{胃|い}を{守|まも}る</td><td>{毎食後|まいしょくご}</td></tr></table>
-    <p class="note" style="margin:8px 0 0">・{白|しろ}い{薬|くすり}を{飲|の}むと、{眠|ねむ}くなります。{飲|の}んだあと、{車|くるま}を{運転|うんてん}しないでください。<br>・{青|あお}い{薬|くすり}は、6{時間|じかん}{以上|いじょう}あけて{飲|の}んでください。</p></div>
+    <p class="note" style="margin:8px 0 0;text-align:left">・{白|しろ}い{薬|くすり}を{飲|の}むと、{眠|ねむ}くなります。{飲|の}んだあと、{車|くるま}を{運転|うんてん}しないでください。<br>・{青|あお}い{薬|くすり}は、6{時間|じかん}{以上|いじょう}あけて{飲|の}んでください。</p></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>アディ</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 アディさんから、デウィさんへ（12:00）</span></div>
     <p>デウィさん、{熱|ねつ}は37{度|ど}5{分|ぶ}になりました。でも、せきがまだ{出|で}るんです。これから、{昼|ひる}ご{飯|はん}を{食|た}べます。</p>

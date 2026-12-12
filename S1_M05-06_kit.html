@@ -442,24 +442,26 @@ const PIC = {};
 const PASSAGES = {
 
   hashi:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Ini pengumuman di depan Jembatan Tanpopo.</p>
-    <div class="notice"><h3>夜は、{工事中|こうじちゅう}です</h3>
-    <p style="margin:0 0 8px;text-align:center;font-weight:bold">12月7日（月）〜12月19日（土）<br>夜8時〜朝6時</p>
-    <p style="margin:0 0 8px;text-align:left">たんぽぽ{橋|ばし}は、{工事中|こうじちゅう}です。昼は、車が多いですから、{工事|こうじ}は、夜です。</p>
-    <p style="margin:0 0 8px;text-align:left">{工事中|こうじちゅう}は、<br>● 車とバス：たんぽぽ{橋|ばし}じゃなくて、つくし{橋|ばし}を{渡|わた}ってください。<br>● {自転車|じてんしゃ}：{降|お}りて、{歩|ある}いて{渡|わた}ってください。</p>
-    <p style="margin:0 0 8px;text-align:left">朝6時〜夜8時は、いつもと同じです。</p>
-    <p style="margin:0;text-align:left">{工事中|こうじちゅう}は、うるさいです。すみません。<br>たんぽぽ町</p></div>`,
+    <div class="notice"><h3>たんぽぽ{橋|ばし}　{工事中|こうじちゅう}</h3>
+    <dl style="margin:0 0 8px"><dt>いつ</dt><dd>12月7日（月）〜12月19日（土）<br><b>20:00〜6:00</b></dd></dl>
+    <p style="margin:0 0 8px;text-align:left">昼は、車が多いですから、{工事|こうじ}は、夜です。</p>
+    <p style="margin:0;padding-top:6px;border-top:1px dashed var(--muted);text-align:left;font-weight:700">{工事中|こうじちゅう}は、</p>
+    <dl style="margin:0 0 8px;grid-template-columns:auto minmax(0,1fr);gap:0 10px"><dt style="white-space:nowrap">車とバス</dt><dd>たんぽぽ{橋|ばし}じゃなくて、つくし{橋|ばし}を{渡|わた}ってください。</dd>
+    <dt>{自転車|じてんしゃ}</dt><dd>{降|お}りて、{歩|ある}いて{渡|わた}ってください。</dd></dl>
+    <p style="margin:0;text-align:left">・6:00〜20:00は、いつもと同じです。<br>・{工事中|こうじちゅう}は、うるさいです。すみません。</p>
+    <p style="margin:6px 0 0;text-align:right">たんぽぽ町</p></div>`,
 
   apato:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Ini ① peta di dekat Stasiun Tanpopo (ア〜エ adalah apartemen), dan ② informasi 4 apartemen.</p>
-    <p style="max-width:460px;margin:0 auto 6px;line-height:2.1;word-break:auto-phrase">🗺️ ① アパートの{場所|ばしょ}</p>
+    <p style="margin:0 0 4px;font-size:15px;font-weight:700">🗺️ ① アパートの{場所|ばしょ}</p>
     <div class="notice"><table style="margin:0 auto;border-collapse:collapse;text-align:center;width:100%;max-width:340px;table-layout:fixed">
     <tr><td style="border:1px solid #999;padding:8px 2px">公園</td><td style="border:1px solid #999;padding:8px 2px"><b>ア</b></td><td style="border:1px solid #999;padding:8px 2px">銀行</td><td style="border:1px solid #999;padding:8px 2px"><b>イ</b></td><td style="border:1px solid #999;padding:8px 2px">バス{停|てい}</td></tr>
     <tr><td style="border:1px solid #999;padding:8px 2px">{駅|えき}</td><td style="border:1px solid #999;padding:8px 2px"><b>ウ</b></td><td style="border:1px solid #999;padding:8px 2px">{交番|こうばん}</td><td style="border:1px solid #999;padding:8px 2px"><b>エ</b></td><td style="border:1px solid #999;padding:8px 2px">{病院|びょういん}</td></tr></table></div>
-    <p style="max-width:460px;margin:12px auto 6px;line-height:2.1;word-break:auto-phrase">📋 ② 4つのアパート</p>
+    <p style="margin:12px 0 4px;font-size:15px;font-weight:700">📋 ② 4つのアパート</p>
     <div class="notice">
-    <p style="margin:0 0 8px;text-align:left">● うめアパート（{駅|えき}と{交番|こうばん}の{間|あいだ}）<br>1か月 44,000円：古いけど、とても広いです。</p>
-    <p style="margin:0 0 8px;text-align:left">● ふじアパート（{交番|こうばん}と{病院|びょういん}の{間|あいだ}）<br>1か月 41,000円：新しいけど、せまいです。</p>
-    <p style="margin:0 0 8px;text-align:left">● ももアパート（公園と銀行の{間|あいだ}）<br>1か月 60,000円：新しくて、広いです。</p>
-    <p style="margin:0;text-align:left">● ばらアパート（銀行とバス{停|てい}の{間|あいだ}）<br>1か月 32,000円：古くて、せまいです。</p></div>`
+    <p style="margin:0;text-align:left;line-height:1.9"><b>うめアパート</b><br>{駅|えき}と{交番|こうばん}の{間|あいだ}<br>1か月 44,000円<br>古いけど、とても広いです。</p>
+    <p style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:1.9"><b>ふじアパート</b><br>{交番|こうばん}と{病院|びょういん}の{間|あいだ}<br>1か月 41,000円<br>新しいけど、せまいです。</p>
+    <p style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:1.9"><b>ももアパート</b><br>公園と銀行の{間|あいだ}<br>1か月 60,000円<br>新しくて、広いです。</p>
+    <p style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:1.9"><b>ばらアパート</b><br>銀行とバス{停|てい}の{間|あいだ}<br>1か月 32,000円<br>古くて、せまいです。</p></div>`
 };
 
 const SECTIONS = [
@@ -635,7 +637,7 @@ const SECTIONS = [
  {id:'F1', passage:'hashi', stem:'{工事中|こうじちゅう}、車とバスは、どうしますか。',
   opts:['たんぽぽ{橋|ばし}を、ゆっくり{渡|わた}ります。','{降|お}りて、{歩|ある}いて、たんぽぽ{橋|ばし}を{渡|わた}ります。','車もバスも、つくし{橋|ばし}を{渡|わた}ります。','車はつくし{橋|ばし}、バスはたんぽぽ{橋|ばし}を{渡|わた}ります。'], a:2,
   main:[], sub:['工事中','車','バス','どう','橋','ゆっくり','渡る','降ります','歩いて'],
-  ex:'「{車|くるま}とバス：たんぽぽ{橋|ばし}じゃなくて、つくし{橋|ばし}を{渡|わた}ってください」と{書|か}いてあります。{車|くるま}もバスも、つくし{橋|ばし}です。「{降|お}りて、{歩|ある}いて{渡|わた}ってください」は、{自転車|じてんしゃ}です。',
+  ex:'「{車|くるま}とバス」の{所|ところ}に、「たんぽぽ{橋|ばし}じゃなくて、つくし{橋|ばし}を{渡|わた}ってください」と{書|か}いてあります。{車|くるま}もバスも、つくし{橋|ばし}です。「{降|お}りて、{歩|ある}いて{渡|わた}ってください」は、{自転車|じてんしゃ}です。',
   exId:'✅ {車|くるま}とバス：つくし{橋|ばし}を{渡|わた}ってください<br>✕ たんぽぽ{橋|ばし}を、ゆっくり{渡|わた}ります → {車|くるま}とバスは つくし{橋|ばし}<br>✕ {車|くるま}はつくし{橋|ばし}、バスはたんぽぽ{橋|ばし}を{渡|わた}ります → バス juga つくし{橋|ばし}<br>✕ {降|お}りて、{歩|ある}いて → itu {自転車|じてんしゃ}<br>📖 Bab 6 (N1じゃなくて、N2)'},
  {id:'F2', passage:'hashi', stem:'たんぽぽ{橋|ばし}は、どうして、夜に{工事|こうじ}をしますか。',
   opts:['昼は、車が多いですから。','昼は、{自転車|じてんしゃ}が多いですから。','夜は、バスがありませんから。','夜は、すずしいですから。'], a:0,
@@ -645,8 +647,8 @@ const SECTIONS = [
  {id:'F3', passage:'hashi', stem:'あなたは、いつも、バスで たんぽぽ{橋|ばし}を{渡|わた}って、会社に行きます。12月14日（月）は、朝7時のバスに乗ります。バスは、どうしますか。',
   opts:['つくし{橋|ばし}を{渡|わた}ります。','人が{降|お}りて、たんぽぽ{橋|ばし}を{歩|ある}いて{渡|わた}ります。','朝8時までは、つくし{橋|ばし}を{渡|わた}ります。','いつもと同じです。たんぽぽ{橋|ばし}を{渡|わた}ります。'], a:3,
   main:[], sub:['いつも','バス','橋','渡る','会社','行きます','～月','～日','月曜日','朝','～時','乗ります','どう','人','降ります','歩いて','同じ','～まで'],
-  ex:'{工事中|こうじちゅう}は、{夜|よる}8{時|じ}〜{朝|あさ}6{時|じ}です。「{朝|あさ}6{時|じ}〜{夜|よる}8{時|じ}は、いつもと{同|おな}じです」と{書|か}いてあります。{朝|あさ}7{時|じ}は、{工事中|こうじちゅう}じゃないですから、バスは、いつもと{同|おな}じです。たんぽぽ{橋|ばし}を{渡|わた}ります。つくし{橋|ばし}は、{夜|よる}8{時|じ}〜{朝|あさ}6{時|じ}です。',
-  exId:'👉 12/14 {朝|あさ}7{時|じ} = いつもと{同|おな}じ ({朝|あさ}6{時|じ}〜{夜|よる}8{時|じ})<br>✅ たんぽぽ{橋|ばし}<br>✕ つくし{橋|ばし}を{渡|わた}ります → hanya saat {工事中|こうじちゅう}<br>✕ {朝|あさ}8{時|じ}までは、つくし{橋|ばし}を{渡|わた}ります → {夜|よる}8{時|じ}〜{朝|あさ}6{時|じ}<br>✕ {人|ひと}が{降|お}りて〜 → itu {自転車|じてんしゃ}<br>📖 Bab 6 (membaca)'},
+  ex:'{工事中|こうじちゅう}は、20:00〜6:00（{夜|よる}8{時|じ}〜{朝|あさ}6{時|じ}）です。「6:00〜20:00は、いつもと{同|おな}じです」と{書|か}いてあります。{朝|あさ}7{時|じ}（7:00）は、{工事中|こうじちゅう}じゃないですから、バスは、いつもと{同|おな}じです。たんぽぽ{橋|ばし}を{渡|わた}ります。つくし{橋|ばし}は、20:00〜6:00です。',
+  exId:'👉 12/14 {朝|あさ}7{時|じ} = いつもと{同|おな}じ (6:00〜20:00)<br>✅ たんぽぽ{橋|ばし}<br>✕ つくし{橋|ばし}を{渡|わた}ります → hanya saat {工事中|こうじちゅう}<br>✕ {朝|あさ}8{時|じ}までは、つくし{橋|ばし}を{渡|わた}ります → 20:00〜6:00<br>✕ {人|ひと}が{降|お}りて〜 → itu {自転車|じてんしゃ}<br>📖 Bab 6 (membaca)'},
  {id:'F4', passage:'apato', stem:'あなたの友だちは、広い{部屋|へや}に{住|す}みたいです。でも、60,000円は、高いです。どのアパートがいいですか。',
   opts:['ももアパートです。','うめアパートです。','ふじアパートです。','ばらアパートです。'], a:1,
   main:[], sub:['友だち','広い','部屋','住む','でも','～円','高い','どの','アパート','いい'],
