@@ -363,9 +363,9 @@ a.btn{display:inline-block;text-decoration:none}
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -421,12 +421,19 @@ const PASSAGES = {
   </div></div>`,
   menu:`<div class="notice">
     <h3>🍽 さくら{寮|りょう}の{朝|あさ}ご{飯|はん}</h3>
-    <dl><dt>A</dt><dd>ご{飯|はん}・{魚|さかな}・みそ{汁|しる}・{卵|たまご}</dd>
-    <dt>B</dt><dd>パン・{卵|たまご}・サラダ・スープ</dd></dl>
-    <p class="note">・{飲|の}み{物|もの}：お{茶|ちゃ}・コーヒー・{牛乳|ぎゅうにゅう}<br>・{朝|あさ}6{時|じ}{半|はん}から8{時|じ}まで<br>・AかBを、{前|まえ}の{日|ひ}に{選|えら}んでください。</p></div>`,
+    <p style="margin:0 0 6px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums">6:30〜8:00</p>
+    <table style="width:100%;margin:0;border-collapse:collapse;text-align:left;line-height:1.9;font-variant-numeric:tabular-nums">
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">A</th><td style="border:1px solid #999;padding:3px 6px">ご{飯|はん}・{魚|さかな}・<span style="white-space:nowrap">みそ{汁|しる}・{卵|たまご}</span></td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">B</th><td style="border:1px solid #999;padding:3px 6px">パン・{卵|たまご}・サラダ・<span style="white-space:nowrap">スープ</span></td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">{飲|の}み{物|もの}</th><td style="border:1px solid #999;padding:3px 6px">お{茶|ちゃ}・コーヒー・<span style="white-space:nowrap">{牛乳|ぎゅうにゅう}</span></td></tr></table>
+    <p class="note">AかBを、{前|まえ}の{日|ひ}に{選|えら}んでください。</p></div>`,
   memo:`<div class="memo"><h3>アディさんの{歓迎会|かんげいかい}</h3>
-    <p class="p">10{月|がつ}17{日|にち}の12{時|じ}から、アディさんの{歓迎会|かんげいかい}をします。お{弁当|べんとう}は、いりません。</p>
-    <p class="p">{食|た}べ{物|もの}：おにぎり・{魚|さかな}・{野菜|やさい}・{果物|くだもの}<br>{飲|の}み{物|もの}：お{茶|ちゃ}・ジュース・{水|みず}</p>
+    <p style="margin:0 0 8px;font-weight:700">10{月|がつ}17{日|にち}　12:00〜</p>
+    <div class="rows">
+      <b>{食|た}べ{物|もの}</b><span>おにぎり・{魚|さかな}・{野菜|やさい}・<span style="white-space:nowrap">{果物|くだもの}</span></span>
+      <b>{飲|の}み{物|もの}</b><span>お{茶|ちゃ}・ジュース・{水|みず}</span>
+    </div>
+    <p class="p">お{弁当|べんとう}は、いりません。</p>
     <p class="p">アディさんは、{肉|にく}を{食|た}べません。{魚|さかな}と{果物|くだもの}が{好|す}きです。</p>
     <p class="p">{山田|やまだ}</p></div>`
 };

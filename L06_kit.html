@@ -363,9 +363,9 @@ a.btn{display:inline-block;text-decoration:none}
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -421,12 +421,14 @@ const PASSAGES = {
     <p>デザートは、{2人|ふたり}ともアイスクリームです！</p>
   </div></div>`,
   menu:`<div class="notice">
-    <h3>☕ さくらカフェ　モーニングセット</h3>
-    <dl><dt>Aセット</dt><dd>パン・{卵|たまご}・サラダ　500{円|えん}</dd>
-    <dt>Bセット</dt><dd>ご{飯|はん}・{魚|さかな}・スープ　600{円|えん}</dd>
-    <dt>Cセット</dt><dd>パン・{肉|にく}・スープ　600{円|えん}</dd>
-    <dt>Dセット</dt><dd>ご{飯|はん}・{肉|にく}・サラダ　650{円|えん}</dd></dl>
-    <p class="note">・セットには、ドリンクが{付|つ}きます。コーヒー・お{茶|ちゃ}・ジュース・{牛乳|ぎゅうにゅう}から{選|えら}んでください。<br>・デザート（アイスクリーム・{果物|くだもの}）は、+200{円|えん}です。<br>・{朝|あさ}7{時|じ}から10{時|じ}まで</p></div>`,
+    <h3>☕ さくらカフェ<br>モーニングセット</h3>
+    <p style="margin:0 0 6px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums">7:00〜10:00</p>
+    <table style="width:100%;margin:0;border-collapse:collapse;text-align:left;line-height:1.9;font-variant-numeric:tabular-nums">
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">Aセット</th><td style="border:1px solid #999;padding:3px 6px">パン・{卵|たまご}・<span style="white-space:nowrap">サラダ</span></td><td style="border:1px solid #999;padding:3px 6px;white-space:nowrap">500{円|えん}</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">Bセット</th><td style="border:1px solid #999;padding:3px 6px">ご{飯|はん}・{魚|さかな}・<span style="white-space:nowrap">スープ</span></td><td style="border:1px solid #999;padding:3px 6px;white-space:nowrap">600{円|えん}</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">Cセット</th><td style="border:1px solid #999;padding:3px 6px">パン・{肉|にく}・<span style="white-space:nowrap">スープ</span></td><td style="border:1px solid #999;padding:3px 6px;white-space:nowrap">600{円|えん}</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">Dセット</th><td style="border:1px solid #999;padding:3px 6px">ご{飯|はん}・{肉|にく}・<span style="white-space:nowrap">サラダ</span></td><td style="border:1px solid #999;padding:3px 6px;white-space:nowrap">650{円|えん}</td></tr></table>
+    <div class="gw">・セットには、ドリンクが{付|つ}きます。コーヒー・お{茶|ちゃ}・ジュース・{牛乳|ぎゅうにゅう}から{選|えら}んでください。<br>・デザート（アイスクリーム・{果物|くだもの}）は、+200{円|えん}です。</div></div>`,
   memo:`<div class="memo"><h3>{明日|あした}の{会議|かいぎ}</h3>
     <p class="p">ニアさんへ</p>
     <p class="p">{明日|あした}、10{時|じ}から{会議|かいぎ}です。お{客|きゃく}さんが5{人|にん}{来|き}ます。{会議|かいぎ}の{前|まえ}に、{飲|の}み{物|もの}をお{願|ねが}いします。</p>

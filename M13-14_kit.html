@@ -366,9 +366,9 @@ a.btn{display:inline-block;text-decoration:none}
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -419,8 +419,8 @@ const PASSAGES = {
   memo:`<div class="memo"><h3>{市役所|しやくしょ}に{行|い}きます</h3>
     <p style="margin:0 0 8px">{新|あたら}しい{実習生|じっしゅうせい}のみなさんへ<br>10{月|がつ}22{日|にち}（{木|もく}）に、{会社|かいしゃ}の{人|ひと}といっしょに、{市役所|しやくしょ}に{行|い}きます。</p>
     <div class="rows">
-      <b>{時間|じかん}</b><span>8{時|じ}20{分|ぷん}までに、ひばり{駅|えき}の{改札|かいさつ}の{前|まえ}に{来|き}てください。</span>
-      <b>バス</b><span>ひばり{駅|えき}の{前|まえ}で、8{時|じ}30{分|ぷん}の12{番|ばん}のバスに{乗|の}ります。「{市役所前|しやくしょまえ}」で{降|お}ります。25{分|ふん}ぐらいかかります。</span>
+      <b>{時間|じかん}</b><span>8:20までに、ひばり{駅|えき}の{改札|かいさつ}の{前|まえ}に{来|き}てください。</span>
+      <b>バス</b><span>8:30　ひばり{駅|えき}の{前|まえ}<br>12{番|ばん}のバス<br>「{市役所前|しやくしょまえ}」で{降|お}ります。<span style="white-space:nowrap">（25{分|ふん}ぐらい）</span></span>
       <b>{持|も}ち{物|もの}</b><span>{在留|ざいりゅう}カード</span>
     </div>
     <p class="p">この{日|ひ}は、{会社|かいしゃ}に{来|こ}ないでください。{寮|りょう}から、ひばり{駅|えき}に{来|き}てください。</p></div>`
@@ -539,7 +539,7 @@ const SECTIONS = [
   ex:'「{今|いま}、あおば{駅|えき}の{北口|きたぐち}にいます」「ファジャルさんのアパートは、この{近|ちか}くです」', exId:'✅ あおば駅（えき）の近（ちか）く… (この近（ちか）く)<br>✕ 通（とお）りの先（さき）… → 市場（いちば）<br>✕ ひばり駅（えき）… → 電車（でんしゃ）に乗（の）る駅（えき）<br>✕ かえで駅（えき）… → 乗（の）り換（か）え'},
  {id:'F6', passage:'both', stem:'10{月|がつ}22{日|にち}、ひばり{駅|えき}の{改札|かいさつ}の{前|まえ}に、{何時|なんじ}までに{行|い}きますか。', opts:['8{時|じ}30{分|ぷん}までに{行|い}きます。','8{時|じ}20{分|ぷん}までに{行|い}きます。','8{時|じ}25{分|ふん}までに{行|い}きます。','8{時|じ}10{分|ぷん}までに{行|い}きます。'], a:1,
   main:['来ます／行きます（使い分け）'], sub:['改札','駅'],
-  ex:'「8{時|じ}20{分|ぷん}までに、ひばり{駅|えき}の{改札|かいさつ}の{前|まえ}に{来|き}てください」<br>お{知|し}らせ：{来|き}てください　→　あなた：{行|い}きます', exId:'👉 8時（じ）20分（ぷん）までに、…改札（かいさつ）の前（まえ）<br>✅ 8時（じ）20分（ぷん）まで…<br>✕ 8時（じ）30分（ぷん）… → バス<br>✕ 8時（じ）25分（ふん）… → 25分（ふん）: lamanya<br>✕ 8時（じ）10分（ぷん）… → tidak tertulis'},
+  ex:'「8{時|じ}20{分|ぷん}までに、ひばり{駅|えき}の{改札|かいさつ}の{前|まえ}に{来|き}てください」<br>お{知|し}らせ：{来|き}てください　→　あなた：{行|い}きます', exId:'👉 8:20までに、…改札（かいさつ）の前（まえ）<br>✅ 8時（じ）20分（ぷん）まで…<br>✕ 8時（じ）30分（ぷん）… → バス<br>✕ 8時（じ）25分（ふん）… → 25分（ふん）: lamanya<br>✕ 8時（じ）10分（ぷん）… → tidak tertulis'},
  {id:'F7', passage:'both', stem:'どこで、{何番|なんばん}のバスに{乗|の}りますか。', short:false, opts:['ひばり{駅|えき}の{前|まえ}で、25{番|ばん}のバスに{乗|の}ります。','{市役所|しやくしょ}の{前|まえ}で、12{番|ばん}のバスに{乗|の}ります。','ひばり{駅|えき}の{前|まえ}で、12{番|ばん}のバスに{乗|の}ります。','ひばり{駅|えき}の{改札|かいさつ}の{前|まえ}で、12{番|ばん}のバスに{乗|の}ります。'], a:2,
   main:['【場所】で【乗り物】に乗ります／を降ります／に乗り換えます'], sub:['改札','バス'],
   ex:'「ひばり{駅|えき}の{前|まえ}で、8{時|じ}30{分|ぷん}の12{番|ばん}のバスに{乗|の}ります」', exId:'✅ ひばり駅（えき）の前（まえ）で、12番（ばん）…<br>✕ …25番（ばん）… → 25分（ふん）: lamanya<br>✕ 市役所（しやくしょ）の… → 降（お）ります<br>✕ …改札（かいさつ）の… → tempat kumpul'},

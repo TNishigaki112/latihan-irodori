@@ -366,9 +366,9 @@ a.btn{display:inline-block;text-decoration:none}
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -432,7 +432,7 @@ const PASSAGES = {
     <dt>{肉|にく}</dt><dd>100g　250{円|えん}</dd>
     <dt>{袋|ふくろ}</dt><dd>1{枚|まい}　5{円|えん}</dd></dl>
     <p class="note">{時間|じかん}　9:00〜22:00</p>
-    <div class="gw"><b>{夜|よる}7{時|じ}から</b><br>パンと{肉|にく}は、{半額|はんがく}です。</div></div>`
+    <div class="gw"><b>19:00〜</b><br>パン・{肉|にく}　{半額|はんがく}！</div></div>`
 };
 
  
@@ -531,10 +531,10 @@ const SECTIONS = [
   ex:'フロアガイド：5{階|かい}　{電池|でんち}／2{階|かい}　くつ{下|した}', exId:'👉 電池（でんち） 5階（かい）・くつ下（した） 2階（かい）<br>✅ 5階（かい）と2階（かい）です。<br>✕ 5階（かい）と4階（かい）・4階（かい）と2階（かい） → 4階（かい）: くつ<br>✕ 5階（かい）と3階（かい） → 3階（かい）: 帽子（ぼうし）など'},
  {id:'F6', passage:'wakaba', stem:'{今|いま}、{午後|ごご}3{時|じ}です。お{菓子|かし}とパン、3{個|こ}ずつください。ぜんぶでいくらですか。', opts:['270{円|えん}','810{円|えん}','630{円|えん}','450{円|えん}'], a:1,
   main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['割引・半額','お菓子','スーパー'],
-  ex:'お{菓子|かし}：150{円|えん}×3＝450{円|えん}<br>パン：120{円|えん}×3＝360{円|えん}<br>ぜんぶで810{円|えん}', exId:'👉 午後（ごご）3時（じ） → 半額（はんがく） belum (7時（じ）から)<br>✅ 150×3 + 120×3 = 810円（えん）<br>✕ 270円（えん） → 1個（こ）ずつ<br>✕ 630円（えん） → パン 半額（はんがく） (7時（じ）から)<br>✕ 450円（えん） → お菓子（かし）だけ'},
+  ex:'お{菓子|かし}：150{円|えん}×3＝450{円|えん}<br>パン：120{円|えん}×3＝360{円|えん}<br>ぜんぶで810{円|えん}', exId:'👉 午後（ごご）3時（じ） → 半額（はんがく） belum (19:00〜 = 夜（よる）7時（じ）)<br>✅ 150×3 + 120×3 = 810円（えん）<br>✕ 270円（えん） → 1個（こ）ずつ<br>✕ 630円（えん） → パン 半額（はんがく） (19:00〜)<br>✕ 450円（えん） → お菓子（かし）だけ'},
  {id:'F7', passage:'wakaba', stem:'{今|いま}、{夜|よる}8{時|じ}です。{肉|にく}300gと、パン2{個|こ}、ください。{袋|ふくろ}も1{枚|まい}、お{願|ねが}いします。ぜんぶでいくらですか。', opts:['995{円|えん}','495{円|えん}','500{円|えん}','620{円|えん}'], a:2,
   main:['割引・半額'], sub:['数と値段（いくら・何個・〜個・〜g・〜ずつ）','袋','スーパー'],
-  ex:'{肉|にく}：250{円|えん}×3＝750{円|えん} → {半額|はんがく}で375{円|えん}<br>パン：120{円|えん}×2＝240{円|えん} → {半額|はんがく}で120{円|えん}<br>{袋|ふくろ}：5{円|えん}<br>ぜんぶで500{円|えん}', exId:'👉 夜（よる）8時（じ） → パン・肉（にく）: 半額（はんがく）<br>✅ 375 + 120 + 5 = 500円（えん）<br>✕ 995円（えん） → tanpa 半額（はんがく）<br>✕ 495円（えん） → tanpa 袋（ふくろ）<br>✕ 620円（えん） → パン tidak 半額（はんがく）'}
+  ex:'{肉|にく}：250{円|えん}×3＝750{円|えん} → {半額|はんがく}で375{円|えん}<br>パン：120{円|えん}×2＝240{円|えん} → {半額|はんがく}で120{円|えん}<br>{袋|ふくろ}：5{円|えん}<br>ぜんぶで500{円|えん}', exId:'👉 夜（よる）8時（じ） = 20:00 → パン・肉（にく）: 半額（はんがく）<br>✅ 375 + 120 + 5 = 500円（えん）<br>✕ 995円（えん） → tanpa 半額（はんがく）<br>✕ 495円（えん） → tanpa 袋（ふくろ）<br>✕ 620円（えん） → パン tidak 半額（はんがく）'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

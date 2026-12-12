@@ -363,9 +363,9 @@ a.btn{display:inline-block;text-decoration:none}
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -434,12 +434,12 @@ const PASSAGES = {
     <dt>{休|やす}み</dt><dd>{火曜日|かようび}</dd>
     <dt>{大人|おとな}</dt><dd>400{円|えん}</dd>
     <dt>{子|こ}ども</dt><dd>200{円|えん}</dd></dl></div>`,
-  board:`<div class="memo"><h3>10{月|がつ}{14日|じゅうよっか}（{水|すい}）</h3>
-    <div class="rows"><b>{田中|たなか}</b><span>{残業|ざんぎょう}（〜19:00）</span>
-    <b>{山田|やまだ}</b><span>{遅刻|ちこく}（10:30ごろ）</span>
-    <b>リン</b><span>{休|やす}み</span>
-    <b>アディ</b><span>{早退|そうたい}（14:00）</span></div>
-    <p class="p">{金曜日|きんようび}の{朝礼|ちょうれい}は、8:45からです。{会議室|かいぎしつ}に{来|き}てください。</p></div>`
+  board:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ホワイトボード</p><h3>10{月|がつ}{14日|じゅうよっか}（{水|すい}）</h3>
+    <dl><dt>{田中|たなか}</dt><dd>{残業|ざんぎょう}（〜19:00）</dd>
+    <dt>{山田|やまだ}</dt><dd>{遅刻|ちこく}（10:30ごろ）</dd>
+    <dt>リン</dt><dd>{休|やす}み</dd>
+    <dt>アディ</dt><dd>{早退|そうたい}（14:00）</dd></dl>
+    <div class="gw">{金曜日|きんようび}の{朝礼|ちょうれい}は、8:45からです。{会議室|かいぎしつ}に{来|き}てください。</div></div>`
 };
 
  

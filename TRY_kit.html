@@ -409,9 +409,9 @@ a.btn{display:inline-block;text-decoration:none}
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -454,18 +454,19 @@ const PASSAGES = {
   notice:`<div class="notice">
     <h3>{倉庫|そうこ}の{片付|かたづ}け</h3>
     <dl><dt>{日|ひ}にち</dt><dd>12{月|がつ}{18日|じゅうはちにち}（{金|きん}）</dd>
-    <dt>{時間|じかん}</dt><dd>{午後|ごご}1{時|じ}〜4{時|じ}</dd></dl>
-    <div class="gw" style="text-align:left">・1{時|じ}に、{倉庫|そうこ}の{前|まえ}に<wbr><span style="white-space:nowrap">{来|き}てください。</span><br>・タオルと{水|みず}を、<wbr><span style="white-space:nowrap">{持|も}って{来|き}てください。</span><br>・カッターは、{倉庫|そうこ}の{中|なか}の、<wbr><span style="white-space:nowrap">{机|つくえ}の{上|うえ}にあります。</span><wbr><span style="white-space:nowrap">{使|つか}ってください。</span><br>・4{時|じ}から、{会議室|かいぎしつ}で、<wbr><span style="white-space:nowrap">お{茶|ちゃ}とお{菓子|かし}があります。</span></div>
+    <dt>{時間|じかん}</dt><dd>13:00〜16:00</dd></dl>
+    <div class="gw" style="text-align:left">・13:00に、{倉庫|そうこ}の{前|まえ}に<wbr><span style="white-space:nowrap">{来|き}てください。</span><br>・タオルと{水|みず}を、<wbr><span style="white-space:nowrap">{持|も}って{来|き}てください。</span><br>・カッターは、{倉庫|そうこ}の{中|なか}の、<wbr><span style="white-space:nowrap">{机|つくえ}の{上|うえ}にあります。</span><wbr><span style="white-space:nowrap">{使|つか}ってください。</span><br>・16:00から、{会議室|かいぎしつ}で、<wbr><span style="white-space:nowrap">お{茶|ちゃ}とお{菓子|かし}があります。</span></div>
     <div class="gw" style="text-align:left">{1階|いっかい}：{食堂|しょくどう}・{更衣室|こういしつ}・{倉庫|そうこ}<br>{2階|にかい}：{事務室|じむしつ}・{会議室|かいぎしつ}</div>
     <p class="note">{総務|そうむ}　{大西|おおにし}</p></div>`,
-  msg:`<div class="memo"><h3>リズキさんの　メッセージ</h3>
-    <div class="rows">
-    <b>リズキ</b><span>{日曜日|にちようび}に、{寮|りょう}の{友|とも}だちと、<wbr><span style="white-space:nowrap">みずほ{公園|こうえん}に</span><wbr><span style="white-space:nowrap">{行|い}きました。</span></span>
-    <b>リズキ</b><span>{公園|こうえん}で、<wbr><span style="white-space:nowrap">サッカーをしました。</span><wbr><span style="white-space:nowrap">それから、</span>{駅|えき}の{前|まえ}の<wbr><span style="white-space:nowrap">{店|みせ}で、</span><wbr><span style="white-space:nowrap">ラーメンを{食|た}べました。</span></span>
-    <b>リズキ</b><span>ラーメンは、<wbr><span style="white-space:nowrap">とても</span><wbr><span style="white-space:nowrap">おいしかったです。</span><wbr><span style="white-space:nowrap">でも、{店|みせ}は</span><wbr><span style="white-space:nowrap">ちょっと</span><wbr><span style="white-space:nowrap">せまかったです。</span></span>
-    <b>リズキ</b><span>{今度|こんど}の{土曜日|どようび}、いっしょに<wbr><span style="white-space:nowrap">サッカーをしませんか。</span></span>
-    <b>リズキ</b><span>{朝|あさ}10{時|じ}に、<wbr><span style="white-space:nowrap">{寮|りょう}の{前|まえ}で</span><wbr><span style="white-space:nowrap">{会|あ}いましょう。</span><wbr><span style="white-space:nowrap">{公園|こうえん}まで、</span><wbr><span style="white-space:nowrap">{自転車|じてんしゃ}で</span><wbr><span style="white-space:nowrap">15{分|ふん}です。</span></span>
-    </div></div>`,
+  msg:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
+    <p style="margin:0 0 4px;font-size:15px;font-weight:700">💬 リズキさんの　メッセージ</p>
+    <div class="sns-user"><div class="avatar" aria-hidden="true">🙂</div><div><b>リズキ</b></div></div>
+    <p>{日曜日|にちようび}に、{寮|りょう}の{友|とも}だちと、<wbr><span style="white-space:nowrap">みずほ{公園|こうえん}に</span><wbr><span style="white-space:nowrap">{行|い}きました。</span></p>
+    <p>{公園|こうえん}で、<wbr><span style="white-space:nowrap">サッカーをしました。</span><wbr><span style="white-space:nowrap">それから、</span>{駅|えき}の{前|まえ}の<wbr><span style="white-space:nowrap">{店|みせ}で、</span><wbr><span style="white-space:nowrap">ラーメンを{食|た}べました。</span></p>
+    <p>ラーメンは、<wbr><span style="white-space:nowrap">とても</span><wbr><span style="white-space:nowrap">おいしかったです。</span><wbr><span style="white-space:nowrap">でも、{店|みせ}は</span><wbr><span style="white-space:nowrap">ちょっと</span><wbr><span style="white-space:nowrap">せまかったです。</span></p>
+    <p>{今度|こんど}の{土曜日|どようび}、いっしょに<wbr><span style="white-space:nowrap">サッカーをしませんか。</span></p>
+    <p>{朝|あさ}10{時|じ}に、<wbr><span style="white-space:nowrap">{寮|りょう}の{前|まえ}で</span><wbr><span style="white-space:nowrap">{会|あ}いましょう。</span><wbr><span style="white-space:nowrap">{公園|こうえん}まで、</span><wbr><span style="white-space:nowrap">{自転車|じてんしゃ}で</span><wbr><span style="white-space:nowrap">15{分|ふん}です。</span></p>
+  </div></div>`,
   sale:`<div class="notice">
     <h3>🛒 あおぞらスーパー</h3>
     <p class="note" style="margin:0 0 8px"><b style="color:inherit">{週末|しゅうまつ}セール</b><br>10{月|がつ}{17日|じゅうしちにち}（{土|ど}）・{18日|じゅうはちにち}（{日|にち}）</p>
@@ -614,7 +615,7 @@ const SECTIONS = [
  {id:'F1', passage:'notice', stem:'この{仕事|しごと}は、{何時|なんじ}から<wbr><span style="white-space:nowrap">{何時|なんじ}までですか。</span>', short:false,
   opts:['{午後|ごご}1{時|じ}から、<wbr><span style="white-space:nowrap">4{時|じ}までです。</span>','{午後|ごご}1{時|じ}から、<wbr><span style="white-space:nowrap">4{時|じ}{半|はん}までです。</span>','{午後|ごご}4{時|じ}から、<wbr><span style="white-space:nowrap">5{時|じ}までです。</span>','{午前|ごぜん}10{時|じ}から、<wbr><span style="white-space:nowrap">{午後|ごご}1{時|じ}までです。</span>'], a:0,
   main:['〜から〜まで（時間）（9課）'], sub:[],
-  ex:'{時間|じかん}：{午後|ごご}1{時|じ}〜4{時|じ}', exId:'✅ 午後（ごご）1時（じ）から、4時（じ）までです。<br>✕ …4時（じ）半（はん）… → 〜4時（じ）<br>✕ 午後（ごご）4時（じ）から… → selesai<br>✕ 午前（ごぜん）10時（じ）… → ごご<br>📖 Bab 9'},
+  ex:'{時間|じかん}：{午後|ごご}1{時|じ}〜4{時|じ}', exId:'👉 13:00 = 午後（ごご）1時（じ）・16:00 = 午後（ごご）4時（じ）<br>✅ 午後（ごご）1時（じ）から、4時（じ）までです。<br>✕ …4時（じ）半（はん）… → 〜16:00<br>✕ 午後（ごご）4時（じ）から… → selesai<br>✕ 午前（ごぜん）10時（じ）… → ごご<br>📖 Bab 9'},
  {id:'F2', ask:'Pada hari itu, apa yang harus Anda bawa sendiri?', askId:'', passage:'notice',
   opts:['タオルとカッターです。','{水|みず}とカッターです。','タオルと{水|みず}です。','タオルと{水|みず}とカッターです。'], a:2,
   main:['持って来て（ください）（10課）'], sub:['使ってください（7課）'],
@@ -622,7 +623,7 @@ const SECTIONS = [
  {id:'F3', passage:'notice', stem:'4{時|じ}から、どこに<wbr><span style="white-space:nowrap">{行|い}きますか。</span>',
   opts:['{1階|いっかい}の、<wbr><span style="white-space:nowrap">{会議室|かいぎしつ}です。</span>','{2階|にかい}の、<wbr><span style="white-space:nowrap">{事務室|じむしつ}です。</span>','{1階|いっかい}の、<wbr><span style="white-space:nowrap">{食堂|しょくどう}です。</span>','{2階|にかい}の、<wbr><span style="white-space:nowrap">{会議室|かいぎしつ}です。</span>'], a:3,
   main:['〜階・会議室（7・8課）'], sub:[],
-  ex:'「4{時|じ}から、{会議室|かいぎしつ}で…」＋「{2階|にかい}：{事務室|じむしつ}・{会議室|かいぎしつ}」→ {2階|にかい}の{会議室|かいぎしつ}', exId:'👉 4時（じ）：会議室（かいぎしつ）<br>✅ 2階（かい）の、会議室（かいぎしつ）<br>✕ 1階（かい）の会議室（かいぎしつ） → 2かい<br>✕ …事務室（じむしつ）・…食堂（しょくどう） → bukan お茶（ちゃ）<br>📖 Bab 7・8'},
+  ex:'「4{時|じ}から、{会議室|かいぎしつ}で…」＋「{2階|にかい}：{事務室|じむしつ}・{会議室|かいぎしつ}」→ {2階|にかい}の{会議室|かいぎしつ}', exId:'👉 16:00 (= 4時（じ）)：会議室（かいぎしつ）<br>✅ 2階（かい）の、会議室（かいぎしつ）<br>✕ 1階（かい）の会議室（かいぎしつ） → 2かい<br>✕ …事務室（じむしつ）・…食堂（しょくどう） → bukan お茶（ちゃ）<br>📖 Bab 7・8'},
  {id:'F4', passage:'msg', stem:'リズキさんは、{日曜日|にちようび}、はじめに、<wbr><span style="white-space:nowrap">{何|なに}をしましたか。</span>', short:false,
   opts:['{駅|えき}の{前|まえ}の{店|みせ}で、<wbr><span style="white-space:nowrap">ご{飯|はん}を{食|た}べました。</span>','{寮|りょう}で、<wbr><span style="white-space:nowrap">{友|とも}だちと{会|あ}いました。</span>','{公園|こうえん}で、<wbr><span style="white-space:nowrap">スポーツをしました。</span>','{公園|こうえん}を、<wbr><span style="white-space:nowrap">{散歩|さんぽ}しました。</span>'], a:2,
   main:['V-ました（17課）'], sub:['それから（18課）','はじめに（9課）'],

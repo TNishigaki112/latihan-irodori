@@ -363,9 +363,9 @@ a.btn{display:inline-block;text-decoration:none}
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -431,21 +431,21 @@ const PASSAGES = {
     <p>みなさん、{今度|こんど}、いっしょにどうですか？</p>
   </div></div>`,
   notice:`<div class="notice">
-    <h3>🛍️ みなとショッピングモール　フロアガイド</h3>
+    <h3 style="font-size:19px">🛍️ みなとショッピングモール<br>フロアガイド</h3>
     <dl><dt>6{階|かい}</dt><dd>レストラン</dd>
     <dt>5{階|かい}</dt><dd>{本|ほん}・カメラ・{電池|でんち}・ドライヤー</dd>
     <dt>4{階|かい}</dt><dd>スポーツ・くつ</dd>
     <dt>3{階|かい}</dt><dd>{子|こ}どもの{服|ふく}</dd>
     <dt>2{階|かい}</dt><dd>{服|ふく}・かばん・くつ{下|した}・ネクタイ・{帽子|ぼうし}</dd>
     <dt>1{階|かい}</dt><dd>{食品|しょくひん}・しょうゆ・{飲|の}み{物|もの}</dd></dl>
-    <p class="note">10:00〜21:00　／　レストラン 11:00〜22:00<br>{駐車場|ちゅうしゃじょう}は、ビルの{裏|うら}です。</p>
+    <p class="note">10:00〜21:00<br>レストラン　11:00〜22:00<br>{駐車場|ちゅうしゃじょう}は、ビルの{裏|うら}です。</p>
     <div class="gw"><b>{休|やす}み</b><br>1{月|がつ}{1日|ついたち}は、お{休|やす}みです。</div></div>`,
   memo:`<div class="memo"><h3>お{知|し}らせ　{仕事|しごと}で{使|つか}うもの</h3>
     <div class="rows">
-      <b>もの</b><span>{電池|でんち}とか、ペンとか、えんぴつとか、タオルとか、{石|せっ}けんとか</span>
+      <b>もの</b><span>{電池|でんち}・ペン・えんぴつ・タオル・{石|せっ}けん</span>
       <b>ほしい{人|ひと}は</b><span>{金曜日|きんようび}までに{言|い}ってください</span>
       <b>ところ</b><span>{事務室|じむしつ}（2{階|かい}）</span>
-      <b>{時間|じかん}</b><span>{午前|ごぜん}9{時|じ}から{午後|ごご}5{時|じ}まで</span>
+      <b>{時間|じかん}</b><span>9:00〜17:00</span>
     </div>
     <p class="p">※ {事務室|じむしつ}の{入口|いりぐち}は、{引|ひ}いてください。{押|お}さないでください。</p></div>`
 };
@@ -680,7 +680,7 @@ const SECTIONS = [
  {id:'F7', passage:'memo', stem:'{仕事|しごと}で{使|つか}うものがほしいです。どうしますか。',
   opts:['{事務室|じむしつ}に{電話|でんわ}します。','{金曜日|きんようび}までに、{事務室|じむしつ}に{行|い}きます。','{土曜日|どようび}に、{事務室|じむしつ}に{行|い}きます。','{午後|ごご}6{時|じ}に、{事務室|じむしつ}に{行|い}きます。'], a:1,
   main:[], sub:['～階'],
-  ex:'「ほしい{人|ひと}は　{金曜日|きんようび}までに{言|い}ってください」と{書|か}いてあります。ところは、{事務室|じむしつ}（2{階|かい}）です。', exId:'👉 ほしい人（ひと）は金曜日（きんようび）までに<br>✅ 金曜日（きんようび）までに…<br>✕ 事務室（じむしつ）に電話（でんわ）… → tidak tertulis<br>✕ 土曜日（どようび）に… → terlambat<br>✕ 午後（ごご）6時（じ）に… → 5時（じ）まで'},
+  ex:'「ほしい{人|ひと}は　{金曜日|きんようび}までに{言|い}ってください」と{書|か}いてあります。ところは、{事務室|じむしつ}（2{階|かい}）です。', exId:'👉 ほしい人（ひと）は金曜日（きんようび）までに<br>✅ 金曜日（きんようび）までに…<br>✕ 事務室（じむしつ）に電話（でんわ）… → tidak tertulis<br>✕ 土曜日（どようび）に… → terlambat<br>✕ …6時（じ）に… → 〜17:00 (5時（じ）)'},
  {id:'F8', passage:'memo', stem:'{事務室|じむしつ}の{入口|いりぐち}は、どうしますか。',
   opts:['{閉|と}じます。','{開|ひら}きます。','{引|ひ}きます。','{押|お}します。'], a:2,
   main:[], sub:['入口','引く','押す','閉じる','開く'],
