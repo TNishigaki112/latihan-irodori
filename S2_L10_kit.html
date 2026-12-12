@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -455,13 +455,10 @@ const PASSAGES = {
     <p><b>{佐藤|さとう}</b><br>いいえ、{早|はや}く{行|い}ってはいけませんよ。{山田|やまだ}さんの{家|いえ}の{人|ひと}が、ゆっくり{準備|じゅんび}できませんから。7{時|じ}に{着|つ}くように{行|い}けばいいですよ。</p>
     <p><b>デウィ</b><br>{寮|りょう}から{山田|やまだ}さんの{家|いえ}まで、バスで40{分|ぷん}かかりますから、{遅|おく}れないように{行|い}きます。ありがとうございます。</p>
   </div></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 さくら{寮|りょう}のお{知|し}らせ</p><h3>{寮|りょう}の{生活|せいかつ}のきまり</h3>
-    <p class="note" style="margin:0 0 6px">・22{時|じ}からは、{部屋|へや}で{音楽|おんがく}を{大|おお}きい{音|おと}で{聞|き}いてはいけません。</p>
-    <p class="note" style="margin:0 0 6px">・お{風呂|ふろ}は、17{時|じ}から23{時|じ}までです。</p>
-    <p class="note" style="margin:0 0 6px">・トイレには、トイレットペーパーのほかの{物|もの}を{流|なが}してはいけません。</p>
-    <p class="note" style="margin:0 0 6px">・{使|つか}った{食器|しょっき}は、{自分|じぶん}で{洗|あら}ってください。</p>
-    <p class="note" style="margin:0 0 6px">・{台所|だいどころ}のごみは、{臭|くさ}くなりますから、{毎日|まいにち}{出|だ}してください。</p>
-    <p class="note" style="margin:0">・{友|とも}だちが{来|く}るときは、{管理人|かんりにん}に{言|い}ってください。{友|とも}だちは、{平日|へいじつ}は20{時|じ}まで、{土曜日|どようび}と{日曜日|にちようび}は22{時|じ}まで、{寮|りょう}にいてもいいです。{寮|りょう}に{泊|と}まってはいけません。</p></div>
+    <p class="note" style="margin:0;text-align:left;line-height:2">・22:00からは、{部屋|へや}で{音楽|おんがく}を{大|おお}きい{音|おと}で{聞|き}いてはいけません。<br>・お{風呂|ふろ}　17:00〜23:00<br>・トイレには、トイレットペーパーのほかの{物|もの}を{流|なが}してはいけません。<br>・{使|つか}った{食器|しょっき}は、{自分|じぶん}で{洗|あら}ってください。<br>・{台所|だいどころ}のごみは、{臭|くさ}くなりますから、{毎日|まいにち}{出|だ}してください。</p>
+    <p class="note" style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:2;font-variant-numeric:tabular-nums"><b>{友|とも}だちが{来|く}るとき</b><br>・{管理人|かんりにん}に{言|い}ってください。<br>・{友|とも}だちは、{平日|へいじつ}は20:00まで、{土曜日|どようび}と{日曜日|にちようび}は22:00まで、{寮|りょう}にいてもいいです。<br>・{寮|りょう}に{泊|と}まってはいけません。</p></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>ミン</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 ミンさんから</span></div>
     <p>デウィさん、{今度|こんど}の{金曜日|きんようび}に、ベトナムの{友|とも}だちが{寮|りょう}に{遊|あそ}びに{来|き}ます。{夕方|ゆうがた}5{時|じ}に{来|き}て、いっしょに{料理|りょうり}を{作|つく}ります。デウィさんも、{私|わたし}の{部屋|へや}に{来|き}ませんか。</p>
@@ -713,13 +710,13 @@ const SECTIONS = [
  {id:'F5', passage:'notice', stem:'22{時|じ}{半|はん}に、{寮|りょう}でしてはいけないことは、どれですか。',
   opts:['お{風呂|ふろ}に{入|はい}ります。','{部屋|へや}で{音楽|おんがく}を{大|おお}きい{音|おと}で{聞|き}きます。','{使|つか}った{食器|しょっき}を{洗|あら}います。','トイレットペーパーをトイレに{流|なが}します。'], a:1,
   main:[], sub:[],
-  ex:'「22{時|じ}からは、{部屋|へや}で{音楽|おんがく}を{大|おお}きい{音|おと}で{聞|き}いてはいけません」とあります。お{風呂|ふろ}は23{時|じ}までなので、22{時|じ}{半|はん}は{入|はい}ってもいいです。',
+  ex:'「22:00からは、{部屋|へや}で{音楽|おんがく}を{大|おお}きい{音|おと}で{聞|き}いてはいけません」とあります。お{風呂|ふろ}は17:00〜23:00なので、22{時|じ}{半|はん}（22:30）は{入|はい}ってもいいです。',
   exId:'👉 Cari "〜てはいけません" dan jamnya<br>✕ お{風呂|ふろ}に{入|はい}ります。 → boleh sampai jam 23<br>✕ {食器|しょっき} → harus dicuci sendiri<br>✕ トイレットペーパー → boleh disiram ke toilet'},
  {id:'F6', passage:'notice', stem:'ミンさんの{友|とも}だちは、{何時|なんじ}までに{寮|りょう}を{出|で}なければなりませんか。',
   opts:['20{時|じ}までです。','17{時|じ}までです。','22{時|じ}までです。','23{時|じ}までです。'], a:0, short:false,
   ask:'お{知|し}らせとミンさんのメッセージを{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca pengumuman dan pesan Min-san, lalu jawab.',
   main:[], sub:['平日'],
-  ex:'ミンさんの{友|とも}だちは、{金曜日|きんようび}に{来|き}ます。{金曜日|きんようび}は{平日|へいじつ}なので、20{時|じ}までです。22{時|じ}までは、{土曜日|どようび}と{日曜日|にちようび}です。',
+  ex:'ミンさんの{友|とも}だちは、{金曜日|きんようび}に{来|き}ます。{金曜日|きんようび}は{平日|へいじつ}なので、20:00（20{時|じ}）までです。22:00までは、{土曜日|どようび}と{日曜日|にちようび}です。',
   exId:'👉 pesan: hari Jumat → pengumuman: {平日|へいじつ} (Senin–Jumat) = sampai jam 20<br>✅ 20{時|じ}まで<br>✕ 22{時|じ}までです。 → Sabtu dan Minggu<br>✕ 17{時|じ} → jam temannya datang・お{風呂|ふろ} mulai<br>✕ 23{時|じ} → お{風呂|ふろ} selesai'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}

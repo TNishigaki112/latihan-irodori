@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -461,9 +461,15 @@ const PASSAGES = {
   memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📄 さくら{市|し}の パンフレット</p><h3>{地震|じしん}の{前|まえ}に、{準備|じゅんび}しましょう</h3>
     <p class="note" style="margin:0 0 6px">さくら{市|し}から、{市|し}に{住|す}んでいる{外国人|がいこくじん}のみなさんへ。{大|おお}きい{地震|じしん}は、いつ{起|お}こるかわかりません。{今|いま}から{準備|じゅんび}しましょう。</p>
     <p class="note" style="margin:6px 0 0">・{家具|かぐ}が{倒|たお}れないように、{壁|かべ}にとめましょう。ベッドの{近|ちか}くに、{高|たか}い{家具|かぐ}を{置|お}かないでください。<br>・{夜|よる}、{地震|じしん}が{起|お}こったら、{床|ゆか}にガラスが{落|お}ちているかもしれません。ベッドの{近|ちか}くに、くつと{懐中電灯|かいちゅうでんとう}を{置|お}きましょう。<br>・{水|みず}は、{1人|ひとり}{1日|いちにち}3リットル（{大|おお}きいペットボトル2{本|ほん}ぐらい）です。3{日間|かかん}の{水|みず}を{準備|じゅんび}しましょう。{非常食|ひじょうしょく}も、3{日間|かかん}あるといいです。<br>・{家族|かぞく}や{友|とも}だちと、{避難所|ひなんじょ}の{場所|ばしょ}を{確認|かくにん}しましょう。</p></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {寮|りょう}のお{知|し}らせ</p><h3>{避難訓練|ひなんくんれん}のお{知|し}らせ</h3>
-    <p class="note" style="margin:0 0 6px">{寮|りょう}のみなさんへ。12{月|がつ}13{日|にち}（{日|にち}）10{時|じ}から、{寮|りょう}の{避難訓練|ひなんくんれん}をします。</p>
-    <p class="note" style="margin:6px 0 0">・ベルが{鳴|な}ったら、ストーブの{火|ひ}を{消|け}して、くつをはいて、{部屋|へや}を{出|で}てください。<br>・エレベーターは{使|つか}わないで、{階段|かいだん}で{下|お}りてください。<br>・{寮|りょう}の{前|まえ}の{駐車場|ちゅうしゃじょう}に{集|あつ}まってください。{雨|あめ}の{日|ひ}は、1{階|かい}の{食堂|しょくどう}です。<br>・Aチーム：{全員|ぜんいん}いるか{確認|かくにん}して、{田中|たなか}に{報告|ほうこく}する。Bチーム：けがをした{人|ひと}を{手伝|てつだ}う。Cチーム：{消火器|しょうかき}を{使|つか}ってみる。</p>
+    <p class="note" style="margin:0;text-align:left;line-height:2">{寮|りょう}のみなさんへ。{寮|りょう}の{避難訓練|ひなんくんれん}をします。</p>
+    <dl style="grid-template-columns:auto minmax(0,1fr)"><dt>いつ</dt><dd>12{月|がつ}13{日|にち}（{日|にち}）10:00〜</dd></dl>
+    <p class="note" style="margin:8px 0 0;text-align:left;line-height:2;word-break:normal">・ベルが{鳴|な}ったら、ストーブの{火|ひ}を{消|け}して、くつをはいて、{部屋|へや}を{出|で}てください。<br>・エレベーターは{使|つか}わないで、{階段|かいだん}で{下|お}りてください。<br>・{寮|りょう}の{前|まえ}の{駐車場|ちゅうしゃじょう}に{集|あつ}まってください。{雨|あめ}の{日|ひ}は、1{階|かい}の{食堂|しょくどう}です。</p>
+    <table style="width:100%;margin:8px 0 0;border-collapse:collapse;text-align:left;line-height:1.9">
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">Aチーム</th><td style="border:1px solid #999;padding:3px 6px">{全員|ぜんいん}いるか{確認|かくにん}して、<br>{田中|たなか}に{報告|ほうこく}する</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">Bチーム</th><td style="border:1px solid #999;padding:3px 6px">けがをした{人|ひと}を{手伝|てつだ}う</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">Cチーム</th><td style="border:1px solid #999;padding:3px 6px">{消火器|しょうかき}を{使|つか}ってみる</td></tr></table>
     <p class="note" style="margin:6px 0 0;text-align:right">{管理人|かんりにん}　{田中|たなか}</p></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>{田中|たなか}</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 {田中|たなか}さんから</span></div>
@@ -779,7 +785,7 @@ const SECTIONS = [
   opts:['{全員|ぜんいん}いるか{確認|かくにん}して、{田中|たなか}さんに{報告|ほうこく}します。','けがをした{人|ひと}を{手伝|てつだ}います。','{消火器|しょうかき}を{使|つか}ってみます。','リナさんといっしょに、{全員|ぜんいん}いるか{確認|かくにん}します。'], a:1, short:false,
   ask:'お{知|し}らせと{田中|たなか}さんのメッセージを{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca pengumuman dan pesan Tanaka-san, lalu jawab.',
   main:[], sub:['訓練','とき','何','全員','確認する','報告する','けが','人','手伝う','消火器','使う','V-てみます','いっしょに'],
-  ex:'メッセージに「デウィさんはBチーム」とあります。お{知|し}らせに「Bチーム：けがをした{人|ひと}を{手伝|てつだ}う」とあります。',
+  ex:'メッセージに「デウィさんはBチーム」とあります。お{知|し}らせの「Bチーム」の{所|ところ}に「けがをした{人|ひと}を{手伝|てつだ}う」とあります。',
   exId:'👉 メッセージ: デウィさんはBチーム<br>✅ Bチーム = けがをした{人|ひと}を{手伝|てつだ}う<br>✕ {全員|ぜんいん}いるか… → Aチーム (Lina)<br>✕ {消火器|しょうかき}を{使|つか}ってみます → Cチーム<br>✕ リナさんと… → Lina di Aチーム'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}

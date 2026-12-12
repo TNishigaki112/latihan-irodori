@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -448,21 +448,27 @@ const PIC = {
 };
 
 const PASSAGES = {
-  memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ポストに{入|はい}っていた{紙|かみ}</p><h3>ガスの{点検|てんけん}のお{知|し}らせ</h3>
-    <p class="p">みどりアパートのみなさんへ</p>
-    <p class="p">みなさんの{部屋|へや}の{台所|だいどころ}とお{風呂|ふろ}で、ガスの{点検|てんけん}が{行|おこな}われます。みどりガスの{人|ひと}が、{部屋|へや}に{行|い}きます。</p>
-    <p class="p">{日|ひ}にち：11{月|がつ}18{日|にち}（{木|もく}）<br>{時間|じかん}：13{時|じ}〜16{時|じ}の{間|あいだ}（1つの{部屋|へや}は20{分|ぷん}ぐらいです）</p>
-    <p class="p">{点検|てんけん}の{間|あいだ}は、{部屋|へや}にいてください。ガスの{近|ちか}くに、{食器|しょっき}などを{置|お}かないでください。この{日|ひ}に{都合|つごう}が{悪|わる}い{人|ひと}は、11{月|がつ}15{日|にち}（{月|げつ}）までに、{下|した}の{番号|ばんごう}に{電話|でんわ}してください。ほかの{日|ひ}に{行|い}きます。</p>
-    <p class="p" style="text-align:right">みどりガス　012-345-6789</p></div>`,
+
+  memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ポストに{入|はい}っていました</p><h3 style="text-align:center;font-size:22px">ガスの{点検|てんけん}のお{知|し}らせ</h3>
+    <p style="margin:0;text-align:left;line-height:2">みどりアパートのみなさんへ</p>
+    <p style="margin:0;text-align:left;line-height:2">みなさんの{部屋|へや}の{台所|だいどころ}とお{風呂|ふろ}で、ガスの{点検|てんけん}が{行|おこな}われます。みどりガスの{人|ひと}が、{部屋|へや}に{行|い}きます。</p>
+    <dl style="display:grid;gap:0 18px;font-variant-numeric:tabular-nums;grid-template-columns:auto minmax(0,1fr);margin:8px 0;padding:4px 10px;border:1px solid #1a1a1f"><dt style="font-weight:700">{日|ひ}にち</dt><dd style="margin:0">11{月|がつ}18{日|にち}（{木|もく}）</dd>
+    <dt style="font-weight:700">{時間|じかん}</dt><dd style="margin:0">13:00〜16:00の{間|あいだ}<br>（1つの{部屋|へや}は20{分|ぷん}ぐらいです）</dd></dl>
+    <p style="margin:0;text-align:left;line-height:2">・{点検|てんけん}の{間|あいだ}は、{部屋|へや}にいてください。<br>・ガスの{近|ちか}くに、{食器|しょっき}などを{置|お}かないでください。<br>・この{日|ひ}に{都合|つごう}が{悪|わる}い{人|ひと}は、11{月|がつ}15{日|にち}（{月|げつ}）までに、{下|した}の{番号|ばんごう}に{電話|でんわ}してください。ほかの{日|ひ}に{行|い}きます。</p>
+    <p style="margin:8px 0 0;padding-top:6px;border-top:1px solid var(--line);text-align:right"><b>みどりガス</b>　☎ 012-345-6789</p></div>`,
   sns:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">📢</div><div><b>みどり{町|ちょう}（{町|まち}のお{知|し}らせ）</b></div><span style="margin-left:auto;font-size:17px;font-weight:700">{金曜日|きんようび}</span></div>
     <p><b>みどり{町|ちょう}</b><br>みどり{町|ちょう}からのお{知|し}らせです。あしたの{土曜日|どようび}、10{月|がつ}16{日|にち}、10{時|じ}から15{時|じ}まで、みどり{公民館|こうみんかん}で「{秋|あき}まつり」が{開催|かいさい}されます。ベトナム、インドネシア、ミャンマーの{料理|りょうり}の{店|みせ}があります。11{時|じ}からは、ミャンマーのダンス、13{時|じ}からは、インドネシアのダンスが{行|おこな}われます。インドネシアのダンスをいっしょに{踊|おど}りたい{人|ひと}は、12{時|じ}までに、{公民館|こうみんかん}の{受付|うけつけ}で{名前|なまえ}を{書|か}いてください。{入場料|にゅうじょうりょう}はいりません。お{気軽|きがる}にお{越|こ}しください。</p>
   </div></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {公民館|こうみんかん}のポスター</p><h3>みどり{町|ちょう}　{盆踊|ぼんおど}り{大会|たいかい}</h3>
-    <p class="note" style="margin:0 0 6px">8{月|がつ}{14日|じゅうよっか}（{土|ど}）18{時|じ}〜21{時|じ}　みどり{公園|こうえん}</p>
-    <p class="note" style="margin:6px 0 0">{盆踊|ぼんおど}りの{練習|れんしゅう}（だれでも{参加|さんか}できます）<br>{公民館|こうみんかん}　19{時|じ}〜20{時|じ}<br>1{回目|かいめ}　8{月|がつ}{3日|みっか}（{火|か}）<br>2{回目|かいめ}　8{月|がつ}{6日|むいか}（{金|きん}）<br>3{回目|かいめ}　8{月|がつ}{10日|とおか}（{火|か}）</p></div>
+    <dl style="grid-template-columns:auto minmax(0,1fr)"><dt>いつ</dt><dd>8{月|がつ}{14日|じゅうよっか}（{土|ど}）<br>18:00〜21:00</dd>
+    <dt>どこ</dt><dd>みどり{公園|こうえん}</dd></dl>
+    <p style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:2;font-variant-numeric:tabular-nums"><b>{盆踊|ぼんおど}りの{練習|れんしゅう}</b><br>（だれでも{参加|さんか}できます）</p>
+    <dl style="grid-template-columns:auto minmax(0,1fr)"><dt>いつ</dt><dd>1{回目|かいめ}　8{月|がつ}{3日|みっか}（{火|か}）<br>2{回目|かいめ}　8{月|がつ}{6日|むいか}（{金|きん}）<br>3{回目|かいめ}　8{月|がつ}{10日|とおか}（{火|か}）<br>19:00〜20:00</dd>
+    <dt>どこ</dt><dd>{公民館|こうみんかん}</dd></dl></div>
     <div class="memo" style="margin-top:12px"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📢 8{月|がつ}{14日|じゅうよっか}（{土|ど}）{朝|あさ}の{町|まち}の{放送|ほうそう}</p>
-    <p class="p">みどり{町|ちょう}からお{知|し}らせします。きょう{開|ひら}かれる{予定|よてい}の{盆踊|ぼんおど}り{大会|たいかい}は、{雨|あめ}が{降|ふ}っていますから、あしたに{延期|えんき}されます。{時間|じかん}と{場所|ばしょ}は、{同|おな}じです。</p></div>`
+    <p style="margin:0">みどり{町|ちょう}からお{知|し}らせします。きょう{開|ひら}かれる{予定|よてい}の{盆踊|ぼんおど}り{大会|たいかい}は、{雨|あめ}が{降|ふ}っていますから、あしたに{延期|えんき}されます。{時間|じかん}と{場所|ばしょ}は、{同|おな}じです。</p></div>`
 };
 
 const SECTIONS = [
@@ -690,8 +696,8 @@ const SECTIONS = [
  {id:'F2', passage:'memo', stem:'1つの{部屋|へや}の{点検|てんけん}は、どのぐらいかかりますか。',
   opts:['20{分|ぷん}ぐらいです。','1{時間|じかん}ぐらいです。','3{時間|じかん}ぐらいです。','15{分|ふん}ぐらいです。'], a:0,
   main:[], sub:['部屋','点検','どのぐらい','かかる','～時間','～分','～ぐらい'],
-  ex:'「1つの{部屋|へや}は20{分|ぷん}ぐらいです」とあります。13{時|じ}〜16{時|じ}は、みどりガスの{人|ひと}が{来|く}る{時間|じかん}です。',
-  exId:'👉 Cari 1つの{部屋|へや}<br>✅ Tertulis: 1つの{部屋|へや}は20{分|ぷん}ぐらい<br>✕ 3{時間|じかん}ぐらいです → 13{時|じ}〜16{時|じ}: jam petugas datang (untuk semua kamar)<br>✕ 1{時間|じかん}ぐらいです・15{分|ふん}ぐらいです → tidak ada di kertas'},
+  ex:'「1つの{部屋|へや}は20{分|ぷん}ぐらいです」とあります。13:00〜16:00は、みどりガスの{人|ひと}が{来|く}る{時間|じかん}です。',
+  exId:'👉 Cari 1つの{部屋|へや}<br>✅ Tertulis: 1つの{部屋|へや}は20{分|ぷん}ぐらい<br>✕ 3{時間|じかん}ぐらいです → 13:00〜16:00: jam petugas datang (untuk semua kamar)<br>✕ 1{時間|じかん}ぐらいです・15{分|ふん}ぐらいです → tidak ada di kertas'},
  {id:'F3', passage:'sns', stem:'インドネシアのダンスは、{何時|なんじ}からですか。',
   opts:['10{時|じ}からです。','11{時|じ}からです。','12{時|じ}からです。','13{時|じ}からです。'], a:3,
   main:[], sub:['インドネシア','ダンス','何時','～時','～から'],
@@ -705,14 +711,14 @@ const SECTIONS = [
  {id:'F5', passage:'notice', stem:'{盆踊|ぼんおど}りの{練習|れんしゅう}に{行|い}きたい{人|ひと}は、{何時|なんじ}に、どこに{行|い}きますか。',
   opts:['19{時|じ}に、{公民館|こうみんかん}に{行|い}きます。','18{時|じ}に、みどり{公園|こうえん}に{行|い}きます。','19{時|じ}に、みどり{公園|こうえん}に{行|い}きます。','18{時|じ}に、{公民館|こうみんかん}に{行|い}きます。'], a:0,
   main:[], sub:['盆踊り','練習','行く','人','何時','どこ','～時','公民館','公園'],
-  ex:'ポスターの「{盆踊|ぼんおど}りの{練習|れんしゅう}」に、「{公民館|こうみんかん}　19{時|じ}〜20{時|じ}」とあります。',
-  exId:'👉 Cari bagian {盆踊|ぼんおど}りの{練習|れんしゅう}<br>✅ Tertulis: {公民館|こうみんかん}　19{時|じ}〜20{時|じ}<br>✕ Jam dan tempat di bagian atas poster bukan untuk latihan'},
+  ex:'ポスターの「{盆踊|ぼんおど}りの{練習|れんしゅう}」に、「19:00〜20:00」「{公民館|こうみんかん}」とあります。',
+  exId:'👉 Cari bagian {盆踊|ぼんおど}りの{練習|れんしゅう}<br>✅ Tertulis: 19:00〜20:00・{公民館|こうみんかん}<br>✕ Jam dan tempat di bagian atas poster bukan untuk latihan'},
  {id:'F6', passage:'notice', stem:'{盆踊|ぼんおど}り{大会|たいかい}は、いつ、どこで{行|おこな}われますか。',
   opts:['{14日|じゅうよっか}（{土|ど}）の18{時|じ}から、みどり{公園|こうえん}で','15{日|にち}（{日|にち}）の18{時|じ}から、みどり{公園|こうえん}で','15{日|にち}（{日|にち}）の19{時|じ}から、{公民館|こうみんかん}で','{14日|じゅうよっか}（{土|ど}）の19{時|じ}から、{公民館|こうみんかん}で'], a:1, short:false,
   ask:'ポスターと{町|まち}の{放送|ほうそう}を{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca poster dan pengumuman kota, lalu jawab.',
   main:[], sub:['盆踊り','～大会','いつ','どこ','行う','～日','土曜日','日曜日','～時','～から','公園','公民館'],
-  ex:'{放送|ほうそう}に「あしたに{延期|えんき}されます。{時間|じかん}と{場所|ばしょ}は、{同|おな}じです」とあります。ポスターに「18{時|じ}〜21{時|じ}　みどり{公園|こうえん}」とあります。',
-  exId:'👉 Baca 2 informasi: poster + pengumuman kota<br>✅ {放送|ほうそう}: あした (15{日|にち}) に{延期|えんき}, {時間|じかん}と{場所|ばしょ}は{同|おな}じ → poster: 18{時|じ}, みどり{公園|こうえん}<br>✕ {14日|じゅうよっか}（{土|ど}） → diundur karena hujan<br>✕ 19{時|じ}・{公民館|こうみんかん} → latihan'}
+  ex:'{放送|ほうそう}に「あしたに{延期|えんき}されます。{時間|じかん}と{場所|ばしょ}は、{同|おな}じです」とあります。ポスターに「18:00〜21:00」「みどり{公園|こうえん}」とあります。',
+  exId:'👉 Baca 2 informasi: poster + pengumuman kota<br>✅ {放送|ほうそう}: あした (15{日|にち}) に{延期|えんき}, {時間|じかん}と{場所|ばしょ}は{同|おな}じ → poster: 18:00, みどり{公園|こうえん}<br>✕ {14日|じゅうよっか}（{土|ど}） → diundur karena hujan<br>✕ 19{時|じ}・{公民館|こうみんかん} → latihan'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

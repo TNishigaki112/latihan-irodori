@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -464,7 +464,7 @@ const PASSAGES = {
     <tr><td style="border:1px solid #999;padding:6px 4px"><b>B</b></td><td style="border:1px solid #999;padding:6px 4px">魚</td><td style="border:1px solid #999;padding:6px 4px">4,500円</td></tr>
     <tr><td style="border:1px solid #999;padding:6px 4px"><b>C</b></td><td style="border:1px solid #999;padding:6px 4px">野菜</td><td style="border:1px solid #999;padding:6px 4px">3,000円</td></tr>
     <tr><td style="border:1px solid #999;padding:6px 4px"><b>D</b></td><td style="border:1px solid #999;padding:6px 4px">肉・魚・野菜</td><td style="border:1px solid #999;padding:6px 4px">5,000円</td></tr></table>
-    <p style="margin:0;text-align:left">・パーティー：土・日は2時間、月〜金は3時間<br>・店：夕方5時〜夜11時</p></div>`
+    <dl style="grid-template-columns:auto minmax(0,1fr)"><dt>パーティー</dt><dd>土・日は2時間<br>月〜金は3時間</dd><dt>店の時間</dt><dd>17:00〜23:00</dd></dl></div>`
 };
 
 const SECTIONS = [
@@ -673,8 +673,8 @@ const SECTIONS = [
  {id:'F3', passage:'party', stem:'パーティーは、{何時間|なんじかん}ですか。',
   opts:['2時間','3時間','5時間','6時間'], a:0,
   main:[], sub:['パーティー','何','～時間'],
-  ex:'① に「1{月|がつ}23{日|にち}（{土|ど}）の{夜|よる}6{時|じ}から」とあります。② に「パーティー：{土|ど}・{日|にち}は2{時間|じかん}」とあります。23{日|にち}は{土曜日|どようび}なので、2{時間|じかん}です。3{時間|じかん}は、{月曜日|げつようび}から{金曜日|きんようび}のパーティーの{時間|じかん}です。6{時間|じかん}は、{店|みせ}の{時間|じかん}（{夕方|ゆうがた}5{時|じ}〜{夜|よる}11{時|じ}）です。5{時間|じかん}は、パーティーの6{時|じ}から、{店|みせ}が{終|お}わる11{時|じ}までです。',
-  exId:'👉 ① 23{日|にち}（{土|ど}） ＋ ② {土|ど}・{日|にち}は2{時間|じかん}<br>✅ 2{時間|じかん}<br>✕ 3{時間|じかん} → Senin–Jumat<br>✕ 6{時間|じかん} → jam buka restoran (5–11)<br>✕ 5{時間|じかん} → dari jam 6 sampai restoran tutup<br>📖 Bab 9 & 10 (membaca)'},
+  ex:'① に「1{月|がつ}23{日|にち}（{土|ど}）の{夜|よる}6{時|じ}から」とあります。② に「パーティー：{土|ど}・{日|にち}は2{時間|じかん}」とあります。23{日|にち}は{土曜日|どようび}なので、2{時間|じかん}です。3{時間|じかん}は、{月曜日|げつようび}から{金曜日|きんようび}のパーティーの{時間|じかん}です。6{時間|じかん}は、{店|みせ}の{時間|じかん}（17:00〜23:00）です。5{時間|じかん}は、パーティーの6{時|じ}から、{店|みせ}が{終|お}わる23:00（{夜|よる}11{時|じ}）までです。',
+  exId:'👉 ① 23{日|にち}（{土|ど}） ＋ ② {土|ど}・{日|にち}は2{時間|じかん}<br>✅ 2{時間|じかん}<br>✕ 3{時間|じかん} → Senin–Jumat<br>✕ 6{時間|じかん} → jam buka restoran (17:00〜23:00)<br>✕ 5{時間|じかん} → dari jam 6 sampai restoran tutup<br>📖 Bab 9 & 10 (membaca)'},
  {id:'F4', passage:'party', stem:'パーティーの{日|ひ}に、1{人|ひとり}いくら{払|はら}いますか。',
   opts:['1,500円','2,000円','2,500円','3,000円'], a:0,
   main:[], sub:['パーティー','日','1人','いくら','払う','～円'],

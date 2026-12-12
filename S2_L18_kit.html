@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -459,10 +459,22 @@ const PASSAGES = {
     <p class="p">{去年|きょねん}の{夏|なつ}、デウィさんにインドネシア{料理|りょうり}を{教|おし}えてもらいましたね。{今|いま}も、{家|いえ}でときどき{作|つく}っています。（{佐藤|さとう}）</p>
     <p class="p">はじめは、{日本語|にほんご}で{苦労|くろう}していましたね。でも、{最後|さいご}は、むずかしい{漢字|かんじ}も{読|よ}めるようになりました！ {夢|ゆめ}の{日本料理|にほんりょうり}のお{店|みせ}、がんばってください。（{鈴木|すずき}）</p>
     <p class="p">{休|やす}みの{日|ひ}に、いっしょに{富士山|ふじさん}に{登|のぼ}ったのが、いちばんの{思|おも}い{出|で}です。また{会|あ}いましょう！（アディ）</p></div>`,
-  notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">🌐 ホームページ：さくら{食品|しょくひん}インドネシア</p><h3>いっしょに{働|はたら}く{人|ひと}を{募集|ぼしゅう}します</h3>
-    <p class="note" style="margin:0 0 6px">① {通訳|つうやく}<br>{仕事|しごと}：{会議|かいぎ}で、{日本語|にほんご}とインドネシア{語|ご}の{通訳|つうやく}をします。<br>こんな{人|ひと}：{日本語|にほんご}で{仕事|しごと}の{話|はなし}ができる{人|ひと}<br>{面接|めんせつ}：4{月|がつ}6{日|か}（{火|か}）</p>
-    <p class="note" style="margin:0 0 6px">② {工場|こうじょう}の{仕事|しごと}<br>{仕事|しごと}：{新|あたら}しい{人|ひと}に、{工場|こうじょう}の{仕事|しごと}を{教|おし}えます。<br>こんな{人|ひと}：{日本|にほん}の{食品|しょくひん}{工場|こうじょう}で{働|はたら}いたことがある{人|ひと}<br>{面接|めんせつ}：4{月|がつ}13{日|にち}（{火|か}）</p>
-    <p class="note" style="margin:6px 0 0">{応募|おうぼ}：3{月|がつ}31{日|にち}（{水|すい}）までに、メールで。</p></div>
+
+  notice:`<div class="notice" style="background:transparent;box-shadow:none;padding:0"><p style="margin:0 0 4px;font-size:15px;font-weight:700">🌐 {会社|かいしゃ}のホームページ</p>
+    <div style="max-width:330px;margin:0 auto;border:6px solid #2b2f36;border-radius:20px;overflow:hidden;background:#fff;color:#1a1a1f">
+      <div style="padding:8px 14px;background:#c2255c;color:#fff;font-weight:700;line-height:1.9"><span aria-hidden="true">🌸 </span>さくら{食品|しょくひん}インドネシア</div>
+      <div style="padding:10px 12px 14px;line-height:2">
+        <h3 style="margin:0 0 8px;font-size:18px">いっしょに{働|はたら}く{人|ひと}を{募集|ぼしゅう}します</h3>
+        <div style="padding:4px 10px 6px;border:1px solid #adb5bd;border-radius:8px"><b>① {通訳|つうやく}</b>
+        <dl style="grid-template-columns:auto minmax(0,1fr);gap:0 12px"><dt>{仕事|しごと}</dt><dd>{会議|かいぎ}で、{日本語|にほんご}とインドネシア{語|ご}の{通訳|つうやく}をします。</dd>
+        <dt>こんな{人|ひと}</dt><dd>{日本語|にほんご}で{仕事|しごと}の{話|はなし}ができる{人|ひと}</dd>
+        <dt>{面接|めんせつ}</dt><dd>4{月|がつ}6{日|か}（{火|か}）</dd></dl></div>
+        <div style="margin-top:8px;padding:4px 10px 6px;border:1px solid #adb5bd;border-radius:8px"><b>② {工場|こうじょう}の{仕事|しごと}</b>
+        <dl style="grid-template-columns:auto minmax(0,1fr);gap:0 12px"><dt>{仕事|しごと}</dt><dd>{新|あたら}しい{人|ひと}に、{工場|こうじょう}の{仕事|しごと}を{教|おし}えます。</dd>
+        <dt>こんな{人|ひと}</dt><dd>{日本|にほん}の{食品|しょくひん}{工場|こうじょう}で{働|はたら}いたことがある{人|ひと}</dd>
+        <dt>{面接|めんせつ}</dt><dd>4{月|がつ}13{日|にち}（{火|か}）</dd></dl></div>
+        <p style="margin:10px 0 0"><b>{応募|おうぼ}</b>：3{月|がつ}31{日|にち}（{水|すい}）までに、メールで。</p>
+      </div></div></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>{山田|やまだ}・デウィ</b></div></div>
     <p><b>{山田|やまだ}</b><br>デウィさん、{私|わたし}の{会社|かいしゃ}のインドネシアの{工場|こうじょう}で、{人|ひと}を{募集|ぼしゅう}していますよ。</p>

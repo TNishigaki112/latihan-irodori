@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -459,12 +459,13 @@ const PASSAGES = {
     <div style="background:#1c7ed6;color:#fff;border-radius:8px;padding:10px 12px;margin-bottom:8px"><div style="font-size:20px;font-weight:700">🐟 みなと{水族館|すいぞくかん}</div></div>
     <div style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;line-height:1.7"><b>🕘 {時間|じかん}</b><span>9:00〜17:00（{入|はい}れるのは 16:00 まで）</span><b>📅 {休|やす}み</b><span>{毎週|まいしゅう}{水曜日|すいようび}（8{月|がつ}は{休|やす}みがありません）</span><b>💴 {入場料|にゅうじょうりょう}</b><span>{大人|おとな} 1,800{円|えん}／{子|こ}ども 900{円|えん}</span><b>🚌 {行|い}き{方|かた}</b><span>さくら{駅|えき}の{前|まえ}から 3{番|ばん}のバスで15{分|ふん}。「{水族館前|すいぞくかんまえ}」で{降|お}りてください。</span></div>
     <div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--surface-2);font-size:14px">📷 {中|なか}で、{写真|しゃしん}を{撮|と}ってもいいです。でも、{魚|さかな}がびっくりしますから、{水|みず}の{中|なか}に{手|て}を{入|い}れないでください。</div></div>`,
+
   notice:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📧 メール：さくら{旅館|りょかん}から、リナさんへ</p>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:0 0 10px"><span>← {受信|じゅしん}トレイ</span><span aria-hidden="true">🗑　✉</span></div>
     <div style="font-size:19px;font-weight:700;line-height:1.45;margin:0 0 12px">ご{予約|よやく}、ありがとうございます</div>
     <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)"><span aria-hidden="true" style="flex:none;width:38px;height:38px;border-radius:50%;background:#2f9e44;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px">さ</span><div style="flex:1;min-width:0;font-size:14px;line-height:1.5"><div style="display:flex;justify-content:space-between;gap:6px"><b>さくら{旅館|りょかん}</b><span style="color:var(--muted)">11{月|がつ}{1日|ついたち} 10:15</span></div><div style="color:var(--muted)">{宛先|あてさき}：{自分|じぶん}</div></div></div>
     <p style="margin:12px 0 8px">リナ{様|さま}</p>
-    <p style="margin:8px 0">・{日|ひ}にち：11{月|がつ}{14日|じゅうよっか}（{土|ど}）〜15{日|にち}（{日|にち}）、{2人|ふたり}<br>・{旅館|りょかん}に{着|つ}く{時間|じかん}：15{時|じ}〜18{時|じ}<br>・あおば{駅|えき}から{無料|むりょう}のバス<br>　15:30／16:30／17:30<br>・18{時|じ}までに{着|つ}かないときは、{電話|でんわ}してください。</p>
+    <p style="margin:8px 0">・{日|ひ}にち：11{月|がつ}{14日|じゅうよっか}（{土|ど}）〜15{日|にち}（{日|にち}）、{2人|ふたり}<br>・{旅館|りょかん}に{着|つ}く{時間|じかん}：15:00〜18:00<br>・あおば{駅|えき}から{無料|むりょう}のバス<br>　15:30／16:30／17:30<br>・18{時|じ}までに{着|つ}かないときは、{電話|でんわ}してください。</p>
     <p style="margin:8px 0">お{待|ま}ちしています。</p>
     <p style="margin:10px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)">さくら{旅館|りょかん}<br>{電話|でんわ}：0123-45-6789</p>
     <div aria-hidden="true" style="display:flex;gap:8px;margin-top:14px;font-size:14px"><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↩ {返信|へんしん}</span><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↪ {転送|てんそう}</span></div></div>

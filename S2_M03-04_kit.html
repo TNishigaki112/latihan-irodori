@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -461,14 +461,14 @@ const PASSAGES = {
     <tr><td>からあげ{定食|ていしょく}</td><td>900円</td></tr>
     <tr><td>{食後|しょくご}のコーヒー</td><td>200円</td></tr></table>
     <p style="margin:8px 0 0;text-align:center">12月の{間|あいだ}、{食後|しょくご}のコーヒーが、<br>昼は無料、夜は100円です。</p></div>
-    <p style="margin:12px 0 4px;font-size:15px;font-weight:700">🧾 ② あさがおで、もらったお会計の{紙|かみ}</p>
-    <div class="notice"><h3>お会計</h3>
-    <p style="margin:0 0 6px;text-align:center">12月5日（土）12:30　2{名様|めいさま}</p>
-    <table style="margin:0 auto;border-spacing:14px 4px;text-align:left">
+    <p style="margin:12px 0 4px;font-size:15px;font-weight:700">🧾 ② あさがおで、もらったお会計</p>
+    <div class="notice" style="max-width:270px;margin:0 auto;padding:12px 16px"><p style="margin:0;text-align:center"><b>{定食屋|ていしょくや}　あさがお</b></p><h3 style="margin:0;font-size:18px">お会計</h3>
+    <p style="margin:0;padding-bottom:4px;border-bottom:1px dashed #5b5b67;font-size:15px;text-align:center">12月5日（土）12:30　2{名様|めいさま}</p>
+    <table style="width:100%;margin:4px 0;border-spacing:0;text-align:left;font-variant-numeric:tabular-nums">
     <tr><td>{日替|ひが}わり{定食|ていしょく}</td><td>1</td><td style="text-align:right">800円</td></tr>
     <tr><td>焼き{魚|ざかな}{定食|ていしょく}</td><td>1</td><td style="text-align:right">850円</td></tr>
-    <tr><td>コーヒー</td><td>2</td><td style="text-align:right">400円</td></tr>
-    <tr><th style="text-align:left">{合計|ごうけい}</th><td></td><td style="text-align:right">2,050円</td></tr></table></div>`
+    <tr><td>コーヒー</td><td>2</td><td style="text-align:right">400円</td></tr></table>
+    <div style="display:flex;justify-content:space-between;padding-top:4px;border-top:1px dashed #5b5b67;font-size:19px;font-weight:700"><span>{合計|ごうけい}</span><span>2,050円</span></div></div>`
 };
 
 const SECTIONS = [

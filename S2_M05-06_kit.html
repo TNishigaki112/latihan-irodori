@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -457,12 +457,14 @@ const PASSAGES = {
     <tr><td style="border:1px solid #999;padding:6px 8px;width:2em;text-align:center"><b>A</b></td><td style="border:1px solid #999;padding:6px 8px">森の中を歩く<br>9:00〜11:30　1人 1,500円<br>※雨のときは、ありません。</td></tr>
     <tr><td style="border:1px solid #999;padding:6px 8px;text-align:center"><b>B</b></td><td style="border:1px solid #999;padding:6px 8px">船に乗って、島のまわりを見る<br>14:00〜15:00　1人 2,000円<br>※雨のときと、風が強いときは、ありません。</td></tr>
     <tr><td style="border:1px solid #999;padding:6px 8px;text-align:center"><b>C</b></td><td style="border:1px solid #999;padding:6px 8px">海で泳いで、魚を見る<br>10:00〜12:00　1人 3,000円<br>※泳げない人は、できません。</td></tr></table>
-    <p style="margin:8px 0 0;text-align:center">前の{日|ひ}の夜8時までに、{電話|でんわ}で予約してください。<br>☎ 0123-45-6789</p></div>
+    <p style="margin:8px 0 0;text-align:center">前の{日|ひ}の20:00までに、{電話|でんわ}で予約してください。<br>☎ 0123-45-6789</p></div>
     <p style="margin:12px 0 4px;font-size:15px;font-weight:700">📱 ② スマホで見た、はまなす{島|じま}の天気</p>
-    <div class="notice"><table style="margin:0 auto;border-collapse:collapse;text-align:center;width:100%;max-width:330px">
-    <tr><th style="border:1px solid #999;padding:6px 4px"></th><th style="border:1px solid #999;padding:6px 4px">午前</th><th style="border:1px solid #999;padding:6px 4px">午後</th></tr>
-    <tr><th style="border:1px solid #999;padding:6px 4px">金曜日</th><td style="border:1px solid #999;padding:6px 4px">☂ 雨</td><td style="border:1px solid #999;padding:6px 4px">☀ 晴れ<br>風が強い</td></tr>
-    <tr><th style="border:1px solid #999;padding:6px 4px">土曜日</th><td style="border:1px solid #999;padding:6px 4px">☂ 雨</td><td style="border:1px solid #999;padding:6px 4px">☁ くもり</td></tr></table></div>`
+    <div class="notice" style="background:transparent;box-shadow:none;padding:0"><div style="max-width:330px;margin:0 auto;border:6px solid #2b2f36;border-radius:20px;overflow:hidden;background:#fff;color:#1a1a1f">
+    <div style="padding:8px 14px;background:#1c7ed6;color:#fff;font-weight:700;line-height:1.9">はまなす{島|じま}の天気</div>
+    <table style="width:100%;margin:0;border-collapse:collapse;text-align:center">
+    <tr><th style="border-top:1px solid #dee2e6;padding:6px 4px"></th><th style="border-top:1px solid #dee2e6;padding:6px 4px">午前</th><th style="border-top:1px solid #dee2e6;padding:6px 4px">午後</th></tr>
+    <tr><th style="border-top:1px solid #dee2e6;padding:6px 4px">金曜日</th><td style="border-top:1px solid #dee2e6;padding:6px 4px">☂ 雨</td><td style="border-top:1px solid #dee2e6;padding:6px 4px">☀ 晴れ<br>風が強い</td></tr>
+    <tr><th style="border-top:1px solid #dee2e6;padding:6px 4px">土曜日</th><td style="border-top:1px solid #dee2e6;padding:6px 4px">☂ 雨</td><td style="border-top:1px solid #dee2e6;padding:6px 4px">☁ くもり</td></tr></table></div></div>`
 };
 
 const SECTIONS = [

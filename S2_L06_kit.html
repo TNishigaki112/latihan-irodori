@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -452,10 +452,11 @@ const PASSAGES = {
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:0 0 6px"><span style="font-size:16px;font-weight:700">{寮|りょう}のみなさんへ</span><span aria-hidden="true" style="flex:none;width:44px;height:54px;border:2px dashed #c92a2a;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:26px;background:#fff4e6">🗻</span></div>
     <div style="line-height:2.1;background-image:repeating-linear-gradient(transparent 0 calc(2.1em - 1px),var(--line) calc(2.1em - 1px) 2.1em);padding:0 2px">お{元気|げんき}ですか。{今|いま}、リナさんとデウィさんと{3人|さんにん}で、みどり{湖|こ}に{来|き}ています。{昨日|きのう}は{天気|てんき}がよくて、{湖|みずうみ}から{大|おお}きい{富士山|ふじさん}が{見|み}えました。{夜|よる}、{旅館|りょかん}の{外|そと}のお{風呂|ふろ}に{入|はい}っているとき、{空|そら}の{星|ほし}がとてもきれいでした。{今日|きょう}は{朝|あさ}から{雨|あめ}で、{船|ふね}に{乗|の}れなくて、ちょっと{残念|ざんねん}でした。でも、この{旅館|りょかん}は、{部屋|へや}も{広|ひろ}いし、{料理|りょうり}もおいしいし、とてもいいです。{明日|あした}は、あおば{温泉|おんせん}に{行|い}って、2{泊|はく}するつもりです。そのあと、{寮|りょう}に{帰|かえ}ります。おみやげを{買|か}って{帰|かえ}りますね！</div>
     <p style="margin:6px 0 0;text-align:right">ニア</p></div>`,
+
   memo:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 あおば{駅|えき}の{改札|かいさつ}の{前|まえ}に、お{知|し}らせがはってありました</p>
     <h3>{運転見合|うんてんみあ}わせのお{知|し}らせ</h3>
     <p style="margin:6px 0;font-size:14px;color:var(--muted)">12{月|がつ}{6日|むいか}({日|にち}) 9:15</p>
-    <p style="margin:6px 0;line-height:1.8">あおば{駅|えき}の{近|ちか}くの{信号|しんごう}{故障|こしょう}のため、9{時|じ}ごろから、さくら{線|せん}の{電車|でんしゃ}が{止|と}まっています。{電車|でんしゃ}が{動|うご}くのは、11{時|じ}ごろの{予定|よてい}です。</p>
+    <p style="margin:6px 0;line-height:1.8">あおば{駅|えき}の{近|ちか}くの{信号|しんごう}{故障|こしょう}のため、9:00ごろから、さくら{線|せん}の{電車|でんしゃ}が{止|と}まっています。{電車|でんしゃ}が{動|うご}くのは、11:00ごろの{予定|よてい}です。</p>
     <div style="margin:8px 0;padding:8px 10px;border:2px solid #1a1a1f;border-radius:6px;line-height:1.8">🚌 みどり{駅|えき}に{行|い}く{人|ひと}は、{駅|えき}の{前|まえ}の<b>3{番|ばん}{乗|の}り{場|ば}</b>から、バスに{乗|の}ってください。さくら{線|せん}の{切符|きっぷ}で、バスにも{乗|の}れます。</div>
     <p style="margin:6px 0;line-height:1.8">くわしいことは、{駅|えき}の{人|ひと}に{聞|き}いてください。</p>
     <p style="margin:8px 0 0;text-align:right;font-weight:700">さくら{線|せん}　あおば{駅|えき}</p></div>`,
@@ -716,8 +717,8 @@ const SECTIONS = [
  {id:'F4', passage:'memo', stem:'{今|いま}、9{時|じ}30{分|ぷん}です。さくら{線|せん}の{切符|きっぷ}は、もう{買|か}いました。{早|はや}く、みどり{駅|えき}に{行|い}きたいです。どうしますか。',
   opts:['11{時|じ}ごろまで{待|ま}って、さくら{線|せん}の{電車|でんしゃ}に{乗|の}る','3{番線|ばんせん}から、さくら{線|せん}の{電車|でんしゃ}に{乗|の}る','バスのチケットを{買|か}って、3{番|ばん}{乗|の}り{場|ば}からバスに{乗|の}る','さくら{線|せん}の{切符|きっぷ}で、3{番|ばん}{乗|の}り{場|ば}からバスに{乗|の}る'], a:3,
   main:[], sub:['今','～時','～分','～線','切符','もう','買う','早い','駅','行く','V-たいです','どう','する','～ごろ','～まで','待つ','V-て、～','電車','乗ります','～番線','バス','チケット','～番乗り場'],
-  ex:'{電車|でんしゃ}は、11{時|じ}ごろまで{動|うご}きません。さくら{線|せん}の{切符|きっぷ}で、バスに{乗|の}れます。',
-  exId:'👉 kereta baru jalan sekitar jam 11 → naik bus<br>✅ さくら{線|せん}の{切符|きっぷ}で、3{番|ばん}{乗|の}り{場|ば}から…<br>✕ 3{番線|ばんせん}から… → {番線|ばんせん} = peron; keretanya berhenti<br>✕ 11{時|じ}ごろまで… = terlalu lama ／ バスのチケット… = tidak perlu'},
+  ex:'{電車|でんしゃ}は、11:00ごろまで{動|うご}きません。さくら{線|せん}の{切符|きっぷ}で、バスに{乗|の}れます。',
+  exId:'👉 kereta baru jalan sekitar 11:00 → naik bus<br>✅ さくら{線|せん}の{切符|きっぷ}で、3{番|ばん}{乗|の}り{場|ば}から…<br>✕ 3{番線|ばんせん}から… → {番線|ばんせん} = peron; keretanya berhenti<br>✕ 11{時|じ}ごろまで… = terlalu lama ／ バスのチケット… = tidak perlu'},
  {id:'F5', passage:'notice', stem:'リナさんとデウィさんは、{新幹線|しんかんせん}のどこに{座|すわ}りますか。',
   opts:['7{号車|ごうしゃ}の、12{番|ばん}のD{席|せき}とE{席|せき}','12{号車|ごうしゃ}の、7{番|ばん}のD{席|せき}とE{席|せき}','7{号車|ごうしゃ}の{自由席|じゆうせき}','12{号車|ごうしゃ}の{自由席|じゆうせき}'], a:0,
   main:[], sub:['新幹線','どこ','座る','～号車','～番','～席','自由席'],

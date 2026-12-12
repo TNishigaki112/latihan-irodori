@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -447,28 +447,36 @@ const PIC = {
 };
 
 const PASSAGES = {
-  sns:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
+
+  sns:`<p style="margin:0 0 4px;font-size:15px;font-weight:700">💬 デウィさんから、{同僚|どうりょう}のアディさんへ</p>
+    <div class="sns"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>デウィ・アディ</b></div><span style="margin-left:auto;font-size:17px;font-weight:700">{月曜日|げつようび}</span></div>
-    <p class="note" style="margin:0 0 6px">デウィさんから、{同僚|どうりょう}のアディさんへ</p>
     <p><b>デウィ</b><br>アディさん、きのうの{日曜日|にちようび}、あおば{市民|しみん}センターに{行|い}きました。3{年|ねん}{前|まえ}に{建|た}てられた{建物|たてもの}で、とてもきれいでした。{1階|いっかい}は{図書館|としょかん}です。{日本語|にほんご}の{本|ほん}だけじゃなくて、インドネシア{語|ご}の{本|ほん}もあって、2{時間|じかん}ぐらい{読|よ}みました。2{階|かい}は{博物館|はくぶつかん}で、この{町|まち}の{昔|むかし}の{道具|どうぐ}が{展示|てんじ}してあります。きのうは{時間|じかん}がなくて、2{階|かい}は{見|み}られませんでした。</p>
     <p><b>デウィ</b><br>{次|つぎ}の{休|やす}みに、いっしょに{行|い}きませんか。{今度|こんど}は2{階|かい}を{見|み}たいです。そのあとで、{1階|いっかい}のカフェでお{茶|ちゃ}を{飲|の}みましょう。</p>
   </div></div>`,
-  memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">🌐 あおば{市立|しりつ}{図書館|としょかん}のホームページ</p><h3>{図書館|としょかん}の{使|つか}い{方|かた}</h3>
-    <p class="p">{開|あ}いている{時間|じかん}：{9時|くじ}〜{19時|じゅうくじ}（{月曜日|げつようび}は{休|やす}み）</p>
-    <p class="p"><b>■ はじめて{使|つか}うとき</b><br>{図書館|としょかん}のカードを{作|つく}ります。{住所|じゅうしょ}がわかるカード（{在留|ざいりゅう}カードなど）を{持|も}って{来|き}てください。{写真|しゃしん}はいりません。</p>
-    <p class="p"><b>■ {借|か}りるとき</b><br>{1人|ひとり}12{点|てん}まで、3{週間|しゅうかん}{借|か}りられます。12{点|てん}のうち、DVDは{4点|よんてん}までです。</p>
-    <p class="p"><b>■ {返|かえ}すとき</b><br>{市内|しない}の{図書館|としょかん}なら、どこでも{返|かえ}せます。{閉|し}まっているときは、「{返|かえ}す{本|ほん}のポスト」に{入|い}れてください。DVDは、ポストに{入|い}れないで、{受付|うけつけ}に{返|かえ}してください。</p>
-    <p class="p"><b>■ {返|かえ}す{日|ひ}を{延|の}ばしたいとき</b><br>{1回|いっかい}だけ、2{週間|しゅうかん}{延|の}ばすことができます。{電話|でんわ}やインターネットでもできます。</p></div>`,
+
+  memo:`<div class="memo" style="background:transparent;box-shadow:none;padding:0"><p style="margin:0 0 4px;font-size:15px;font-weight:700">🌐 あおば{市立|しりつ}{図書館|としょかん}のホームページ</p>
+    <div style="max-width:330px;margin:0 auto;border:6px solid #2b2f36;border-radius:20px;overflow:hidden;background:#fff;color:#1a1a1f">
+      <div style="padding:8px 14px;background:#0b7285;color:#fff;font-weight:700;line-height:1.9"><span aria-hidden="true">📚 </span>あおば{市立|しりつ}{図書館|としょかん}</div>
+      <div style="padding:10px 14px 14px;line-height:2">
+        <h3 style="margin:0 0 6px;text-align:left;font-size:19px">{図書館|としょかん}の{使|つか}い{方|かた}</h3>
+        <dl style="display:grid;gap:0 18px;font-variant-numeric:tabular-nums;grid-template-columns:auto minmax(0,1fr);padding:4px 10px;border-radius:6px;background:#e3fafc"><dt style="font-weight:700">{開|あ}いている{時間|じかん}</dt><dd style="margin:0">9:00〜19:00</dd><dt style="font-weight:700">{休|やす}み</dt><dd style="margin:0">{月曜日|げつようび}</dd></dl>
+        <p style="margin:10px 0 0"><b>■ はじめて{使|つか}うとき</b><br>{図書館|としょかん}のカードを{作|つく}ります。{住所|じゅうしょ}がわかるカード（{在留|ざいりゅう}カードなど）を{持|も}って{来|き}てください。{写真|しゃしん}はいりません。</p>
+        <p style="margin:10px 0 0"><b>■ {借|か}りるとき</b><br>{1人|ひとり}12{点|てん}まで、3{週間|しゅうかん}{借|か}りられます。12{点|てん}のうち、DVDは{4点|よんてん}までです。</p>
+        <p style="margin:10px 0 0"><b>■ {返|かえ}すとき</b><br>{市内|しない}の{図書館|としょかん}なら、どこでも{返|かえ}せます。{閉|し}まっているときは、「{返|かえ}す{本|ほん}のポスト」に{入|い}れてください。DVDは、ポストに{入|い}れないで、{受付|うけつけ}に{返|かえ}してください。</p>
+        <p style="margin:10px 0 0"><b>■ {返|かえ}す{日|ひ}を{延|の}ばしたいとき</b><br>{1回|いっかい}だけ、2{週間|しゅうかん}{延|の}ばすことができます。{電話|でんわ}やインターネットでもできます。</p>
+      </div></div></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ポスター</p><h3>あおば{市民|しみん}スポーツセンター</h3>
-    <p class="note" style="margin:0 0 4px">{利用|りよう}{料金|りょうきん}（{1人|ひとり}{1回|いっかい}）</p>
-    <table style="margin:0 auto;border-spacing:16px 0;text-align:center;font-variant-numeric:tabular-nums">
-    <tr><th>{施設|しせつ}</th><th>{時間|じかん}</th><th>{料金|りょうきん}</th></tr>
-    <tr><td>ジム</td><td>2{時間|じかん}まで</td><td>400{円|えん}</td></tr>
-    <tr><td>ジム</td><td>{4時間|よじかん}まで</td><td>600{円|えん}</td></tr>
-    <tr><td>プール</td><td>－</td><td>300{円|えん}</td></tr>
-    <tr><td>{休憩室|きゅうけいしつ}</td><td>－</td><td>{無料|むりょう}</td></tr></table>
-    <p class="note" style="margin:6px 0 0">【ジム】はじめての{人|ひと}は、{30分|さんじゅっぷん}ほど{使|つか}い{方|かた}の{説明|せつめい}を{受|う}けてください。{中|なか}で{使|つか}うくつが{必要|ひつよう}です。</p>
-    <p class="note" style="margin:6px 0 0">【プール】<br>・{撮影|さつえい}{禁止|きんし}<br>・プールのまわりを{走|はし}るのは、お{控|ひか}えください。<br>・{入|い}れ{墨|ずみ}がある{人|ひと}の{利用|りよう}は、お{断|ことわ}りしています。</p></div>
+    <p class="note" style="margin:0 0 4px"><b>{利用|りよう}{料金|りょうきん}</b>（{1人|ひとり}{1回|いっかい}）</p>
+    <table style="width:100%;margin:0;border-collapse:collapse;text-align:left;line-height:1.9;font-variant-numeric:tabular-nums">
+    <tr><th style="border:1px solid #999;padding:3px 6px">{施設|しせつ}</th><th style="border:1px solid #999;padding:3px 6px">{時間|じかん}</th><th style="border:1px solid #999;padding:3px 6px;text-align:right">{料金|りょうきん}</th></tr>
+    <tr><td style="border:1px solid #999;padding:3px 6px">ジム</td><td style="border:1px solid #999;padding:3px 6px">2{時間|じかん}まで</td><td style="border:1px solid #999;padding:3px 6px;text-align:right">400{円|えん}</td></tr>
+    <tr><td style="border:1px solid #999;padding:3px 6px">ジム</td><td style="border:1px solid #999;padding:3px 6px">{4時間|よじかん}まで</td><td style="border:1px solid #999;padding:3px 6px;text-align:right">600{円|えん}</td></tr>
+    <tr><td style="border:1px solid #999;padding:3px 6px">プール</td><td style="border:1px solid #999;padding:3px 6px">－</td><td style="border:1px solid #999;padding:3px 6px;text-align:right">300{円|えん}</td></tr>
+    <tr><td style="border:1px solid #999;padding:3px 6px">{休憩室|きゅうけいしつ}</td><td style="border:1px solid #999;padding:3px 6px">－</td><td style="border:1px solid #999;padding:3px 6px;text-align:right">{無料|むりょう}</td></tr></table>
+    <p class="note" style="margin:8px 0 0;text-align:left;line-height:2"><b>【ジム】</b><br>はじめての{人|ひと}は、{30分|さんじゅっぷん}ほど{使|つか}い{方|かた}の{説明|せつめい}を{受|う}けてください。{中|なか}で{使|つか}うくつが{必要|ひつよう}です。</p>
+    <p class="note" style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:2;font-variant-numeric:tabular-nums"><b>【プール】</b><br>・{撮影|さつえい}{禁止|きんし}<br>・プールのまわりを{走|はし}るのは、お{控|ひか}えください。<br>・{入|い}れ{墨|ずみ}がある{人|ひと}の{利用|りよう}は、お{断|ことわ}りしています。</p></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>アディ</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 アディさんから{田中|たなか}さんへ</span></div>
     <p>{田中|たなか}さん、{今度|こんど}の{土曜日|どようび}、スポーツセンターに{行|い}きませんか。{私|わたし}は、ジムで3{時間|じかん}ぐらい{運動|うんどう}したいです。{田中|たなか}さんは、{泳|およ}ぐのが{好|す}きですよね。プールのあとは、{休憩室|きゅうけいしつ}で{会|あ}いましょう。</p>
@@ -690,8 +698,8 @@ const SECTIONS = [
  {id:'F4', passage:'memo', stem:'{火曜日|かようび}の{夜|よる}8{時|じ}に、{借|か}りたDVDを{返|かえ}したいです。どうしますか。',
   opts:['{返|かえ}す{本|ほん}のポストに{入|い}れます。','{市内|しない}のほかの{図書館|としょかん}のポストに{入|い}れます。','{火曜日|かようび}の{夜|よる}、{受付|うけつけ}に{返|かえ}します。','{水曜日|すいようび}に、{受付|うけつけ}に{返|かえ}します。'], a:3, short:false,
   main:[], sub:['図書館','返す','閉まる','開く','市内','DVD','ポスト','受付'],
-  ex:'{図書館|としょかん}は{19時|じゅうくじ}（{夜|よる}7{時|じ}）まで{開|あ}いています。DVDはポストに{入|い}れないで、{開|あ}いているときに{受付|うけつけ}に{返|かえ}します。',
-  exId:'✅ {水曜日|すいようび}に{受付|うけつけ}へ (DVD: ポスト ✕)<br>✕ {返|かえ}す{本|ほん}のポスト・ほかの{図書館|としょかん}のポスト → DVD ✕<br>✕ {火曜日|かようび}の{夜|よる}、{受付|うけつけ}に{返|かえ}します → {19時|じゅうくじ}まで<br>📝 {市内|しない} = di dalam kota'},
+  ex:'{図書館|としょかん}は9:00〜19:00です。19:00は{夜|よる}7{時|じ}なので、{夜|よる}8{時|じ}は{閉|し}まっています。DVDはポストに{入|い}れないで、{開|あ}いているときに{受付|うけつけ}に{返|かえ}します。',
+  exId:'✅ {水曜日|すいようび}に{受付|うけつけ}へ (DVD: ポスト ✕)<br>✕ {返|かえ}す{本|ほん}のポスト・ほかの{図書館|としょかん}のポスト → DVD ✕<br>✕ {火曜日|かようび}の{夜|よる}、{受付|うけつけ}に{返|かえ}します → 〜19:00 (= jam 7 malam)<br>📝 {市内|しない} = di dalam kota'},
  {id:'F5', passage:'memo', stem:'{返|かえ}す{日|ひ}を{延|の}ばすことについて、ホームページに{書|か}いてあることはどれですか。',
   opts:['{電話|でんわ}でも、{1回|いっかい}だけ{延|の}ばせます。','{受付|うけつけ}でしか、{延|の}ばせません。','{電話|でんわ}で、{何回|なんかい}でも{延|の}ばせます。','{電話|でんわ}で、3{週間|しゅうかん}{延|の}ばせます。'], a:0, short:false,
   main:[], sub:['延ばす','インターネット','ホームページ','受付'],

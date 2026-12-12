@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -447,33 +447,43 @@ const PIC = {
 };
 
 const PASSAGES = {
+
   memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📧 メール：ひまわり{美容院|びよういん}から、デウィさんへ</p>
     <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin:0 0 10px"><span>← もどる</span><span aria-hidden="true">🗑　✉</span></div>
     <div style="font-size:19px;font-weight:700;line-height:1.45;margin:0 0 12px">ご{予約|よやく}、ありがとうございます</div>
     <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)"><span aria-hidden="true" style="flex:none;width:38px;height:38px;border-radius:50%;background:#e8590c;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px">ひ</span><div style="flex:1;min-width:0;font-size:14px;line-height:1.5"><div style="display:flex;justify-content:space-between;gap:6px"><b>ひまわり{美容院|びよういん}</b><span style="color:var(--muted)">12{月|がつ}{18日|じゅうはちにち} 19:30</span></div><div style="color:var(--muted)">{宛先|あてさき}：{自分|じぶん}</div></div></div>
     <p style="margin:12px 0 8px">デウィ{様|さま}</p>
     <p style="margin:8px 0">ひまわり{美容院|びよういん}です。ご{予約|よやく}、ありがとうございます。</p>
-    <p style="margin:8px 0">・{日時|にちじ}：12{月|がつ}20{日|にち}（{日|にち}）10{時|じ}から<br>・メニュー：カット（3,500{円|えん}）、シャンプー（500{円|えん}）<br>　※カラーもするときは、あと4,000{円|えん}かかります。<br>・カードでも{払|はら}えます。</p>
+    <p style="margin:8px 0">・{日時|にちじ}：12{月|がつ}20{日|にち}（{日|にち}）10:00〜<br>・メニュー：カット（3,500{円|えん}）、シャンプー（500{円|えん}）<br>　※カラーもするときは、あと4,000{円|えん}かかります。<br>・カードでも{払|はら}えます。</p>
     <p style="margin:8px 0">{予約|よやく}の{時間|じかん}に{遅|おく}れるときは、メールではなく、{電話|でんわ}でご{連絡|れんらく}ください。15{分|ふん}{以上|いじょう}{遅|おく}れたときは、シャンプーはできません。</p>
     <p style="margin:8px 0">お{待|ま}ちしています。</p>
     <p style="margin:10px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)">ひまわり{美容院|びよういん}<br>{電話|でんわ}：0123-98-7654</p>
     <div aria-hidden="true" style="display:flex;gap:8px;margin-top:14px;font-size:14px"><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↩ {返信|へんしん}</span><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↪ {転送|てんそう}</span></div></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ポスター：あおば{市|し}{国際交流|こくさいこうりゅう}センター</p><h3>{外国人|がいこくじん}のためのサービス</h3>
-    <p class="note" style="margin:0 0 6px">あおば{市|し}{国際交流|こくさいこうりゅう}センター（あおば{駅|えき}から{歩|ある}いて5{分|ふん}）</p>
-    <p class="note" style="margin:6px 0 4px"><b>■ {外国語|がいこくご}の{相談|そうだん}（{無料|むりょう}）</b><br>{仕事|しごと}やビザ、{生活|せいかつ}のことを、{外国語|がいこくご}で{相談|そうだん}できます。</p>
-    <p class="note" style="margin:4px 0 0">・インドネシア{語|ご}：{第|だい}2・{第|だい}4{土曜日|どようび}　10:00〜12:00<br>・ベトナム{語|ご}：{毎週|まいしゅう}{水曜日|すいようび}　13:00〜16:00<br>・{英語|えいご}：{月曜日|げつようび}〜{金曜日|きんようび}　9:00〜17:00</p>
-    <p class="note" style="margin:8px 0 0"><b>■ {日本語教室|にほんごきょうしつ}（{1回|いっかい}200{円|えん}）</b><br>{毎週|まいしゅう}{日曜日|にちようび}10:00〜12:00。はじめての{人|ひと}も、だいじょうぶです。</p>
-    <p class="note" style="margin:8px 0 0"><b>■ {病院|びょういん}の{通訳|つうやく}（{有料|ゆうりょう}）</b><br>{通訳|つうやく}の{人|ひと}が、いっしょに{病院|びょういん}に{行|い}きます。{前|まえ}の{日|ひ}までに{予約|よやく}してください。</p></div>`,
+    <p class="note" style="margin:0 0 6px">あおば{市|し}{国際交流|こくさいこうりゅう}センター<br>（あおば{駅|えき}から{歩|ある}いて5{分|ふん}）</p>
+    <p class="note" style="margin:0;text-align:left;line-height:2"><b>■ {外国語|がいこくご}の{相談|そうだん}（{無料|むりょう}）</b><br>{仕事|しごと}やビザ、{生活|せいかつ}のことを、{外国語|がいこくご}で{相談|そうだん}できます。</p>
+    <table style="width:100%;margin:0;border-collapse:collapse;text-align:left;line-height:1.9;font-variant-numeric:tabular-nums">
+    <tr><th style="border:1px solid #999;padding:3px 6px">インドネシア{語|ご}</th><td style="border:1px solid #999;padding:3px 6px">{第|だい}2・{第|だい}4{土曜日|どようび}<br>10:00〜12:00</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px">ベトナム{語|ご}</th><td style="border:1px solid #999;padding:3px 6px">{毎週|まいしゅう}{水曜日|すいようび}<br>13:00〜16:00</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px">{英語|えいご}</th><td style="border:1px solid #999;padding:3px 6px">{月曜日|げつようび}〜{金曜日|きんようび}<br>9:00〜17:00</td></tr></table>
+    <p class="note" style="margin:8px 0 0;text-align:left;line-height:2"><b>■ {日本語教室|にほんごきょうしつ}（{1回|いっかい}200{円|えん}）</b><br>{毎週|まいしゅう}{日曜日|にちようび}　10:00〜12:00<br>はじめての{人|ひと}も、だいじょうぶです。</p>
+    <p class="note" style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:2;font-variant-numeric:tabular-nums"><b>■ {病院|びょういん}の{通訳|つうやく}（{有料|ゆうりょう}）</b><br>{通訳|つうやく}の{人|ひと}が、いっしょに{病院|びょういん}に{行|い}きます。{前|まえ}の{日|ひ}までに{予約|よやく}してください。</p></div>`,
+
   sns:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
     <p style="margin:0 0 4px;font-size:15px;font-weight:700">💬 メッセージ：{同|おな}じ{寮|りょう}のリナさんと（きょう 20:05）</p>
     <p><b>デウィ</b><br>{仕事|しごと}から{帰|かえ}ったら、ポストに{郵便局|ゆうびんきょく}の{紙|かみ}が{入|はい}っていました。{国|くに}からの{荷物|にもつ}です。</p>
     <p><b>リナ</b><br>{再配達|さいはいたつ}をたのむといいですよ。</p>
     <p><b>デウィ</b><br>そうですね。あしたは、{夕方|ゆうがた}6{時|じ}ごろ{寮|りょう}に{帰|かえ}ります。</p>
   </div></div>
-    <div class="notice" style="margin-top:12px"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📮 ポストに{入|はい}っていた{紙|かみ}</p><h3>ご{不在|ふざい}のお{知|し}らせ</h3>
-    <p class="note" style="margin:0 0 6px">デウィ{様|さま}　あおば{郵便局|ゆうびんきょく}<br>{荷物|にもつ}を{届|とど}けに{来|き}ましたが、だれもいませんでした。</p>
-    <p class="note" style="margin:6px 0 0"><b>■ {郵便局|ゆうびんきょく}の{窓口|まどぐち}で{受|う}け{取|と}る</b><br>この{紙|かみ}と、{名前|なまえ}と{住所|じゅうしょ}がわかる{物|もの}（{在留|ざいりゅう}カード・{保険証|ほけんしょう}など）を{持|も}って{来|き}てください。</p>
-    <p class="note" style="margin:6px 0 0"><b>■ {再配達|さいはいたつ}をたのむ</b><br>・インターネットか{電話|でんわ}で{申|もう}し{込|こ}んでください。<br>・きょうの{再配達|さいはいたつ}は、17:00までに{申|もう}し{込|こ}んでください。<br>・{時間|じかん}：{午前中|ごぜんちゅう}／14〜16{時|じ}／16〜18{時|じ}／18〜21{時|じ}</p></div>`
+    <div class="notice" style="margin-top:12px"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📮 ポストに{入|はい}っていました</p><h3>ご{不在|ふざい}のお{知|し}らせ</h3>
+    <div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #1a1a1f"><b>デウィ{様|さま}</b><span>あおば{郵便局|ゆうびんきょく}</span></div>
+    <p class="note" style="margin:4px 0 8px;text-align:left">{荷物|にもつ}を{届|とど}けに{来|き}ましたが、だれもいませんでした。</p>
+    <p class="note" style="margin:0;padding:4px 10px;border:1px solid #999;text-align:left"><b>■ {郵便局|ゆうびんきょく}の{窓口|まどぐち}で{受|う}け{取|と}る</b><br>この{紙|かみ}と、{名前|なまえ}と{住所|じゅうしょ}がわかる{物|もの}（{在留|ざいりゅう}カード・{保険証|ほけんしょう}など）を{持|も}って{来|き}てください。</p>
+    <div style="padding:4px 10px 10px;border:1px solid #999;border-top:0"><p class="note" style="margin:0;text-align:left;word-break:normal"><b>■ {再配達|さいはいたつ}をたのむ</b><br>・インターネットか{電話|でんわ}で{申|もう}し{込|こ}んでください。<br>・きょうの{再配達|さいはいたつ}は、17:00までに{申|もう}し{込|こ}んでください。<br>・{時間|じかん}</p>
+    <table style="width:100%;margin:0;border-collapse:collapse;text-align:center;line-height:1.9;font-variant-numeric:tabular-nums">
+    <tr><td style="border:1px solid #999;padding:3px 6px;text-align:center">{午前中|ごぜんちゅう}</td><td style="border:1px solid #999;padding:3px 6px;text-align:center">14:00〜16:00</td></tr>
+    <tr><td style="border:1px solid #999;padding:3px 6px;text-align:center">16:00〜18:00</td><td style="border:1px solid #999;padding:3px 6px;text-align:center">18:00〜21:00</td></tr></table></div></div>`
 };
 
 const SECTIONS = [
@@ -715,8 +725,8 @@ const SECTIONS = [
   opts:['きょうの16{時|じ}〜18{時|じ}です。','あしたの16{時|じ}〜18{時|じ}です。','きょうの18{時|じ}〜21{時|じ}です。','あしたの18{時|じ}〜21{時|じ}です。'], a:3, short:false,
   ask:'メッセージとお{知|し}らせを{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca pesan dan pemberitahuan, lalu jawab.',
   main:[], sub:['いつ','再配達','頼む','今日','あした','～時'],
-  ex:'メッセージは{夜|よる}8{時|じ}（20:05）なので、きょうの{再配達|さいはいたつ}（17:00まで）は、もうたのめません。あしたは6{時|じ}ごろ{寮|りょう}に{帰|かえ}るので、18〜21{時|じ}です。',
-  exId:'👉 Pesan jam 20:05, besok pulang jam 6 sore → 18〜21{時|じ}<br>✕ きょうの16{時|じ}〜18{時|じ}です・きょうの18〜21{時|じ} → sudah jam 8 malam, batas hari ini 17:00<br>✕ あしたの16{時|じ}〜18{時|じ}です → Dewi-san belum pulang'}
+  ex:'メッセージは{夜|よる}8{時|じ}（20:05）なので、きょうの{再配達|さいはいたつ}（17:00まで）は、もうたのめません。あしたは6{時|じ}ごろ{寮|りょう}に{帰|かえ}ります。{夕方|ゆうがた}6{時|じ}は18:00なので、18:00〜21:00です。',
+  exId:'👉 Pesan jam 20:05, besok pulang jam 6 sore (18:00) → 18:00〜21:00<br>✕ きょうの16{時|じ}〜18{時|じ}です・きょうの18〜21{時|じ} → sudah jam 8 malam, batas hari ini 17:00<br>✕ あしたの16{時|じ}〜18{時|じ}です → Dewi-san belum pulang'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

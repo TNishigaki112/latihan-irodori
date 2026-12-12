@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -457,9 +457,10 @@ const PASSAGES = {
   memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📰 さくら{町|まち}のお{知|し}らせ（8{月|がつ}）</p><h3>{七夕|たなばた}のイベントをしました</h3>
     <p class="p">7{月|がつ}7{日|か}に、{駅|えき}の{前|まえ}の{広場|ひろば}で、{七夕|たなばた}のイベントをしました。{当日|とうじつ}は、{子|こ}どもから{大人|おとな}まで、{約|やく}50{人|にん}が{参加|さんか}しました。その{中|なか}の15{人|にん}は、{外国|がいこく}の{人|ひと}でした。みんなで{紙|かみ}の{飾|かざ}りを{作|つく}って、{飾|かざ}りました。</p>
     <p class="p">インドネシアのデウィさんは、「{日本|にほん}の{文化|ぶんか}が{体験|たいけん}できて、よかったです。{飾|かざ}りを{作|つく}るのは{難|むずか}しかったですが、{子|こ}どもたちが{教|おし}えてくれました」と{話|はな}しました。ベトナムのミンさんは、「ベトナムにも{似|に}ている{行事|ぎょうじ}がありますが、{日|ひ}にちが{違|ちが}います。{来年|らいねん}も{参加|さんか}したいです」と{話|はな}しました。</p></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 さくら{市|し}のお{知|し}らせ</p><h3>お{正月|しょうがつ}のお{休|やす}み</h3>
-    <p class="note" style="margin:0 0 6px">・{市|し}の{役所|やくしょ}：12{月|がつ}29{日|にち}（{火|か}）〜1{月|がつ}3{日|か}（{日|にち}）は、お{休|やす}みです。</p>
-    <p class="note" style="margin:0">・ごみ：12{月|がつ}30{日|にち}（{水|すい}）〜1{月|がつ}3{日|か}（{日|にち}）は、ごみの{車|くるま}が{来|き}ません。ごみを{出|だ}さないでください。1{月|がつ}4{日|か}（{月|げつ}）から、いつもの{曜日|ようび}に{出|だ}してください。</p></div>
+    <p style="margin:0;text-align:left;line-height:2"><b>{市|し}の{役所|やくしょ}</b><br>12{月|がつ}29{日|にち}（{火|か}）〜1{月|がつ}3{日|か}（{日|にち}）<br>お{休|やす}みです。</p>
+    <p style="margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--muted);text-align:left;line-height:2;font-variant-numeric:tabular-nums"><b>ごみ</b><br>12{月|がつ}30{日|にち}（{水|すい}）〜1{月|がつ}3{日|か}（{日|にち}）<br>ごみの{車|くるま}が{来|き}ません。ごみを{出|だ}さないでください。<br>1{月|がつ}4{日|か}（{月|げつ}）から、いつもの{曜日|ようび}に{出|だ}してください。</p></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>ニア</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 ニアさんから（12{月|がつ}26{日|にち}）</span></div>
     <p>{寮|りょう}の{部屋|へや}を{掃除|そうじ}したら、ごみがたくさん{出|で}ました。{寮|りょう}のごみの{日|ひ}は、{毎週|まいしゅう}{月曜日|げつようび}と{木曜日|もくようび}です。お{正月|しょうがつ}の{休|やす}みの{前|まえ}に{出|だ}したいんですが、いつ{出|だ}したらいいですか。</p>
@@ -729,7 +730,7 @@ const SECTIONS = [
  {id:'F5', passage:'notice', stem:'{市|し}の{役所|やくしょ}は、{何日|なんにち}から{休|やす}みですか。',
   opts:['12{月|がつ}29{日|にち}からです。','12{月|がつ}30{日|にち}からです。','1{月|がつ}3{日|か}からです。','1{月|がつ}4{日|か}からです。'], a:0,
   main:[], sub:['役所'],
-  ex:'「{市|し}の{役所|やくしょ}：12{月|がつ}29{日|にち}（{火|か}）〜」とあります。12{月|がつ}30{日|にち}は、ごみの{車|くるま}が{来|こ}なくなる{日|ひ}です。',
+  ex:'「{市|し}の{役所|やくしょ}」の{所|ところ}に、「12{月|がつ}29{日|にち}（{火|か}）〜」とあります。12{月|がつ}30{日|にち}は、ごみの{車|くるま}が{来|こ}なくなる{日|ひ}です。',
   exId:'👉 Cari "{市|し}の{役所|やくしょ}"<br>✅ 12{月|がつ}29{日|にち}から<br>✕ 12{月|がつ}30{日|にち}から → libur truk sampah<br>✕ 1{月|がつ}3{日|か}から → hari terakhir libur<br>✕ 1{月|がつ}4{日|か}から → kantor buka lagi'},
  {id:'F6', passage:'notice', stem:'ニアさんは、{何日|なんにち}にごみを{出|だ}したらいいですか。',
   opts:['12{月|がつ}31{日|にち}です。','12{月|がつ}29{日|にち}です。','12{月|がつ}28{日|にち}です。','1{月|がつ}4{日|か}です。'], a:2, short:false,

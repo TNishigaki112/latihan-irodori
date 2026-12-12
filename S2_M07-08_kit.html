@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -448,16 +448,20 @@ const PASSAGES = {
     <p style="margin:0;text-align:left"><b>グエンさん（ベトナム）</b><br>友だちと、{屋台|やたい}の食べ物をたくさん食べました。とてもおいしかったです。でも、ごみを{捨|す}てる{所|ところ}が少なくて、{困|こま}りました。ごみは、家に持って帰りました。</p></div>`,
 
   chizu:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Ini ① peta tempat festival (Taman Momijidai), dan ② papan di pintu masuk tempat festival.</p>
-    <p style="max-width:460px;margin:0 auto 6px;line-height:2.1;word-break:auto-phrase">① {祭|まつ}りの会場の{地図|ちず}（もみじ{台|だい}公園）</p>
+    <p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ① {祭|まつ}りの会場の{地図|ちず}（もみじ{台|だい}公園）</p>
     <div class="notice"><p style="margin:0 0 6px;text-align:right">↑ 北</p><table style="margin:0 auto;border-collapse:collapse;text-align:center;width:100%;max-width:330px">
     <tr><td style="border:1px solid #999;padding:8px 4px;width:34%"><b>ア</b></td><td style="border:1px solid #999;padding:8px 4px;width:33%">{駐車場|ちゅうしゃじょう}</td><td style="border:1px solid #999;padding:8px 4px">北の入口</td></tr>
     <tr><td style="border:1px solid #999;padding:8px 4px"><b>オ</b></td><td style="border:1px solid #999;padding:8px 4px">広場</td><td style="border:1px solid #999;padding:8px 4px"><b>カ</b></td></tr>
     <tr><td style="border:1px solid #999;padding:8px 4px"><b>ウ</b></td><td style="border:1px solid #999;padding:8px 4px">ステージ</td><td style="border:1px solid #999;padding:8px 4px"><b>エ</b></td></tr>
     <tr><td style="border:1px solid #999;padding:8px 4px"><b>イ</b></td><td style="border:1px solid #999;padding:8px 4px">南の入口</td><td style="border:1px solid #999;padding:8px 4px">{屋台|やたい}</td></tr></table></div>
-    <p style="max-width:460px;margin:12px auto 6px;line-height:2.1;word-break:auto-phrase">② 会場の入口の{看板|かんばん}</p>
-    <div class="notice"><h3>自転車を{置|お}く{所|ところ}・{休憩所|きゅうけいじょ}</h3>
-    <p style="margin:0 0 8px;text-align:left">● 自転車<br>　5時まで：{駐車場|ちゅうしゃじょう}のとなり<br>　5時から：南の入口のとなり<br>　（5時からは、車が多くなります）</p>
-    <p style="margin:0;text-align:left">● {休憩所|きゅうけいじょ}：ステージの東<br>　{具合|ぐあい}が悪くなったら、来てください。</p></div>`
+    <p style="margin:12px 0 4px;font-size:15px;font-weight:700">📋 ② 会場の入口の{看板|かんばん}</p>
+    <div class="notice" style="padding:0;border:3px solid #1864ab;border-radius:6px;overflow:hidden"><h3 style="margin:0;padding:6px 8px;background:#1864ab;color:#fff;font-size:20px">自転車を{置|お}く{所|ところ}・{休憩所|きゅうけいじょ}</h3>
+    <div style="padding:8px 14px 12px"><p style="margin:0"><b>● 自転車</b></p>
+    <table style="width:100%;margin:0;border-collapse:collapse;text-align:left;line-height:1.9;font-variant-numeric:tabular-nums">
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">〜17:00</th><td style="border:1px solid #999;padding:3px 6px">{駐車場|ちゅうしゃじょう}のとなり</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 6px;white-space:nowrap">17:00〜</th><td style="border:1px solid #999;padding:3px 6px">南の入口のとなり</td></tr></table>
+    <p style="margin:2px 0 8px;text-align:left">（17:00からは、車が多くなります）</p>
+    <p style="margin:0;text-align:left"><b>● {休憩所|きゅうけいじょ}：ステージの東</b><br>{具合|ぐあい}が悪くなったら、来てください。</p></div></div>`
 };
 
 const SECTIONS = [
@@ -646,8 +650,8 @@ const SECTIONS = [
  {id:'F3', passage:'chizu', stem:'あなたは、夕方6時に、自転車で{祭|まつ}りに来ました。自転車を、{地図|ちず}のどこに{置|お}きますか。',
   opts:['ア','イ','オ','カ'], a:1,
   main:[], sub:['夕方','～時','自転車','祭り','来る','地図','どこ','置く'],
-  ex:'② に「5{時|じ}から：{南|みなみ}の{入口|いりぐち}のとなり」とあります。あなたは6{時|じ}に{来|き}たので、{南|みなみ}の{入口|いりぐち}のとなりに{置|お}きます。① の{地図|ちず}で、{南|みなみ}の{入口|いりぐち}のとなりは、イです。アは{駐車場|ちゅうしゃじょう}のとなりで、5{時|じ}までの{所|ところ}です。カは{北|きた}の{入口|いりぐち}のとなりです。オは、{自転車|じてんしゃ}を{置|お}く{所|ところ}ではありません。',
-  exId:'👉 ② 5{時|じ}から：{南|みなみ}の{入口|いりぐち}のとなり<br>✅ イ<br>✕ ア → {駐車場|ちゅうしゃじょう}のとなり: s.d. jam 5<br>✕ カ → {北|きた}の{入口|いりぐち} (bukan {南|みなみ})<br>✕ オ → bukan tempat sepeda<br>📖 Bab 7 & 8 (membaca)'},
+  ex:'② に「17:00〜　{南|みなみ}の{入口|いりぐち}のとなり」とあります。17:00は、{夕方|ゆうがた}5{時|じ}です。あなたは6{時|じ}（18:00）に{来|き}たので、{南|みなみ}の{入口|いりぐち}のとなりに{置|お}きます。① の{地図|ちず}で、{南|みなみ}の{入口|いりぐち}のとなりは、イです。アは{駐車場|ちゅうしゃじょう}のとなりで、17:00までの{所|ところ}です。カは{北|きた}の{入口|いりぐち}のとなりです。オは、{自転車|じてんしゃ}を{置|お}く{所|ところ}ではありません。',
+  exId:'👉 ② 17:00〜 (= jam 5 sore)：{南|みなみ}の{入口|いりぐち}のとなり<br>✅ イ<br>✕ ア → {駐車場|ちゅうしゃじょう}のとなり: s.d. 17:00<br>✕ カ → {北|きた}の{入口|いりぐち} (bukan {南|みなみ})<br>✕ オ → bukan tempat sepeda<br>📖 Bab 7 & 8 (membaca)'},
  {id:'F4', passage:'chizu', stem:'いっしょに来た友だちが、「頭が痛いです。少し休みたいです」と言っています。{地図|ちず}のどこに行きますか。',
   opts:['ウ','エ','オ','カ'], a:1,
   main:[], sub:['いっしょに','来る','友だち','頭','痛い','少し','休む','言う','地図','どこ','行く'],

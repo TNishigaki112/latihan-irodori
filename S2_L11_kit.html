@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -467,9 +467,11 @@ const PASSAGES = {
     <p style="margin:8px 0">1{階|かい}のインフォメーションまでお{越|こ}しください。そのとき、{名前|なまえ}がわかるカードをお{持|も}ちください。インフォメーションは、{朝|あさ}10{時|じ}から{夜|よる}8{時|じ}までです。</p>
     <p style="margin:10px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)">ひかりモール　インフォメーション<br>{電話|でんわ}：0123-45-6789</p>
     <div aria-hidden="true" style="display:flex;gap:8px;margin-top:14px;font-size:14px"><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↩ {返信|へんしん}</span><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↪ {転送|てんそう}</span></div></div>`,
+
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ポスター：ひかりモールの{入口|いりぐち}</p><h3>{冬|ふゆ}のセール</h3>
-    <p class="note" style="margin:0 0 6px">12{月|がつ}19{日|にち}（{土|ど}）〜27{日|にち}（{日|にち}）</p>
-    <p class="note" style="margin:6px 0 0">・{服|ふく}やくつの{店|みせ}は、{全品|ぜんぴん}10〜30%オフです。<br>・セールの{間|あいだ}は、{店|みせ}は{夜|よる}9{時|じ}まで{営業|えいぎょう}します（いつもは8{時|じ}まで）。<br>・フードコートは、いつもと{同|おな}じで、{夜|よる}8{時|じ}までです。<br>・1{階|かい}のインフォメーションで、ポイントカードを{作|つく}ることができます。</p></div>
+    <p style="margin:0;text-align:center;font-size:18px;font-weight:700">12{月|がつ}19{日|にち}（{土|ど}）〜27{日|にち}（{日|にち}）</p>
+    <p style="margin:6px 0 10px;padding:4px 8px;border-radius:6px;background:#b3261e;color:#fff;text-align:center;line-height:1.8">{服|ふく}やくつの{店|みせ}は<br><b style="font-size:20px">{全品|ぜんぴん}10〜30%オフ</b></p>
+    <p class="note" style="margin:0;text-align:left;line-height:2">・セールの{間|あいだ}は、{店|みせ}は21:00まで{営業|えいぎょう}します（いつもは20:00まで）。<br>・フードコートは、いつもと{同|おな}じで、20:00までです。<br>・1{階|かい}のインフォメーションで、ポイントカードを{作|つく}ることができます。</p></div>
   <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>アディ</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 アディさんから、リナさんへのメッセージ</span></div>
     <p>リナさん、28{日|にち}の{月曜日|げつようび}、{仕事|しごと}のあとで、いっしょにひかりモールに{行|い}きませんか。{新|あたら}しいくつがほしいんです。{仕事|しごと}は6{時|じ}{半|はん}に{終|お}わるので、7{時|じ}ごろ{着|つ}くと{思|おも}います。</p>
@@ -757,8 +759,8 @@ const SECTIONS = [
   opts:['{夜|よる}9{時|じ}までです。','{夜|よる}7{時|じ}までです。','{夜|よる}8{時|じ}までです。','{夜|よる}6{時|じ}{半|はん}までです。'], a:2, short:false,
   ask:'ポスターとアディさんのメッセージを{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca poster dan pesan Adi-san, lalu jawab.',
   main:[], sub:['日','店','何時','営業する','夜','～時','半'],
-  ex:'アディさんたちは28{日|にち}に{行|い}きます。セールは27{日|にち}までなので、28{日|にち}は、いつもと{同|おな}じ{夜|よる}8{時|じ}までです。',
-  exId:'👉 Pesan Adi (tanggal) + poster (jam)<br>✅ 28{日|にち} → セールは27{日|にち}まで → 8{時|じ}まで<br>✕ {夜|よる}9{時|じ}までです → hanya waktu obral<br>✕ {夜|よる}7{時|じ}までです → Adi sampai di mal<br>✕ {夜|よる}6{時|じ}{半|はん}までです → kerja selesai'}
+  ex:'アディさんたちは28{日|にち}に{行|い}きます。セールは27{日|にち}までなので、28{日|にち}は、いつもと{同|おな}じ20:00までです。20:00は、{夜|よる}8{時|じ}です。',
+  exId:'👉 Pesan Adi (tanggal) + poster (jam)<br>✅ 28{日|にち} → セールは27{日|にち}まで → 20:00まで (= jam 8 malam)<br>✕ {夜|よる}9{時|じ}までです → hanya waktu obral<br>✕ {夜|よる}7{時|じ}までです → Adi sampai di mal<br>✕ {夜|よる}6{時|じ}{半|はん}までです → kerja selesai'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];
