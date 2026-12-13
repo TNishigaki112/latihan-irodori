@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -516,7 +516,7 @@ const SECTIONS = [
   opts:['たかい','つよい','ながい','おおきい'], a:1,
   main:['強い'], sub:['風','窓','閉めて（ください）','高い','長い','大きい'],
   ex:'「つよい」です。かぜは「つよい」です。「{大|おお}きい」じゃないです。',
-  exId:'👉 かぜがつよい = angin kencang<br>✅ かぜがつよいです → {窓|まど}を{閉|し}めます<br>✕ おおきい ({大|おお}きい) = besar. "Angin besar" → かぜがつよい<br>✕ たかい ({高|たか}い) = tinggi; mahal<br>✕ ながい ({長|なが}い) = panjang'},
+  exId:'👉 かぜがつよい = angin kencang<br>✅ かぜがつよいです → {窓|まど}を{閉|し}めます<br>✕ おおきい ({大|おお}きい) = besar. "Angin besar" → かぜがつよい<br>✕ たかい ({高|たか}い) = tinggi; mahal<br>✕ ながい ({長|なが}い) = panjang<br>📝 {窓|まど} = jendela / {閉|し}める = menutup'},
  {id:'B4', stem:'{夜中|よなか}に、かみなりが（　　）。',
   opts:['{降|ふ}りました','{吹|ふ}きました','はれました','{鳴|な}りました'], a:3,
   main:['鳴る'], sub:['夜中','雷','降る','吹く','晴れる'],
@@ -526,12 +526,12 @@ const SECTIONS = [
   opts:['{気温|きおん}','てんき','{季節|きせつ}','{風|かぜ}'], a:0,
   main:['気温'], sub:['今','外','～度','とても','寒い','天気','季節','風'],
   ex:'「{気温|きおん}」です。',
-  exId:'👉 {気温|きおん} = suhu udara<br>✅ {外|そと}の{気温|きおん}は、5{度|ど}です<br>✕ てんき = cuaca (はれ, あめ, …)<br>✕ {季節|きせつ} = musim<br>✕ {風|かぜ} = angin'},
+  exId:'👉 {気温|きおん} = suhu udara<br>✅ {外|そと}の{気温|きおん}は、5{度|ど}です<br>✕ てんき = cuaca (はれ, あめ, …)<br>✕ {季節|きせつ} = musim<br>✕ {風|かぜ} = angin<br>📝 {外|そと} = luar'},
  {id:'B6', stem:'あめが（　　）から、{散歩|さんぽ}に{行|い}きませんか。',
   opts:['やみました','{降|ふ}りました','はれました','くもりました'], a:0,
   main:['やむ'], sub:['雨','降る','晴れる','くもる','散歩','行きます','V-ませんか？'],
   ex:'「やみました」です。あめがやみましたから、{外|そと}に{行|い}きます。',
-  exId:'👉 あめがやみます = hujan berhenti<br>✅ あめがやみました → {散歩|さんぽ}に{行|い}きませんか<br>✕ {降|ふ}りました → hujan turun (bukan berhenti)<br>✕ はれました・くもりました → untuk langit/cuaca, bukan untuk あめ'},
+  exId:'👉 あめがやみます = hujan berhenti<br>✅ あめがやみました → {散歩|さんぽ}に{行|い}きませんか<br>✕ {降|ふ}りました → hujan turun (bukan berhenti)<br>✕ はれました・くもりました → untuk langit/cuaca, bukan untuk あめ<br>📝 {散歩|さんぽ} = jalan-jalan'},
  {id:'B7', stem:'{日曜日|にちようび}は、（　　）うちにいました。{朝|あさ}から{夜|よる}まで、あめでしたから。',
   opts:['まいにち','よなか','まいしゅう','いちにち'], a:3,
   main:['1日'], sub:['日曜日','うち','朝','夜','雨','毎日','夜中','毎週'],
@@ -541,17 +541,17 @@ const SECTIONS = [
   opts:['おくれて','おそくて','おきて','つかれて'], a:0,
   main:['遅れる'], sub:['雪','たくさん','降る','バス','遅い','起きます','疲れる'],
   ex:'「{遅|おく}れて」です。',
-  exId:'👉 おくれる ({遅|おく}れる) = terlambat<br>✅ バスがおくれています<br>✕ おそくて → おそい ({遅|おそ}い) = lambat (kata sifat)<br>✕ おきて → おきる ({起|お}きる) = bangun<br>✕ つかれて → つかれる ({疲|つか}れる) = lelah'},
+  exId:'👉 おくれる ({遅|おく}れる) = terlambat<br>✅ バスがおくれています<br>✕ おそくて → おそい ({遅|おそ}い) = lambat (kata sifat)<br>✕ おきて → おきる ({起|お}きる) = bangun<br>✕ つかれて → つかれる ({疲|つか}れる) = lelah<br>📝 ゆき = salju'},
  {id:'B9', stem:'3{月|がつ}になりました。（　　）{暖|あたた}かくなりましたね。',
   opts:['ときどき','いつも','だいぶ','たぶん'], a:2,
   main:['だいぶ'], sub:['～月','なる','暖かい','ときどき','いつも','たぶん'],
   ex:'「だいぶ」です。',
-  exId:'👉 だいぶ = lumayan, jauh (berubah)<br>✅ だいぶ{暖|あたた}かくなりましたね<br>✕ ときどき = kadang-kadang → bukan perubahan musim<br>✕ いつも = selalu<br>✕ たぶん = mungkin'},
+  exId:'👉 だいぶ = lumayan, jauh (berubah)<br>✅ だいぶ{暖|あたた}かくなりましたね<br>✕ ときどき = kadang-kadang → bukan perubahan musim<br>✕ いつも = selalu<br>✕ たぶん = mungkin<br>📝 {暖|あたた}かい = hangat'},
  {id:'B10', stem:'{公園|こうえん}で、ゆきを（　　）。とてもつめたかったです。',
   opts:['{見|み}ました','{触|さわ}りました','{作|つく}りました','{遊|あそ}びました'], a:1,
   main:['触る'], sub:['公園','雪','とても','冷たい','見ます','作る','遊ぶ'],
   ex:'「{触|さわ}りました」です。',
-  exId:'👉 {触|さわ}る = menyentuh<br>✅ ゆきを{触|さわ}りました → {冷|つめ}たい<br>✕ {見|み}ました = melihat (tidak terasa {冷|つめ}たい)<br>✕ {作|つく}りました = membuat<br>✕ {遊|あそ}びました → ゆきで{遊|あそ}びます (bermain dengan salju)'},
+  exId:'👉 {触|さわ}る = menyentuh<br>✅ ゆきを{触|さわ}りました → {冷|つめ}たい<br>✕ {見|み}ました = melihat (tidak terasa {冷|つめ}たい)<br>✕ {作|つく}りました = membuat<br>✕ {遊|あそ}びました → ゆきで{遊|あそ}びます (bermain dengan salju)<br>📝 つめたい = dingin'},
  {id:'B11', stem:'「ゆうべ、あめが{降|ふ}りました。」',
   opts:['きのうの{朝|あさ}、あめが{降|ふ}りました。','きのうの{夜|よる}、あめが{降|ふ}りました。','きょうの{朝|あさ}、あめが{降|ふ}りました。','きょうの{夜|よる}、あめが{降|ふ}りました。'], a:1, short:false,
   ask:'「　」と、{意味|いみ}がだいたいおなじ{文|ぶん}を{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Di soal ini, pilih kalimat yang artinya hampir sama dengan kalimat di dalam 「　」.',
@@ -672,13 +672,13 @@ const SECTIONS = [
   opts:['{雷|かみなり}もすごいでしたね。','{雷|かみなり}もすごかったですね。','{雷|かみなり}もすごいですね。','{雷|かみなり}もすごかったでしたね。'], a:1,
   main:['非過去・過去','すごい'], sub:['ゆうべ','台風','雷','はい'],
   ex:'ゆうべのことですから、{過去|かこ}の{形|かたち}「すごかったです」です。',
-  exId:'👉 すごい (luar biasa, dahsyat) → lampau: すごかったです<br>✅ {雷|かみなり}もすごかったですね (ゆうべ = lampau)<br>✕ {雷|かみなり}もすごいでしたね → ○ すごかったです<br>✕ すごかったでしたね → でした tidak perlu<br>✕ すごいですね → sekarang, bukan ゆうべ'},
+  exId:'👉 すごい (luar biasa, dahsyat) → lampau: すごかったです<br>✅ {雷|かみなり}もすごかったですね (ゆうべ = lampau)<br>✕ {雷|かみなり}もすごいでしたね → ○ すごかったです<br>✕ すごかったでしたね → でした tidak perlu<br>✕ すごいですね → sekarang, bukan ゆうべ<br>📝 ゆうべ = tadi malam'},
  {id:'E5', scene:'Di depan asrama, Anda berbicara dengan Yamada-san, tetangga Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今日|きょう}は、{風|かぜ}が{強|つよ}いですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですね。（　　）</span></span>',
   opts:['それに、{寒|さむ}いですね。','でも、{寒|さむ}いですね。','それに、{寒|さむ}いですか。','でも、{寒|さむ}いですか。'], a:0,
   main:['Sね ＜共感＞'], sub:['今日','風','強い','それに','でも','寒い'],
   ex:'「それに」で、{同|おな}じような{話|はなし}を{足|た}します。{二人|ふたり}とも{寒|さむ}いですから「ね」です。',
-  exId:'👉 それに = selain itu (menambah hal sejenis)<br>✅ それに、{寒|さむ}いですね<br>✕ でも、{寒|さむ}いですね → でも untuk hal yang berlawanan<br>✕ 〜ですか → bertanya; Anda juga merasa dingin'},
+  exId:'👉 それに = selain itu (menambah hal sejenis)<br>✅ それに、{寒|さむ}いですね<br>✕ でも、{寒|さむ}いですね → でも untuk hal yang berlawanan<br>✕ 〜ですか → bertanya; Anda juga merasa dingin<br>📝 {風|かぜ}が{強|つよ}い = angin kencang'},
  {id:'E6', scene:'Anda bekerja di dalam pabrik. Tidak ada jendela. Adi-san, teman Anda, baru masuk dari luar.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{外|そと}は、{雨|あめ}が（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{少|すこ}し{降|ふ}っています。</span></span>',
   opts:['{降|ふ}りましたか。','{降|ふ}りますか。','{降|ふ}っていますか。','やんでいますか。'], a:2,
@@ -690,7 +690,7 @@ const SECTIONS = [
   opts:['どうですか。','どこでしたか。','どうでしたか。','どこですか。'], a:2,
   main:['★感想をたずねる'], sub:['日曜日','家族','海','行きます','天気','いい','よかったです','楽しい','とても','そうですか'],
   ex:'{入門|にゅうもん}{第|だい}17{課|か}の「どうでしたか」です。{日曜日|にちようび}のことですから、{過去|かこ}の{形|かたち}です。',
-  exId:'👉 ★ Bertanya kesan tentang hal yang sudah lewat: 〜はどうでしたか (Pemula Bab 17)<br>✅ どうでしたか → {楽|たの}しかったです<br>✕ どうですか → sekarang, bukan lampau<br>✕ どこでしたか・どこですか → bertanya tempat'},
+  exId:'👉 ★ Bertanya kesan tentang hal yang sudah lewat: 〜はどうでしたか (Pemula Bab 17)<br>✅ どうでしたか → {楽|たの}しかったです<br>✕ どうですか → sekarang, bukan lampau<br>✕ どこでしたか・どこですか → bertanya tempat<br>📝 {楽|たの}しい = menyenangkan'},
  {id:'E8', star:true, scene:'Di asrama. Rina-san, teman Anda, melihat ramalan cuaca di ponselnya. Anda belum melihatnya.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}は、{雪|ゆき}が{降|ふ}りますよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['{本当|ほんとう}ですね。','はい、そうです。','へえ、そうなんですか。','はい、{降|ふ}りました。'], a:2,
@@ -702,7 +702,7 @@ const SECTIONS = [
   opts:['それはいいですね。','それは{大変|たいへん}ですね。','それはよかったですね。','それは{大変|たいへん}でしたね。'], a:3,
   main:['★大変（な）'], sub:['土曜日','台風','電車','止まります','駅','～時間','いい','よかったです'],
   ex:'{入門|にゅうもん}{第|だい}17{課|か}の「{大変|たいへん}でしたね」です。{土曜日|どようび}のことですから、「でした」です。',
-  exId:'👉 ★ Pengalaman berat (sudah lewat) → それは{大変|たいへん}でしたね (Pemula Bab 17)<br>✕ それは{大変|たいへん}ですね → untuk hal yang masih terjadi sekarang<br>✕ それはよかったですね・それはいいですね → untuk hal yang baik'}
+  exId:'👉 ★ Pengalaman berat (sudah lewat) → それは{大変|たいへん}でしたね (Pemula Bab 17)<br>✕ それは{大変|たいへん}ですね → untuk hal yang masih terjadi sekarang<br>✕ それはよかったですね・それはいいですね → untuk hal yang baik<br>📝 {止|と}まる = berhenti'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'8{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -710,22 +710,22 @@ const SECTIONS = [
   opts:['8{度|ど}ぐらいです。','3{度|ど}ぐらいです。','15{度|ど}ぐらいです。','12{度|ど}ぐらいです。'], a:1,
   main:[], sub:['日曜日','朝','何度','～度','～ぐらい','気温'],
   ex:'「{日曜日|にちようび}」の「{朝|あさ}の{気温|きおん}」は、3{度|ど}です。',
-  exId:'👉 Cari {日曜日|にちようび} → {朝|あさ}の{気温|きおん}<br>✅ 3{度|ど}ぐらいです<br>✕ 8{度|ど}ぐらいです → {土曜日|どようび}の{朝|あさ}<br>✕ 15{度|ど} → {日曜日|にちようび}の{昼|ひる}<br>✕ 12{度|ど} → {土曜日|どようび}の{昼|ひる}'},
+  exId:'👉 Cari {日曜日|にちようび} → {朝|あさ}の{気温|きおん}<br>✅ 3{度|ど}ぐらいです<br>✕ 8{度|ど}ぐらいです → {土曜日|どようび}の{朝|あさ}<br>✕ 15{度|ど} → {日曜日|にちようび}の{昼|ひる}<br>✕ 12{度|ど} → {土曜日|どようび}の{昼|ひる}<br>📝 {気温|きおん} = suhu udara'},
  {id:'F2', passage:'notice', stem:'{土曜日|どようび}の{雨|あめ}は、いつやみますか。',
   opts:['{土曜日|どようび}の{夜中|よなか}です。','{土曜日|どようび}の{昼|ひる}です。','{日曜日|にちようび}の{夜中|よなか}です。','{日曜日|にちようび}の{昼|ひる}です。'], a:0,
   main:[], sub:['土曜日','日曜日','雨','やむ','昼','夜中','いつ'],
   ex:'「{土曜日|どようび}の{雨|あめ}は、{夜中|よなか}にやむでしょう」と{書|か}いてあります。',
-  exId:'👉 Tertulis: {土曜日|どようび}の{雨|あめ}は、{夜中|よなか}にやむでしょう<br>✅ {土曜日|どようび}の{夜中|よなか}です<br>✕ {土曜日|どようび}の{昼|ひる}です → masih hujan<br>✕ {日曜日|にちようび}の… → hujan sudah berhenti'},
+  exId:'👉 Tertulis: {土曜日|どようび}の{雨|あめ}は、{夜中|よなか}にやむでしょう<br>✅ {土曜日|どようび}の{夜中|よなか}です<br>✕ {土曜日|どようび}の{昼|ひる}です → masih hujan<br>✕ {日曜日|にちようび}の… → hujan sudah berhenti<br>📝 やむ = berhenti / {夜中|よなか} = tengah malam'},
  {id:'F3', passage:'notice', stem:'{日曜日|にちようび}は、どんな{天気|てんき}ですか。',
   opts:['{雨|あめ}です。{風|かぜ}も{強|つよ}いです。','{晴|は}れです。{風|かぜ}は、あまり{強|つよ}くないです。','{雨|あめ}です。でも、{風|かぜ}は、あまり{強|つよ}くないです。','{晴|は}れです。でも、{風|かぜ}が{強|つよ}いです。'], a:3,
   main:[], sub:['日曜日','天気','雨','晴れ','風','強い','でも','あまり','1日'],
   ex:'{日曜日|にちようび}は「{晴|は}れ」です。「{1日|いちにち}、{風|かぜ}が{強|つよ}いでしょう」と{書|か}いてあります。',
-  exId:'👉 {日曜日|にちようび}: {晴|は}れ + {1日|いちにち}、{風|かぜ}が{強|つよ}いでしょう<br>✅ {晴|は}れです。でも、{風|かぜ}が{強|つよ}いです<br>✕ {風|かぜ}は、あまり{強|つよ}くないです → angin kencang {1日|いちにち} (sepanjang hari)<br>✕ {雨|あめ}です。{風|かぜ}も{強|つよ}いです → {雨|あめ} itu {土曜日|どようび}'},
+  exId:'👉 {日曜日|にちようび}: {晴|は}れ + {1日|いちにち}、{風|かぜ}が{強|つよ}いでしょう<br>✅ {晴|は}れです。でも、{風|かぜ}が{強|つよ}いです<br>✕ {風|かぜ}は、あまり{強|つよ}くないです → angin kencang {1日|いちにち} (sepanjang hari)<br>✕ {雨|あめ}です。{風|かぜ}も{強|つよ}いです → {雨|あめ} itu {土曜日|どようび}<br>📝 {晴|は}れ = cerah'},
  {id:'F4', passage:'sns', stem:'{今|いま}、デウィさんの{町|まち}は、どんな{天気|てんき}ですか。',
   opts:['{雪|ゆき}がやんでいます。','{雨|あめ}が{降|ふ}っています。','{雪|ゆき}が{降|ふ}っています。','{雨|あめ}がやんでいます。'], a:2,
   main:[], sub:['今','町','天気','雪','雨','降る','やむ'],
   ex:'「{雪|ゆき}は、{今|いま}もまだ{降|ふ}っています」と{書|か}いてあります。',
-  exId:'👉 Tertulis: {雪|ゆき}は、{今|いま}もまだ{降|ふ}っています<br>✅ {雪|ゆき}が{降|ふ}っています<br>✕ {雪|ゆき}がやんでいます → salju masih turun<br>✕ {雨|あめ}が{降|ふ}っています → itu ジャカルタ (ニアさん)<br>✕ {雨|あめ}がやんでいます → tidak ada di tulisan'},
+  exId:'👉 Tertulis: {雪|ゆき}は、{今|いま}もまだ{降|ふ}っています<br>✅ {雪|ゆき}が{降|ふ}っています<br>✕ {雪|ゆき}がやんでいます → salju masih turun<br>✕ {雨|あめ}が{降|ふ}っています → itu ジャカルタ (ニアさん)<br>✕ {雨|あめ}がやんでいます → tidak ada di tulisan<br>📝 やむ = berhenti'},
  {id:'F5', passage:'sns', stem:'デウィさんは、どうしてバスで{工場|こうじょう}に{行|い}きますか。',
   opts:['{雪|ゆき}がきれいですから。','{電車|でんしゃ}が{遅|おく}れていますから。','バスが{遅|おく}れていますから。','{気温|きおん}がマイナスですから。'], a:1,
   main:[], sub:['どうして','バス','工場','行きます','雪','きれい（な）','電車','遅れる','気温','マイナス'],
@@ -735,12 +735,12 @@ const SECTIONS = [
   opts:['{午前|ごぜん}8{時|じ}からです。','{午後|ごご}8{時|じ}からです。','{午前|ごぜん}1{時|じ}からです。','{午後|ごご}1{時|じ}からです。'], a:3,
   main:[], sub:['明日','仕事','何時','午前','午後','～時'],
   ex:'「8{時|じ}からじゃないです。{午後|ごご}1{時|じ}からです」と{書|か}いてあります。',
-  exId:'👉 Tertulis: 8{時|じ}からじゃないです。{午後|ごご}1{時|じ}からです<br>✅ {午後|ごご}1{時|じ}からです<br>✕ {午前|ごぜん}8{時|じ}からです → biasanya, tapi besok tidak<br>✕ {午後|ごご}8{時|じ}・{午前|ごぜん}1{時|じ} → tidak ada di pesan'},
+  exId:'👉 Tertulis: 8{時|じ}からじゃないです。{午後|ごご}1{時|じ}からです<br>✅ {午後|ごご}1{時|じ}からです<br>✕ {午前|ごぜん}8{時|じ}からです → biasanya, tapi besok tidak<br>✕ {午後|ごご}8{時|じ}・{午前|ごぜん}1{時|じ} → tidak ada di pesan<br>📝 {午前|ごぜん} = pagi / {午後|ごご} = siang, sore'},
  {id:'F7', passage:'memo', stem:'{明日|あした}の{朝|あさ}は、どうしますか。',
   opts:['{工場|こうじょう}で{仕事|しごと}をします。','{自転車|じてんしゃ}で{工場|こうじょう}に{行|い}きます。','{寮|りょう}にいます。','{工場|こうじょう}まで{歩|ある}いて{行|い}きます。'], a:2,
   main:[], sub:['明日','朝','工場','仕事','自転車','行きます','寮','歩いて'],
   ex:'「{朝|あさ}は、{寮|りょう}にいてください」と{書|か}いてあります。',
-  exId:'👉 Tertulis: {朝|あさ}は、{寮|りょう}にいてください<br>✅ {寮|りょう}にいます<br>✕ {工場|こうじょう}で{仕事|しごと}をします → {仕事|しごと}は{午後|ごご}から<br>✕ {自転車|じてんしゃ} → だめです<br>✕ {歩|ある}いて{行|い}きます → itu {午後|ごご}'}
+  exId:'👉 Tertulis: {朝|あさ}は、{寮|りょう}にいてください<br>✅ {寮|りょう}にいます<br>✕ {工場|こうじょう}で{仕事|しごと}をします → {仕事|しごと}は{午後|ごご}から<br>✕ {自転車|じてんしゃ} → だめです<br>✕ {歩|ある}いて{行|い}きます → itu {午後|ごご}<br>📝 {寮|りょう} = asrama'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

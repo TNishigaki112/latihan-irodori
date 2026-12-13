@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -514,12 +514,12 @@ const SECTIONS = [
   opts:['{多|おお}い','{遠|とお}い','{遅|おそ}い','{広|ひろ}い'], a:1,
   main:['遠い'], sub:['寮','会社','歩いて','～分','ちょっと','多い','遅い','広い'],
   ex:'「{遠|とお}い」です。{歩|ある}いて50{分|ぷん}は、{遠|とお}いです。',
-  exId:'✅ {遠|とお}い = jauh<br>✕ {多|おお}い = banyak<br>✕ {遅|おそ}い = lambat, terlambat<br>✕ {広|ひろ}い = luas'},
+  exId:'✅ {遠|とお}い = jauh<br>✕ {多|おお}い = banyak<br>✕ {遅|おそ}い = lambat, terlambat<br>✕ {広|ひろ}い = luas<br>📝 {歩|ある}く = berjalan kaki'},
  {id:'B3', stem:'{夜|よる}の{公園|こうえん}は、{人|ひと}が（　　）です。とてもしずかです。',
   opts:['{多|おお}い','{小|ちい}さい','{少|すく}ない','せまい'], a:2,
   main:['少ない'], sub:['夜','公園','人','とても','静か（な）','多い','小さい','せまい'],
   ex:'「{少|すく}ない」です。{人|ひと}が{少|すく}ないですから、しずかです。',
-  exId:'✅ {少|すく}ない = sedikit<br>✕ {多|おお}い = banyak → tidak cocok dengan しずか<br>✕ {小|ちい}さい = kecil (ukuran), bukan jumlah<br>✕ せまい = sempit'},
+  exId:'✅ {少|すく}ない = sedikit<br>✕ {多|おお}い = banyak → tidak cocok dengan しずか<br>✕ {小|ちい}さい = kecil (ukuran), bukan jumlah<br>✕ せまい = sempit<br>📝 しずか（な） = sepi, tenang'},
  {id:'B4', stem:'このまちの{人|ひと}は、あまり{話|はな}しません。ちょっと（　　）です。',
   opts:['{寒|さむ}い','すずしい','{低|ひく}い','{冷|つめ}たい'], a:3,
   main:['冷たい'], sub:['町','人','あまり','話す','ちょっと','寒い','すずしい','低い'],
@@ -529,12 +529,12 @@ const SECTIONS = [
   opts:['{安|やす}い','{住|す}みやすい','{冷|つめ}たい','{忙|いそが}しい'], a:1,
   main:['住みやすい'], sub:['私','町','駅','近く','スーパー','コンビニ','N1やN2','人','やさしい','とても','安い','冷たい','忙しい'],
   ex:'「すみやすい」です。スーパーもコンビニもあって、{人|ひと}もやさしいです。',
-  exId:'✅ {住|す}みやすい = nyaman untuk ditinggali<br>✕ {安|やす}い = murah. Mirip, tapi beda!<br>✕ {冷|つめ}たい = dingin (tidak ramah)<br>✕ {忙|いそが}しい = sibuk'},
+  exId:'✅ {住|す}みやすい = nyaman untuk ditinggali<br>✕ {安|やす}い = murah. Mirip, tapi beda!<br>✕ {冷|つめ}たい = dingin (tidak ramah)<br>✕ {忙|いそが}しい = sibuk<br>📝 やさしい = baik hati'},
  {id:'B6', stem:'{私|わたし}のまちは、バスがすくなくて、{駅|えき}もとおいです。ちょっと（　　）です。',
   opts:['{不便|ふべん}','{便利|べんり}','{有名|ゆうめい}','きれい'], a:0,
   main:['不便（な）'], sub:['私','町','バス','少ない','駅','遠い','ちょっと','便利（な）','有名（な）','きれい（な）'],
   ex:'「{不便|ふべん}」です。バスがすくなくて、{駅|えき}もとおいです。',
-  exId:'✅ {不便|ふべん} = tidak praktis (susah pergi ke mana-mana)<br>✕ {便利|べんり} = praktis → kebalikannya<br>✕ {有名|ゆうめい} = terkenal<br>✕ きれい = indah, bersih'},
+  exId:'✅ {不便|ふべん} = tidak praktis (susah pergi ke mana-mana)<br>✕ {便利|べんり} = praktis → kebalikannya<br>✕ {有名|ゆうめい} = terkenal<br>✕ きれい = indah, bersih<br>📝 すくない = sedikit / とおい = jauh'},
  {id:'B7', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ひまわり{公園|こうえん}は、{私|わたし}の（　　）です。とてもきれいですよ。</span></span>',
   opts:['ところ','{好|す}き','もの','おすすめ'], a:3,
   main:['おすすめ'], sub:['公園','私','とても','きれい（な）','ところ','好き（な）','もの'],
@@ -544,12 +544,12 @@ const SECTIONS = [
   opts:['{静|しず}か','{有名|ゆうめい}','にぎやか','きれい'], a:2,
   main:['★にぎやか（な）'], sub:['金曜日','夜','駅','前','人','多い','とても','静か（な）','有名（な）','きれい（な）'],
   ex:'{入門|にゅうもん}{第|だい}14{課|か}の「にぎやか」です。',
-  exId:'✅ にぎやか = ramai, meriah (Pemula Bab 14)<br>✕ {静|しず}か = tenang, sepi → kebalikannya<br>✕ {有名|ゆうめい} = terkenal<br>✕ きれい = indah, bersih'},
+  exId:'✅ にぎやか = ramai, meriah (Pemula Bab 14)<br>✕ {静|しず}か = tenang, sepi → kebalikannya<br>✕ {有名|ゆうめい} = terkenal<br>✕ きれい = indah, bersih<br>📝 おおい = banyak'},
  {id:'B9', star:true, stem:'このまちは、{山|やま}も{海|うみ}もあって、（　　）がきれいです。',
   opts:['{天気|てんき}','{景色|けしき}','{元気|げんき}','{部屋|へや}'], a:1,
   main:['★景色'], sub:['町','山','海','天気','元気（な）','部屋','きれい（な）'],
   ex:'{入門|にゅうもん}{第|だい}18{課|か}の「{景色|けしき}」です。',
-  exId:'✅ {景色|けしき} = pemandangan (Pemula Bab 18)<br>✕ {天気|てんき} = cuaca → {天気|てんき}がいい (bukan きれい)<br>✕ {元気|げんき} = sehat, bersemangat<br>✕ {部屋|へや} = kamar'},
+  exId:'✅ {景色|けしき} = pemandangan (Pemula Bab 18)<br>✕ {天気|てんき} = cuaca → {天気|てんき}がいい (bukan きれい)<br>✕ {元気|げんき} = sehat, bersemangat<br>✕ {部屋|へや} = kamar<br>📝 {山|やま} = gunung / {海|うみ} = laut'},
  {id:'B10', stem:'「あのしょくどうは、{人気|にんき}があります。」',
   opts:['あのしょくどうは、ちょっとせまいです。','あのしょくどうは、とても{新|あたら}しいです。','あのしょくどうは、いつも{人|ひと}がおおいです。','あのしょくどうは、{駅|えき}からちょっととおいです。'], a:2, short:false,
   ask:'「　」と、{意味|いみ}がだいたいおなじ{文|ぶん}を{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Di soal ini, pilih kalimat yang artinya (hampir) sama dengan kalimat di dalam 「　」.',
@@ -661,7 +661,7 @@ const SECTIONS = [
   opts:['{店|みせ}が{少|すく}なくて、ちょっと{不便|ふべん}です。','きれいで、とてもいいです。','まだ、よくわかりません。','{人|ひと}がちょっと{冷|つめ}たいです。'], a:1,
   main:['ナA-で、～'], sub:['今','町','どう','いい','店','少ない','ちょっと','不便（な）','きれい（な）','とても','まだ','よく','わかります','人','冷たい'],
   ex:'{田中|たなか}さんは「それはよかったですね」ですから、いいことです。「きれいで、とてもいいです」です。',
-  exId:'👉 それはよかったですね → Anda bicara tentang hal yang baik (positif)<br>✅ きれいで、とてもいいです = indah dan sangat bagus<br>✕ {店|みせ}が{少|すく}なくて、ちょっと{不便|ふべん}です → negatif<br>✕ {人|ひと}がちょっと{冷|つめ}たいです → negatif<br>✕ まだ、よくわかりません → bukan hal yang baik'},
+  exId:'👉 それはよかったですね → Anda bicara tentang hal yang baik (positif)<br>✅ きれいで、とてもいいです = indah dan sangat bagus<br>✕ {店|みせ}が{少|すく}なくて、ちょっと{不便|ふべん}です → tidak praktis<br>✕ {人|ひと}がちょっと{冷|つめ}たいです → tidak ramah<br>✕ まだ、よくわかりません → bukan hal yang baik'},
  {id:'E2', scene:'Di kantor. Lawan bicara: senior Anda, Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「さくら{公園|こうえん}」を{知|し}っていますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{寮|りょう}の{近|ちか}くの、{大|おお}きい{公園|こうえん}ですよ。</span></span>',
   opts:['はい、{知|し}っています。','いいえ、{知|し}っていません。','はい、{知|し}ります。','いいえ、{知|し}りません。'], a:3,
@@ -685,7 +685,7 @@ const SECTIONS = [
   opts:['せまいけど、{駅|えき}の{近|ちか}くです。','{広|ひろ}いけど、{駅|えき}の{近|ちか}くです。','{広|ひろ}いけど、{駅|えき}から{遠|とお}いです。','せまいけど、{駅|えき}から{遠|とお}いです。'], a:2,
   main:['イA-いけど、～'], sub:['新しい','寮','どう','広い','せまい','駅','近く','遠い','ちょっと','大変（な）'],
   ex:'「{広|ひろ}いけど、{駅|えき}から{遠|とお}いです」です。いいこと（{広|ひろ}い）と、よくないこと（{遠|とお}い）を「けど」でつなぎます。',
-  exId:'👉 baik + tidak baik → 〜けど (tetapi)<br>✅ {広|ひろ}いけど、{駅|えき}から{遠|とお}いです = luas, tetapi jauh dari stasiun<br>✕ せまいけど、{駅|えき}から{遠|とお}いです → dua-duanya tidak baik, jadi bukan けど<br>✕ {広|ひろ}いけど、{駅|えき}の{近|ちか}くです → dua-duanya baik. Dan tidak cocok dengan {駅|えき}から{遠|とお}いのは<br>✕ せまいけど、{駅|えき}の{近|ちか}くです → tidak cocok dengan {駅|えき}から{遠|とお}いのは'},
+  exId:'👉 baik + tidak baik → 〜けど (tetapi)<br>✅ {広|ひろ}いけど、{駅|えき}から{遠|とお}いです = luas, tetapi jauh dari stasiun<br>✕ せまいけど、{駅|えき}から{遠|とお}いです → dua-duanya tidak baik, jadi bukan けど<br>✕ {広|ひろ}いけど、{駅|えき}の{近|ちか}くです → dua-duanya baik<br>✕ せまいけど、{駅|えき}の{近|ちか}くです → tidak cocok dengan {駅|えき}から{遠|とお}いのは<br>📝 せまい = sempit'},
  {id:'E6', scene:'Di kantor. Lawan bicara: senior Anda, Tanaka-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日曜日|にちようび}は、よく「あおばモール」に{行|い}きます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あおばモール？（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{大|おお}きいショッピングモールです。{店|みせ}がたくさんあって、{楽|たの}しいですよ。</span></span>',
   opts:['どこですか。','いつ{行|い}きますか。','どんなところですか。','だれと{行|い}きますか。'], a:2,
@@ -709,13 +709,13 @@ const SECTIONS = [
   opts:['ちょっと{不便|ふべん}で、{砂浜|すなはま}もあまりきれいじゃないです。','ちょっと{不便|ふべん}だけど、{砂浜|すなはま}がとてもきれいですよ。','ちょっと{不便|ふべん}で、{砂浜|すなはま}がとてもきれいですよ。','ちょっと{不便|ふべん}だけど、{砂浜|すなはま}もあまりきれいじゃないです。'], a:1,
   main:['ナA-だけど、～'], sub:['ビーチ','どう','ちょっと','不便（な）','砂浜','あまり','きれい（な）','とても','車','行きます'],
   ex:'「ちょっと{不便|ふべん}だけど、{砂浜|すなはま}がとてもきれいですよ」です。よくないこと（{不便|ふべん}）と、いいこと（きれい）を「だけど」でつなぎます。',
-  exId:'👉 tidak baik + baik → kata sifat な + だけど (tetapi)<br>✅ ちょっと{不便|ふべん}だけど、{砂浜|すなはま}がとてもきれいですよ<br>✕ ちょっと{不便|ふべん}で、{砂浜|すなはま}がとてもきれいですよ → で = "dan", bukan "tetapi"<br>✕ 〜{砂浜|すなはま}もあまりきれいじゃないです → tidak ada hal baik. Tidak cocok dengan {車|くるま}で{行|い}きます'},
+  exId:'👉 tidak baik + baik → kata sifat な + だけど (tetapi)<br>✅ ちょっと{不便|ふべん} (tidak praktis) だけど、{砂浜|すなはま}がとてもきれいですよ<br>✕ ちょっと{不便|ふべん}で、{砂浜|すなはま}がとてもきれいですよ → で = "dan", bukan "tetapi"<br>✕ 〜{砂浜|すなはま}もあまりきれいじゃないです → tidak ada hal baik. Tidak cocok dengan {車|くるま}で{行|い}きます'},
  {id:'E10', star:true, scene:'Telepon dengan teman Anda, Adi-san. Ia tinggal di kota lain.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">アディさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今|いま}の{町|まち}の{人|ひと}は、どう？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">アディさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そう。それはいいね。</span></span>',
   opts:['みんな{親切|しんせつ}だけど、{住|す}みやすいです。','みんな{親切|しんせつ}くて、{住|す}みやすいです。','みんな{親切|しんせつ}な、{住|す}みやすいです。','みんな{親切|しんせつ}で、{住|す}みやすいです。'], a:3,
   main:['★親切（な）'], sub:['今','町','人','どう','みんな','住みやすい','ナA-で、～','ナA-だけど、～','いい'],
   ex:'{第|だい}1{課|か}の「{親切|しんせつ}（な）」です。ナ{形容詞|けいようし}ですから「{親切|しんせつ}で」です。',
-  exId:'👉 {親切|しんせつ}(な) = baik hati, ramah (Bab 1) → {親切|しんせつ}で、〜<br>✅ みんな{親切|しんせつ}で、{住|す}みやすいです<br>✕ みんな{親切|しんせつ}くて、{住|す}みやすいです → くて hanya untuk kata sifat い<br>✕ {親切|しんせつ}な、〜 → な hanya sebelum kata benda<br>✕ {親切|しんせつ}だけど、〜 → dua-duanya baik, bukan "tetapi"<br>💡 Dengan teman, gaya santai (〜よ) juga boleh'}
+  exId:'👉 {親切|しんせつ}(な) = baik hati, ramah (Bab 1) → {親切|しんせつ}で、〜<br>✅ みんな{親切|しんせつ}で、{住|す}みやすいです<br>✕ みんな{親切|しんせつ}くて、{住|す}みやすいです → くて hanya untuk kata sifat い<br>✕ {親切|しんせつ}な、〜 → な hanya sebelum kata benda<br>✕ {親切|しんせつ}だけど、〜 → dua-duanya baik<br>💡 Dengan teman, gaya santai (〜よ) juga boleh<br>📝 {住|す}みやすい = nyaman ditinggali'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'8{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -723,27 +723,27 @@ const SECTIONS = [
   opts:['{便利|べんり}で、とても{静|しず}かな{町|まち}です。','{静|しず}かだけど、ちょっと{不便|ふべん}です。','{不便|ふべん}だけど、とてもにぎやかです。','{店|みせ}が{多|おお}くて、とても{便利|べんり}です。'], a:1,
   main:[], sub:['町','どんな','便利（な）','とても','静か（な）','ちょっと','不便（な）','にぎやか（な）','店','多い'],
   ex:'「{静|しず}かだけど、ちょっと{不便|ふべん}です」です。',
-  exId:'👉 Cari 「{私|わたし}の{町|まち}は」<br>✅ {店|みせ}が{少|すく}ない・ちょっと{不便|ふべん}, tetapi とても{静|しず}か<br>✕ {店|みせ}が{多|おお}くて、とても{便利|べんり}です → {店|みせ}が{少|すく}ない, jadi tidak {便利|べんり}<br>✕ {便利|べんり}で、とても{静|しず}かな{町|まち}です → tidak {便利|べんり}<br>✕ {不便|ふべん}だけど、とてもにぎやかです → kota Dewi {静|しず}か'},
+  exId:'👉 Cari 「{私|わたし}の{町|まち}は」<br>✅ ちょっと{不便|ふべん} (tidak praktis), tetapi とても{静|しず}か (tenang)<br>✕ {店|みせ}が{多|おお}くて、とても{便利|べんり}です → {店|みせ}が{少|すく}ない, jadi tidak {便利|べんり}<br>✕ {便利|べんり}で、とても{静|しず}かな{町|まち}です → tidak {便利|べんり}<br>✕ {不便|ふべん}だけど、とてもにぎやかです → kota Dewi {静|しず}か'},
  {id:'F2', passage:'sns', stem:'デウィさんは、{休|やす}みの{日|ひ}に{何|なに}をしますか。',
   opts:['{会社|かいしゃ}の{人|ひと}と、{海|うみ}でつりをします。','{寮|りょう}の{友|とも}だちと、{海|うみ}でつりをします。','{会社|かいしゃ}の{人|ひと}と、{川|かわ}でつりをします。','{寮|りょう}の{友|とも}だちと、{川|かわ}でつりをします。'], a:3,
   main:[], sub:['休みの日','何','会社','人','寮','友だち','海','川','近く','つり'],
   ex:'「{寮|りょう}の{友|とも}だちと、{川|かわ}でつりをします」です。',
-  exId:'👉 Cari 「{休|やす}みの{日|ひ}は」<br>✅ {寮|りょう}の{友|とも}だちと、{近|ちか}くの{川|かわ}でつりをします<br>✕ {寮|りょう}の{友|とも}だちと、{海|うみ}でつりをします → {川|かわ}, bukan {海|うみ}<br>✕ {会社|かいしゃ}の{人|ひと}と、{川|かわ}でつりをします → dengan teman asrama<br>✕ {会社|かいしゃ}の{人|ひと}と、{海|うみ}でつりをします → dua-duanya salah'},
+  exId:'👉 Cari 「{休|やす}みの{日|ひ}は」<br>✅ {寮|りょう}の{友|とも}だちと、{近|ちか}くの{川|かわ}でつりをします<br>✕ {寮|りょう}の{友|とも}だちと、{海|うみ}でつりをします → {川|かわ} (sungai), bukan {海|うみ} (laut)<br>✕ {会社|かいしゃ}の{人|ひと}と、{川|かわ}でつりをします → dengan teman asrama<br>✕ {会社|かいしゃ}の{人|ひと}と、{海|うみ}でつりをします → dua-duanya salah'},
  {id:'F3', passage:'memo', stem:'つばめ{温泉|おんせん}へは、{駅|えき}から{何|なに}で{行|い}きますか。',
   opts:['バスで{行|い}きます。','{歩|ある}いて{行|い}きます。','{自転車|じてんしゃ}で{行|い}きます。','{電車|でんしゃ}で{行|い}きます。'], a:0,
   main:[], sub:['温泉','駅','何','行きます','バス','歩いて','自転車','電車'],
   ex:'「バスで{行|い}きます」です。「{駅|えき}の{前|まえ}からバスがあります」です。',
-  exId:'👉 Cari 「{駅|えき}から」<br>✅ {駅|えき}の{前|まえ}からバスがあります → バスで20{分|ぷん}<br>✕ {歩|ある}いて{行|い}きます → {少|すこ}し{遠|とお}い<br>✕ {自転車|じてんしゃ}で{行|い}きます・{電車|でんしゃ}で{行|い}きます → tidak tertulis'},
+  exId:'👉 Cari 「{駅|えき}から」<br>✅ {駅|えき}の{前|まえ}からバスがあります → バスで20{分|ぷん}<br>✕ {歩|ある}いて{行|い}きます → {少|すこ}し{遠|とお}い<br>✕ {自転車|じてんしゃ}で{行|い}きます・{電車|でんしゃ}で{行|い}きます → tidak tertulis<br>📝 {遠|とお}い = jauh'},
  {id:'F4', passage:'memo', stem:'どうして、{朝|あさ}{行|い}くのがいいですか。',
   opts:['{朝|あさ}は、バスが{多|おお}いですから。','{人気|にんき}がありますから。','{駅|えき}の{前|まえ}にありますから。','{朝|あさ}は、お{風呂|ふろ}が{安|やす}いですから。'], a:1,
   main:[], sub:['朝','行きます','いい','バス','多い','人気','駅','前','お風呂','安い'],
   ex:'「{人気|にんき}がありますから」です。{人|ひと}が{多|おお}いですから、{朝|あさ}がいいです。',
-  exId:'👉 Cari 〜から (alasan)<br>✅ {人気|にんき}がありますから、{朝|あさ}{行|い}くのがいいですよ<br>✕ {駅|えき}の{前|まえ}にありますから → tertulis: {駅|えき}から{少|すこ}し{遠|とお}い<br>✕ {朝|あさ}は、バスが{多|おお}いですから・{朝|あさ}は、お{風呂|ふろ}が{安|やす}いですから → tidak tertulis'},
+  exId:'👉 Cari 〜から (alasan)<br>✅ {人気|にんき}がありますから、{朝|あさ}{行|い}くのがいいですよ<br>✕ {駅|えき}の{前|まえ}にありますから → tertulis: {駅|えき}から{少|すこ}し{遠|とお}い<br>✕ {朝|あさ}は、バスが{多|おお}いですから・{朝|あさ}は、お{風呂|ふろ}が{安|やす}いですから → tidak tertulis<br>📝 {人気|にんき}がある = populer'},
  {id:'F5', passage:'notice', stem:'あおばビーチで{泳|およ}ぐことができるのは、いつですか。',
   opts:['7{月|がつ}と8{月|がつ}です。','{一年中|いちねんじゅう}です。','{月曜日|げつようび}と{火曜日|かようび}です。','{毎日|まいにち}、{夕方|ゆうがた}だけです。'], a:0,
   main:[], sub:['ビーチ','泳ぐ','いつ','～月','一年中','月曜日','火曜日','毎日','夕方'],
   ex:'「7{月|がつ}と8{月|がつ}です」です。',
-  exId:'👉 Cari ③ あおばビーチ<br>✅ 7{月|がつ}と8{月|がつ}は、{泳|およ}ぐことができます<br>✕ {一年中|いちねんじゅう}です・{毎日|まいにち}、{夕方|ゆうがた}だけです → hanya bulan Juli dan Agustus<br>✕ {月曜日|げつようび}と{火曜日|かようび}です → tidak tertulis di ③'},
+  exId:'👉 Cari ③ あおばビーチ<br>✅ 7{月|がつ}と8{月|がつ}は、{泳|およ}ぐことができます<br>✕ {一年中|いちねんじゅう}です・{毎日|まいにち}、{夕方|ゆうがた}だけです → hanya bulan Juli dan Agustus<br>✕ {月曜日|げつようび}と{火曜日|かようび}です → tidak tertulis di ③<br>📝 {泳|およ}ぐ = berenang'},
  {id:'F6', passage:'notice', stem:'{月曜日|げつようび}は、どこが{休|やす}みですか。',
   opts:['ひまわり{公園|こうえん}です。','あおばビーチです。','みなと{食堂|しょくどう}です。','バーベキュー{場|じょう}です。'], a:2,
   main:[], sub:['月曜日','休み','公園','ビーチ','食堂','バーベキュー場'],
@@ -753,7 +753,7 @@ const SECTIONS = [
   opts:['{泳|およ}ぐことができます。','{魚|さかな}の{料理|りょうり}を{食|た}べることができます。','{砂浜|すなはま}を{歩|ある}くことができます。','{自転車|じてんしゃ}に{乗|の}ることができます。'], a:3,
   main:[], sub:['公園','何','泳ぐ','魚','料理','食べます','砂浜','歩いて','自転車','乗ります'],
   ex:'「{自転車|じてんしゃ}に{乗|の}ることができます」です。サイクリングコースがあります。',
-  exId:'👉 Cari ① ひまわり{公園|こうえん}<br>✅ サイクリングコース → {自転車|じてんしゃ}に{乗|の}ることができます<br>✕ {泳|およ}ぐことができます・{砂浜|すなはま}を{歩|ある}くことができます → ③ あおばビーチ<br>✕ {魚|さかな}の{料理|りょうり}を{食|た}べることができます → ② みなと{食堂|しょくどう}'}
+  exId:'👉 Cari ① ひまわり{公園|こうえん}<br>✅ サイクリングコース → {自転車|じてんしゃ}に{乗|の}る (naik sepeda) ことができます<br>✕ {泳|およ}ぐことができます・{砂浜|すなはま}を{歩|ある}くことができます → ③ あおばビーチ<br>✕ {魚|さかな}の{料理|りょうり}を{食|た}べることができます → ② みなと{食堂|しょくどう}'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

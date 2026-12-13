@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -553,18 +553,18 @@ const SECTIONS = [
   opts:['{大変|たいへん}でしたから','{大変|たいへん}でしたけど','{大変|たいへん}ですから','{大変|たいへん}ですけど'], a:0,
   main:['ナA-です／イA-いです から','S1から、S2','非過去・過去','つなぐ言い方：から（3課）・けど（5課）・くて／で（5課）・て（2・6課）・じゃなくて（6課）','時の言い方：ます・ました・ています（1・2・4課）・なります（3課）・でしょう（4課）'], sub:['先週','仕事','大変（な）','日本語','勉強','あまり','ナA-だけど、～'],
   ex:'「{大変|たいへん}でしたから」です。「{先週|せんしゅう}」は{前|まえ}のことですから「でした」です。{仕事|しごと}が{大変|たいへん}でしたから、{勉強|べんきょう}をあまりしませんでした。',
-  exId:'👉 alasan → 〜から. Sudah lewat → 〜でした<br>✅ {先週|せんしゅう} (lampau)・{勉強|べんきょう}を、あまりしませんでした (akibat) → {大変|たいへん}でしたから<br>✕ {大変|たいへん}でしたけど → {大変|たいへん} adalah alasannya<br>✕ 〜ですから・〜ですけど → {先週|せんしゅう}: lampau<br>📖 Bab 3 (〜から) & 4 ({過去|かこ})'},
+  exId:'👉 alasan → 〜から. Sudah lewat → 〜でした<br>✅ {先週|せんしゅう} (lampau)・{勉強|べんきょう}を、あまりしませんでした (akibat) → {大変|たいへん}でしたから<br>✕ {大変|たいへん}でしたけど → {大変|たいへん} adalah alasannya<br>✕ 〜ですから・〜ですけど → {先週|せんしゅう}: lampau<br>📝 {大変|たいへん}（な） = berat<br>📖 Bab 3 (〜から) & 4 ({過去|かこ})'},
  {id:'D5', stem:'「インダさんは、英語ができます。」',
   opts:['インダさんは、英語を{教|おし}えるのが好きです。','インダさんは、英語を話すことができます。','インダさんは、英語を話すのが好きです。','インダさんは、英語を{教|おし}えることができます。'], a:1, short:false,
   ask:'「　」の{文|ぶん}と{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', askId:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.',
   main:['Nができます','V-ることができます','「の」と「こと」：のが好きです・のが苦手です（2・3課）・ことです（2課）・ことができます（5課）・Nができます（2課）'], sub:['英語','話す','教える','V-るのが好きです'],
   ex:'「Nができます」と「V-ることができます」は、{同|おな}じ{意味|いみ}です。「{英語|えいご}ができます」は、「{英語|えいご}を{話|はな}すことができます」です。',
-  exId:'👉 Nができます = V-ることができます (bisa)<br>✕ インダさんは、{英語|えいご}を{教|おし}えることができます → bisa mengajar (lain artinya)<br>✕ 〜のが{好|す}きです → suka (belum tentu bisa)<br>📖 Bab 2 (Nができます) & 5 (〜ことができます)'},
+  exId:'👉 Nができます = V-ることができます (bisa)<br>✕ インダさんは、{英語|えいご}を{教|おし}えることができます → bisa mengajar (lain artinya)<br>✕ 〜のが{好|す}きです → suka (belum tentu bisa)<br>📝 {話|はな}す = berbicara<br>📖 Bab 2 (Nができます) & 5 (〜ことができます)'},
  {id:'D6', stem:'{駅|えき}の前のインドネシアの{料理|りょうり}の店は、ナシゴレンが1200円です。ちょっと（　　）、とてもおいしいですよ。',
   opts:['高くて','高いけど','安いけど','安くて'], a:1,
   main:['イA-いけど、～','ナA-だけど、～','Nだけど、～','つなぐ言い方：から（3課）・けど（5課）・くて／で（5課）・て（2・6課）・じゃなくて（6課）'], sub:['駅','前','インドネシア','料理','店','ナシゴレン','～円','高い','安い','とても','おいしい','イA-くて、～'],
   ex:'「{高|たか}いけど」です。1200{円|えん}は、ちょっと{高|たか}いです。{高|たか}い（よくないこと）と、おいしい（いいこと）は{反対|はんたい}ですから、「けど」でつなぎます。',
-  exId:'👉 〜けど、〜 = dua hal yang berlawanan (kurang baik ⇔ baik)<br>✅ 1200{円|えん} → ちょっと{高|たか}い. {高|たか}いけど + とてもおいしい<br>✕ {高|たか}くて → くて untuk dua hal yang searah<br>✕ {安|やす}いけど・{安|やす}くて → 1200{円|えん}: ちょっと{高|たか}い<br>📖 Bab 5 (〜けど・〜くて)'},
+  exId:'👉 〜けど、〜 = dua hal yang berlawanan (kurang baik ⇔ baik)<br>✅ 1200{円|えん} → ちょっと{高|たか}い (mahal). {高|たか}いけど + とてもおいしい<br>✕ {高|たか}くて → くて untuk dua hal yang searah<br>✕ {安|やす}いけど・{安|やす}くて → murah ⇔ 1200{円|えん}<br>📖 Bab 5 (〜けど・〜くて)'},
  {id:'D7', type:'input', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ドディさん、この町の冬は、（　　　）、とても寒いですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">ドディさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へえ、そうですか。</span></span><br>〔{長|なが}い〕',
   accept:['長くて','ながくて'], answers:['{長|なが}くて'],
   ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.',
@@ -600,7 +600,7 @@ const SECTIONS = [
   ask:'Pilih kata yang cocok untuk ア dan イ.',
   main:['N1じゃなくて、N2','ナA-です／イA-いです から','S1から、S2','つなぐ言い方：から（3課）・けど（5課）・くて／で（5課）・て（2・6課）・じゃなくて（6課）'], sub:['今日','昼ご飯','食堂','公園','食べます','V-ませんか？','天気','とても','いい','Nで、～','イA-いけど、～'],
   ex:'ア「じゃなくて」、イ「いいですから」です。{食堂|しょくどう}で{食|た}べません。{公園|こうえん}で{食|た}べます。{天気|てんき}がいいですから、{公園|こうえん}で{食|た}べたいです。',
-  exId:'👉 じゃなくて = bukan …, tetapi … ・ から = alasan<br>✅ ア {食堂|しょくどう} → {公園|こうえん} ・ イ {天気|てんき} = alasan → じゃなくて ・ いいですから<br>✕ ア で → dua tempat ({食堂|しょくどう}で、{公園|こうえん}で)<br>✕ イ いいですけど → tidak berlawanan<br>📖 Bab 6 (N1じゃなくて、N2) & 3 (〜から)'}
+  exId:'👉 じゃなくて = bukan …, tetapi … ・ から = alasan<br>✅ ア {食堂|しょくどう} → {公園|こうえん} ・ イ {天気|てんき} (cuaca) = alasan → じゃなくて ・ いいですから<br>✕ ア で → dua tempat ({食堂|しょくどう}で、{公園|こうえん}で)<br>✕ イ いいですけど → tidak berlawanan<br>📖 Bab 6 (N1じゃなくて、N2) & 3 (〜から)'}
 ]},
 {k:'E', title:'会話', en:'Percakapan', min:'8{分|ぷん}', items:[
  {id:'E1', scene:'Sore hari. Pekerjaan di pabrik sudah selesai. Hari ini Anda bekerja bersama Kinoshita-san, senior Anda. Kalian pulang bersama.', sceneEn:'',
@@ -620,13 +620,13 @@ const SECTIONS = [
   opts:['うん、だいぶ{慣|な}れた。','はい、まだ{慣|な}れません。','はい、だいぶ{慣|な}れました。','いいえ、まだ{慣|な}れません。'], a:2,
   main:['丁寧体・普通体','相手と場面で変える言い方：丁寧体・普通体（1課）・ね（4課）・〜たいんですが…（6課）'], sub:['日本','冬','もう','慣れる','だいぶ','まだ','うん','いえ／いいえ','はい'],
   ex:'「はい、だいぶ{慣|な}れました」です。{先輩|せんぱい}には「です・ます」で{話|はな}します。{木下|きのした}さんの「そう。よかった」から、{慣|な}れました。',
-  exId:'👉 kepada senior → です・ます<br>✅ 「よかった」 → {慣|な}れました<br>✕ うん、だいぶ{慣|な}れた → gaya santai<br>✕ まだ{慣|な}れません → artinya terbalik<br>📝 {慣|な}れた？ = {慣|な}れましたか<br>📖 Bab 1 (gaya sopan・gaya santai)'},
+  exId:'👉 kepada senior → です・ます<br>✅ 「よかった」 → {慣|な}れました<br>✕ うん、だいぶ{慣|な}れた → gaya santai<br>✕ まだ{慣|な}れません → artinya terbalik<br>📝 {慣|な}れた？ = {慣|な}れましたか<br>📝 {慣|な}れる = terbiasa<br>📖 Bab 1 (gaya sopan・gaya santai)'},
  {id:'E4', scene:'Hari Minggu di bulan Agustus. Anda pergi ke pantai bersama keluarga Kinoshita-san, senior Anda di tempat kerja.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{木下|きのした}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{海|うみ}、入る？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ。私は、（　　）、ここで、{写真|しゃしん}を{撮|と}ります。</span></span>',
   opts:['{泳|およ}ぐのが{好|す}きですから','{泳|およ}ぐのが{苦手|にがて}ですから','{泳|およ}ぐのが{苦手|にがて}ですけど','{泳|およ}ぐことができますから'], a:1,
   main:['イA-い のが 苦手です','イA-い のが 好きです','V-るのが好きです','S1から、S2','「の」と「こと」：のが好きです・のが苦手です（2・3課）・ことです（2課）・ことができます（5課）・Nができます（2課）','つなぐ言い方：から（3課）・けど（5課）・くて／で（5課）・て（2・6課）・じゃなくて（6課）'], sub:['海','入る','いえ／いいえ','私','泳ぐ','苦手（な）','好き（な）','V-ることができます','イA-いけど、～','ここ','写真','撮る'],
   ex:'「{泳|およ}ぐのが{苦手|にがて}ですから」です。「いいえ」は、{海|うみ}に{入|はい}りません、です。そのわけは、「{泳|およ}ぐのが{苦手|にがて}です」です。',
-  exId:'👉 V-るのが{苦手|にがて}です = tidak pandai ~<br>✅ alasan tidak masuk → {苦手|にがて}ですから<br>✕ {泳|およ}ぐのが{好|す}きですから → artinya terbalik<br>✕ {泳|およ}ぐことができますから → bukan alasan<br>✕ {苦手|にがて}ですけど → けど: berlawanan<br>📖 Bab 3 (〜のが{苦手|にがて}です・〜から)'},
+  exId:'👉 V-るのが{苦手|にがて}です = tidak pandai ~<br>✅ alasan tidak masuk → {苦手|にがて}ですから<br>✕ {泳|およ}ぐのが{好|す}きですから → artinya terbalik<br>✕ {泳|およ}ぐことができますから → bukan alasan<br>✕ {苦手|にがて}ですけど → けど: berlawanan<br>📝 {泳|およ}ぐ = berenang<br>📖 Bab 3 (〜のが{苦手|にがて}です・〜から)'},
  {id:'E5', scene:'Di pabrik, saat istirahat. Anda mengobrol dengan Kinoshita-san, senior Anda di tempat kerja.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{木下|きのした}さん、れんげ{山|やま}に（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{木下|きのした}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">れんげ{山|やま}？　{駅|えき}の前から、バスで40分ぐらい。</span></span>',
   opts:['行きたいですね。','行きたい。','行きたいね。','行きたいんですが…。'], a:3,
@@ -638,7 +638,7 @@ const SECTIONS = [
   opts:['ここでいいです','車まで、お{願|ねが}いします','ここがいいです','ここにいます'], a:0,
   main:['会話の言い方（ここでいいです）'], sub:['ここでいいです','店','人','車','持って行って','いえ／いいえ','お願いします','ここ','います','すぐ','そこ','ナA-です／イA-いです から'],
   ex:'「ここでいいです」です。{車|くるま}は、すぐそこですから、もうだいじょうぶです。',
-  exId:'👉 ここでいいです = cukup sampai sini (menolak)<br>✅ いいえ + すぐそこ<br>✕ {車|くるま}まで、お{願|ねが}いします → menerima<br>✕ ここがいいです → memilih tempat<br>✕ ここにいます → saya tetap di sini<br>📖 Bab 6 (ここでいいです)'},
+  exId:'👉 ここでいいです = cukup sampai sini (menolak)<br>✅ いいえ + すぐそこ (dekat sekali)<br>✕ {車|くるま}まで、お{願|ねが}いします → menerima<br>✕ ここがいいです → memilih tempat<br>✕ ここにいます → saya tetap di sini<br>📖 Bab 6 (ここでいいです)'},
  {id:'E7', scene:'Di pabrik, saat istirahat. Anda mengobrol dengan Kinoshita-san, senior Anda di tempat kerja.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{木下|きのした}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">休みの{日|ひ}は、何をするの？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）、{料理|りょうり}を作ります。</span></span><br><span style="display:inline-flex"><span style="flex:none">{木下|きのした}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へえ。何人で作るの？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">5人です。</span></span>',
   opts:['{寮|りょう}のみんなと、食堂に','1人で、食堂で','{寮|りょう}のみんなと、食堂で','1人で、食堂に'], a:2,
@@ -656,13 +656,13 @@ const SECTIONS = [
   opts:['{雨季|うき}ですから','{乾季|かんき}ですから','{雨季|うき}ですけど','{乾季|かんき}ですけど'], a:0,
   main:['ナA-です／イA-いです から','S1から、S2','天気と季節のことば（台風・梅雨・雨季・乾季・雷・すずしい・暑い・寒い・暖かい）','つなぐ言い方：から（3課）・けど（5課）・くて／で（5課）・て（2・6課）・じゃなくて（6課）'], sub:['～月','家族','行きます','天気','どう','乾季','雨季','傘','持って行って','Nだけど、～','ありがとう'],
   ex:'「{雨季|うき}ですから、{傘|かさ}を{持|も}って{行|い}ってください」です。12{月|がつ}のジャカルタは、{雨季|うき}です。{雨|あめ}がたくさん{降|ふ}ります。',
-  exId:'👉 alasan + saran: 〜から、〜てください<br>✅ 12{月|がつ}のジャカルタ = {雨季|うき}<br>✕ {乾季|かんき}ですから・{乾季|かんき}ですけど → 12{月|がつ}: bukan {乾季|かんき}<br>✕ {雨季|うき}ですけど → {雨季|うき} adalah alasannya<br>📖 Bab 3 (〜から・{雨季|うき})'},
+  exId:'👉 alasan + saran: 〜から、〜てください<br>✅ 12{月|がつ}のジャカルタ = {雨季|うき}<br>✕ {乾季|かんき}ですから・{乾季|かんき}ですけど → 12{月|がつ}: bukan {乾季|かんき}<br>✕ {雨季|うき}ですけど → {雨季|うき} adalah alasannya<br>📝 {雨季|うき} = musim hujan / {乾季|かんき} = kemarau<br>📖 Bab 3 (〜から・{雨季|うき})'},
  {id:'E10', scene:'Di pabrik. Inda-san baru mulai bekerja di pabrik. Kinoshita-san bertanya kepada Anda tentang Inda-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{木下|きのした}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インダさんは、日本語ができる？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{少|すこ}し（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{木下|きのした}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そう。それは、いいね。</span></span>',
   opts:['できました。去年から、習っていますから。','できます。来週から、習いますから。','できました。来週から、習いますから。','できます。去年から、習っていますから。'], a:3,
   main:['Nができます','V-ています ②','「の」と「こと」：のが好きです・のが苦手です（2・3課）・ことです（2課）・ことができます（5課）・Nができます（2課）','時の言い方：ます・ました・ています（1・2・4課）・なります（3課）・でしょう（4課）'], sub:['日本語','はい','少し','できる','去年','来週','習う','S1から、S2','非過去・過去'],
   ex:'「はい、{少|すこ}しできます。{去年|きょねん}から、{習|なら}っていますから」です。「できる？」は{今|いま}のことですから、「できます」です。{去年|きょねん}から{今|いま}も{習|なら}っていますから、「〜ています」です。',
-  exId:'👉 {去年|きょねん}から〜ています = sampai sekarang masih<br>✅ できる？ → できます・{習|なら}っています<br>✕ できました → bukan sekarang<br>✕ {来週|らいしゅう}から、{習|なら}いますから → belum mulai belajar<br>📖 Bab 2 (Nができます・V-ています ②)'}
+  exId:'👉 {去年|きょねん} (tahun lalu) から〜ています = sampai sekarang masih<br>✅ できる？ → できます・{習|なら}っています<br>✕ できました → bukan sekarang<br>✕ {来週|らいしゅう}から、{習|なら}いますから → belum mulai belajar<br>📖 Bab 2 (Nができます・V-ています ②)'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'8{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -680,7 +680,7 @@ const SECTIONS = [
   opts:['日本の夏は、とても{長|なが}いですね。','今日は、雨が{降|ふ}りませんね。','ご{飯|はん}を食べましたか。','インドネシアは、今、{乾季|かんき}ですよ。'], a:3,
   main:[], sub:['～月','近く','家','人','はじめて','話す','その','今日','蒸し暑い','本当ですね','そのあと','何','日本','夏','とても','長い','雨','降る','ご飯','食べます','インドネシア','今','乾季'],
   ex:'「インドネシアは、{今|いま}、{乾季|かんき}ですよ」です。「{天気|てんき}の「〜ですね」には、「{本当|ほんとう}ですね」がいいです。そのあとで、あなたの{国|くに}の{天気|てんき}のことも、{少|すこ}し{話|はな}してください」とあります。{日本|にほん}の{天気|てんき}じゃなくて、あなたの{国|くに}の{天気|てんき}です。',
-  exId:'👉 sesudah 「{本当|ほんとう}ですね」: cuaca negara Anda (Agustus: {乾季|かんき})<br>✕ {日本|にほん}の{夏|なつ}は、とても{長|なが}いですね → cuaca Jepang, bukan negara Anda<br>✕ {今日|きょう}は、{雨|あめ}が{降|ふ}りませんね → cuaca Jepang hari ini, bukan negara Anda<br>✕ ご{飯|はん}を{食|た}べましたか → kebiasaan di Indonesia (Sudah makan?), tidak tertulis<br>📖 Bab 3 ({季節|きせつ}：{自分|じぶん}の{国|くに}の{乾季|かんき})'},
+  exId:'👉 sesudah 「{本当|ほんとう}ですね」: cuaca negara Anda (Agustus: {乾季|かんき} = musim kemarau)<br>✕ {日本|にほん}の{夏|なつ}は、とても{長|なが}いですね → cuaca Jepang, bukan negara Anda<br>✕ {今日|きょう}は、{雨|あめ}が{降|ふ}りませんね → cuaca Jepang hari ini, bukan negara Anda<br>✕ ご{飯|はん}を{食|た}べましたか → kebiasaan di Indonesia (Sudah makan?), tidak tertulis<br>📖 Bab 3 ({季節|きせつ}：{自分|じぶん}の{国|くに}の{乾季|かんき})'},
  {id:'F4', passage:'tenki', stem:'この本と同じことは、どの{文|ぶん}ですか。',
   opts:['夜から仕事の{日|ひ}も、会社の人には「おはようございます」がいいです。','夜から仕事の{日|ひ}は、会社の人には「こんばんは」がいいです。','10月の季節のことばは、「だいぶ{暖|あたた}かくなりましたね」がいいです。','12月の季節のことばは、「だいぶすずしくなりましたね」がいいです。'], a:0,
   main:[], sub:['この','本','同じ','こと','どの','夜','仕事','会社','人','いい','こんばんは','～月','季節','ことば','だいぶ','暖かい','すずしい','なる'],
@@ -696,7 +696,7 @@ const SECTIONS = [
   ask:'①と②を{読|よ}んで、{答|こた}えましょう。', askId:'Baca ① dan ②, lalu jawab.',
   main:['N1じゃなくて、N2'], sub:['～月','～日','どの','駅','電車','降りる'],
   ex:'「まつば{駅|えき}」です。①に「19{日|にち}は、{学校|がっこう}じゃなくて、{市立|しりつ}{博物館|はくぶつかん}で{勉強|べんきょう}します」とあります。②で、{市立|しりつ}{博物館|はくぶつかん}は、まつば{駅|えき}の{近|ちか}くです。',
-  exId:'👉 ① 19{日|にち}: {学校|がっこう}じゃなくて、{市立|しりつ}{博物館|はくぶつかん} → ② まつば{駅|えき}<br>✕ しおん{駅|えき}です → dekat sekolah. Tapi tanggal 19 「じゃなくて」: bukan di sekolah<br>✕ かすみ{駅|えき}です → {市立|しりつ}{病院|びょういん}<br>✕ ひいらぎ{駅|えき}です → {市立|しりつ}{高校|こうこう}<br>📖 Bab 6 (N1じゃなくて、N2)'},
+  exId:'👉 ① 19{日|にち}: {学校|がっこう}じゃなくて、{市立|しりつ}{博物館|はくぶつかん} (museum) → ② まつば{駅|えき}<br>✕ しおん{駅|えき}です → dekat sekolah. Tapi tanggal 19 「じゃなくて」: bukan di sekolah<br>✕ かすみ{駅|えき}です → {市立|しりつ}{病院|びょういん}<br>✕ ひいらぎ{駅|えき}です → {市立|しりつ}{高校|こうこう}<br>📖 Bab 6 (N1じゃなくて、N2)'},
  {id:'F7', passage:'shion', stem:'12月5日、ルスリさんは、朝、ゆっくりしたいですから、いちばん{遅|おそ}い{電車|でんしゃ}に乗りたいです。でも、学校に{遅|おく}れることはできません。れんげ{駅|えき}で、何時の{電車|でんしゃ}に乗りますか。',
   opts:['8時40分の{電車|でんしゃ}です。','9時の{電車|でんしゃ}です。','9時20分の{電車|でんしゃ}です。','9時40分の{電車|でんしゃ}です。'], a:1,
   ask:'①と②を{読|よ}んで、{答|こた}えましょう。', askId:'Baca ① dan ②, lalu jawab.',

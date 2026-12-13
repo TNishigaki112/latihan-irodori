@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -468,17 +468,17 @@ const SECTIONS = [
   opts:['{準備|じゅんび}','{掃除|そうじ}','{写真|しゃしん}','{相談|そうだん}'], a:0,
   main:['パーティーと買い物のことば（準備・今日中に・もつ・材料・両方）'], sub:['準備','掃除','写真','相談','明日','バーベキュー','楽しみ','はい','今から','その','肉','野菜','買います','冷蔵庫','入れる'],
   ex:'「{準備|じゅんび}」です。バーベキューの{前|まえ}の{日|ひ}に、{肉|にく}とやさいを{買|か}います。',
-  exId:'👉 {準備|じゅんび} = persiapan<br>✕ {掃除|そうじ} = bersih-bersih<br>✕ {写真|しゃしん} = foto<br>✕ {相談|そうだん} = konsultasi, diskusi<br>📖 Bab 11 ({準備|じゅんび})'},
+  exId:'👉 {準備|じゅんび} = persiapan<br>✕ {掃除|そうじ} = bersih-bersih<br>✕ {写真|しゃしん} = foto<br>✕ {相談|そうだん} = konsultasi, diskusi<br>📝 {冷蔵庫|れいぞうこ} = kulkas / やさい = sayur<br>📖 Bab 11 ({準備|じゅんび})'},
  {id:'B2', stem:'<span style="display:inline-flex"><span style="flex:none">{松井|まつい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この仕事、（　　）できますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。5時までに{終|お}わります。</span></span>',
   opts:['{今日|きょう}から','{毎日|まいにち}','{今度|こんど}','{今日中|きょうじゅう}に'], a:3,
   main:['パーティーと買い物のことば（準備・今日中に・もつ・材料・両方）'], sub:['今日中に','今日','～から','毎日','今度','この','仕事','できます','はい','～時','～までに','終わる'],
   ex:'「{今日中|きょうじゅう}に」です。{今日|きょう}の5{時|じ}までに、{仕事|しごと}が{終|お}わります。',
-  exId:'👉 {今日中|きょうじゅう}に = hari ini juga (sebelum hari ini berakhir)<br>✕ {今日|きょう}から = mulai hari ini<br>✕ {毎日|まいにち} = setiap hari<br>✕ {今度|こんど} = lain kali<br>📖 Bab 11 ({今日中|きょうじゅう}に)'},
+  exId:'👉 {今日中|きょうじゅう}に = hari ini juga (sebelum hari ini berakhir)<br>✕ {今日|きょう}から = mulai hari ini<br>✕ {毎日|まいにち} = setiap hari<br>✕ {今度|こんど} = lain kali<br>📝 {終|お}わる = selesai<br>📖 Bab 11 ({今日中|きょうじゅう}に)'},
  {id:'B3', stem:'<span style="display:inline-flex"><span style="flex:none">ウィンダ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">日本の人は、よく魚を（　　）で食べますね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですね。でも、私は、{焼|や}いて食べるのが好きです。</span></span>',
   opts:['{生|なま}','はし','{家|いえ}','{外|そと}'], a:0,
   main:['料理と味のことば（生・捨てる・苦い・うすい・お腹がいっぱい・混ぜる）'], sub:['生','はし','家','外','日本','人','よく','魚','食べます','そうですね','でも','私','焼く','NはV-るのがナA-／イA-いです ①','好き（な）'],
   ex:'「{生|なま}」です。あなたは、{魚|さかな}を{焼|や}いて{食|た}べるのが{好|す}きです。{日本|にほん}の{人|ひと}は、よく{生|なま}で{食|た}べます。',
-  exId:'👉 {生|なま}で{食|た}べます = makan mentah (tidak dimasak)<br>✕ はしで・{家|いえ}で・{外|そと}で → tidak cocok dengan 「でも、{私|わたし}は、{焼|や}いて{食|た}べるのが{好|す}きです」<br>📖 Bab 12 ({生|なま})'},
+  exId:'👉 {生|なま}で{食|た}べます = makan mentah (tidak dimasak)<br>✕ はしで・{家|いえ}で・{外|そと}で → tidak cocok dengan 「でも、{私|わたし}は、{焼|や}いて{食|た}べるのが{好|す}きです」<br>📝 {焼|や}く = memanggang, membakar<br>📖 Bab 12 ({生|なま})'},
  {id:'B4', stem:'<span style="display:inline-flex"><span style="flex:none">ウィンダ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そのチョコレート、どうですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{砂糖|さとう}が少ないですから、ちょっと（　　）です。でも、私は好きです。</span></span>',
   opts:['{甘|あま}い','{苦|にが}い','すっぱい','しょっぱい'], a:1,
   main:['料理と味のことば（生・捨てる・苦い・うすい・お腹がいっぱい・混ぜる）'], sub:['苦い','甘い','すっぱい','しょっぱい','その','チョコレート','どう','砂糖','少ない','ちょっと','でも','私','好き（な）'],
@@ -624,7 +624,7 @@ const SECTIONS = [
   opts:['毎日、食べることができます。','肉は、入っていません。','日本の人は、あまり食べません。','甘くて、おいしいです。'], a:0,
   main:[], sub:['食堂','ハラル','料理','正しい','どれ','毎日','食べます','V-ることができます','肉','入る','鶏肉','日本','人','あまり','甘い','おいしい','イA-くて、～／イA-くなくて、～'],
   ex:'{小池|こいけ}さんは「ハラルの{料理|りょうり}は、{毎日|まいにち}1つです」と{言|い}っています。{肉|にく}は、{鶏肉|とりにく}か{牛肉|ぎゅうにく}です。{日本|にほん}の{人|ひと}にも、{人気|にんき}があります。{味|あじ}は、{少|すこ}し{辛|から}いです。',
-  exId:'👉 「{毎日|まいにち}1つです」<br>✕ {肉|にく}は、{入|はい}っていません → {肉|にく}は、{鶏肉|とりにく}か{牛肉|ぎゅうにく}<br>✕ {日本|にほん}の{人|ひと}は、あまり{食|た}べません → {日本|にほん}の{人|ひと}にも{人気|にんき}があります<br>✕ {甘|あま}くて、おいしいです → {少|すこ}し{辛|から}い<br>📖 Bab 11 (membaca)'},
+  exId:'👉 「{毎日|まいにち}1つです」<br>✕ {肉|にく}は、{入|はい}っていません → {肉|にく}は、{鶏肉|とりにく}か{牛肉|ぎゅうにく}<br>✕ {日本|にほん}の{人|ひと}は、あまり{食|た}べません → {日本|にほん}の{人|ひと}にも{人気|にんき}があります<br>✕ {甘|あま}くて、おいしいです → {少|すこ}し{辛|から}い<br>📝 {人気|にんき}がある = populer / {辛|から}い = pedas<br>📖 Bab 11 (membaca)'},
  {id:'F2', passage:'shokudo', stem:'どうして、食堂で、ハラルの料理を{始|はじ}めましたか。',
   opts:['日本の人にも、{人気|にんき}がありますから。','{小池|こいけ}さんが、辛い料理が好きですから。','インドネシアの人が、多くなりましたから。','去年、インドネシアの人が10人来ましたから。'], a:2,
   main:[], sub:['どうして','食堂','ハラル','料理','始める','日本','人','人気','辛い','好き（な）','インドネシア','多い','去年','～人','来る／来ます','ナA-です／イA-いです から'],
@@ -634,22 +634,22 @@ const SECTIONS = [
   opts:['{小池|こいけ}さんに、味のことを話します。','毎日、ハラルの料理を食べます。','家で、ハラルの料理を作ってみます。','入口の{紙|かみ}に、味のことを書きます。'], a:3,
   main:[], sub:['ハラル','料理','食べます','V-てみます','次','どう','味','話す','毎日','家','作る','入口','紙','書く'],
   ex:'「{食|た}べてみて、どうでしたか。{食堂|しょくどう}の{入口|いりぐち}の{紙|かみ}に、{書|か}いてください」と{書|か}いてあります。{小池|こいけ}さんに{話|はな}すことは、{書|か}いてありません。',
-  exId:'👉 「{食堂|しょくどう}の{入口|いりぐち}の{紙|かみ}に、{書|か}いてください」<br>✕ {小池|こいけ}さんに、{味|あじ}のことを{話|はな}します → bukan bicara, tapi menulis di kertas<br>✕ {毎日|まいにち}、ハラルの{料理|りょうり}を{食|た}べます・{家|いえ}で、ハラルの{料理|りょうり}を{作|つく}ってみます → tidak diminta<br>📖 Bab 11 (V-てみます)'},
+  exId:'👉 「{食堂|しょくどう}の{入口|いりぐち}の{紙|かみ}に、{書|か}いてください」<br>✕ {小池|こいけ}さんに、{味|あじ}のことを{話|はな}します → bukan bicara, tapi menulis di kertas<br>✕ {毎日|まいにち}、ハラルの{料理|りょうり}を{食|た}べます・{家|いえ}で、ハラルの{料理|りょうり}を{作|つく}ってみます → tidak diminta<br>📝 {入口|いりぐち} = pintu masuk<br>📖 Bab 11 (V-てみます)'},
  {id:'F4', passage:'okashi', stem:'あなたは、甘いお{菓子|かし}が、あまり好きじゃありません。しょっぱいお{菓子|かし}も、あまり好きじゃありません。①の どれを買いますか。',
   opts:['Aです。','Bです。','Cです。','Dです。'], a:1,
   main:[], sub:['甘い','お菓子','あまり','好き（な）','しょっぱい','どれ','買います'],
   ex:'①で、A は「{甘|あま}くて」、C は「とても{甘|あま}い」です。D は「{少|すこ}ししょっぱい」です。B は「{少|すこ}し{苦|にが}くて、あまり{甘|あま}くないです」と{書|か}いてあります。',
-  exId:'👉 ① B: あまり{甘|あま}くないです（しょっぱくない）<br>✕ Aです・Cです → manis<br>✕ Dです → {少|すこ}ししょっぱい<br>📖 Bab 12 (～くなくて・{味|あじ})'},
+  exId:'👉 ① B: あまり{甘|あま}くないです（しょっぱくない）<br>✕ Aです・Cです → manis<br>✕ Dです → {少|すこ}ししょっぱい<br>📝 しょっぱい = asin / {苦|にが}い = pahit<br>📖 Bab 12 (～くなくて・{味|あじ})'},
  {id:'F5', passage:'okashi', stem:'①の中で、インドネシアに送ることができないのは、どれですか。',
   opts:['Aです。','Bです。','Cです。','Dです。'], a:0,
   main:[], sub:['中','インドネシア','送る','V-ることができます','どれ'],
   ex:'②に「{生|なま}のお{菓子|かし}は、{送|おく}ることができません」と{書|か}いてあります。①で、A は、{生|なま}のりんごが{入|はい}っています。',
-  exId:'👉 ② {生|なま}のお{菓子|かし}は、{送|おく}ることができません ＋ ① A: {生|なま}のりんご<br>✕ Bです・Cです・Dです → bukan kue {生|なま}<br>📖 Bab 12 ({生|なま})'},
+  exId:'👉 ② {生|なま}のお{菓子|かし}は、{送|おく}ることができません ＋ ① A: {生|なま}のりんご<br>✕ Bです・Cです・Dです → bukan kue {生|なま}<br>📝 {生|なま} = mentah / {送|おく}る = mengirim<br>📖 Bab 12 ({生|なま})'},
  {id:'F6', passage:'okashi', stem:'あなたは、①の C を、インドネシアの家族に送ります。どうしますか。',
   opts:['{船|ふね}で送ります。','{飛行機|ひこうき}で送ります。','{船|ふね}でも{飛行機|ひこうき}でも、いいです。','送ることができません。'], a:1,
   main:[], sub:['インドネシア','家族','送る','どう','船','飛行機','いい','V-ることができます'],
   ex:'①で、C は10{日|か}もちます。②で、{船|ふね}は1か{月|げつ}ぐらいかかりますから、C は、もちません。{飛行機|ひこうき}は1{週間|しゅうかん}ぐらいですから、{飛行機|ひこうき}で{送|おく}ります。',
-  exId:'👉 ① C: 10{日|か}もちます ＋ ② {船|ふね} 1か{月|げつ}・{飛行機|ひこうき} 1{週間|しゅうかん} → {飛行機|ひこうき}<br>✕ {船|ふね}で{送|おく}ります・{船|ふね}でも{飛行機|ひこうき}でも、いいです → 1 bulan terlalu lama<br>✕ {送|おく}ることができません → C bukan kue {生|なま}<br>📖 Bab 11 (もつ)'}
+  exId:'👉 ① C: 10{日|か}もちます ＋ ② {船|ふね} 1か{月|げつ}・{飛行機|ひこうき} 1{週間|しゅうかん} → {飛行機|ひこうき}<br>✕ {船|ふね}で{送|おく}ります・{船|ふね}でも{飛行機|ひこうき}でも、いいです → 1 bulan terlalu lama<br>✕ {送|おく}ることができません → C bukan kue {生|なま}<br>📝 もつ = awet, tahan lama / {船|ふね} = kapal<br>📖 Bab 11 (もつ)'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

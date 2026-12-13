@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -535,12 +535,12 @@ const SECTIONS = [
   opts:['{机|つくえ}','{窓|まど}','{壁|かべ}','いす'], a:2,
   main:['壁'], sub:['これ','国','絵','部屋','かける','いい','机','窓','いす'],
   ex:'「{壁|かべ}」です。{絵|え}は、{部屋|へや}の{壁|かべ}にかけます。',
-  exId:'👉 {壁|かべ} = dinding<br>✅ {部屋|へや}の{壁|かべ}にかけます<br>✕ {机|つくえ} = meja<br>✕ {窓|まど} = jendela<br>✕ いす = kursi'},
+  exId:'👉 {壁|かべ} = dinding<br>✅ {部屋|へや}の{壁|かべ}にかけます<br>✕ {机|つくえ} = meja<br>✕ {窓|まど} = jendela<br>✕ いす = kursi<br>📝 {絵|え} = gambar, lukisan<br>📝 かける = menggantung'},
  {id:'B6', star:true, stem:'<span style="display:inline-flex"><span style="flex:none">アウン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そのかばん、（　　）ですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。バリのかばんです。</span></span>',
   opts:['{親切|しんせつ}','すてき','{元気|げんき}','にぎやか'], a:1,
   main:['★すてき（な）'], sub:['その','かばん','ありがとうございます','バリ','親切（な）','元気（な）','にぎやか（な）'],
   ex:'「すてき」です（{入門|にゅうもん}{第|だい}15{課|か}のことば）。{物|もの}をほめるときに{使|つか}います。',
-  exId:'✅ すてき = bagus, indah (Pemula Bab 15) → memuji barang<br>✕ {親切|しんせつ} → untuk orang (baik hati)<br>✕ {元気|げんき} → untuk orang (sehat, bersemangat)<br>✕ にぎやか → untuk tempat (ramai)'},
+  exId:'✅ すてき = bagus, indah (Pemula Bab 15) → memuji barang<br>✕ {親切|しんせつ} → untuk orang (baik hati)<br>✕ {元気|げんき} → untuk orang (sehat, bersemangat)<br>✕ にぎやか → untuk tempat (ramai)<br>📝 かばん = tas'},
  {id:'B7', scene:'Anda datang ke rumah Tanaka-san.', stem:'（{玄関|げんかん}で）<br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">どうぞ、（　ア　）ください。</span></span><br>……<br>（{帰|かえ}るとき）<br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">また、（　イ　）ください。</span></span>',
   opts:['ア　{下|さ}がって<br>イ　{遊|あそ}びに{来|き}て','ア　{上|あ}がって<br>イ　{遊|あそ}びに{行|い}って','ア　{上|あ}がって<br>イ　{遊|あそ}びに{来|き}て','ア　{下|さ}がって<br>イ　{遊|あそ}びに{行|い}って'], a:2, short:false,
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Pilih kata yang cocok untuk ア dan イ.',
@@ -704,7 +704,7 @@ const SECTIONS = [
   opts:['リナさんのお{姉|ねえ}さんです。','アディさんのお{兄|にい}さんです。','{会社|かいしゃ}の{木村|きむら}さんです。','ニアさんの{両親|りょうしん}です。'], a:2,
   main:[], sub:['マグカップ','だれ','もらう','【人】に【物】をもらいます','お姉さん','お兄さん','会社','両親'],
   ex:'ニアさんは「{会社|かいしゃ}の{木村|きむら}さんにもらいました」と{書|か}いています。',
-  exId:'✅ Nia: {会社|かいしゃ}の{木村|きむら}さんにもらいました<br>✕ リナさんのお{姉|ねえ}さんです。・アディさんのお{兄|にい}さんです。 → bukan yang memberi mug<br>✕ ニアさんの{両親|りょうしん}です。 → tidak ditulis'},
+  exId:'✅ Nia: {会社|かいしゃ}の{木村|きむら}さんにもらいました<br>✕ リナさんのお{姉|ねえ}さんです。・アディさんのお{兄|にい}さんです。 → bukan yang memberi mug<br>✕ ニアさんの{両親|りょうしん}です。 → tidak ditulis<br>📝 もらう = menerima, mendapat'},
  {id:'F2', passage:'sns', stem:'リナさんのお{姉|ねえ}さんは、{何|なに}をしていますか。',
   opts:['インドネシアで、かばんの{店|みせ}をしています。','バリのホテルで{働|はたら}いています。','インドネシアで、Tシャツの{店|みせ}をしています。','{会社|かいしゃ}で、{木村|きむら}さんと{働|はたら}いています。'], a:0, short:false,
   main:[], sub:['お姉さん','何','インドネシア','かばん','店','ホテル','働く','Tシャツ','会社'],
@@ -724,7 +724,7 @@ const SECTIONS = [
   opts:['{奥|おく}さんが{作|つく}った{料理|りょうり}です。','{壁|かべ}にかける{飾|かざ}りです。','{電車|でんしゃ}の{写真|しゃしん}です。','{電車|でんしゃ}のカレンダーです。'], a:3,
   main:[], sub:['息子さん','何','もらう','奥さん','作る','V（普通形）＋N ②','料理','壁','かける','飾り','電車','写真','カレンダー'],
   ex:'メールに「{息子|むすこ}さんには、{電車|でんしゃ}のカレンダーをもらいました」とあります。',
-  exId:'✅ {息子|むすこ}さんには、{電車|でんしゃ}のカレンダーをもらいました<br>✕ {奥|おく}さんが{作|つく}った{料理|りょうり}です。 → bukan dari anak<br>✕ {壁|かべ}にかける{飾|かざ}りです。 → yang digantung di dinding adalah kalendernya<br>✕ {電車|でんしゃ}の{写真|しゃしん}です。 → {写真|しゃしん} tidak ditulis'},
+  exId:'✅ {息子|むすこ}さんには、{電車|でんしゃ}のカレンダーをもらいました<br>✕ {奥|おく}さんが{作|つく}った{料理|りょうり}です。 → bukan dari anak<br>✕ {壁|かべ}にかける{飾|かざ}りです。 → yang digantung di dinding adalah kalendernya<br>✕ {電車|でんしゃ}の{写真|しゃしん}です。 → {写真|しゃしん} tidak ditulis<br>📝 もらう = menerima, mendapat'},
  {id:'F6', passage:'memo', stem:'デウィさんは、{今度|こんど}、{何|なに}をしますか。',
   opts:['{奥|おく}さんに、{日本|にほん}の{料理|りょうり}を{習|なら}います。','{奥|おく}さんに、インドネシアの{料理|りょうり}を{教|おし}えます。','{息子|むすこ}さんに、{電車|でんしゃ}のカレンダーをもらいます。','{寮|りょう}の{部屋|へや}の{壁|かべ}に、カレンダーをかけます。'], a:1, short:false,
   main:[], sub:['今度','何','奥さん','日本','料理','習う','インドネシア','教える','息子さん','電車','カレンダー','もらう','寮','部屋','壁','かける'],

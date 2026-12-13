@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -530,12 +530,12 @@ const SECTIONS = [
   opts:['ジュース','チョコレート','おにぎり','ソース'], a:1,
   main:['チョコレート'], sub:['お菓子','中','私','いちばん','好き','ジュース','おにぎり','ソース'],
   ex:'「チョコレート」です。お{菓子|かし}は、チョコレートです。ジュースは{飲|の}み{物|もの}、おにぎりはご{飯|はん}、ソースは{料理|りょうり}に{使|つか}います。',
-  exId:'👉 チョコレート = cokelat (お{菓子|かし})<br>✅ お{菓子|かし}の{中|なか}で → チョコレート<br>✕ ジュース = jus (minuman)<br>✕ おにぎり = nasi kepal (bukan お{菓子|かし})<br>✕ ソース = saus'},
+  exId:'👉 チョコレート = cokelat (お{菓子|かし})<br>✅ お{菓子|かし}の{中|なか}で → チョコレート<br>✕ ジュース = jus (minuman)<br>✕ おにぎり = nasi kepal (bukan お{菓子|かし})<br>✕ ソース = saus<br>📝 お{菓子|かし} = kue, camilan'},
  {id:'B3', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、そのお{菓子|かし}、{安|やす}いですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。あの{店|みせ}は、いつも{安|やす}く（　　）いますよ。</span></span>',
   opts:['{売|う}って','{買|か}って','{送|おく}って','{貸|か}して'], a:0,
   main:['売る'], sub:['お菓子','安い','あの','店','いつも','買います','送る','貸します'],
   ex:'「{売|う}って」です。{店|みせ}は、お{菓子|かし}を{売|う}ります。お{客|きゃく}さんは、{店|みせ}でお{菓子|かし}を{買|か}います。',
-  exId:'👉 {売|う}る = menjual ↔ {買|か}う = membeli<br>✅ {店|みせ}は{安|やす}く{売|う}っています<br>✕ {買|か}って = membeli<br>✕ {送|おく}って = mengirim<br>✕ {貸|か}して = meminjamkan'},
+  exId:'👉 {売|う}る = menjual ↔ {買|か}う = membeli<br>✅ {店|みせ}は{安|やす}く{売|う}っています<br>✕ {買|か}って = membeli<br>✕ {送|おく}って = mengirim<br>✕ {貸|か}して = meminjamkan<br>📝 {安|やす}い = murah'},
  {id:'B4', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{焼|や}き{鳥|とり}は、{塩|しお}にしますか。たれにしますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">うーん、{塩|しお}もたれも{好|す}きですから、（　　）{買|か}いましょう。</span></span>',
   opts:['{少|すこ}し','{先|さき}に','{両方|りょうほう}','{一度|いちど}'], a:2,
   main:['両方'], sub:['焼き鳥','塩','たれ','好き','買います','少し','先に','一度'],
@@ -545,12 +545,12 @@ const SECTIONS = [
   opts:['{卵|たまご}','パン','りんご','イカ'], a:3,
   main:['イカ'], sub:['私','シーフード','大好き（な）','エビ','よく','食べます','卵','パン','りんご'],
   ex:'「イカ」です。エビもイカも、シーフードです。',
-  exId:'👉 イカ = cumi-cumi<br>✅ シーフード → エビ・イカ<br>✕ {卵|たまご} = telur<br>✕ パン = roti<br>✕ りんご = apel'},
+  exId:'👉 イカ = cumi-cumi<br>✅ シーフード → エビ・イカ<br>✕ {卵|たまご} = telur<br>✕ パン = roti<br>✕ りんご = apel<br>📝 シーフード = makanan laut / エビ = udang'},
  {id:'B6', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">パーティーの のみもの、どうしますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさんとデウィさんは、おさけを{飲|の}みませんから、（　　）も{買|か}いましょう。</span></span>',
   opts:['ソフトドリンク','デザート','シーフード','ソース'], a:0,
   main:['ソフトドリンク'], sub:['パーティー','飲み物','お酒','飲みます','買います','デザート','シーフード','ソース'],
   ex:'「ソフトドリンク」です。お{茶|ちゃ}やジュースなど、おさけじゃない{飲|の}み{物|もの}です。',
-  exId:'👉 ソフトドリンク = minuman tanpa alkohol (teh, jus, dll.)<br>✅ tidak minum おさけ → ソフトドリンク<br>✕ デザート = makanan penutup<br>✕ シーフード = makanan laut<br>✕ ソース = saus'},
+  exId:'👉 ソフトドリンク = minuman tanpa alkohol (teh, jus, dll.)<br>✅ tidak minum おさけ → ソフトドリンク<br>✕ デザート = makanan penutup<br>✕ シーフード = makanan laut<br>✕ ソース = saus<br>📝 おさけ = minuman beralkohol'},
  {id:'B7', stem:'「この{魚|さかな}は、{今日中|きょうじゅう}に{食|た}べてください。」',
   opts:['{明日|あした}の{夜|よる}までに{食|た}べてください。','{今日|きょう}の{夜|よる}まで{食|た}べてください。','{今日|きょう}の{夜|よる}までに{食|た}べてください。','{明日|あした}の{夜|よる}まで{食|た}べてください。'], a:2, short:false,
   ask:'「　」と、{意味|いみ}がだいたいおなじ{文|ぶん}を{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Di soal ini, pilih kalimat yang artinya hampir sama dengan kalimat di dalam 「　」.',
@@ -669,13 +669,13 @@ const SECTIONS = [
   opts:['いくらですか。','ハラルですか。','{人気|にんき}ですか。','{大|おお}きいですか。'], a:1,
   main:['ハラル'], sub:['ラーメン','いくら','人気','大きい','豚肉','使います','店','人'],
   ex:'「すみません。{豚肉|ぶたにく}を{使|つか}っています」は、「ハラルじゃないです」という{意味|いみ}です。',
-  exId:'👉 ハラル = halal<br>✅ ハラルですか → すみません、{豚肉|ぶたにく}を{使|つか}っています (= tidak halal)<br>✕ いくらですか = berapa harganya?<br>✕ {人気|にんき}ですか = populer?<br>✕ {大|おお}きいですか = besar?'},
+  exId:'👉 ハラル = halal<br>✅ ハラルですか → すみません、{豚肉|ぶたにく}を{使|つか}っています (= tidak halal)<br>✕ いくらですか = berapa harganya?<br>✕ {人気|にんき}ですか = populer?<br>✕ {大|おお}きいですか = besar?<br>📝 {豚肉|ぶたにく} = daging babi / {使|つか}う = memakai'},
  {id:'E2', scene:'Di pesta, di rumah teman Jepang Anda, Sato-san. Sato-san bicara dengan gaya santai.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このエビのピザ、おいしいよ。{食|た}べる？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうなんだ。この{鶏肉|とりにく}と{野菜|やさい}のピザはどう？</span></span>',
   opts:['でも、もう、たくさん{食|た}べたから……。','エビ、{大好|だいす}き。{一|ひと}つ{食|た}べるね。','でも、エビのアレルギーがあるから……。','でも、ピザは{苦手|にがて}だから……。'], a:2,
   main:['アレルギー'], sub:['エビ','ピザ','おいしい','たくさん','食べます','苦手（な）','鶏肉','野菜'],
   ex:'{佐藤|さとう}さんは、エビがないピザをすすめました。ですから、「エビのアレルギーがあるから」です。',
-  exId:'👉 アレルギー = alergi<br>✅ エビのアレルギーがあるから → ditawari pizza tanpa udang<br>✕ もう、たくさん{食|た}べたから・ピザは{苦手|にがて}だから → tidak ditawari pizza lain<br>✕ エビ、{大好|だいす}き。{一|ひと}つ{食|た}べるね → menerima'},
+  exId:'👉 アレルギー = alergi<br>✅ エビのアレルギーがあるから → ditawari pizza tanpa udang<br>✕ もう、たくさん{食|た}べたから・ピザは{苦手|にがて}だから → tidak ditawari pizza lain<br>✕ エビ、{大好|だいす}き。{一|ひと}つ{食|た}べるね → menerima<br>📝 {鶏肉|とりにく} = daging ayam / {野菜|やさい} = sayur'},
  {id:'E3', scene:'Di toko roti. Teman Anda, Nia-san, tidak bisa makan telur. Anda bertanya kepada pegawai.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。このパン、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{少|すこ}し{使|つか}っています。</span></span>',
   opts:['{卵|たまご}が{入|はい}っていますか。','{卵|たまご}を{売|う}っていますか。','いつ{作|つく}りましたか。','{一|ひと}つ、いくらですか。'], a:0,
@@ -705,7 +705,7 @@ const SECTIONS = [
   opts:['どこで{買|か}えますか。','いつ{食|た}べますか。','どこで{食|た}べますか。','いつ{買|か}えますか。'], a:0,
   main:['★どこで買えますか？'], sub:['ハラル','肉','いつ','食べます','駅','近く','インドネシア','店','売る'],
   ex:'{山田|やまだ}さんは、{売|う}っている{店|みせ}を{教|おし}えました。ですから、「どこで{買|か}えますか」です（{入門|にゅうもん}{第15課|だいじゅうごか}）。',
-  exId:'👉 どこで{買|か}えますか = bisa beli di mana? (Pemula Bab 15)<br>✅ → {駅|えき}の{近|ちか}くの{店|みせ}で{売|う}っています<br>✕ いつ〜 → menanyakan waktu<br>✕ どこで{食|た}べますか = makan di mana? → Yamada-san menjawab tempat jual'},
+  exId:'👉 どこで{買|か}えますか = bisa beli di mana? (Pemula Bab 15)<br>✅ → {駅|えき}の{近|ちか}くの{店|みせ}で{売|う}っています<br>✕ いつ〜 → menanyakan waktu<br>✕ どこで{食|た}べますか = makan di mana? → Yamada-san menjawab tempat jual<br>📝 {売|う}る = menjual'},
  {id:'E8', scene:'Di tempat barbeku. Senior Anda, Tanaka-san, sedang menyiapkan sayur. Sayurnya banyak sekali.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。では、いっしょにやりましょう。</span></span>',
   opts:['{手伝|てつだ}ってください。','{手伝|てつだ}いましょうか。','{手伝|てつだ}いませんか。','{手伝|てつだ}ってもらえませんか。'], a:1,
@@ -717,7 +717,7 @@ const SECTIONS = [
   opts:['{持|も}って{行|い}きます。','{使|つか}いましょう。','{買|か}いに{行|い}きましょうか。','お{願|ねが}いします。'], a:3,
   main:['★N、お願いします／N、ください'], sub:['私','何','持って行く','わかりました','紙','コップ','買います','使います','V-に行きます','V-ましょうか？'],
   ex:'「Nをお{願|ねが}いします」で、{人|ひと}に{持|も}って{行|い}く{物|もの}をたのみます（{入門|にゅうもん}{第6課|だいろっか}）。',
-  exId:'👉 N をお{願|ねが}いします = tolong (bawakan) N (Pemula Bab 6)<br>✅ コップをお{願|ねが}いします<br>✕ コップを{持|も}って{行|い}きます → Anda sendiri yang bawa<br>✕ コップを{使|つか}いましょう・コップを{買|か}いに{行|い}きましょうか → tidak meminta Adi-san membawa'}
+  exId:'👉 N をお{願|ねが}いします = tolong (bawakan) N (Pemula Bab 6)<br>✅ コップ (gelas) をお{願|ねが}いします<br>✕ コップを{持|も}って{行|い}きます → Anda sendiri yang bawa<br>✕ コップを{使|つか}いましょう・コップを{買|か}いに{行|い}きましょうか → tidak meminta Adi-san membawa'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'8{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -725,33 +725,33 @@ const SECTIONS = [
   opts:['{肉|にく}です。','{焼|や}きそばの{材料|ざいりょう}です。','{紙|かみ}のお{皿|さら}とごみ{袋|ぶくろ}です。','お{茶|ちゃ}と{水|みず}です。'], a:1,
   main:[], sub:['何','持って行く','肉','焼きそば','材料','紙','お皿','ごみ袋','お茶','水'],
   ex:'ニアさんは「{焼|や}きそばの{材料|ざいりょう}を{持|も}って{行|い}きます」と{書|か}いています。',
-  exId:'👉 Cari tulisan ニア<br>✅ Tertulis: {焼|や}きそばの{材料|ざいりょう}を{持|も}って{行|い}きます<br>✕ {肉|にく}です → {鈴木|すずき}さん<br>✕ {紙|かみ}のお{皿|さら}とごみ{袋|ぶくろ}です → {鈴木|すずき}さん<br>✕ お{茶|ちゃ}と{水|みず}です → リナさん'},
+  exId:'👉 Cari tulisan ニア<br>✅ Tertulis: {焼|や}きそばの{材料|ざいりょう}を{持|も}って{行|い}きます<br>✕ {肉|にく}です → {鈴木|すずき}さん<br>✕ {紙|かみ}のお{皿|さら}とごみ{袋|ぶくろ}です → {鈴木|すずき}さん<br>✕ お{茶|ちゃ}と{水|みず}です → リナさん<br>📝 {材料|ざいりょう} = bahan / {持|も}って{行|い}く = membawa'},
  {id:'F2', passage:'sns', stem:'{鈴木|すずき}さんは、どこで{紙|かみ}のお{皿|さら}を{買|か}いますか。',
   opts:['{駅|えき}の{前|まえ}のスーパーです。','{会社|かいしゃ}の{近|ちか}くのスーパーです。','{駅|えき}の{前|まえ}のコンビニです。','{会社|かいしゃ}の{近|ちか}くのコンビニです。'], a:3,
   main:[], sub:['どこ','紙','お皿','買います','駅','前','スーパー','会社','近く','コンビニ'],
   ex:'{鈴木|すずき}さんの2{回目|かいめ}の{書|か}きこみに、「{会社|かいしゃ}の{近|ちか}くのコンビニで{買|か}って{行|い}きます」とあります。{駅|えき}の{前|まえ}のスーパーは、リナさんの{飲|の}み{物|もの}です。',
-  exId:'👉 {鈴木|すずき}さん menulis 2 kali. Cari {紙|かみ}のお{皿|さら}<br>✅ {会社|かいしゃ}の{近|ちか}くのコンビニ<br>✕ {駅|えき}の{前|まえ}のスーパーです → tempat Rina-san membeli minuman<br>✕ {会社|かいしゃ}の{近|ちか}くのスーパーです → tidak tertulis<br>✕ {駅|えき}の{前|まえ}のコンビニです → tidak tertulis'},
+  exId:'👉 {鈴木|すずき}さん menulis 2 kali. Cari {紙|かみ}のお{皿|さら}<br>✅ {会社|かいしゃ}の{近|ちか}くのコンビニ<br>✕ {駅|えき}の{前|まえ}のスーパーです → tempat Rina-san membeli minuman<br>✕ {会社|かいしゃ}の{近|ちか}くのスーパーです → tidak tertulis<br>✕ {駅|えき}の{前|まえ}のコンビニです → tidak tertulis<br>📝 {紙|かみ}のお{皿|さら} = piring kertas'},
  {id:'F3', passage:'notice', stem:'{卵|たまご}アレルギーの{人|ひと}は、このおにぎりを{食|た}べることができますか。',
   opts:['いいえ。{小麦|こむぎ}が{入|はい}っています。','はい。{卵|たまご}は{入|はい}っていません。','いいえ。{卵|たまご}が{入|はい}っています。','はい。{小麦|こむぎ}は{入|はい}っていません。'], a:1,
   main:[], sub:['卵','アレルギー','人','おにぎり','食べます','小麦','入っている'],
   ex:'{原材料名|げんざいりょうめい}とアレルギー{物質|ぶっしつ}に、{卵|たまご}はありません。ですから、{食|た}べることができます。',
-  exId:'👉 Lihat {原材料名|げんざいりょうめい} dan アレルギー{物質|ぶっしつ}<br>✅ Tidak ada {卵|たまご} → boleh makan<br>✕ いいえ。{小麦|こむぎ}が{入|はい}っています → {小麦|こむぎ} ada, tapi orang ini alergi telur<br>✕ いいえ。{卵|たまご}が{入|はい}っています → tidak tertulis<br>✕ はい。{小麦|こむぎ}は{入|はい}っていません → {小麦|こむぎ} ada'},
+  exId:'👉 Lihat {原材料名|げんざいりょうめい} dan アレルギー{物質|ぶっしつ}<br>✅ Tidak ada {卵|たまご} → boleh makan<br>✕ いいえ。{小麦|こむぎ}が{入|はい}っています → {小麦|こむぎ} ada, tapi orang ini alergi telur<br>✕ いいえ。{卵|たまご}が{入|はい}っています → tidak tertulis<br>✕ はい。{小麦|こむぎ}は{入|はい}っていません → {小麦|こむぎ} ada<br>📝 {卵|たまご} = telur / {小麦|こむぎ} = gandum'},
  {id:'F4', passage:'notice', stem:'このおにぎりは、いつまでに{食|た}べますか。',
   opts:['10{月|がつ}20{日|はつか}の{午後|ごご}6{時|じ}までです。','10{月|がつ}20{日|はつか}の{午前|ごぜん}8{時|じ}までです。','10{月|がつ}20{日|はつか}の{午後|ごご}8{時|じ}までです。','10{月|がつ}20{日|はつか}の{午前|ごぜん}6{時|じ}までです。'], a:2,
   main:[], sub:['おにぎり','いつ','～までに','食べます','～月','～日','午後','午前','～時'],
   ex:'{消費期限|しょうひきげん}に「10{月|がつ}20{日|はつか}　20:00」とあります。20:00は、{午後|ごご}8{時|じ}です。18:00（{午後|ごご}6{時|じ}）は、{半額|はんがく}になる{時間|じかん}です。',
-  exId:'👉 Lihat {消費期限|しょうひきげん}<br>✅ 20:00 = {午後|ごご}8{時|じ} (jam 8 malam)<br>✕ 10{月|がつ}20{日|はつか}の{午後|ごご}6{時|じ}までです → 18:00 = jam mulai {半額|はんがく} (setengah harga)<br>✕ 10{月|がつ}20{日|はつか}の{午前|ごぜん}8{時|じ}までです → {午前|ごぜん} = pagi<br>✕ 10{月|がつ}20{日|はつか}の{午前|ごぜん}6{時|じ}までです → tidak tertulis'},
+  exId:'👉 Lihat {消費期限|しょうひきげん}<br>✅ 20:00 = {午後|ごご}8{時|じ} (jam 8 malam)<br>✕ 10{月|がつ}20{日|はつか}の{午後|ごご}6{時|じ}までです → 18:00 = jam mulai {半額|はんがく} (setengah harga)<br>✕ 10{月|がつ}20{日|はつか}の{午前|ごぜん}8{時|じ}までです → {午前|ごぜん} = pagi<br>✕ 10{月|がつ}20{日|はつか}の{午前|ごぜん}6{時|じ}までです → tidak tertulis<br>📝 {消費期限|しょうひきげん} = batas aman dimakan'},
  {id:'F5', passage:'memo', stem:'デウィさんは、{何時|なんじ}ごろ{木村|きむら}さんの{家|いえ}に{行|い}きますか。',
   opts:['5{時|じ}{半|はん}ごろです。','5{時|じ}ごろです。','6{時|じ}ごろです。','6{時|じ}{半|はん}ごろです。'], a:0,
   main:[], sub:['何時','～ごろ','家','行きます','～時','半'],
   ex:'パーティーは6{時|じ}からですが、「{準備|じゅんび}がありますから、5{時|じ}{半|はん}ごろ{来|き}てください」とあります。',
-  exId:'👉 Cari 〜ごろ{来|き}てください<br>✅ 5{時|じ}{半|はん}ごろ{来|き}てください<br>✕ 6{時|じ}ごろです → pesta mulai, tapi ada {準備|じゅんび}<br>✕ 5{時|じ}ごろです・6{時|じ}{半|はん}ごろです → tidak tertulis'},
+  exId:'👉 Cari 〜ごろ{来|き}てください<br>✅ 5{時|じ}{半|はん}ごろ{来|き}てください<br>✕ 6{時|じ}ごろです → pesta mulai, tapi ada {準備|じゅんび}<br>✕ 5{時|じ}ごろです・6{時|じ}{半|はん}ごろです → tidak tertulis<br>📝 {準備|じゅんび} = persiapan'},
  {id:'F6', passage:'memo', stem:'デウィさんは、スーパーで、いくら{払|はら}いますか。',
   opts:['220{円|えん}です。','270{円|えん}です。','300{円|えん}です。','350{円|えん}です。'], a:1, short:false,
   ask:'{木村|きむら}さんの{文|ぶん}とスーパーの{飲|の}み{物|もの}の{表|ひょう}を{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca tulisan Kimura-san dan daftar minuman di supermarket, lalu jawab.',
   main:[], sub:['スーパー','いくら','払う','～円'],
   ex:'{木村|きむら}さんの{文|ぶん}は「{大|おお}きいお{茶|ちゃ}を1つと、{小|ちい}さいジュースを1つ」です。{表|ひょう}で、{大|おお}きいお{茶|ちゃ}は150{円|えん}、{小|ちい}さいジュースは120{円|えん}です。150＋120＝270{円|えん}です。',
-  exId:'👉 Baca tulisan Kimura-san + daftar harga<br>✅ {大|おお}きいお{茶|ちゃ} 150 + {小|ちい}さいジュース 120 = 270{円|えん}<br>✕ 220{円|えん}です → お{茶|ちゃ} {小|ちい}さい<br>✕ 300{円|えん}です → お{茶|ちゃ} {小|ちい}さい + ジュース {大|おお}きい<br>✕ 350{円|えん}です → ジュース {大|おお}きい'}
+  exId:'👉 Baca tulisan Kimura-san + daftar harga<br>✅ {大|おお}きいお{茶|ちゃ} 150 + {小|ちい}さいジュース 120 = 270{円|えん}<br>✕ 220{円|えん}です → お{茶|ちゃ} {小|ちい}さい<br>✕ 300{円|えん}です → お{茶|ちゃ} {小|ちい}さい + ジュース {大|おお}きい<br>✕ 350{円|えん}です → ジュース {大|おお}きい<br>📝 {払|はら}う = membayar'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

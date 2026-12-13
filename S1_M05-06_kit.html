@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -471,7 +471,7 @@ const SECTIONS = [
   opts:['{信号|しんごう}','{横断歩道|おうだんほどう}','{交差点|こうさてん}','{橋|はし}'], a:0,
   main:['道と場所のことば（信号・交番・角・見える・～つ目・すぐ）'], sub:['信号','横断歩道','交差点','橋','青い','なる','渡る'],
   ex:'「{信号|しんごう}」です。{信号|しんごう}が{青|あお}になりましたから、{渡|わた}ります。',
-  exId:'👉 {信号|しんごう} = lampu lalu lintas<br>📝 Di Jepang, lampu hijau disebut 「{青|あお}」<br>✕ {横断歩道|おうだんほどう} = zebra cross ・ {交差点|こうさてん} = persimpangan ・ {橋|はし} = jembatan → tidak menjadi {青|あお}<br>📖 Bab 6 ({信号|しんごう})'},
+  exId:'👉 {信号|しんごう} = lampu lalu lintas<br>📝 Di Jepang, lampu hijau disebut 「{青|あお}」<br>✕ {横断歩道|おうだんほどう} = zebra cross ・ {交差点|こうさてん} = persimpangan ・ {橋|はし} = jembatan → tidak menjadi {青|あお}<br>📝 {渡|わた}る = menyeberang<br>📖 Bab 6 ({信号|しんごう})'},
  {id:'B2', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この町は、何が（　　）ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">たんぽぽ公園の{桜|さくら}です。4月は、たくさんの人が見に来ます。</span></span>',
   opts:['便利','静か','有名','不便'], a:2,
   main:['町のことば（有名・都会・便利・緑・遠い・一度）'], sub:['有名（な）','便利（な）','静か（な）','不便（な）','町','何','公園','桜','～月','たくさん','人','見ます','来る／来ます'],
@@ -573,7 +573,7 @@ const SECTIONS = [
   ask:'「　」の{文|ぶん}と{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', askId:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.',
   main:['ナA-だけど、～'], sub:['町','不便（な）','私','好き（な）','でも','ナA-です／イA-いです から'],
   ex:'「〜だけど、〜」は「〜です。でも、〜」と{同|おな}じ{意味|いみ}です。',
-  exId:'👉 〜だけど、〜 = 〜です。でも、〜<br>✕ この{町|まち}は{不便|ふべん}ですから、{私|わたし}は{好|す}きです → から = karena (alasan)<br>✕ 〜{好|す}きじゃないです → artinya terbalik<br>📖 Bab 5 (〜だけど)'},
+  exId:'👉 〜だけど、〜 = 〜です。でも、〜<br>✕ この{町|まち}は{不便|ふべん}ですから、{私|わたし}は{好|す}きです → から = karena (alasan)<br>✕ 〜{好|す}きじゃないです → artinya terbalik<br>📝 {不便|ふべん}（な） = tidak praktis<br>📖 Bab 5 (〜だけど)'},
  {id:'D7', stem:'{駅|えき}の前でバスに（　ア　）、{海|うみ}まで（　イ　）ことができます。',
   opts:['ア　乗りて<br>イ　行く','ア　乗って<br>イ　行きます','ア　乗って<br>イ　行く','ア　乗りて<br>イ　行きます'], a:2, short:false,
   ask:'Pilih kata yang cocok untuk ア dan イ.',
@@ -599,7 +599,7 @@ const SECTIONS = [
   opts:['不便だけど、人がとても多いですから。','便利だけど、人が少ないですから。','不便だけど、人が少ないですから。','便利だけど、人がとても多いですから。'], a:3,
   main:['ナA-だけど、～'], sub:['今度','休みの日','いっしょに','駅','前','デパート','行きます','V-ませんか？','すみません','便利（な）','不便（な）','人','とても','多い','少ない','ナA-です／イA-いです から','そうですか','温泉'],
   ex:'「{便利|べんり}だけど、{人|ひと}がとても{多|おお}いですから」です。「{人|ひと}が{多|おお}い」から、{行|い}きたくないです。「{便利|べんり}」（いいこと）と「{人|ひと}が{多|おお}い」（よくないこと）は{反対|はんたい}ですから、「だけど」でつなぎます。',
-  exId:'👉 〜だけど、〜 = ~, tetapi …: yang penting bagian belakang ({人|ひと}が{多|おお}い → menolak)<br>✕ {不便|ふべん}だけど、{人|ひと}がとても{多|おお}いですから → {不便|ふべん} dan {多|おお}い tidak berlawanan<br>✕ 〜{人|ひと}が{少|すく}ないですから → bukan alasan untuk menolak<br>📖 Bab 5 (〜だけど)'},
+  exId:'👉 〜だけど、〜 = ~, tetapi …: yang penting bagian belakang ({人|ひと}が{多|おお}い → menolak)<br>✕ {不便|ふべん}だけど、{人|ひと}がとても{多|おお}いですから → {不便|ふべん} dan {多|おお}い tidak berlawanan<br>✕ 〜{人|ひと}が{少|すく}ないですから → bukan alasan<br>📝 {不便|ふべん} = tidak praktis / {便利|べんり} = praktis<br>📖 Bab 5 (〜だけど)'},
  {id:'E3', scene:'Di kafe dekat stasiun. Pelayan membawa minuman ke meja Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">店の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、コーヒーです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">店の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、お{茶|ちゃ}ですね。すみません。</span></span>',
   opts:['コーヒーじゃなくて、お{茶|ちゃ}です。','コーヒーで、お{茶|ちゃ}です。','お{茶|ちゃ}じゃなくて、コーヒーです。','コーヒーじゃないです。'], a:0,
@@ -611,7 +611,7 @@ const SECTIONS = [
   opts:['買うことができますか。','{借|か}りることができますか。','買うことができました。','{借|か}りることができました。'], a:1,
   main:['V-ることができます'], sub:['自転車','借ります','買います','店','人','1日','～円'],
   ex:'「{借|か}りることができますか」です。「1{日|にち}500{円|えん}」は、{自転車|じてんしゃ}を1{日|にち}{借|か}りるときのねだんです。{今|いま}、{聞|き}きますから「〜ますか」です。',
-  exId:'👉 bentuk kamus + ことができますか = bisakah ~?<br>✕ {買|か}うことができますか → 1{日|にち}500{円|えん} = harga sewa per hari, bukan harga beli<br>✕ 〜ことができました → bentuk lampau, bukan pertanyaan<br>📖 Bab 5 (〜ことができます)'},
+  exId:'👉 bentuk kamus + ことができますか = bisakah ~?<br>✕ {買|か}うことができますか → 1{日|にち}500{円|えん} = harga sewa per hari<br>✕ 〜ことができました → bentuk lampau<br>📝 {借|か}りる = meminjam, menyewa<br>📖 Bab 5 (〜ことができます)'},
  {id:'E5', scene:'Hari Minggu. Anda berada di depan Stasiun Tanpopo, lalu menelepon Hirano-san, senior Anda di tempat kerja.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし、{平野|ひらの}さん。今、たんぽぽ{駅|えき}の前にいます。たんぽぽ神社に（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{平野|ひらの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{駅|えき}の前ですね。そこから、{郵便局|ゆうびんきょく}が見えますか。</span></span>',
   opts:['行きませんか。','行きたいんですが…。','もう行きました。','行きましたか。'], a:1,
@@ -638,32 +638,32 @@ const SECTIONS = [
   opts:['たんぽぽ{橋|ばし}を、ゆっくり{渡|わた}ります。','{降|お}りて、{歩|ある}いて、たんぽぽ{橋|ばし}を{渡|わた}ります。','車もバスも、つくし{橋|ばし}を{渡|わた}ります。','車はつくし{橋|ばし}、バスはたんぽぽ{橋|ばし}を{渡|わた}ります。'], a:2,
   main:[], sub:['工事中','車','バス','どう','橋','ゆっくり','渡る','降ります','歩いて'],
   ex:'「{車|くるま}とバス」の{所|ところ}に、「たんぽぽ{橋|ばし}じゃなくて、つくし{橋|ばし}を{渡|わた}ってください」と{書|か}いてあります。{車|くるま}もバスも、つくし{橋|ばし}です。「{降|お}りて、{歩|ある}いて{渡|わた}ってください」は、{自転車|じてんしゃ}です。',
-  exId:'✅ {車|くるま}とバス：つくし{橋|ばし}を{渡|わた}ってください<br>✕ たんぽぽ{橋|ばし}を、ゆっくり{渡|わた}ります → {車|くるま}とバスは つくし{橋|ばし}<br>✕ {車|くるま}はつくし{橋|ばし}、バスはたんぽぽ{橋|ばし}を{渡|わた}ります → バス juga つくし{橋|ばし}<br>✕ {降|お}りて、{歩|ある}いて → itu {自転車|じてんしゃ}<br>📖 Bab 6 (N1じゃなくて、N2)'},
+  exId:'✅ {車|くるま}とバス：つくし{橋|ばし}を{渡|わた}ってください<br>✕ たんぽぽ{橋|ばし}を、ゆっくり{渡|わた}ります → {車|くるま}とバスは つくし{橋|ばし}<br>✕ {車|くるま}はつくし{橋|ばし}、バスはたんぽぽ{橋|ばし}を{渡|わた}ります → バス juga つくし{橋|ばし}<br>✕ {降|お}りて、{歩|ある}いて → itu {自転車|じてんしゃ}<br>📝 {工事中|こうじちゅう} = sedang ada perbaikan<br>📖 Bab 6 (N1じゃなくて、N2)'},
  {id:'F2', passage:'hashi', stem:'たんぽぽ{橋|ばし}は、どうして、夜に{工事|こうじ}をしますか。',
   opts:['昼は、車が多いですから。','昼は、{自転車|じてんしゃ}が多いですから。','夜は、バスがありませんから。','夜は、すずしいですから。'], a:0,
   main:[], sub:['橋','どうして','夜','昼','車','多い','自転車','バス','ある','すずしい','ナA-です／イA-いです から'],
   ex:'「{昼|ひる}は、{車|くるま}が{多|おお}いですから、{工事|こうじ}は、{夜|よる}です」と{書|か}いてあります。{自転車|じてんしゃ}が{多|おお}いことは、{書|か}いてありません。バスは、{夜|よる}も、つくし{橋|ばし}を{渡|わた}ります。',
-  exId:'👉 「{昼|ひる}は、{車|くるま}が{多|おお}いですから」<br>✕ {昼|ひる}は、{自転車|じてんしゃ}が{多|おお}いですから → tidak tertulis<br>✕ {夜|よる}は、バスがありませんから → {夜|よる}も バスは つくし{橋|ばし}<br>✕ {夜|よる}は、すずしいですから → tidak tertulis<br>📖 Bab 5 & 6 (membaca)'},
+  exId:'👉 「{昼|ひる}は、{車|くるま}が{多|おお}いですから」<br>✕ {昼|ひる}は、{自転車|じてんしゃ}が{多|おお}いですから → tidak tertulis<br>✕ {夜|よる}は、バスがありませんから → {夜|よる}も バスは つくし{橋|ばし}<br>✕ {夜|よる}は、すずしいですから → tidak tertulis<br>📝 {工事|こうじ} = pekerjaan perbaikan<br>📖 Bab 5 & 6 (membaca)'},
  {id:'F3', passage:'hashi', stem:'あなたは、いつも、バスで たんぽぽ{橋|ばし}を{渡|わた}って、会社に行きます。12月14日（月）は、朝7時のバスに乗ります。バスは、どうしますか。',
   opts:['つくし{橋|ばし}を{渡|わた}ります。','人が{降|お}りて、たんぽぽ{橋|ばし}を{歩|ある}いて{渡|わた}ります。','朝8時までは、つくし{橋|ばし}を{渡|わた}ります。','いつもと同じです。たんぽぽ{橋|ばし}を{渡|わた}ります。'], a:3,
   main:[], sub:['いつも','バス','橋','渡る','会社','行きます','～月','～日','月曜日','朝','～時','乗ります','どう','人','降ります','歩いて','同じ','～まで'],
   ex:'{工事中|こうじちゅう}は、20:00〜6:00（{夜|よる}8{時|じ}〜{朝|あさ}6{時|じ}）です。「6:00〜20:00は、いつもと{同|おな}じです」と{書|か}いてあります。{朝|あさ}7{時|じ}（7:00）は、{工事中|こうじちゅう}じゃないですから、バスは、いつもと{同|おな}じです。たんぽぽ{橋|ばし}を{渡|わた}ります。つくし{橋|ばし}は、20:00〜6:00です。',
-  exId:'👉 12/14 {朝|あさ}7{時|じ} = いつもと{同|おな}じ (6:00〜20:00)<br>✅ たんぽぽ{橋|ばし}<br>✕ つくし{橋|ばし}を{渡|わた}ります → hanya saat {工事中|こうじちゅう}<br>✕ {朝|あさ}8{時|じ}までは、つくし{橋|ばし}を{渡|わた}ります → 20:00〜6:00<br>✕ {人|ひと}が{降|お}りて〜 → itu {自転車|じてんしゃ}<br>📖 Bab 6 (membaca)'},
+  exId:'👉 12/14 {朝|あさ}7{時|じ} = いつもと{同|おな}じ (6:00〜20:00)<br>✅ たんぽぽ{橋|ばし}<br>✕ つくし{橋|ばし}を{渡|わた}ります → hanya saat {工事中|こうじちゅう}<br>✕ {朝|あさ}8{時|じ}までは、… → 20:00〜6:00<br>✕ {人|ひと}が{降|お}りて〜 → itu {自転車|じてんしゃ}<br>📝 いつもと{同|おな}じ = sama seperti biasa<br>📖 Bab 6 (membaca)'},
  {id:'F4', passage:'apato', stem:'あなたの友だちは、広い{部屋|へや}に{住|す}みたいです。でも、60,000円は、高いです。どのアパートがいいですか。',
   opts:['ももアパートです。','うめアパートです。','ふじアパートです。','ばらアパートです。'], a:1,
   main:[], sub:['友だち','広い','部屋','住む','でも','～円','高い','どの','アパート','いい'],
   ex:'②で、{広|ひろ}いアパートは、うめアパート（{古|ふる}いけど、とても{広|ひろ}い）と、ももアパート（{新|あたら}しくて、{広|ひろ}い）です。ももアパートは、1か{月|げつ}60,000{円|えん}です。うめアパートは、44,000{円|えん}です。ばらアパートは、いちばん{安|やす}いです。でも、せまいです。',
-  exId:'👉 ② {広|ひろ}い = うめ・もも → {安|やす}い = うめ<br>✅ うめ: {古|ふる}いけど、とても{広|ひろ}い<br>✕ ももアパートです → 60,000{円|えん} ({高|たか}い)<br>✕ ばらアパートです・ふじアパートです → せまい<br>📖 Bab 5 (〜くて・〜けど)'},
+  exId:'👉 ② {広|ひろ}い = うめ・もも → {安|やす}い = うめ<br>✅ うめ: {古|ふる}いけど、とても{広|ひろ}い<br>✕ ももアパートです → 60,000{円|えん} ({高|たか}い)<br>✕ ばらアパートです・ふじアパートです → せまい<br>📝 {広|ひろ}い = luas / せまい = sempit<br>📖 Bab 5 (〜くて・〜けど)'},
  {id:'F5', passage:'apato', stem:'あなたの{後輩|こうはい}は、1か月45,000円までの新しいアパートがいいです。{後輩|こうはい}にいいアパートは、①の ア〜エの どこですか。',
   opts:['ア','イ','ウ','エ'], a:3,
   main:[], sub:['後輩','～か月','～円','～まで','新しい','アパート','いい','どこ'],
   ex:'②で、{新|あたら}しくて、45,000{円|えん}までのアパートは、ふじアパート（41,000{円|えん}）です。ももアパートも{新|あたら}しいけど、60,000{円|えん}です。ふじアパートは「{交番|こうばん}と{病院|びょういん}の{間|あいだ}」です。①で、{交番|こうばん}と{病院|びょういん}の{間|あいだ}は、エです。',
-  exId:'👉 ② baru & ≤45,000{円|えん} = hanya ふじアパート (ももアパート baru, tapi 60,000{円|えん}) ＋ ① {交番|こうばん}と{病院|びょういん}の{間|あいだ}<br>✅ エ<br>✕ ア・イ・ウ → bukan tempat ふじアパート<br>📖 Bab 5 & 6 (membaca)'},
+  exId:'👉 ② baru & ≤45,000{円|えん} = hanya ふじアパート (ももアパート baru, tapi 60,000{円|えん}) ＋ ① {交番|こうばん}と{病院|びょういん}の{間|あいだ}<br>✅ エ<br>✕ ア・イ・ウ → bukan tempat ふじアパート<br>📝 {間|あいだ} = di antara<br>📖 Bab 5 & 6 (membaca)'},
  {id:'F6', passage:'apato', stem:'イのアパートは、1か月いくらですか。',
   opts:['32,000円です。','41,000円です。','44,000円です。','60,000円です。'], a:0,
   main:[], sub:['アパート','～か月','いくら','～円'],
   ex:'①で、イは、{銀行|ぎんこう}とバス{停|てい}の{間|あいだ}です。②で、{銀行|ぎんこう}とバス{停|てい}の{間|あいだ}は、ばらアパートです。ばらアパートは、1か{月|げつ}32,000{円|えん}です。',
-  exId:'👉 ① イ = {銀行|ぎんこう}とバス{停|てい}の{間|あいだ} → ② ばら<br>✅ 32,000{円|えん}<br>✕ 44,000{円|えん}です → うめ (ウ)<br>✕ 41,000{円|えん}・60,000{円|えん} → ふじ・もも<br>📖 Bab 6 ({間|あいだ})'}
+  exId:'👉 ① イ = {銀行|ぎんこう}とバス{停|てい}の{間|あいだ} → ② ばら<br>✅ 32,000{円|えん}<br>✕ 44,000{円|えん}です → うめ (ウ)<br>✕ 41,000{円|えん}・60,000{円|えん} → ふじ・もも<br>📝 {間|あいだ} = di antara<br>📖 Bab 6 ({間|あいだ})'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

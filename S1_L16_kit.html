@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -515,12 +515,12 @@ const SECTIONS = [
   opts:['{歯|は}','のど','{首|くび}','おなか'], a:2,
   main:['首'], sub:['どう','～んです ②','昨日','ずっと','下','見ます','仕事','S1から、S2','痛い','歯','のど','お腹'],
   ex:'「{首|くび}」です。ずっと{下|した}を{見|み}ていると、{首|くび}が{痛|いた}くなります。',
-  exId:'👉 {首|くび} = leher<br>✅ ずっと{下|した}を{見|み}て{仕事|しごと} → {首|くび}が{痛|いた}い<br>✕ {歯|は} = gigi<br>✕ のど = tenggorokan<br>✕ おなか = perut'},
+  exId:'👉 {首|くび} = leher<br>✅ ずっと{下|した}を{見|み}て{仕事|しごと} → {首|くび}が{痛|いた}い<br>✕ {歯|は} = gigi<br>✕ のど = tenggorokan<br>✕ おなか = perut<br>📝 {下|した} = bawah'},
  {id:'B3', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">だいじょうぶですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{熱|ねつ}があって、からだが（　　）んです。{何|なに}もしたくないです。</span></span>',
   opts:['だるい','{眠|ねむ}い','{忙|いそが}しい','うるさい'], a:0,
   main:['だるい'], sub:['だいじょうぶ（な）','熱がある','体','～んです ②','何も','V-たいです','眠い','忙しい','うるさい'],
   ex:'「だるい」です。{熱|ねつ}があるとき、からだがだるくなります。',
-  exId:'👉 だるい = lemas, badan terasa berat<br>✅ {熱|ねつ}があって、からだがだるい<br>✕ {眠|ねむ}い = mengantuk (からだが{眠|ねむ}い tidak dipakai)<br>✕ {忙|いそが}しい = sibuk<br>✕ うるさい = berisik'},
+  exId:'👉 だるい = lemas, badan terasa berat<br>✅ {熱|ねつ}があって、からだがだるい<br>✕ {眠|ねむ}い = mengantuk (からだが{眠|ねむ}い tidak dipakai)<br>✕ {忙|いそが}しい = sibuk<br>✕ うるさい = berisik<br>📝 {熱|ねつ} = demam'},
  {id:'B4', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">マスクは、（　　）の{上|うえ}までしてくださいね。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、わかりました。</span></span>',
   opts:['{首|くび}','{鼻|はな}','め','{歯|は}'], a:1,
   main:['鼻'], sub:['マスク','上','～まで','V-てください','はい','わかりました','首','目','歯'],
@@ -530,12 +530,12 @@ const SECTIONS = [
   opts:['{起|お}きない','{寝|ね}ない','{眠|ねむ}れない','{休|やす}まない'], a:2,
   main:['眠れない'], sub:['どう','～んです ②','隣','部屋','うるさい','イA-くて、～','夜','よく','起きる','寝る','休む'],
   ex:'「{眠|ねむ}れない」です。{寝|ね}たいですが、うるさくて{寝|ね}ることができません。',
-  exId:'👉 {眠|ねむ}れない = tidak bisa tidur<br>✅ うるさくて、よく{眠|ねむ}れない<br>✕ {寝|ね}ない = (sengaja) tidak tidur<br>✕ {起|お}きない = tidak bangun<br>✕ {休|やす}まない = tidak istirahat'},
+  exId:'👉 {眠|ねむ}れない = tidak bisa tidur<br>✅ うるさくて、よく{眠|ねむ}れない<br>✕ {寝|ね}ない = (sengaja) tidak tidur<br>✕ {起|お}きない = tidak bangun<br>✕ {休|やす}まない = tidak istirahat<br>📝 うるさい = berisik'},
  {id:'B6', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{山田|やまだ}さんは、{毎日|まいにち}、{野菜|やさい}をたくさん{食|た}べていますね。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ、{野菜|やさい}は（　　）にいいですから。</span></span>',
   opts:['{健康|けんこう}','{仕事|しごと}','{元気|げんき}','{天気|てんき}'], a:0,
   main:['健康'], sub:['毎日','野菜','たくさん','食べます','ええ','いい','S1から、S2','元気（な）','仕事','天気'],
   ex:'「{健康|けんこう}」です。「{健康|けんこう}にいい」です。',
-  exId:'👉 {健康|けんこう} = kesehatan<br>✅ {健康|けんこう}にいい = baik untuk kesehatan<br>✕ {元気|げんき} → {元気|げんき}です・{元気|げんき}な{人|ひと} ({元気|げんき}にいい tidak dipakai)<br>✕ {仕事|しごと}・{天気|てんき} → tidak cocok dengan {野菜|やさい}'},
+  exId:'👉 {健康|けんこう} = kesehatan<br>✅ {健康|けんこう}にいい = baik untuk kesehatan<br>✕ {元気|げんき} → {元気|げんき}です・{元気|げんき}な{人|ひと} ({元気|げんき}にいい tidak dipakai)<br>✕ {仕事|しごと}・{天気|てんき} → tidak cocok dengan {野菜|やさい}<br>📝 {野菜|やさい} = sayur'},
  {id:'B7', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">リナさん、（　　）をマッサージしましょうか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。パソコンの{仕事|しごと}で、ちょっと{痛|いた}いんです。</span></span>',
   opts:['{鼻|はな}','のど','{歯|は}','{肩|かた}'], a:3,
   main:['肩'], sub:['マッサージする','V-ましょうか？','ありがとうございます','パソコン','仕事','Nで、～ ＜原因・理由＞','ちょっと','痛い','～んです ②','鼻','のど','歯'],
@@ -555,7 +555,7 @@ const SECTIONS = [
   opts:['{都合|つごう}','{元気|げんき}','{具合|ぐあい}','{気持|きも}ち'], a:3,
   main:['気持ち'], sub:['朝','公園','すずしい','イA-くて、～','いい','ええ','本当に','都合が悪い','具合が悪い','元気（な）'],
   ex:'「{気持|きも}ち」です。「{気持|きも}ちがいい」です。',
-  exId:'👉 {気持|きも}ちがいい = terasa enak, segar<br>✅ すずしくて、{気持|きも}ちがいい<br>✕ {都合|つごう}がいい = waktunya cocok<br>✕ {具合|ぐあい}がいい = kondisi badan baik<br>✕ {元気|げんき} → {人|ひと}が{元気|げんき}です'},
+  exId:'👉 {気持|きも}ちがいい = terasa enak, segar<br>✅ すずしくて、{気持|きも}ちがいい<br>✕ {都合|つごう}がいい = waktunya cocok<br>✕ {具合|ぐあい}がいい = kondisi badan baik<br>✕ {元気|げんき} → {人|ひと}が{元気|げんき}です<br>📝 すずしい = sejuk'},
  {id:'B12', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今日|きょう}は、{昼|ひる}ご{飯|はん}をあまり{食|た}べませんね。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ、{昨日|きのう}から、お{腹|なか}の（　　）が{悪|わる}いんです。</span></span>',
   opts:['{調子|ちょうし}','{気持|きも}ち','{都合|つごう}','{天気|てんき}'], a:0,
   main:['調子が悪い'], sub:['今日','昼ご飯','あまり','食べます','ええ','昨日','お腹','悪い','～んです ②','気持ち','都合が悪い','天気'],
@@ -570,7 +570,7 @@ const SECTIONS = [
   opts:['ちょっと','ときどき','しっかりと','いっしょに'], a:2,
   main:['しっかりと'], sub:['手','トイレ','Nのあと（で）、～','石けん','洗う','いいえ','水','ちょっと','だめ（な）','V-てください','ときどき','いっしょに'],
   ex:'「しっかりと」です。{石|せっ}けんで、よく{洗|あら}います。「しっかり{洗|あら}う」も「しっかりと{洗|あら}う」も、{意味|いみ}は{同|おな}じです。「しっかりと」は、お{知|し}らせなどで、{少|すこ}していねいに{聞|き}こえます。{人|ひと}の{様子|ようす}（あの{人|ひと}はしっかりしています）は、ふつう「しっかり」です。',
-  exId:'✅ しっかりと = dengan benar, sungguh-sungguh<br>📝 しっかり{洗|あら}う = しっかりと{洗|あら}う (sama; しっかりと sedikit lebih resmi)<br>📝 しっかりしている = bisa diandalkan (biasanya tanpa と)<br>✕ ちょっと = sedikit<br>✕ ときどき = kadang-kadang<br>✕ いっしょに = bersama-sama'},
+  exId:'✅ しっかりと = dengan benar, sungguh-sungguh<br>📝 しっかり{洗|あら}う = しっかりと{洗|あら}う (sama)<br>📝 しっかりしている = bisa diandalkan (biasanya tanpa と)<br>✕ ちょっと = sedikit<br>✕ ときどき = kadang-kadang<br>✕ いっしょに = bersama-sama<br>📝 {洗|あら}う = mencuci / {石|せっ}けん = sabun'},
  {id:'B14', stem:'（クリニックで）<br><span style="display:inline-flex"><span style="flex:none">{医者|いしゃ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）の{音|おと}を{聞|き}きますね。……はい、{次|つぎ}は{後|うし}ろです。（　イ　）の{音|おと}も{聞|き}きます。</span></span>',
   opts:['ア　{胸|むね}<br>イ　おなか','ア　{腰|こし}<br>イ　{背中|せなか}','ア　{腰|こし}<br>イ　おなか','ア　{胸|むね}<br>イ　{背中|せなか}'], a:3, short:false,
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Pilih kata yang cocok untuk ア dan イ.',
@@ -711,7 +711,7 @@ const SECTIONS = [
   opts:['それはいけませんね。','いいですね。','おかげさまで。','お{疲|つか}れさまでした。'], a:0,
   main:['それはいけませんね'], sub:['昨日','肩','首','とても','痛い','～んです ②','そうですか','いいですね','おかげさまで','お疲れさま（でした）'],
   ex:'{体|からだ}の{具合|ぐあい}が{悪|わる}い{人|ひと}には、「それはいけませんね」と{言|い}います。',
-  exId:'✅ それはいけませんね。 = Wah, kasihan (simpati untuk orang yang sakit)<br>📝 {大変|たいへん}ですね。 juga bisa<br>✕ いいですね。 → untuk kabar baik<br>✕ おかげさまで。 → jawaban お{元気|げんき}ですか<br>✕ お{疲|つか}れさまでした。 → salam setelah kerja'},
+  exId:'✅ それはいけませんね。 = Wah, kasihan (simpati untuk orang yang sakit)<br>📝 {大変|たいへん}ですね。 juga bisa<br>✕ いいですね。 → untuk kabar baik<br>✕ おかげさまで。 → jawaban お{元気|げんき}ですか<br>✕ お{疲|つか}れさまでした。 → salam setelah kerja<br>📝 {痛|いた}い = sakit'},
  {id:'E2', scene:'Di tempat kerja. Anda bertanya kepada senior Anda, Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{山田|やまだ}さんは、{肩|かた}が{痛|いた}いとき、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}は、いつもお{風呂|ふろ}で{肩|かた}をマッサージしていますよ。</span></span>',
   opts:['どうしましたか。','どうでしたか。','どうしていますか。','{何|なに}をしましたか。'], a:2,
@@ -741,7 +741,7 @@ const SECTIONS = [
   opts:['{毎朝|まいあさ}、{何|なに}か{運動|うんどう}していますか。','{最近|さいきん}、{何|なに}か{運動|うんどう}していますか。','{毎日|まいにち}、{何|なに}か{運動|うんどう}していますか。','{今日|きょう}、{何|なに}か{運動|うんどう}していますか。'], a:1, short:false,
   main:['最近'], sub:['何か','運動する','毎朝','毎日','今日','ええ','先月','～から','週','【期間】（に）～回','プール','泳ぐ','V-ています ②'],
   ex:'「{最近|さいきん}」です。サリさんは「{先月|せんげつ}から、{週|しゅう}に2{回|かい}」と{答|こた}えています。',
-  exId:'👉 {最近|さいきん} = akhir-akhir ini<br>✅ {最近|さいきん} ← jawab: {先月|せんげつ}から、{週|しゅう}に2{回|かい}<br>✕ {毎朝|まいあさ}・{毎日|まいにち} → jawabnya {週|しゅう}に2{回|かい}<br>✕ {今日|きょう} → jawabnya kebiasaan, bukan hari ini'},
+  exId:'👉 {最近|さいきん} = akhir-akhir ini<br>✅ {最近|さいきん} ← jawab: {先月|せんげつ}から、{週|しゅう}に2{回|かい}<br>✕ {毎朝|まいあさ}・{毎日|まいにち} → jawabnya {週|しゅう}に2{回|かい}<br>✕ {今日|きょう} → jawabnya kebiasaan, bukan hari ini<br>📝 {先月|せんげつ} = bulan lalu<br>📝 {週|しゅう}に2{回|かい} = 2 kali seminggu'},
  {id:'E7', star:true, scene:'Di kantor. Atasan Anda, Tanaka-san, terus batuk dan duduk diam.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、（　　）だいじょうぶですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ、ちょっと{熱|ねつ}があるんです。でも、だいじょうぶですよ。</span></span>',
   opts:['{具合|ぐあい}が{悪|わる}くそうですね。','{具合|ぐあい}が{悪|わる}かったですね。','{具合|ぐあい}が{悪|わる}そうですね。','{具合|ぐあい}が{悪|わる}いですね。'], a:2, short:false,
@@ -753,7 +753,7 @@ const SECTIONS = [
   opts:['それはいけませんね。','それは、よかったですね。','{大変|たいへん}ですね。','おかげさまで。'], a:1,
   main:['★それは、よかったですね'], sub:['昨日','早く','寝る','今日','体','調子が悪い','いい','それはいけませんね','大変（な）','おかげさまで'],
   ex:'いいことを{聞|き}いたときは、「それは、よかったですね」です（{入門|にゅうもん}{第|だい}18{課|か}）。',
-  exId:'✅ それは、よかったですね。 → mendengar kabar baik (Pemula Bab 18)<br>✕ それはいけませんね。・{大変|たいへん}ですね。 → untuk kabar buruk<br>✕ おかげさまで。 → jawaban お{元気|げんき}ですか'}
+  exId:'✅ それは、よかったですね。 → mendengar kabar baik (Pemula Bab 18)<br>✕ それはいけませんね。・{大変|たいへん}ですね。 → untuk kabar buruk<br>✕ おかげさまで。 → jawaban お{元気|げんき}ですか<br>📝 {体|からだ}の{調子|ちょうし} = kondisi badan'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'10{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -766,12 +766,12 @@ const SECTIONS = [
   opts:['{毎朝|まいあさ}、{寮|りょう}の{前|まえ}の{公園|こうえん}を{歩|ある}くといいです。','バドミントンやヨガをするといいです。','お{菓子|かし}を{部屋|へや}に{置|お}かないようにするといいです。','お{菓子|かし}を{食|た}べすぎないようにするといいです。'], a:2, short:false,
   main:[], sub:['何','書く','毎朝','寮','前','公園','歩く','V-るといいです（よ）','バドミントン','N1やN2','ヨガ','お菓子','部屋','置く','V-ないように しています','食べすぎる'],
   ex:'リナさんは「お{菓子|かし}は、{部屋|へや}に{置|お}かないようにするといいですよ」と{書|か}いています。',
-  exId:'✅ Rina: お{菓子|かし}は、{部屋|へや}に{置|お}かないようにするといいですよ<br>✕ お{菓子|かし}を{食|た}べすぎないように〜 → tidak ditulis Rina<br>✕ {毎朝|まいあさ}、{公園|こうえん}を〜 → kebiasaan Rina sendiri<br>✕ バドミントン → kebiasaan Dewi'},
+  exId:'✅ Rina: お{菓子|かし}は、{部屋|へや}に{置|お}かないようにするといいですよ<br>✕ お{菓子|かし}を{食|た}べすぎないように〜 → tidak ditulis Rina<br>✕ {毎朝|まいあさ}、{公園|こうえん}を〜 → kebiasaan Rina sendiri<br>✕ バドミントン → kebiasaan Dewi<br>📝 お{菓子|かし} = kue, camilan / {置|お}く = menaruh'},
  {id:'F3', passage:'notice', stem:'せきが{出|で}るときは、どうしますか。',
   opts:['{石|せっ}けんで{手|て}を{洗|あら}います。','うがいをします。','マスクをします。','{早|はや}く{寝|ね}ます。'], a:2,
   main:[], sub:['せき','出る','～とき（に）、～','どう','石けん','手','洗う','うがい','マスク','早く','寝る'],
   ex:'「せきやくしゃみが{出|で}るときは、マスクをしてください」とあります。',
-  exId:'✅ せきやくしゃみが{出|で}るとき → マスク<br>✕ {石|せっ}けんで{手|て}を{洗|あら}います。・うがいをします。 → waktu pulang ke asrama dan sebelum makan<br>✕ {早|はや}く{寝|ね}ます。 → tidak tertulis'},
+  exId:'✅ せきやくしゃみが{出|で}るとき → マスク<br>✕ {石|せっ}けんで{手|て}を{洗|あら}います。・うがいをします。 → waktu pulang ke asrama dan sebelum makan<br>✕ {早|はや}く{寝|ね}ます。 → tidak tertulis<br>📝 せき = batuk'},
  {id:'F4', passage:'notice', stem:'{熱|ねつ}が38{度|ど}5{分|ぶ}あります。どうしますか。',
   opts:['マスクをして、{仕事|しごと}に{行|い}きます。','{仕事|しごと}を{休|やす}んで、{寮|りょう}の{部屋|へや}で{寝|ね}ます。','{手|て}を{洗|あら}って、{仕事|しごと}に{行|い}きます。','{仕事|しごと}を{休|やす}んで、クリニックに{行|い}きます。'], a:3, short:false,
   main:[], sub:['熱','～度～分','どう','マスク','仕事','行きます','寮','部屋','寝る','休む','クリニック','手','洗う'],
@@ -781,7 +781,7 @@ const SECTIONS = [
   opts:['コーヒーをたくさん{飲|の}むからです。','{寝|ね}る{前|まえ}に、ゲームをしすぎるからです。','11{時|じ}に{寝|ね}るからです。','{運動|うんどう}をしすぎるからです。'], a:1, short:false,
   main:[], sub:['どうして','よく','眠れない','～んです ②','コーヒー','飲む','V-すぎます','寝る前','ゲーム','～時','寝る','運動する'],
   ex:'アディさんは「{寝|ね}る{前|まえ}に、ベッドでゲームをしすぎて、よく{眠|ねむ}れないんです」と{書|か}いています。',
-  exId:'✅ Adi: {寝|ね}る{前|まえ}に、ゲームをしすぎて、よく{眠|ねむ}れない<br>✕ コーヒーをたくさん{飲|の}むからです。 → tidak ditulis Adi<br>✕ 11{時|じ}に{寝|ね}るからです。 → bukan alasannya<br>✕ {運動|うんどう}をしすぎるからです。 → tidak ditulis'},
+  exId:'✅ Adi: {寝|ね}る{前|まえ}に、ゲームをしすぎて、よく{眠|ねむ}れない<br>✕ コーヒーをたくさん{飲|の}むからです。 → tidak ditulis Adi<br>✕ 11{時|じ}に{寝|ね}るからです。 → bukan alasannya<br>✕ {運動|うんどう}をしすぎるからです。 → tidak ditulis<br>📝 {眠|ねむ}れない = tidak bisa tidur'},
  {id:'F6', passage:'memo', stem:'{先生|せんせい}にもらった{紙|かみ}では、{歩|ある}いたり{走|はし}ったりするのは、1{週間|しゅうかん}に{何回|なんかい}ぐらいですか。',
   opts:['3{回|かい}ぐらいです。','1{回|かい}ぐらいです。','7{回|かい}ぐらいです。','30{回|かい}ぐらいです。'], a:0,
   main:[], sub:['先生','歩く','走る','V1-たり、V2-たり（します）','～週間','何回','～回','～ぐらい'],

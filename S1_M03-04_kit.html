@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -497,24 +497,24 @@ const SECTIONS = [
   ask:'Pilih kata yang cocok untuk ア dan イ.',
   main:['季節と時のことば（四季・一年中・咲く・寒い）','天気と時のことば（くもり・ゆうべ・1日・吹く・冷たい）'], sub:['寒い','冷たい','今日','外','窓'],
   ex:'ア「{外|そと}が{寒|さむ}い」。イ「{窓|まど}が{冷|つめ}たい」（{触|さわ}ります）。',
-  exId:'👉 {寒|さむ}い = dingin (udara, cuaca) ・ {冷|つめ}たい = dingin (saat disentuh: air, benda)<br>✅ ア {外|そと}が{寒|さむ}い ・ イ {窓|まど}が{冷|つめ}たい<br>✕ ア {冷|つめ}たい → untuk udara dan cuaca: {寒|さむ}い<br>✕ イ {寒|さむ}い → {窓|まど} = benda yang disentuh: {冷|つめ}たい<br><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran: {寒|さむ}い・{冷|つめ}たい</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Bahasa Indonesia memakai “dingin” untuk udara dan juga untuk air atau benda. Bahasa Jepang memakai kata yang berbeda.</span><span style="display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:8px 0;font-size:15px;line-height:1.5;text-align:center;color:var(--ink)"><b style="text-align:left;padding:6px 0">udara, cuaca, kamar (badan merasa dingin)</b><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">{寒|さむ}い</b><b style="text-align:left;padding:6px 0">air, minuman, benda, angin (disentuh, diminum)</b><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">{冷|つめ}たい</b><b style="text-align:left;padding:6px 0">udara yang sejuk</b><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">すずしい</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">・Air dari kulkas: {冷|つめ}たい{水|みず}, bukan {寒|さむ}い{水|みず}.</span></span></details>📖 Bab 3 ({寒|さむ}い) & 4 ({冷|つめ}たい)'},
+  exId:'👉 {寒|さむ}い = dingin (udara, cuaca) ・ {冷|つめ}たい = dingin (saat disentuh: air, benda)<br>✅ ア {外|そと} (luar) が{寒|さむ}い ・ イ {窓|まど}が{冷|つめ}たい<br>✕ ア {冷|つめ}たい → untuk udara dan cuaca: {寒|さむ}い<br>✕ イ {寒|さむ}い → {窓|まど} = jendela (benda yang disentuh)<br><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran: {寒|さむ}い・{冷|つめ}たい</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Bahasa Indonesia memakai “dingin” untuk udara dan juga untuk air atau benda. Bahasa Jepang memakai kata yang berbeda.</span><span style="display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin:8px 0;font-size:15px;line-height:1.5;text-align:center;color:var(--ink)"><b style="text-align:left;padding:6px 0">udara, cuaca, kamar (badan merasa dingin)</b><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">{寒|さむ}い</b><b style="text-align:left;padding:6px 0">air, minuman, benda, angin (disentuh, diminum)</b><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">{冷|つめ}たい</b><b style="text-align:left;padding:6px 0">udara yang sejuk</b><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">すずしい</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">・Air dari kulkas: {冷|つめ}たい{水|みず}, bukan {寒|さむ}い{水|みず}.</span></span></details>📖 Bab 3 ({寒|さむ}い) & 4 ({冷|つめ}たい)'},
  {id:'B6', stem:'「{台風|たいふう}が来ました。{電車|でんしゃ}は、1日{止|と}まっていました。」',
   opts:['{電車|でんしゃ}は、朝だけ、{止|と}まっていました。','{電車|でんしゃ}は、昼から夜まで、{止|と}まっていました。','{電車|でんしゃ}は、{少|すこ}し{止|と}まりました。','{電車|でんしゃ}は、朝も昼も夜も、{止|と}まっていました。'], a:3, short:false,
   ask:'「　」の{文|ぶん}と{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', askId:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.',
   main:['天気と時のことば（くもり・ゆうべ・1日・吹く・冷たい）'], sub:['1日','一日中','台風','来る／来ます','電車','止まる','朝','昼','夜','少し'],
   ex:'「{1日|いちにち}」は、{朝|あさ}も{昼|ひる}も{夜|よる}もです。「{一日中|いちにちじゅう}」もいいです。「{一日中|いちにちじゅう}」は、「ずっと」が{強|つよ}いです。',
-  exId:'👉 {1日|いちにち} = seharian (pagi, siang, dan malam)<br>📝 {一日中|いちにちじゅう} (Pemula Bab 17) juga bisa: {電車|でんしゃ}は、{一日中|いちにちじゅう}{止|と}まっていました. {一日中|いちにちじゅう} lebih menekankan "terus-menerus sepanjang hari"<br>✕ {電車|でんしゃ}は、{少|すこ}し{止|と}まりました → hanya sebentar<br>✕ {朝|あさ}だけ・{昼|ひる}から{夜|よる}まで → hanya sebagian hari<br>📖 Bab 4 ({1日|いちにち})'},
+  exId:'👉 {1日|いちにち} = seharian (pagi, siang, dan malam)<br>📝 {一日中|いちにちじゅう} (Pemula Bab 17) juga bisa: {電車|でんしゃ}は、{一日中|いちにちじゅう}{止|と}まっていました. {一日中|いちにちじゅう} lebih menekankan "terus-menerus sepanjang hari"<br>✕ {少|すこ}し{止|と}まりました (berhenti) → sebentar<br>✕ {朝|あさ}だけ・{昼|ひる}から{夜|よる}まで → hanya sebagian hari<br>📖 Bab 4 ({1日|いちにち})'},
  {id:'B7', stem:'{寮|りょう}の{庭|にわ}に、花が（　ア　）。でも、今日は、まだ{冷|つめ}たいかぜが（　イ　）。',
   opts:['ア　{吹|ふ}いています<br>イ　{咲|さ}いています','ア　{咲|さ}いています<br>イ　{咲|さ}いています','ア　{咲|さ}いています<br>イ　{吹|ふ}いています','ア　{吹|ふ}いています<br>イ　{吹|ふ}いています'], a:2, short:false,
   ask:'Pilih kata yang cocok untuk ア dan イ.',
   main:['季節と時のことば（四季・一年中・咲く・寒い）','天気と時のことば（くもり・ゆうべ・1日・吹く・冷たい）'], sub:['咲く','吹く','V-ています ③','寮','庭','花','でも','今日','まだ','冷たい','風'],
   ex:'ア「{花|はな}が{咲|さ}いています」。イ「かぜが{吹|ふ}いています」。',
-  exId:'👉 {花|はな}が{咲|さ}く (mekar) ・ かぜが{吹|ふ}く (bertiup)<br>✅ ア {咲|さ}いています ・ イ {吹|ふ}いています<br>✕ ア {吹|ふ}いています → {花|はな} tidak bertiup<br>✕ イ {咲|さ}いています → かぜ tidak mekar<br>📖 Bab 3 ({咲|さ}く) & 4 ({吹|ふ}く)'},
+  exId:'👉 {花|はな}が{咲|さ}く (mekar) ・ かぜが{吹|ふ}く (bertiup)<br>✅ ア {咲|さ}いています ・ イ {吹|ふ}いています<br>✕ ア {吹|ふ}いています → {花|はな} tidak bertiup<br>✕ イ {咲|さ}いています → かぜ tidak mekar<br>📝 {花|はな} = bunga / かぜ = angin<br>📖 Bab 3 ({咲|さ}く) & 4 ({吹|ふ}く)'},
  {id:'B8', stem:'8月は、{町|まち}は暑いです。でも、{山|やま}の上は、（　　）です。夜は、{少|すこ}し寒いです。',
   opts:['{暖|あたた}かい','すずしい','{寒|さむ}い','{蒸|む}し{暑|あつ}い'], a:1,
   main:['季節の天気のことば（すずしい・暖かい）'], sub:['すずしい','暖かい','寒い','蒸し暑い','～月','町','暑い','でも','山','上','夜','少し'],
   ex:'「すずしい」です。{暑|あつ}くないです。{寒|さむ}くないです。「{暖|あたた}かい」は、{冬|ふゆ}や{春|はる}に{使|つか}います。',
-  exId:'👉 すずしい = sejuk (enak, tidak panas)<br>✕ {暖|あたた}かい = hangat → setelah dingin (はる)<br>✕ {寒|さむ}い → {夜|よる}だけ{少|すこ}し{寒|さむ}い<br>✕ {蒸|む}し{暑|あつ}い → でも: tidak seperti {町|まち}<br>📖 Bab 3 (すずしい)'}
+  exId:'👉 すずしい = sejuk (enak, tidak panas)<br>✕ {暖|あたた}かい = hangat → setelah dingin (はる)<br>✕ {寒|さむ}い → {夜|よる}だけ{少|すこ}し{寒|さむ}い<br>✕ {蒸|む}し{暑|あつ}い → でも: tidak seperti {町|まち}<br>📝 {町|まち} = kota / {山|やま} = gunung<br>📖 Bab 3 (すずしい)'}
 ]},
 {k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'5{分|ふん}',
  instr:{jp:'{漢字|かんじ}のことばの{問題|もんだい}です。', en:'Soal tentang kata-kata kanji Bab 3 dan 4.'}, items:[
@@ -616,14 +616,14 @@ const SECTIONS = [
   opts:['うちにいましたから、雪でした。','雪ですから、うちにいます。','雪でしたから、うちにいました。','うちにいますから、雪です。'], a:2,
   main:['S1から、S2','非過去・過去'], sub:['日曜日','何','雪','うち','朝','すごい'],
   ex:'「{雪|ゆき}でしたから」（どうして）、「うちにいました」（したこと）です。{日曜日|にちようび}のことですから、「でした」「いました」です。',
-  exId:'👉 S1 (alasan) から、S2 (hasil)<br>✕ うちにいましたから、{雪|ゆき}でした・うちにいますから、〜 → terbalik<br>✕ {雪|ゆき}ですから、うちにいます → {日曜日|にちようび} = lampau<br>📖 Bab 3 (S1から、S2) & 4 ({過去|かこ})'},
+  exId:'👉 S1 (alasan) から、S2 (hasil)<br>✕ うちにいましたから、{雪|ゆき}でした・うちにいますから、〜 → terbalik<br>✕ {雪|ゆき}ですから、うちにいます → {日曜日|にちようび} = lampau<br>📝 {雪|ゆき} = salju<br>📖 Bab 3 (S1から、S2) & 4 ({過去|かこ})'},
  {id:'E5', scene:'Bulan Juni. Di depan asrama, Anda mengobrol dengan Sugiyama-san, kenalan Anda yang lebih tua.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{杉山|すぎやま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日は、暑いですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）。30{度|ど}ぐらいですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">{杉山|すぎやま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ。もうすぐ{梅雨|つゆ}ですよ。来週ごろから、雨の{日|ひ}が{多|おお}くなります。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）。</span></span>',
   opts:['ア　{本当|ほんとう}ですね<br>イ　{本当|ほんとう}ですね','ア　そうなんですか<br>イ　{本当|ほんとう}ですね','ア　そうなんですか<br>イ　そうなんですか','ア　{本当|ほんとう}ですね<br>イ　そうなんですか'], a:3, short:false,
   ask:'Pilih ucapan yang cocok untuk ア dan イ.',
   main:['あいづち（そうなんですか・本当ですね）'], sub:['本当ですね','そうなんですか','今日','暑い','～度','～ぐらい','ええ','もうすぐ','梅雨','来週','～ごろ','雨','多い','なる'],
   ex:'ア {杉山|すぎやま}さんも{私|わたし}も{暑|あつ}いです。「{本当|ほんとう}ですね」です。イ「もうすぐ{梅雨|つゆ}」は、{新|あたら}しいことです。「そうなんですか」です。',
-  exId:'👉 sama-sama merasakan → {本当|ほんとう}ですね ・ info baru → そうなんですか<br>✕ ア そうなんですか → Anda juga merasa panas<br>✕ イ {本当|ほんとう}ですね → {梅雨|つゆ} = info baru<br>📝 ア そうですね juga bisa (setuju)<br>📖 Bab 4 ({本当|ほんとう}ですね) & 3 (そうなんですか)'}
+  exId:'👉 sama-sama merasakan → {本当|ほんとう}ですね ・ info baru → そうなんですか<br>✕ ア そうなんですか → Anda juga merasa<br>✕ イ {本当|ほんとう}ですね → {梅雨|つゆ} = info baru<br>📝 ア そうですね juga bisa (setuju)<br>📝 {梅雨|つゆ} = musim hujan<br>📖 Bab 4 ({本当|ほんとう}ですね) & 3 (そうなんですか)'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -636,27 +636,27 @@ const SECTIONS = [
   opts:['ウィディさんも、暑いのが{苦手|にがて}ですから。','なでしこ{町|まち}は、とても暑いですから。','{娘|むすめ}は、暑いのが{苦手|にがて}ですから。','なでしこ{町|まち}は、9月も暑いですから。'], a:1,
   main:[], sub:['どうして','～月','町','暑い','苦手（な）','娘','ナA-です／イA-いです から'],
   ex:'「なでしこ{町|まち}は、{毎日|まいにち}、35{度|ど}ぐらいですね」「{私|わたし}は、{暑|あつ}いのが{苦手|にがて}ですから、7{月|がつ}から、{娘|むすめ}の{家|いえ}にいます」と{書|か}いてあります。なでしこ{町|まち}は、とても{暑|あつ}いですから、すずしいひばり{町|まち}にいます。「ウィディさんも、{暑|あつ}いのが{苦手|にがて}ですね」は、ウィディさんのことです。9{月|がつ}は、なでしこ{町|まち}のうちにいます。',
-  exId:'👉 なでしこ{町|まち} 35{度|ど} ＋ {杉山|すぎやま}さんは{暑|あつ}いのが{苦手|にがて}<br>✕ ウィディさんも、{暑|あつ}いのが{苦手|にがて}ですから → bukan alasan Sugiyama-san<br>✕ {娘|むすめ}は、{暑|あつ}いのが{苦手|にがて}ですから → tidak tertulis<br>✕ なでしこ{町|まち}は、9{月|がつ}も{暑|あつ}いですから → 9{月|がつ} kembali ke なでしこ{町|まち}<br>📖 Bab 3 (〜ですから)'},
+  exId:'👉 なでしこ{町|まち} 35{度|ど} ＋ {暑|あつ}いのが{苦手|にがて}<br>✕ ウィディさんも、{暑|あつ}いのが{苦手|にがて}ですから → bukan alasan Sugiyama-san<br>✕ {娘|むすめ}は、{暑|あつ}いのが{苦手|にがて}ですから → tidak tertulis<br>✕ なでしこ{町|まち}は、9{月|がつ}も{暑|あつ}いですから → 9{月|がつ} kembali ke なでしこ{町|まち}<br>📝 {暑|あつ}い = panas / {苦手|にがて} = kurang suka<br>📖 Bab 3 (〜ですから)'},
  {id:'F3', passage:'tegami', stem:'{杉山|すぎやま}さんは、ウィディさんに、何をお{願|ねが}いしていますか。',
   opts:['{冷|つめ}たい水をたくさん飲んで、よく{寝|ね}てください。','{冷|つめ}たい水をたくさん飲んで、ひばり{町|まち}に来てください。','お{茶|ちゃ}をたくさん飲んで、よく{寝|ね}てください。','お{茶|ちゃ}をたくさん飲んで、ひばり{町|まち}に来てください。'], a:0,
   main:[], sub:['何','冷たい','水','たくさん','飲みます','寝ます','町','来ます','お茶'],
   ex:'「{冷|つめ}たい{水|みず}をたくさん{飲|の}んでください。{夜|よる}は、よく{寝|ね}てください」と{書|か}いてあります。ひばり{町|まち}には、{杉山|すぎやま}さんが、{今|いま}、います。ウィディさんに「{来|き}てください」とは、{書|か}いてありません。お{茶|ちゃ}は、9{月|がつ}に、いっしょに{飲|の}みます。',
-  exId:'👉 「〜てください」 = minta tolong<br>✅ {冷|つめ}たい{水|みず}・よく{寝|ね}る<br>✕ ひばり{町|まち}に{来|き}てください → tidak tertulis<br>✕ お{茶|ちゃ}をたくさん{飲|の}んで、よく{寝|ね}てください → お{茶|ちゃ} = 9{月|がつ}, bersama<br>📖 Bab 3 & 4 (membaca)'},
+  exId:'👉 「〜てください」 = minta tolong<br>✅ {冷|つめ}たい{水|みず}・よく{寝|ね}る<br>✕ ひばり{町|まち}に{来|き}てください → tidak tertulis<br>✕ お{茶|ちゃ}をたくさん{飲|の}んで、よく{寝|ね}てください → お{茶|ちゃ} = 9{月|がつ}, bersama<br>📝 {冷|つめ}たい = dingin<br>📖 Bab 3 & 4 (membaca)'},
  {id:'F4', passage:'hotel', stem:'アヤさんは、何がよかったですか。',
   opts:['冬の{海|うみ}の{景色|けしき}です。','冬の天気です。','冬の{海|うみ}の、強い風です。','4月の{桜|さくら}です。'], a:0,
   main:[], sub:['何','冬','海','景色','天気','強い','風','～月','桜','でも'],
   ex:'アヤさんは、1{月|がつ}に{行|い}きました。「でも、{冬|ふゆ}の{海|うみ}の{景色|けしき}は、とてもきれいでした」と{書|か}いています。{風|かぜ}は、とても{強|つよ}かったです。とても{寒|さむ}かったです。{桜|さくら}は、4{月|がつ}のミオさんです。',
-  exId:'👉 「でも」 のあと = yang bagus<br>✅ {冬|ふゆ}の{海|うみ}の{景色|けしき}<br>✕ {冬|ふゆ}の{天気|てんき}です・{冬|ふゆ}の{海|うみ}の、{強|つよ}い{風|かぜ}です → {寒|さむ}かった・{風|かぜ}が{強|つよ}かった (tidak bagus)<br>✕ 4{月|がつ}の{桜|さくら}です → itu ミオ<br>📖 Bab 3 & 4 (membaca)'},
+  exId:'👉 「でも」 のあと = yang bagus<br>✅ {冬|ふゆ}の{海|うみ}の{景色|けしき}<br>✕ {冬|ふゆ}の{天気|てんき}です・{冬|ふゆ}の{海|うみ}の、{強|つよ}い{風|かぜ}です → {寒|さむ}かった・{風|かぜ}が{強|つよ}かった (tidak bagus)<br>✕ 4{月|がつ}の{桜|さくら}です → itu ミオ<br>📝 {景色|けしき} = pemandangan<br>📖 Bab 3 & 4 (membaca)'},
  {id:'F5', passage:'hotel', stem:'ユキさんは、どうして、{次|つぎ}は{静|しず}かな季節に行きたいですか。',
   opts:['とても暑かったですから。','{海|うみ}で{遊|あそ}びませんでしたから。','人がたくさんいましたから。','風が強かったですから。'], a:2,
   main:[], sub:['どうして','次','静か','季節','行きます','V-たいです','とても','暑い','海','遊ぶ','人','たくさん','風','強い','ナA-です／イA-いです から'],
   ex:'ユキさんは、8{月|がつ}に「{人|ひと}がとても{多|おお}かったです。{次|つぎ}は、{静|しず}かな{季節|きせつ}に{行|い}きたいです」と{書|か}いています。{人|ひと}が{多|おお}かったですから、{静|しず}かじゃなかったです。「{風|かぜ}がとても{強|つよ}かったです」は、1{月|がつ}のアヤさんです。',
-  exId:'👉 {人|ひと}がとても{多|おお}かった → tidak {静|しず}か<br>✕ とても{暑|あつ}かったですから → tidak tertulis<br>✕ {海|うみ}で{遊|あそ}びませんでしたから → たくさん{遊|あそ}びました<br>✕ {風|かぜ}が{強|つよ}かったですから → itu アヤ (1{月|がつ})<br>📖 Bab 3 (〜ですから) & 4 ({非過去|ひかこ}・{過去|かこ})'},
+  exId:'👉 {人|ひと}がとても{多|おお}かった → tidak {静|しず}か<br>✕ とても{暑|あつ}かったですから → tidak tertulis<br>✕ {海|うみ}で{遊|あそ}びませんでしたから → たくさん{遊|あそ}びました<br>✕ {風|かぜ}が{強|つよ}かったですから → itu アヤ (1{月|がつ})<br>📝 {静|しず}か（な） = sepi, tenang<br>📖 Bab 3 (〜ですから) & 4 ({非過去|ひかこ}・{過去|かこ})'},
  {id:'F6', passage:'hotel', stem:'ユキさんは、{次|つぎ}も、うみかぜホテルに行きます。ユキさんにいい季節は、1人、いくらですか。',
   opts:['8,000円です。','12,000円です。','9,000円です。','7,000円です。'], a:2,
   main:[], sub:['次','ホテル','行きます','いい','季節','1人','いくら','～円'],
   ex:'①で、ユキさんは「{次|つぎ}は、{静|しず}かな{季節|きせつ}に{行|い}きたいです。{寒|さむ}いのは、{苦手|にがて}です」と{書|か}いています。8{月|がつ}は、{人|ひと}がとても{多|おお}かったです。4{月|がつ}は、にぎやかでした。1{月|がつ}は、とても{寒|さむ}かったです。10{月|がつ}のケンさんは「{人|ひと}は、あまりいませんでした」と{書|か}いています。②で、10{月|がつ}は「9{月|がつ}〜11{月|がつ}」です。9,000{円|えん}です。',
-  exId:'👉 ① ユキ: {静|しず}か・{寒|さむ}いのは{苦手|にがて} → 10{月|がつ} (ケン: {人|ひと}は、あまりいませんでした) → ② 9{月|がつ}〜11{月|がつ}<br>✕ 12,000{円|えん}です → 8{月|がつ}: {人|ひと}が{多|おお}い<br>✕ 8,000{円|えん}です → 4{月|がつ}: にぎやか<br>✕ 7,000{円|えん}です → 1{月|がつ}: とても{寒|さむ}い<br>📖 Bab 3 & 4 (membaca)'}
+  exId:'👉 ① ユキ: {静|しず}か・{寒|さむ}いのは{苦手|にがて} → 10{月|がつ} (ケン: {人|ひと}は、あまりいませんでした) → ② 9{月|がつ}〜11{月|がつ}<br>✕ 12,000{円|えん}です → 8{月|がつ}: {人|ひと}が{多|おお}い<br>✕ 8,000{円|えん}です → 4{月|がつ}: にぎやか<br>✕ 7,000{円|えん}です → 1{月|がつ}: とても{寒|さむ}い<br>📝 {静|しず}か = tenang / {苦手|にがて} = kurang suka<br>📖 Bab 3 & 4 (membaca)'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

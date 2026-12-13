@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -533,7 +533,7 @@ const SECTIONS = [
   opts:['りょうり','ねぼう','べんきょう','せんたく'], a:1,
   main:['ねぼうする'], sub:['今日','遅い','すみません','～時','起きます','料理','勉強します','洗濯'],
   ex:'「ねぼうしました」です。9{時|じ}は{遅|おそ}いです。',
-  exId:'👉 ねぼうします = kesiangan, bangun terlambat<br>✅ すみません。ねぼうしました。<br>✕ りょうり ({料理|りょうり}) = memasak<br>✕ べんきょう ({勉強|べんきょう}) = belajar<br>✕ せんたく ({洗濯|せんたく}) = mencuci baju'},
+  exId:'👉 ねぼうします = kesiangan, bangun terlambat<br>✅ すみません。ねぼうしました。<br>✕ りょうり ({料理|りょうり}) = memasak<br>✕ べんきょう ({勉強|べんきょう}) = belajar<br>✕ せんたく ({洗濯|せんたく}) = mencuci baju<br>📝 {遅|おそ}い = terlambat / {起|お}きる = bangun'},
  {id:'B5', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この{店|みせ}、すぐわかりましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ、{道|みち}に（　　）。</span></span>',
   opts:['{迷|まよ}いました','{曲|ま}がりました','{渡|わた}りました','{乗|の}りました'], a:0,
   main:['道に迷う'], sub:['店','すぐ','わかります','いいえ','道','曲がる','渡る','乗ります'],
@@ -553,7 +553,7 @@ const SECTIONS = [
   opts:['{大変|たいへん}','{元気|げんき}','{大丈夫|だいじょうぶ}','{便利|べんり}'], a:2,
   main:['大丈夫（な）'], sub:['もしもし','すみません','道に迷う','駅','前','待つ','そこ','案内する','大変（な）','元気（な）','便利（な）'],
   ex:'「{大丈夫|だいじょうぶ}」です。{入門|にゅうもん}で{習|なら}った「だいじょうぶ」です。',
-  exId:'👉 {大丈夫|だいじょうぶ}です = tidak apa-apa<br>✅ {道|みち}に{迷|まよ}いました → {大丈夫|だいじょうぶ}ですよ。{待|ま}っていますね<br>✕ {大変|たいへん} = berat, susah<br>✕ {元気|げんき} = sehat<br>✕ {便利|べんり} = praktis'},
+  exId:'👉 {大丈夫|だいじょうぶ}です = tidak apa-apa<br>✅ {道|みち}に{迷|まよ}いました → {大丈夫|だいじょうぶ}ですよ。{待|ま}っていますね<br>✕ {大変|たいへん} = berat, susah<br>✕ {元気|げんき} = sehat<br>✕ {便利|べんり} = praktis<br>📝 {道|みち}に{迷|まよ}う = tersesat'},
  {id:'B8', star:true, stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし、{今|いま}、どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。10{分|ぷん}ぐらい（　　）。バスが{来|き}ません。</span></span>',
   opts:['{遅|おそ}いです','{遅|おく}れます','{早|はや}いです','{起|お}きます'], a:1,
   main:['★遅れる'], sub:['もしもし','今','どこ','すみません','バス','来る／来ます','～分','～ぐらい','遅い','早い','起きます'],
@@ -656,7 +656,7 @@ const SECTIONS = [
   opts:['これ、どこですか？','それ、{何|なん}ですか？','それ、どこですか？','これ、{何|なん}ですか？'], a:1,
   main:['それ、何ですか？'], sub:['駅','前','Nはどうですか？','どこ','犬','像','大きい'],
   ex:'「それ、{何|なん}ですか？」です。「ポチ」がわかりません。',
-  exId:'👉 Kata yang tidak dimengerti → それ、{何|なん}ですか？<br>✅ それ、{何|なん}ですか？ → {犬|いぬ}の{像|ぞう}です<br>✕ それ、どこですか？ → tempatnya sudah jelas<br>✕ これ、{何|なん}ですか？・これ、どこですか？ → kata dari lawan bicara: それ'},
+  exId:'👉 Kata yang tidak dimengerti → それ、{何|なん}ですか？<br>✅ それ、{何|なん}ですか？ → {犬|いぬ}の{像|ぞう}です<br>✕ それ、どこですか？ → tempatnya sudah jelas<br>✕ これ、{何|なん}ですか？・これ、どこですか？ → kata dari lawan bicara: それ<br>📝 {像|ぞう} = patung'},
  {id:'E3', scene:'Di pabrik, sore hari. Senior Anda, Tanaka-san, bicara tentang besok.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}の{仕事|しごと}は9{時|じ}からです。でも、15{分|ふん}{前|まえ}に{集合|しゅうごう}してください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、そうです。お{願|ねが}いします。</span></span>',
   opts:['わかりました。9{時|じ}15{分|ふん}ですね。','わかりました。8{時|じ}45{分|ふん}ですね。','すみません。9{時|じ}15{分|ふん}でもいいですか。','すみません。8{時|じ}45{分|ふん}でもいいですか。'], a:1,
@@ -668,13 +668,13 @@ const SECTIONS = [
   opts:['{急|いそ}いで、30{分|ぷん}ぐらい{遅|おく}れます。','ねぼうして、30{分|ぷん}ぐらい{待|ま}ちます。','ねぼうして、30{分|ぷん}ぐらい{遅|おく}れます。','{急|いそ}いで、30{分|ぷん}ぐらい{待|ま}ちます。'], a:2, short:false,
   main:['V-て、～ ＜原因・理由＞'], sub:['すみません','急ぐ','～分','～ぐらい','遅れる','ねぼうする','待つ','わかりました','大丈夫（な）'],
   ex:'「ねぼうして、30{分|ぷん}ぐらい{遅|おく}れます」です。「ねぼうして」→「{遅|おく}れます」です。',
-  exId:'👉 ねぼうして (sebab) → {遅|おく}れます (akibat)<br>✅ ねぼうして、30{分|ぷん}ぐらい{遅|おく}れます。<br>✕ {急|いそ}いで、30{分|ぷん}ぐらい{遅|おく}れます。 → {急|いそ}いで bukan sebab<br>✕ {待|ま}ちます → Nia yang menunggu'},
+  exId:'👉 ねぼうして (sebab) → {遅|おく}れます (akibat)<br>✅ ねぼうして、30{分|ぷん}ぐらい{遅|おく}れます。<br>✕ {急|いそ}いで、30{分|ぷん}ぐらい{遅|おく}れます。 → {急|いそ}いで bukan sebab<br>✕ {待|ま}ちます → Nia yang menunggu<br>📝 ねぼうする = kesiangan<br>📝 {遅|おく}れる = terlambat'},
  {id:'E5', scene:'Malam ini Anda makan bersama rekan kerja di restoran, jam 7. Anda masih di jalan. Anda kirim pesan ke Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。20{分|ぷん}ぐらい{遅|おく}れます。（　　）。</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。みんなで{食|た}べていますね。</span></span>',
   opts:['あとで{始|はじ}めてください','{先|さき}に{始|はじ}めましょう','{先|さき}に{始|はじ}めてください','あとで{始|はじ}めましょう'], a:2,
   main:['先に'], sub:['すみません','～分','～ぐらい','遅れる','あとで','始める','V-てください／V-て','V-ましょう','わかりました','みんなで','食べます'],
   ex:'「{先|さき}に{始|はじ}めてください」です。{私|わたし}は{遅|おく}れます。みんなは、{先|さき}に{食|た}べてください。',
-  exId:'👉 {先|さき}に = lebih dulu (sebelum saya datang)<br>✅ {先|さき}に{始|はじ}めてください<br>✕ {先|さき}に{始|はじ}めましょう → 〜ましょう = ayo (bersama). Tapi Anda belum datang<br>✕ あとで{始|はじ}めてください・あとで{始|はじ}めましょう → あとで = nanti. Tapi mereka makan sekarang'},
+  exId:'👉 {先|さき}に = lebih dulu (sebelum saya datang)<br>✅ {先|さき}に{始|はじ}めてください<br>✕ {先|さき}に{始|はじ}めましょう → 〜ましょう = ayo (bersama). Tapi Anda belum datang<br>✕ あとで{始|はじ}めてください・あとで{始|はじ}めましょう → あとで = nanti. Tapi mereka makan sekarang<br>📝 {遅|おく}れる = terlambat / {始|はじ}める = memulai'},
  {id:'E6', scene:'Anda janji bertemu teman Anda, Adi, di stasiun. Anda sudah sampai di stasiun. Adi menelepon Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{事故|じこ}で、{電車|でんしゃ}が{止|と}まっています。30{分|ぷん}ぐらい{遅|おく}れます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。（　　）。</span></span>',
   opts:['{駅|えき}の{前|まえ}のカフェで{待|ま}ってください','{駅|えき}の{前|まえ}のカフェに{待|ま}っています','{駅|えき}の{前|まえ}のカフェで{待|ま}っています','{駅|えき}の{前|まえ}のカフェに{待|ま}ってください'], a:2, short:false,
@@ -686,7 +686,7 @@ const SECTIONS = [
   opts:['ごめん。{雪|ゆき}で、バスが{遅|おく}れてる。','すみません。{雪|ゆき}で、バスが{遅|おく}れています。','ごめん。{雪|ゆき}が、バスが{遅|おく}れてる。','すみません。{雪|ゆき}が、バスが{遅|おく}れています。'], a:1, short:false,
   main:['Nで、～ ＜原因・理由＞'], sub:['すみません','ごめん','雪','バス','遅れる','丁寧体・普通体','わかりました','大丈夫（な）'],
   ex:'「すみません。{雪|ゆき}で、バスが{遅|おく}れています。」です。{先輩|せんぱい}には{丁寧体|ていねいたい}です。',
-  exId:'👉 Ke senior → gaya sopan<br>✅ すみません。{雪|ゆき}で、バスが{遅|おく}れています。<br>✕ ごめん。{雪|ゆき}で、バスが{遅|おく}れてる。 → gaya santai (untuk teman)<br>✕ {雪|ゆき}が、バスが → sebab: {雪|ゆき}で<br>📝 {遅|おく}れてる = {遅|おく}れている (santai)'},
+  exId:'👉 Ke senior → gaya sopan<br>✅ すみません。{雪|ゆき}で、バスが{遅|おく}れています。<br>✕ ごめん。{雪|ゆき}で、バスが{遅|おく}れてる。 → gaya santai (untuk teman)<br>✕ {雪|ゆき}が、バスが → sebab: {雪|ゆき}で<br>📝 {遅|おく}れてる = {遅|おく}れている (santai)<br>📝 {雪|ゆき} = salju / {遅|おく}れる = terlambat'},
  {id:'E8', star:true, scene:'Di asrama. Anda bicara dengan teman Anda, Dewi.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{土曜日|どようび}の9{時|じ}はどうですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">9{時|じ}は（　　）。10{時|じ}でもいいですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですよ。</span></span>',
   opts:['いいですね','{大丈夫|だいじょうぶ}です','ちょっと…','そうしましょう'], a:2,
@@ -706,7 +706,7 @@ const SECTIONS = [
   opts:['5{時|じ}に、{改札|かいさつ}です。','6{時|じ}に、コンビニです。','6{時|じ}に、{改札|かいさつ}です。','5{時|じ}に、コンビニです。'], a:1,
   main:[], sub:['何時','どこ','待ち合わせする','V-たいです','～時','改札','コンビニ'],
   ex:'「6{時|じ}でもいいですか」「コンビニにしましょう」です。',
-  exId:'👉 Cari 〜でもいいですか (jam) dan 〜にしましょう (tempat)<br>✅ 6{時|じ}に、コンビニです。<br>✕ 5{時|じ}に、{改札|かいさつ}です。 → 5{時|じ}はちょっと…・{改札|かいさつ}は{人|ひと}が{多|おお}い<br>✕ yang lain → jam atau tempat salah'},
+  exId:'👉 Cari 〜でもいいですか (jam) dan 〜にしましょう (tempat)<br>✅ 6{時|じ}に、コンビニです。<br>✕ 5{時|じ}に、{改札|かいさつ}です。 → 5{時|じ}はちょっと…・{改札|かいさつ}は{人|ひと}が{多|おお}い<br>✕ yang lain → jam atau tempat salah<br>📝 {待|ま}ち{合|あ}わせ = janji bertemu'},
  {id:'F2', passage:'memo', stem:'{山田|やまだ}さんは、どうして5{時|じ}がだめですか。',
   opts:['{改札|かいさつ}は{人|ひと}が{多|おお}いですから。','5{時|じ}まで{仕事|しごと}がありますから。','{夏祭|なつまつ}りは5{時|じ}に{始|はじ}まりますから。','{駅|えき}から{歩|ある}いて10{分|ぷん}ですから。'], a:1,
   main:[], sub:['どうして','～時','だめ（な）','改札','人','多い','～まで','仕事','あります','夏祭り','始まる','駅','～から','歩いて','～分'],
@@ -721,23 +721,23 @@ const SECTIONS = [
   opts:['ひかり{公園|こうえん}の{前|まえ}で{待|ま}ちます。','{改札|かいさつ}の{前|まえ}のカフェで{待|ま}ちます。','さくら{駅|えき}の{改札|かいさつ}で{待|ま}ちます。','ひかり{公園|こうえん}の{前|まえ}のカフェで{待|ま}ちます。'], a:1,
   main:[], sub:['どこ','待つ','公園','前','改札','カフェ','駅'],
   ex:'リナさん：「{改札|かいさつ}の{前|まえ}のカフェで{待|ま}っててください。」',
-  exId:'👉 {待|ま}っててください = {待|ま}っていてください (tolong tunggu, santai)<br>✅ {改札|かいさつ}の{前|まえ}のカフェで{待|ま}ちます。<br>✕ さくら{駅|えき}の{改札|かいさつ}で{待|ま}ちます。 → リナ minta カフェ<br>✕ ひかり{公園|こうえん}の{前|まえ}… → tempat リナ sekarang'},
+  exId:'👉 {待|ま}っててください = {待|ま}っていてください (tolong tunggu, santai)<br>✅ {改札|かいさつ}の{前|まえ}のカフェで{待|ま}ちます。<br>✕ さくら{駅|えき}の{改札|かいさつ}で{待|ま}ちます。 → リナ minta カフェ<br>✕ ひかり{公園|こうえん}の{前|まえ}… → tempat リナ sekarang<br>📝 {改札|かいさつ} = gerbang tiket'},
  {id:'F5', passage:'notice', stem:'バスの{人|ひと}は、{何時|なんじ}に{集合|しゅうごう}しますか。',
   opts:['9{時|じ}です。','9{時|じ}20{分|ぷん}です。','9{時|じ}{半|はん}です。','11{時|じ}{半|はん}です。'], a:0,
   main:[], sub:['バス','人','何時','集合（する）','～時','～分','半'],
   ex:'「バスの{人|ひと}」の「{集合|しゅうごう}の{時間|じかん}」は、9:00です。',
-  exId:'👉 Lihat tabel: baris バスの{人|ひと}<br>✅ 9{時|じ}です。<br>✕ 9{時|じ}20{分|ぷん}です。 → bukan baris バスの{人|ひと}<br>✕ 9{時|じ}{半|はん} → 9:30〜 = {掃除|そうじ} mulai<br>✕ 11{時|じ}{半|はん} → 〜11:30 = {掃除|そうじ} selesai'},
+  exId:'👉 Lihat tabel: baris バスの{人|ひと}<br>✅ 9{時|じ}です。<br>✕ 9{時|じ}20{分|ぷん}です。 → bukan baris バスの{人|ひと}<br>✕ 9{時|じ}{半|はん} → 9:30〜 = {掃除|そうじ} mulai<br>✕ 11{時|じ}{半|はん} → 〜11:30 = {掃除|そうじ} selesai<br>📝 {集合|しゅうごう}する = berkumpul'},
  {id:'F6', passage:'notice', stem:'{雨|あめ}の{日|ひ}は、どうなりますか。',
   opts:['バスで{行|い}きます。','{公園|こうえん}の{入口|いりぐち}に{集合|しゅうごう}します。','{掃除|そうじ}は11{時|じ}{半|はん}までです。','{掃除|そうじ}はありません。'], a:3,
   main:[], sub:['雨の日','なる','バス','行きます','公園','入口','集合（する）','掃除','～時','半','～まで','あります'],
   ex:'「{雨|あめ}の{日|ひ}は、ありません」です。',
-  exId:'👉 Lihat baris terakhir: {雨|あめ}の{日|ひ}は、ありません<br>✅ {掃除|そうじ}はありません。<br>✕ {掃除|そうじ}は11{時|じ}{半|はん}までです。 → jam selesai kalau tidak hujan<br>✕ バス・{公園|こうえん}の{入口|いりぐち} → informasi tempat berkumpul'},
+  exId:'👉 Lihat baris terakhir: {雨|あめ}の{日|ひ}は、ありません<br>✅ {掃除|そうじ}はありません。<br>✕ {掃除|そうじ}は11{時|じ}{半|はん}までです。 → jam selesai kalau tidak hujan<br>✕ バス・{公園|こうえん}の{入口|いりぐち} → informasi tempat berkumpul<br>📝 {掃除|そうじ} = bersih-bersih'},
  {id:'F7', passage:'notice', stem:'デウィさんは、{何時|なんじ}に、どこに{集合|しゅうごう}しますか。',
   opts:['9{時|じ}に、{工場|こうじょう}の{門|もん}の{前|まえ}です。','9{時|じ}20{分|ぷん}に、{公園|こうえん}の{入口|いりぐち}です。','9{時|じ}に、{公園|こうえん}の{入口|いりぐち}です。','9{時|じ}20{分|ぷん}に、{工場|こうじょう}の{門|もん}の{前|まえ}です。'], a:1, short:false,
   ask:'2つを{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca dua bagian (pengumuman dari perusahaan dan pesan Dewi), lalu jawab.',
   main:[], sub:['何時','どこ','集合（する）','～時','～分','工場','門','前','公園','入口'],
   ex:'デウィさんは{自転車|じてんしゃ}で{行|い}きます。{自転車|じてんしゃ}の{人|ひと}は、9{時|じ}20{分|ぷん}に{公園|こうえん}の{入口|いりぐち}です。',
-  exId:'👉 Dewi: {自転車|じてんしゃ}で{行|い}きます → tabel: {自転車|じてんしゃ}の{人|ひと}<br>✅ 9{時|じ}20{分|ぷん}に、{公園|こうえん}の{入口|いりぐち}です。<br>✕ 9{時|じ}に、{工場|こうじょう}の{門|もん}の{前|まえ}です。 → orang yang naik bus<br>✕ yang lain → jam dan tempat tercampur'}
+  exId:'👉 Dewi: {自転車|じてんしゃ}で{行|い}きます → tabel: {自転車|じてんしゃ}の{人|ひと}<br>✅ 9{時|じ}20{分|ぷん}に、{公園|こうえん}の{入口|いりぐち}です。<br>✕ 9{時|じ}に、{工場|こうじょう}の{門|もん}の{前|まえ}です。 → orang yang naik bus<br>✕ yang lain → jam dan tempat tercampur<br>📝 {自転車|じてんしゃ} = sepeda / {入口|いりぐち} = pintu masuk'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

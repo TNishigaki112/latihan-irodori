@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -536,7 +536,7 @@ const SECTIONS = [
   opts:['お{腹|なか}','せき','{鼻水|はなみず}','のど'], a:3,
   main:['のど'], sub:['熱がある','お腹','せき','鼻水','痛い','水','飲む','大変（な）'],
   ex:'「のど」です。',
-  exId:'👉 のど = tenggorokan<br>✅ のども{痛|いた}い → {水|みず}を{飲|の}むのも{大変|たいへん}<br>✕ お{腹|なか} = perut → tidak cocok dengan {水|みず}を{飲|の}むのも{大変|たいへん}<br>✕ せき・{鼻水|はなみず} → tidak dipakai dengan {痛|いた}い (せきが{出|で}る・{鼻水|はなみず}が{出|で}る)'},
+  exId:'👉 のど = tenggorokan<br>✅ のども{痛|いた}い → {水|みず}を{飲|の}むのも{大変|たいへん}<br>✕ お{腹|なか} = perut → tidak cocok dengan {水|みず}を{飲|の}むのも{大変|たいへん}<br>✕ せき (batuk)・{鼻水|はなみず} (ingus) → 〜が{出|で}る, bukan {痛|いた}い<br>📝 {痛|いた}い = sakit'},
  {id:'B4', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ねつは、いつからですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）からです。</span></span><br><span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。{今日|きょう}で3{日|か}ですね。</span></span>',
   opts:['{昨日|きのう}','おととい','{先週|せんしゅう}','あさって'], a:1,
   main:['おととい'], sub:['熱','いつ','そうですか','今日','～日','昨日','先週','あさって'],
@@ -546,12 +546,12 @@ const SECTIONS = [
   opts:['インフルエンザ','{吐|は}き{気|け}','{花粉症|かふんしょう}','ねつ'], a:2,
   main:['花粉症'], sub:['春','なる','V-ると、～','いつも','くしゃみ','鼻水','出る','インフルエンザ','吐き気','熱'],
   ex:'「{花粉症|かふんしょう}」です。{春|はる}に、くしゃみや{鼻水|はなみず}が{出|で}ます。',
-  exId:'👉 {花粉症|かふんしょう} = alergi serbuk bunga<br>✅ {春|はる} → くしゃみ・{鼻水|はなみず} → {花粉症|かふんしょう}<br>✕ インフルエンザ = flu (banyak di musim dingin)<br>✕ {吐|は}き{気|け} = mual<br>✕ ねつ = demam'},
+  exId:'👉 {花粉症|かふんしょう} = alergi serbuk bunga<br>✅ {春|はる} → くしゃみ・{鼻水|はなみず} → {花粉症|かふんしょう}<br>✕ インフルエンザ = flu (banyak di musim dingin)<br>✕ {吐|は}き{気|け} = mual<br>✕ ねつ = demam<br>📝 くしゃみ = bersin / {鼻水|はなみず} = ingus'},
  {id:'B7', stem:'パソコンを{長|なが}い{時間|じかん}{使|つか}って、（　　）が{疲|つか}れました。',
   opts:['{目|め}','のど','{足|あし}','お{腹|なか}'], a:0,
   main:['目'], sub:['パソコン','長い','時間','使う','疲れる','足','のど','お腹'],
   ex:'「{目|め}」です。',
-  exId:'👉 {目|め} = mata<br>✅ パソコン → {目|め}が{疲|つか}れました<br>✕ {足|あし} = kaki<br>✕ のど = tenggorokan<br>✕ お{腹|なか} = perut'},
+  exId:'👉 {目|め} = mata<br>✅ パソコン → {目|め}が{疲|つか}れました<br>✕ {足|あし} = kaki<br>✕ のど = tenggorokan<br>✕ お{腹|なか} = perut<br>📝 {疲|つか}れる = lelah'},
  {id:'B8', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{腹|なか}が{痛|いた}くて、{食欲|しょくよく}がないんです。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。では、おかゆとか、（　　）ものを{食|た}べてください。</span></span>',
   opts:['{辛|から}い','{冷|つめ}たい','やわらかい','{苦|にが}い'], a:2,
   main:['やわらかい'], sub:['お腹','痛い','食欲','～んです ①','そうですか','では','おかゆ','N1とか（N2とか）','もの','食べます','V-てください','辛い','冷たい','苦い'],
@@ -571,7 +571,7 @@ const SECTIONS = [
   opts:['{目|め}','{足|あし}','{口|くち}','{胃|い}'], a:2,
   main:['口'], sub:['医者','のど','見ます','大きい','開ける','V-てください','目','足','胃'],
   ex:'「{口|くち}」です。',
-  exId:'👉 {口|くち} = mulut<br>✅ のどを{見|み}ます → {口|くち}を{開|あ}けて<br>✕ {目|め} = mata<br>✕ {足|あし} = kaki<br>✕ {胃|い} = lambung'},
+  exId:'👉 {口|くち} = mulut<br>✅ のどを{見|み}ます → {口|くち}を{開|あ}けて<br>✕ {目|め} = mata<br>✕ {足|あし} = kaki<br>✕ {胃|い} = lambung<br>📝 のど = tenggorokan / {開|あ}ける = membuka'},
  {id:'B12', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このくすりは、10{歳|さい}の{子|こ}どもも{飲|の}むことができますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ。15{歳|さい}（　　）の{人|ひと}が{飲|の}むことができます。</span></span>',
   opts:['{以上|いじょう}','まで','ぐらい','ごろ'], a:0,
   main:['～以上'], sub:['この','薬','子ども','飲む','V-ることができます','～歳','人','～まで','～ぐらい','～ごろ'],
@@ -713,13 +713,13 @@ const SECTIONS = [
   opts:['{何|なに}をしますか。','どうしましたか。','どうでしたか。','どこに{行|い}きますか。'], a:1,
   main:['どうしましたか？'], sub:['医者','今日','どう','何','どこ','行きます','昨日','のど','痛い','～んです ②'],
   ex:'{医者|いしゃ}が{症状|しょうじょう}を{聞|き}くときは、「どうしましたか」です。',
-  exId:'✅ どうしましたか。 = Ada keluhan apa? (dokter bertanya)<br>✕ どうでしたか。 → bertanya kesan<br>✕ {何|なに}をしますか。・どこに{行|い}きますか。 → bertanya rencana'},
+  exId:'✅ どうしましたか。 = Ada keluhan apa? (dokter bertanya)<br>✕ どうでしたか。 → bertanya kesan<br>✕ {何|なに}をしますか。・どこに{行|い}きますか。 → bertanya rencana<br>📝 のどが{痛|いた}い = sakit tenggorokan'},
  {id:'E2', scene:'Di ruang periksa. Dokter bertanya kepada Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{医者|いしゃ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、あります。2{年|ねん}{前|まえ}に、インドネシアで、{病院|びょういん}に1か{月|げつ}いました。</span></span>',
   opts:['{今|いま}までに、{大|おお}きな{病気|びょうき}をしたことがありますか。','これから、{大|おお}きな{病院|びょういん}に{行|い}きたいですか。','{今|いま}、のどやおなかに{痛|いた}いところがありますか。','いつから、せきや{熱|ねつ}が{出|で}ているんですか。'], a:0, short:false,
   main:['今までに'], sub:['医者','今','のど','お腹','痛い','ところ','熱','大きな','病気','V-たことがあります','これから','病院','行きます','V-たいです','いつ','せき','出る','ある','～年','前','インドネシア','～か月','います'],
   ex:'「2{年|ねん}{前|まえ}に」と、{前|まえ}のことを{答|こた}えています。「{今|いま}までに〜たことがありますか」です。',
-  exId:'👉 {今|いま}までに〜たことがありますか = pernah …?<br>✅ jawab: 2{年|ねん}{前|まえ}に… (pengalaman)<br>✕ {今|いま}、のどやおなかに〜 → sekarang<br>✕ これから〜 → rencana<br>✕ いつから〜 → jawabnya 〜から'},
+  exId:'👉 {今|いま}までに〜たことがありますか = pernah …?<br>✅ jawab: 2{年|ねん}{前|まえ}に… (pengalaman)<br>✕ {今|いま}、のどやおなかに〜 → sekarang<br>✕ これから〜 → rencana<br>✕ いつから〜 → jawabnya 〜から<br>📝 {病気|びょうき} = penyakit'},
  {id:'E3', star:true, scene:'Di pabrik. Senior Anda, Yamada-san, duduk sambil memegang perutnya.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{山田|やまだ}さん、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。ちょっと、お{腹|なか}が{痛|いた}くて……。</span></span>',
   opts:['お{元気|げんき}ですか。','どこに{行|い}きますか。','だいじょうぶですか。','お{疲|つか}れさまです。'], a:2,
@@ -731,7 +731,7 @@ const SECTIONS = [
   opts:['お{大事|だいじ}に。','いただきます。','おかげさまで。','お{先|さき}に{失礼|しつれい}します。'], a:0,
   main:['お大事に'], sub:['すみません','熱がある','S1から、S2','今日','早退','そうですか','おかげさまで','いただきます','お先に失礼します'],
   ex:'{病気|びょうき}の{人|ひと}には、「お{大事|だいじ}に」です。',
-  exId:'✅ お{大事|だいじ}に。 = Semoga lekas sembuh<br>✕ お{先|さき}に{失礼|しつれい}します。 → diucapkan oleh orang yang pulang lebih dulu (bukan Anda)<br>✕ おかげさまで。 → jawaban お{元気|げんき}ですか<br>✕ いただきます。 → sebelum makan'},
+  exId:'✅ お{大事|だいじ}に。 = Semoga lekas sembuh<br>✕ お{先|さき}に{失礼|しつれい}します。 → diucapkan oleh orang yang pulang lebih dulu (bukan Anda)<br>✕ おかげさまで。 → jawaban お{元気|げんき}ですか<br>✕ いただきます。 → sebelum makan<br>📝 {熱|ねつ} = demam'},
  {id:'E5', star:true, scene:'Di ruang periksa. Anda bertanya kepada dokter.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あした、{仕事|しごと}に（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{医者|いしゃ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、いいですよ。でも、{無理|むり}はだめですよ。</span></span>',
   opts:['{行|い}きませんか。','{行|い}ってください。','{行|い}ってもいいですか。','{行|い}きましょうか。'], a:2, short:false,
@@ -757,7 +757,7 @@ const SECTIONS = [
   opts:['7{時|じ}10{分|ぷん}からです。','{今日|きょう}の{朝|あさ}からです。','{昨日|きのう}の{夜|よる}からです。','{月曜日|げつようび}の2{時|じ}{半|はん}からです。'], a:2,
   main:[], sub:['いつ','熱がある','今日','朝','昨日','夜','～時','～分','月曜日','半'],
   ex:'リナさんの{文|ぶん}に「{昨日|きのう}の{夜|よる}から{熱|ねつ}があって」とあります。',
-  exId:'✅ Rina: {昨日|きのう}の{夜|よる}から{熱|ねつ}があって<br>✕ {今日|きょう}の{朝|あさ}からです。 → pagi ini 38{度|ど}5{分|ぶ}<br>✕ 7{時|じ}10{分|ぷん}からです。 → jam pesan Rina<br>✕ {月曜日|げつようび}の2{時|じ}{半|はん}からです。 → pesan dari rumah sakit'},
+  exId:'✅ Rina: {昨日|きのう}の{夜|よる}から{熱|ねつ}があって<br>✕ {今日|きょう}の{朝|あさ}からです。 → pagi ini 38{度|ど}5{分|ぶ}<br>✕ 7{時|じ}10{分|ぷん}からです。 → jam pesan Rina<br>✕ {月曜日|げつようび}の2{時|じ}{半|はん}からです。 → pesan dari rumah sakit<br>📝 {熱|ねつ} = demam'},
  {id:'F2', passage:'sns', stem:'リナさんは、{何曜日|なんようび}から{仕事|しごと}に{行|い}くことができますか。',
   opts:['{金曜日|きんようび}からです。','{火曜日|かようび}からです。','{木曜日|もくようび}からです。','{水曜日|すいようび}からです。'], a:0,
   main:[], sub:['何曜日','仕事','行きます','V-ることができます','火曜日','水曜日','木曜日','金曜日'],
@@ -772,7 +772,7 @@ const SECTIONS = [
   opts:['16{日|にち}の{夜|よる}からです。','19{日|にち}の{夜|よる}からです。','18{日|にち}の{夜|よる}からです。','17{日|にち}の{夜|よる}からです。'], a:3,
   main:[], sub:['何日','～日','夜','お腹','痛い'],
   ex:'{記入日|きにゅうび}は10{月|がつ}19{日|にち}です。②に「おとといの{夜|よる}から」とあります。19{日|にち}のおとといは、17{日|にち}です。',
-  exId:'👉 {記入日|きにゅうび} 19{日|にち} + ② おとといの{夜|よる}から → 17{日|にち}<br>✅ 17{日|にち}の{夜|よる}から<br>✕ 18{日|にち} → {昨日|きのう}<br>✕ 19{日|にち} → {記入日|きにゅうび} (hari menulis)<br>✕ 16{日|にち} → 3 hari sebelumnya'},
+  exId:'👉 {記入日|きにゅうび} 19{日|にち} + ② おとといの{夜|よる}から → 17{日|にち}<br>✅ 17{日|にち}の{夜|よる}から<br>✕ 18{日|にち} → {昨日|きのう}<br>✕ 19{日|にち} → {記入日|きにゅうび} (hari menulis)<br>✕ 16{日|にち} → 3 hari sebelumnya<br>📝 おととい = kemarin lusa'},
  {id:'F5', passage:'notice', stem:'{青|あお}い{薬|くすり}は、{何|なん}の{薬|くすり}ですか。',
   opts:['せきの{薬|くすり}です。','インフルエンザの{薬|くすり}です。','{胃|い}を{守|まも}る{薬|くすり}です。','{熱|ねつ}を{下|さ}げる{薬|くすり}です。'], a:3,
   main:[], sub:['青い','薬','何','せき','熱','下げる','胃','守る','インフルエンザ'],
@@ -782,7 +782,7 @@ const SECTIONS = [
   opts:['{熱|ねつ}が{下|さ}がるからです。','{眠|ねむ}くなるからです。','せきが{出|で}るからです。','のどが{痛|いた}くなるからです。'], a:1, short:false,
   main:[], sub:['白い','薬','飲む','V-たあと、～','どうして','車','運転する','～んです ②','熱','下がる','眠い','なる','せき','出る','のど','痛い'],
   ex:'「{白|しろ}い{薬|くすり}を{飲|の}むと、{眠|ねむ}くなります。{飲|の}んだあと、{車|くるま}を{運転|うんてん}しないでください」とあります。',
-  exId:'✅ {飲|の}むと、{眠|ねむ}くなります → jangan menyetir<br>✕ {熱|ねつ}が{下|さ}がるからです。 → {青|あお}い{薬|くすり}<br>✕ せきが{出|で}るからです。 → {白|しろ}い{薬|くすり} adalah obat batuk<br>✕ のどが{痛|いた}くなるからです。 → tidak tertulis'},
+  exId:'✅ {飲|の}むと、{眠|ねむ}くなります → jangan menyetir<br>✕ {熱|ねつ}が{下|さ}がるからです。 → {青|あお}い{薬|くすり}<br>✕ せきが{出|で}るからです。 → {白|しろ}い{薬|くすり} adalah obat batuk<br>✕ のどが{痛|いた}くなるからです。 → tidak tertulis<br>📝 {眠|ねむ}い = mengantuk / {運転|うんてん}する = menyetir'},
  {id:'F7', passage:'notice', stem:'アディさんは、{昼|ひる}ご{飯|はん}のあと、どの{薬|くすり}を{飲|の}みますか。',
   opts:['{白|しろ}い{薬|くすり}と{小|ちい}さい{薬|くすり}です。','{白|しろ}い{薬|くすり}と{青|あお}い{薬|くすり}です。','{青|あお}い{薬|くすり}だけです。','3つの{薬|くすり}、ぜんぶです。'], a:0, short:false,
   ask:'{薬|くすり}の{説明|せつめい}とアディさんのメッセージを{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca keterangan obat dan pesan Adi-san, lalu jawab.',

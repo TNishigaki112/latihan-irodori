@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -675,7 +675,7 @@ const SECTIONS = [
   opts:['{郵便局|ゆうびんきょく}は、{何時|なんじ}までですか。','{郵便局|ゆうびんきょく}に{行|い}きたいんですが…。','{郵便局|ゆうびんきょく}まで、いっしょに{行|い}きませんか。','{郵便局|ゆうびんきょく}で{働|はたら}いています。'], a:1,
   main:['Nに行きたいんですが…'], sub:['郵便局','何時','～まで','いっしょに','V-ませんか','働く','町','人','道','まっすぐ'],
   ex:'「{郵便局|ゆうびんきょく}に{行|い}きたいんですが…」です。',
-  exId:'👉 Bertanya jalan: Nに{行|い}きたいんですが… (Saya ingin ke N, tetapi...)<br>✅ {郵便局|ゆうびんきょく}に{行|い}きたいんですが…。<br>✕ {郵便局|ゆうびんきょく}は、{何時|なんじ}までですか。 → bertanya jam, tetapi jawabannya tentang jalan<br>✕ いっしょに{行|い}きませんか → mengajak<br>✕ {郵便局|ゆうびんきょく}で{働|はたら}いています → bukan bertanya jalan'},
+  exId:'👉 Bertanya jalan: Nに{行|い}きたいんですが… (Saya ingin ke N, tetapi...)<br>✅ {郵便局|ゆうびんきょく} (kantor pos) に{行|い}きたいんですが…<br>✕ {郵便局|ゆうびんきょく}は、{何時|なんじ}までですか。 → bertanya jam, tetapi jawabannya tentang jalan<br>✕ いっしょに{行|い}きませんか → mengajak<br>✕ {郵便局|ゆうびんきょく}で{働|はたら}いています → bukan bertanya jalan'},
  {id:'E2', scene:'Telepon. Anda menelepon restoran 「スラバヤ」.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、レストラン「スラバヤ」です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{夜|よる}10{時|じ}までです。</span></span>',
   opts:['こちらは、{何時|なんじ}までですか。','そちらは、{何時|なんじ}までですか。','こちらは、どこですか。','そちらは、どこですか。'], a:1,
@@ -687,7 +687,7 @@ const SECTIONS = [
   opts:['はい、{郵便局|ゆうびんきょく}の{隣|となり}じゃなくて、{交番|こうばん}の{隣|となり}です。','いいえ、{郵便局|ゆうびんきょく}の{隣|となり}じゃなくて、{交番|こうばん}の{隣|となり}です。','はい、{交番|こうばん}の{隣|となり}じゃなくて、{郵便局|ゆうびんきょく}の{隣|となり}です。','いいえ、{交番|こうばん}の{隣|となり}じゃなくて、{郵便局|ゆうびんきょく}の{隣|となり}です。'], a:3, short:false,
   main:['N1じゃなくて、N2'], sub:['今','交番','前','います','寮','隣','郵便局','いえ／いいえ','はい','わかります'],
   ex:'「いいえ、{交番|こうばん}の{隣|となり}じゃなくて、{郵便局|ゆうびんきょく}の{隣|となり}です」です。',
-  exId:'👉 N1じゃなくて、N2 = bukan N1, tetapi N2<br>✅ いいえ、{交番|こうばん}の{隣|となり}じゃなくて、{郵便局|ゆうびんきょく}の{隣|となり}です。<br>✕ はい、〜 → {寮|りょう} bukan di {交番|こうばん}の{隣|となり}, jadi いいえ<br>✕ {郵便局|ゆうびんきょく}の{隣|となり}じゃなくて、{交番|こうばん}の{隣|となり} → terbalik. Adi-san bilang: {郵便局|ゆうびんきょく}の{隣|となり}ね'},
+  exId:'👉 N1じゃなくて、N2 = bukan N1, tetapi N2<br>✅ いいえ、{交番|こうばん}の{隣|となり}じゃなくて、{郵便局|ゆうびんきょく}の{隣|となり}です。<br>✕ はい、〜 → {寮|りょう} bukan di {交番|こうばん}の{隣|となり}, jadi いいえ<br>✕ {郵便局|ゆうびんきょく}の{隣|となり}じゃなくて、{交番|こうばん}の{隣|となり} → terbalik. Adi-san bilang: {郵便局|ゆうびんきょく}の{隣|となり}ね<br>📝 {交番|こうばん} = pos polisi / {隣|となり} = sebelah'},
  {id:'E4', scene:'Di kantor, setelah kerja. Lawan bicara: senior Anda, Tanaka-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{疲|つか}れさま。もう{帰|かえ}る？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、（　　）</span></span>',
   opts:['{帰|かえ}りました。','{来|き}ます。','{帰|かえ}ります。','{来|き}ました。'], a:2,
@@ -711,7 +711,7 @@ const SECTIONS = [
   opts:['ここにいます','ここでいいです','ここを{曲|ま}がります','ここから{来|き}ました'], a:1,
   main:['ここでいいです'], sub:['白い','建物','ここ','曲がる','来る／来ます','ありがとうございました'],
   ex:'「ここでいいです」です。ここで{車|くるま}を{降|お}ります。',
-  exId:'👉 ここでいいです = sampai sini saja (minta berhenti, turun di sini)<br>✅ はい、ここでいいです。<br>✕ ここにいます → saya ada di sini<br>✕ ここを{曲|ま}がります → belok di sini<br>✕ ここから{来|き}ました → datang dari sini'},
+  exId:'👉 ここでいいです = sampai sini saja (minta berhenti, turun di sini)<br>✅ はい、ここでいいです。<br>✕ ここにいます → saya ada di sini<br>✕ ここを{曲|ま}がります → belok di sini<br>✕ ここから{来|き}ました → datang dari sini<br>📝 {建物|たてもの} = bangunan'},
  {id:'E8', star:true, scene:'Telepon. Anda bertanya jalan ke restoran 「スラバヤ」.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{駅|えき}の{前|まえ}の{道|みち}を{渡|わた}って、コンビニの{角|かど}を{左|ひだり}に{曲|ま}がってください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。そうすると、{右|みぎ}に{黒|くろ}いビルが{見|み}えます。</span></span>',
   opts:['{左|ひだり}ですよ。','{左|ひだり}ですね。','{左|ひだり}でした。','{左|ひだり}じゃないです。'], a:1,
@@ -725,12 +725,12 @@ const SECTIONS = [
   opts:['{郵便局|ゆうびんきょく}と{銀行|ぎんこう}の{間|あいだ}です。','{銀行|ぎんこう}と{病院|びょういん}の{間|あいだ}です。','{郵便局|ゆうびんきょく}と{病院|びょういん}の{間|あいだ}です。','{駅|えき}と{銀行|ぎんこう}の{間|あいだ}です。'], a:2,
   main:[], sub:['レストラン','郵便局','銀行','病院','駅','間'],
   ex:'「{郵便局|ゆうびんきょく}と{病院|びょういん}の{間|あいだ}です」です。',
-  exId:'👉 Cari 〜と〜の{間|あいだ}<br>✅ Tertulis: {郵便局|ゆうびんきょく}と{病院|びょういん}の{間|あいだ}です<br>✕ {郵便局|ゆうびんきょく}と{銀行|ぎんこう}の{間|あいだ}・{銀行|ぎんこう}と{病院|びょういん}の{間|あいだ} → {銀行|ぎんこう} = tempat belok, bukan tempat restoran<br>✕ {駅|えき}と{銀行|ぎんこう}の{間|あいだ} → tidak tertulis'},
+  exId:'👉 Cari 〜と〜の{間|あいだ}<br>✅ Tertulis: {郵便局|ゆうびんきょく}と{病院|びょういん}の{間|あいだ}です<br>✕ {郵便局|ゆうびんきょく}と{銀行|ぎんこう}の{間|あいだ}・{銀行|ぎんこう}と{病院|びょういん}の{間|あいだ} → {銀行|ぎんこう} = tempat belok, bukan tempat restoran<br>✕ {駅|えき}と{銀行|ぎんこう}の{間|あいだ} → tidak tertulis<br>📝 {間|あいだ} = di antara / {病院|びょういん} = rumah sakit'},
  {id:'F2', passage:'notice', stem:'{駅|えき}から、どうやって{行|い}きますか。',
   opts:['{銀行|ぎんこう}の{角|かど}を{左|ひだり}に{曲|ま}がります。','{病院|びょういん}の{角|かど}を{右|みぎ}に{曲|ま}がります。','{銀行|ぎんこう}の{角|かど}を{右|みぎ}に{曲|ま}がります。','{病院|びょういん}の{角|かど}を{左|ひだり}に{曲|ま}がります。'], a:2,
   main:[], sub:['駅','どうやって','行きます','銀行','病院','角','右','左','曲がる'],
   ex:'「{銀行|ぎんこう}の{角|かど}を{右|みぎ}に{曲|ま}がってください」です。',
-  exId:'👉 Cari 〜の{角|かど}を〜に{曲|ま}がって<br>✅ Tertulis: {銀行|ぎんこう}の{角|かど}を{右|みぎ}に{曲|ま}がってください<br>✕ {左|ひだり}に → kanan, bukan kiri<br>✕ {病院|びょういん}の{角|かど} → {病院|びょういん} ada di sebelah restoran, bukan tempat belok'},
+  exId:'👉 Cari 〜の{角|かど}を〜に{曲|ま}がって<br>✅ Tertulis: {銀行|ぎんこう}の{角|かど}を{右|みぎ}に{曲|ま}がってください<br>✕ {左|ひだり}に → kanan, bukan kiri<br>✕ {病院|びょういん}の{角|かど} → {病院|びょういん} ada di sebelah restoran, bukan tempat belok<br>📝 {角|かど} = sudut (jalan)'},
  {id:'F3', passage:'notice', stem:'{日曜日|にちようび}は、{何時|なんじ}からですか。',
   opts:['{朝|あさ}10{時|じ}からです。','{午前|ごぜん}11{時|じ}からです。','{夜|よる}9{時|じ}からです。','{午後|ごご}5{時|じ}からです。'], a:0,
   main:[], sub:['日曜日','何時','朝','～時','午前','夜','午後'],
@@ -740,7 +740,7 @@ const SECTIONS = [
   opts:['1つ{目|め}の{信号|しんごう}です。','{駅|えき}の{前|まえ}の{横断歩道|おうだんほどう}です。','2つ{目|め}の{信号|しんごう}です。','{白|しろ}いビルの{角|かど}です。'], a:2,
   main:[], sub:['左','曲がる','1つ目','2つ目','信号','駅','前','横断歩道','白い','ビル','角'],
   ex:'「2つ{目|め}の{信号|しんごう}を{左|ひだり}に{曲|ま}がってください」です。',
-  exId:'👉 Cari 〜を{左|ひだり}に{曲|ま}がって<br>✅ Tertulis: 2つ{目|め}の{信号|しんごう}を{左|ひだり}に{曲|ま}がってください<br>✕ 1つ{目|め}の{信号|しんごう} → yang pertama<br>✕ {横断歩道|おうだんほどう} → untuk menyeberang<br>✕ {白|しろ}いビルの{角|かど} → {白|しろ}いビル kelihatan setelah belok'},
+  exId:'👉 Cari 〜を{左|ひだり}に{曲|ま}がって<br>✅ Tertulis: 2つ{目|め}の{信号|しんごう} (lampu lalu lintas) を{左|ひだり}に{曲|ま}がってください<br>✕ 1つ{目|め}の{信号|しんごう} → yang pertama<br>✕ {横断歩道|おうだんほどう} → untuk menyeberang<br>✕ {白|しろ}いビルの{角|かど} → {白|しろ}いビル kelihatan setelah belok'},
  {id:'F5', passage:'memo', stem:'{寮|りょう}は、どこにありますか。',
   opts:['{駅|えき}の{前|まえ}です。','{白|しろ}いビルの{前|まえ}です。','{駅|えき}の{隣|となり}です。','{白|しろ}いビルの{隣|となり}です。'], a:3,
   main:[], sub:['寮','駅','前','白い','ビル','隣'],
@@ -750,12 +750,12 @@ const SECTIONS = [
   opts:['バスで{行|い}きました。','{自転車|じてんしゃ}で{行|い}きました。','{歩|ある}いて{行|い}きました。','{車|くるま}で{行|い}きました。'], a:1,
   main:[], sub:['何','お寺','行きます','バス','自転車','歩いて','車'],
   ex:'「でも、{自転車|じてんしゃ}で{行|い}きました」です。',
-  exId:'👉 Perhatikan でも (tetapi)<br>✅ Tertulis: でも、{自転車|じてんしゃ}で{行|い}きました<br>✕ バスで{行|い}きました → バスで15{分|ふん} hanya keterangan jarak. Dewi tidak naik bus<br>✕ {歩|ある}いて・{車|くるま}で → tidak tertulis'},
+  exId:'👉 Perhatikan でも (tetapi)<br>✅ Tertulis: でも、{自転車|じてんしゃ}で{行|い}きました<br>✕ バスで{行|い}きました → バスで15{分|ふん} hanya keterangan jarak. Dewi tidak naik bus<br>✕ {歩|ある}いて・{車|くるま}で → tidak tertulis<br>📝 {自転車|じてんしゃ} = sepeda'},
  {id:'F7', passage:'sns', stem:'お{寺|てら}の{隣|となり}に、{何|なに}がありますか。',
   opts:['{公園|こうえん}があります。','{大|おお}きい{橋|はし}があります。','{小|ちい}さい{神社|じんじゃ}があります。','{寮|りょう}があります。'], a:2,
   main:[], sub:['お寺','隣','何','ある','公園','大きい','橋','小さい','神社','寮'],
   ex:'「お{寺|てら}の{前|まえ}には{公園|こうえん}、{隣|となり}には{小|ちい}さい{神社|じんじゃ}があります」です。',
-  exId:'👉 〜の{前|まえ}には A、{隣|となり}には B<br>✅ Tertulis: {隣|となり}には{小|ちい}さい{神社|じんじゃ}があります<br>✕ {公園|こうえん} → di depan ({前|まえ}) kuil, bukan di sebelah<br>✕ {大|おお}きい{橋|はし} → di jalan, sebelum sampai<br>✕ {寮|りょう} → tempat Dewi berangkat'}
+  exId:'👉 〜の{前|まえ}には A、{隣|となり}には B<br>✅ Tertulis: {隣|となり}には{小|ちい}さい{神社|じんじゃ}があります<br>✕ {公園|こうえん} → di depan ({前|まえ}) kuil, bukan di sebelah<br>✕ {大|おお}きい{橋|はし} → di jalan, sebelum sampai<br>✕ {寮|りょう} → tempat Dewi berangkat<br>📝 {神社|じんじゃ} = kuil Shinto'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

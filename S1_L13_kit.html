@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -612,7 +612,7 @@ const SECTIONS = [
   opts:['{準備|じゅんび}し','{練習|れんしゅう}し','{案内|あんない}し','{連絡|れんらく}し'], a:3,
   main:['★連絡する'], sub:['電車','止まります','V-ています ①','会社','遅れる','すぐ','V-ましょう','準備する','練習','案内する'],
   ex:'「{連絡|れんらく}し」です。{遅|おく}れることを、{電話|でんわ}で{会社|かいしゃ}に{話|はな}します。',
-  exId:'👉 {連絡|れんらく}する = menghubungi, memberi kabar (Bab 7)<br>✅ {会社|かいしゃ}に{連絡|れんらく}しましょう = ayo hubungi kantor<br>✕ {準備|じゅんび}し = menyiapkan<br>✕ {練習|れんしゅう}し = berlatih<br>✕ {案内|あんない}し = memandu'},
+  exId:'👉 {連絡|れんらく}する = menghubungi, memberi kabar (Bab 7)<br>✅ {会社|かいしゃ}に{連絡|れんらく}しましょう = ayo hubungi kantor<br>✕ {準備|じゅんび}し = menyiapkan<br>✕ {練習|れんしゅう}し = berlatih<br>✕ {案内|あんない}し = memandu<br>📝 {止|と}まる = berhenti / {遅|おく}れる = terlambat'},
  {id:'B9', stem:'<span style="display:inline-flex"><span style="flex:none">{先輩|せんぱい}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はさみは、この{箱|はこ}の{中|なか}です。ここから（　ア　）、{使|つか}ってください。そのあとで、ここに（　イ　）くださいね。</span></span>',
   opts:['ア　{戻|もど}して<br>イ　{出|だ}して','ア　{出|だ}して<br>イ　{出|だ}して','ア　{戻|もど}して<br>イ　{戻|もど}して','ア　{出|だ}して<br>イ　{戻|もど}して'], a:3, short:false,
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Pilih kata yang cocok untuk ア dan イ.',
@@ -624,7 +624,7 @@ const SECTIONS = [
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Lihat gambarnya, lalu pilih kata yang cocok untuk ア dan イ.',
   main:['丸い','四角い'], sub:['先輩','明日','会議室','絵','窓','近く','入口','テーブル'],
   ex:'ア「{丸|まる}い」、イ「{四角|しかく}い」です。{窓|まど}の{近|ちか}くのテーブルは{丸|まる}、{入口|いりぐち}の{近|ちか}くのテーブルは{四角|しかく}です。',
-  exId:'👉 {丸|まる}い = bundar ↔ {四角|しかく}い = persegi<br>✅ ア {窓|まど}の{近|ちか}く → meja bundar<br>✅ イ {入口|いりぐち}の{近|ちか}く → meja persegi (panjang)<br>✕ ア　{四角|しかく}い　イ　{丸|まる}い → terbalik<br>✕ ア・イ sama → bentuk kedua meja berbeda'},
+  exId:'👉 {丸|まる}い = bundar ↔ {四角|しかく}い = persegi<br>✅ ア {窓|まど}の{近|ちか}く → meja bundar<br>✅ イ {入口|いりぐち}の{近|ちか}く → meja persegi (panjang)<br>✕ ア　{四角|しかく}い　イ　{丸|まる}い → terbalik<br>✕ ア・イ sama → bentuk kedua meja berbeda<br>📝 {窓|まど} = jendela / {入口|いりぐち} = pintu masuk'},
  {id:'B11', stem:'「この{仕事|しごと}は、{山田|やまだ}さんに{頼|たの}みました。」',
   opts:['この{仕事|しごと}は、{私|わたし}がします。','この{仕事|しごと}は、{山田|やまだ}さんがしました。','この{仕事|しごと}は、{山田|やまだ}さんがします。','この{仕事|しごと}は、{私|わたし}がしました。'], a:2, short:false,
   ask:'「　」と、{意味|いみ}がだいたいおなじ{文|ぶん}を{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Di soal ini, pilih kalimat yang artinya hampir sama dengan kalimat di dalam 「　」.',
@@ -738,7 +738,7 @@ const SECTIONS = [
   opts:['どこに{置|お}きますか。','どこにありますか。','{何|なに}が{入|はい}っていますか。','どこで{買|か}いましたか。'], a:0,
   main:['置く'], sub:['箱','どこ','あります','何','入っている','買います','棚','上','～お願いします'],
   ex:'「この{箱|はこ}、どこに{置|お}きますか」です。{山田|やまだ}さんは「{棚|たな}の{上|うえ}に」と{話|はな}しています。',
-  exId:'✅ この{箱|はこ}、どこに{置|お}きますか = ditaruh ({置|お}く) di mana?<br>✕ どこにありますか → kotak sudah di tangan Anda<br>✕ {何|なに}が{入|はい}って…・どこで{買|か}い… → tidak cocok dengan {棚|たな}の{上|うえ}に'},
+  exId:'✅ この{箱|はこ}、どこに{置|お}きますか = ditaruh ({置|お}く) di mana?<br>✕ どこにありますか → kotak sudah di tangan Anda<br>✕ {何|なに}が{入|はい}って…・どこで{買|か}い… → tidak cocok dengan {棚|たな}の{上|うえ}に<br>📝 {棚|たな} = rak'},
  {id:'E3', scene:'Anda sedang bekerja. Atasan Anda, Tanaka-san, datang.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">どう？　だいじょうぶ？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ああ、これはね、{先|さき}にここを{見|み}て…。</span></span>',
   opts:['はい、だいじょうぶです。わからないことは、ありません。','はい、だいじょうぶです。あと{少|すこ}しで{終|お}わりそうです。','すみません。このやり{方|かた}が、よくわからないんですが…。','すみません。ちょっと、トイレに{行|い}きたいんですが…。'], a:2,
@@ -750,7 +750,7 @@ const SECTIONS = [
   opts:['はい、あります。','いいえ、ないです。','いいえ、あります。','はい、ないです。'], a:3,
   main:['はい、【否定文】／いいえ、【肯定文】'], sub:['洗濯機','使う','V-たことがあります','そうですか','説明する'],
   ex:'「はい、ないです」です。「{使|つか}ったことないですか」で、ほんとうに{使|つか}ったことがないときは、「はい」＋「ないです」です。',
-  exId:'👉 〜ないですか？ → kalau benar (belum pernah): はい + kalimat negatif<br>✅ はい、ないです = ya, belum pernah<br>✕ いいえ、ないです → いいえ = "salah", tidak cocok dengan ないです<br>✕ はい、あります・いいえ、あります → tidak cocok'},
+  exId:'👉 〜ないですか？ → kalau benar (belum pernah): はい + kalimat negatif<br>✅ はい、ないです = ya, belum pernah<br>✕ いいえ、ないです → いいえ = "salah"<br>✕ はい、あります・いいえ、あります → tidak cocok<br>📝 {説明|せつめい}する = menjelaskan'},
  {id:'E5', scene:'Di kantor. Atasan Anda, Tanaka-san, mengajak makan bersama.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{土曜日|どようび}の{夜|よる}、みんなで{食事|しょくじ}に{行|い}きたいんですが、どうですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。では、{日曜日|にちようび}にしましょう。</span></span>',
   opts:['はい、{土曜日|どようび}は、{都合|つごう}がいいです。','はい、{土曜日|どようび}は、{都合|つごう}が{悪|わる}いです。','すみません。{土曜日|どようび}も{日曜日|にちようび}も、ちょっと{都合|つごう}が{悪|わる}いです。','すみません。{土曜日|どようび}は、ちょっと{都合|つごう}が{悪|わる}いです。'], a:3,
@@ -791,7 +791,7 @@ const SECTIONS = [
   opts:['{机|つくえ}の{上|うえ}の{紙|かみ}を{読|よ}みます。','{会議室|かいぎしつ}のいすを{並|なら}べます。','{机|つくえ}の{上|うえ}に、{紙|かみ}を{置|お}きます。','{紙|かみ}をコピーします。'], a:0,
   main:[], sub:['会議','前','何','机','上','紙','読みます','会議室','いす','並べる','置く','コピー'],
   ex:'「{会議|かいぎ}の{紙|かみ}は、…{机|つくえ}の{上|うえ}に{置|お}きます。{会議|かいぎ}の{前|まえ}に、{読|よ}んでください」です。',
-  exId:'👉 {紙|かみ}は{机|つくえ}の{上|うえ} → {会議|かいぎ}の{前|まえ}に{読|よ}む<br>✅ {机|つくえ}の{上|うえ}の{紙|かみ}を{読|よ}みます<br>✕ {机|つくえ}の{上|うえ}に、{紙|かみ}を{置|お}きます → itu Tanaka-san<br>✕ いすを{並|なら}べます・コピーします → tidak tertulis'},
+  exId:'👉 {紙|かみ}は{机|つくえ}の{上|うえ} → {会議|かいぎ}の{前|まえ}に{読|よ}む<br>✅ {机|つくえ}の{上|うえ}の{紙|かみ}を{読|よ}みます<br>✕ {机|つくえ}の{上|うえ}に、{紙|かみ}を{置|お}きます → itu Tanaka-san<br>✕ いすを{並|なら}べます・コピーします → tidak tertulis<br>📝 {机|つくえ} = meja / {置|お}く = menaruh'},
  {id:'F5', passage:'memo', stem:'あなたは、{木曜日|もくようび}の{午前|ごぜん}、{病院|びょういん}に{行|い}きます。どうしますか。',
   opts:['{何|なに}もしません。','{水曜日|すいようび}の{夕方|ゆうがた}に、{田中|たなか}さんに{連絡|れんらく}します。','{木曜日|もくようび}の{朝|あさ}、{田中|たなか}さんに{連絡|れんらく}します。','{月曜日|げつようび}までに、{田中|たなか}さんに{連絡|れんらく}します。'], a:3,
   main:[], sub:['あなた','木曜日','午前','病院','行きます','どう','何も','水曜日','夕方','月曜日','～までに','朝','連絡する'],

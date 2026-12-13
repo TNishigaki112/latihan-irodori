@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -657,25 +657,25 @@ const SECTIONS = [
   opts:['どんな{季節|きせつ}がありますか。','{季節|きせつ}は、どうですか。','どの{季節|きせつ}が{好|す}きですか。','どこの{季節|きせつ}が{好|す}きですか。'], a:2,
   main:['どの'], sub:['季節','好き（な）','冬','雪','ナA-です／イA-いです から'],
   ex:'{山田|やまだ}さんの「{冬|ふゆ}です」に{合|あ}うのは、「どの{季節|きせつ}が{好|す}きですか」です。',
-  exId:'👉 どの + kata benda = yang mana<br>✅ どの{季節|きせつ}が{好|す}きですか → {冬|ふゆ}です<br>✕ どんな{季節|きせつ}がありますか → ada musim apa saja?<br>✕ {季節|きせつ}は、どうですか → bagaimana musimnya?<br>✕ どこの{季節|きせつ}が{好|す}きですか → どこ = di mana'},
+  exId:'👉 どの + kata benda = yang mana<br>✅ どの{季節|きせつ}が{好|す}きですか → {冬|ふゆ}です<br>✕ どんな{季節|きせつ}がありますか → ada musim apa saja?<br>✕ {季節|きせつ}は、どうですか → bagaimana musimnya?<br>✕ どこの{季節|きせつ}が{好|す}きですか → どこ = di mana<br>📝 {季節|きせつ} = musim / {冬|ふゆ} = musim dingin'},
  {id:'E2', scene:'Di kantin pabrik, Anda berbicara dengan Sato-san, senior Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシアは、{冬|ふゆ}はある？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ、ありません。（　　）</span></span>',
   opts:['{一年|いちねん}、{夏|なつ}です。','{一年中|いちねんじゅう}、{冬|ふゆ}です。','{一年|いちねん}、{冬|ふゆ}です。','{一年中|いちねんじゅう}、{夏|なつ}です。'], a:3,
   main:['一年中'], sub:['インドネシア','冬','夏','いえ／いいえ','1年','あります'],
   ex:'{冬|ふゆ}はありません。「{一年中|いちねんじゅう}、{夏|なつ}です」です。',
-  exId:'👉 {一年中|いちねんじゅう} = sepanjang tahun<br>✅ {一年中|いちねんじゅう}、{夏|なつ}です<br>✕ {一年|いちねん}、{夏|なつ}です・{一年|いちねん}、{冬|ふゆ}です → {一年|いちねん} = 1 tahun (lamanya)<br>✕ {一年中|いちねんじゅう}、{冬|ふゆ}です → tidak ada musim dingin<br>📝 {冬|ふゆ}はある？ = {冬|ふゆ}はありますか (santai)'},
+  exId:'👉 {一年中|いちねんじゅう} = sepanjang tahun<br>✅ {一年中|いちねんじゅう}、{夏|なつ}です<br>✕ {一年|いちねん}、{夏|なつ}です・{一年|いちねん}、{冬|ふゆ}です → {一年|いちねん} = 1 tahun (lamanya)<br>✕ {一年中|いちねんじゅう}、{冬|ふゆ}です → tidak ada musim dingin<br>📝 {冬|ふゆ}はある？ = {冬|ふゆ}はありますか (santai)<br>📝 {夏|なつ} = musim panas / {冬|ふゆ} = musim dingin'},
  {id:'E3', scene:'Di stasiun, Anda berbicara dengan Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシアには、{四季|しき}がありますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['いいえ。{雨季|うき}と{乾季|かんき}があります。','はい。{雨季|うき}と{乾季|かんき}があります。','はい。{春|はる}・{夏|なつ}・{秋|あき}・{冬|ふゆ}があります。','いいえ。{春|はる}・{夏|なつ}・{秋|あき}・{冬|ふゆ}があります。'], a:0,
   main:['四季'], sub:['インドネシア','雨季','乾季','春','夏','秋','冬','いえ／いいえ','あります'],
   ex:'「{四季|しき}」は、{春|はる}・{夏|なつ}・{秋|あき}・{冬|ふゆ}です。インドネシアにはありません。{雨季|うき}と{乾季|かんき}があります。',
-  exId:'👉 しき ({四季|しき}) = 4 musim: {春|はる}・{夏|なつ}・{秋|あき}・{冬|ふゆ}<br>✅ いいえ。{雨季|うき}と{乾季|かんき}があります。<br>✕ はい。{雨季|うき}と{乾季|かんき}があります → {雨季|うき}・{乾季|かんき} bukan {四季|しき}<br>✕ 〜{春|はる}・{夏|なつ}・{秋|あき}・{冬|ふゆ}があります → tidak ada di Indonesia'},
+  exId:'👉 しき ({四季|しき}) = 4 musim: {春|はる}・{夏|なつ}・{秋|あき}・{冬|ふゆ}<br>✅ いいえ。{雨季|うき}と{乾季|かんき}があります。<br>✕ はい。{雨季|うき}と{乾季|かんき}があります → {雨季|うき}・{乾季|かんき} bukan {四季|しき}<br>✕ 〜{春|はる}・{夏|なつ}・{秋|あき}・{冬|ふゆ}があります → tidak ada di Indonesia<br>📝 {雨季|うき} = musim hujan / {乾季|かんき} = kemarau'},
  {id:'E4', scene:'Di kantin pabrik, Anda berbicara dengan Sato-san, senior Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}の{家族|かぞく}は、{北海道|ほっかいどう}にいるよ。{北海道|ほっかいどう}は、11{月|がつ}から4{月|がつ}ごろまで{冬|ふゆ}だよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['{冬|ふゆ}が{短|みじか}いですね。','{冬|ふゆ}が{長|なが}いですね。','{雨季|うき}が{長|なが}いですね。','{雨季|うき}が{短|みじか}いですね。'], a:1,
   main:['長い'], sub:['私','家族','～月','～ごろ','冬','短い','雨季'],
   ex:'11{月|がつ}から4{月|がつ}ごろまで、{冬|ふゆ}です。「{冬|ふゆ}が{長|なが}いですね」です。',
-  exId:'👉 ながい ({長|なが}い) = panjang, lama<br>✅ 11{月|がつ}〜4{月|がつ}ごろ → {冬|ふゆ}が{長|なが}いですね<br>✕ {冬|ふゆ}が{短|みじか}いですね → kebalikannya<br>✕ {雨季|うき}が{長|なが}いですね・{雨季|うき}が{短|みじか}いですね → Hokkaido tidak punya {雨季|うき}<br>📝 〜にいるよ = 〜にいますよ (santai)'},
+  exId:'👉 ながい ({長|なが}い) = panjang, lama<br>✅ 11{月|がつ}〜4{月|がつ}ごろ → {冬|ふゆ}が{長|なが}いですね<br>✕ {冬|ふゆ}が{短|みじか}いですね → kebalikannya<br>✕ {雨季|うき}が{長|なが}いですね・{雨季|うき}が{短|みじか}いですね → Hokkaido tidak punya {雨季|うき}<br>📝 〜にいるよ = 〜にいますよ (santai)<br>📝 {冬|ふゆ} = musim dingin'},
  {id:'E5', scene:'Di taman, Anda berbicara dengan Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">どの{季節|きせつ}がいちばん{好|す}きですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{春|はる}です。（　　）</span></span>',
   opts:['もみじがきれいですから。','{桜|さくら}がきれいから。','{桜|さくら}がきれいですから。','もみじがきれいから。'], a:2,
@@ -693,7 +693,7 @@ const SECTIONS = [
   opts:['8{月|がつ}は{暑|あつ}いですか。','{何月|なんがつ}がいちばん{寒|さむ}いですか。','8{月|がつ}は{寒|さむ}いですか。','{何月|なんがつ}がいちばん{暑|あつ}いですか。'], a:3,
   main:['いちばん ナA-です／イA-いです'], sub:['日本','何月','いちばん','暑い','寒い','～月','～度','～ぐらい','なる'],
   ex:'{山田|やまだ}さんの「8{月|がつ}です。35{度|ど}ぐらいになりますよ」に{合|あ}うのは、「{何月|なんがつ}がいちばん{暑|あつ}いですか」です。',
-  exId:'👉 bertanya paling ~: {何月|なんがつ}がいちばん〜ですか<br>✅ {何月|なんがつ}がいちばん{暑|あつ}いですか → 8{月|がつ}です<br>✕ {何月|なんがつ}がいちばん{寒|さむ}いですか → 35{度|ど} = panas<br>✕ 8{月|がつ}は{暑|あつ}いですか・8{月|がつ}は{寒|さむ}いですか → jawabannya はい／いいえ'},
+  exId:'👉 bertanya paling ~: {何月|なんがつ}がいちばん〜ですか<br>✅ {何月|なんがつ}がいちばん{暑|あつ}いですか → 8{月|がつ}です<br>✕ {何月|なんがつ}がいちばん{寒|さむ}いですか → 35{度|ど} = panas<br>✕ 8{月|がつ}は{暑|あつ}いですか・8{月|がつ}は{寒|さむ}いですか → jawabannya はい／いいえ<br>📝 {暑|あつ}い = panas / {寒|さむ}い = dingin'},
  {id:'E8', scene:'Bulan September. Sore hari, di depan asrama, Anda bertemu Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{山田|やまだ}さん、こんにちは。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ、もう9{月|がつ}ですね。</span></span>',
   opts:['{暑|あつ}くなりましたね。','すずしいになりましたね。','すずしくなりましたね。','{暑|あつ}いになりましたね。'], a:2,
@@ -705,7 +705,7 @@ const SECTIONS = [
   opts:['{寒|さむ}いのが{好|す}きですから、{冬|ふゆ}はあまり{好|す}きじゃないです。','{寒|さむ}いのが{苦手|にがて}ですから、{冬|ふゆ}がいちばん{好|す}きです。','{寒|さむ}いのが{好|す}きですから、{冬|ふゆ}がいちばん{好|す}きです。','{寒|さむ}いのが{苦手|にがて}ですから、{冬|ふゆ}はあまり{好|す}きじゃないです。'], a:3, short:false,
   main:['S1から、S2','苦手（な）'], sub:['冬','好き（な）','寒い','イA-い のが 苦手です','イA-い のが 好きです','あまり','いちばん','いえ／いいえ'],
   ex:'「いいえ」ですから、「{冬|ふゆ}はあまり{好|す}きじゃないです」です。その{前|まえ}は、「{寒|さむ}いのが{苦手|にがて}ですから」です。',
-  exId:'👉 S1 (alasan) から、S2 — harus cocok<br>✅ {寒|さむ}いのが{苦手|にがて} → {冬|ふゆ}はあまり{好|す}きじゃない<br>✕ {寒|さむ}いのが{好|す}きですから、{冬|ふゆ}はあまり{好|す}きじゃないです → alasannya tidak cocok<br>✕ 〜{冬|ふゆ}がいちばん{好|す}きです → tidak cocok dengan いいえ'},
+  exId:'👉 S1 (alasan) から、S2 — harus cocok<br>✅ {寒|さむ}いのが{苦手|にがて} → {冬|ふゆ}はあまり{好|す}きじゃない<br>✕ {寒|さむ}いのが{好|す}きですから、{冬|ふゆ}はあまり{好|す}きじゃないです → alasannya tidak cocok<br>✕ 〜{冬|ふゆ}がいちばん{好|す}きです → tidak cocok dengan いいえ<br>📝 {苦手|にがて} = kurang suka / {冬|ふゆ} = musim dingin'},
  {id:'E10', star:true, scene:'Di taman, Anda berbicara dengan Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}は、{夏|なつ}がいちばん{好|す}きです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{夏祭|なつまつ}りが{楽|たの}しいですから。</span></span>',
   opts:['どうですか。','どうしてですか。','どうやってですか。','いつですか。'], a:1,
@@ -725,12 +725,12 @@ const SECTIONS = [
   opts:['{秋|あき}です。','{夏|なつ}です。','{冬|ふゆ}です。','{春|はる}です。'], a:1,
   main:[], sub:['季節','いちばん','好き（な）','秋','夏','冬','春'],
   ex:'「{夏|なつ}がいちばん{好|す}きです」と{書|か}いてあります。{秋|あき}は「いいです」です。',
-  exId:'👉 Cari 「いちばん{好|す}き」<br>✅ Tertulis: {夏|なつ}がいちばん{好|す}きです<br>✕ {秋|あき}です → {秋|あき}も「いい」, tetapi bukan いちばん<br>✕ {冬|ふゆ}です → {冬|ふゆ}は「{雪|ゆき}を{見|み}たい」<br>✕ {春|はる}です → tidak tertulis'},
+  exId:'👉 Cari 「いちばん{好|す}き」<br>✅ Tertulis: {夏|なつ}がいちばん{好|す}きです<br>✕ {秋|あき}です → {秋|あき}も「いい」, tetapi bukan いちばん<br>✕ {冬|ふゆ}です → {冬|ふゆ}は「{雪|ゆき}を{見|み}たい」<br>✕ {春|はる}です → tidak tertulis<br>📝 {季節|きせつ} = musim / {夏|なつ} = musim panas'},
  {id:'F2', passage:'sns', stem:'デウィさんは、どうして{夏|なつ}が{好|す}きですか。',
   opts:['{暑|あつ}いのが{好|す}きですから。','すずしいのが{好|す}きですから。','{暑|あつ}くなりましたから。','すずしくなりましたから。'], a:0,
   main:[], sub:['夏','好き（な）','暑い','イA-い のが 好きです','ナA-です／イA-いです から','すずしい','なる'],
   ex:'「{暑|あつ}いのが{好|す}きですから、{夏|なつ}がいちばん{好|す}きです」と{書|か}いてあります。「すずしくなりました」は、{日本|にほん}の{秋|あき}の{朝|あさ}と{夜|よる}のことです。',
-  exId:'👉 Cari 「〜から」 (alasan)<br>✅ Tertulis: {暑|あつ}いのが{好|す}きですから<br>✕ すずしいのが{好|す}きですから → tidak tertulis<br>✕ {暑|あつ}くなりましたから → tidak tertulis<br>✕ すずしくなりましたから → pagi dan malam musim gugur di Jepang, bukan alasan'},
+  exId:'👉 Cari 「〜から」 (alasan)<br>✅ Tertulis: {暑|あつ}いのが{好|す}きですから<br>✕ すずしいのが{好|す}きですから → tidak tertulis<br>✕ {暑|あつ}くなりましたから → tidak tertulis<br>✕ すずしくなりましたから → pagi dan malam musim gugur di Jepang, bukan alasan<br>📝 {暑|あつ}い = panas / すずしい = sejuk'},
  {id:'F3', passage:'notice', stem:'ジャカルタの1{月|がつ}は、{何度|なんど}ぐらいですか。',
   opts:['10{度|ど}ぐらいです。','31{度|ど}ぐらいです。','33{度|ど}ぐらいです。','17{度|ど}ぐらいです。'], a:1,
   main:[], sub:['～月','何度','～度','～ぐらい'],
@@ -750,7 +750,7 @@ const SECTIONS = [
   opts:['{桜|さくら}を{見|み}ます。','{雪|ゆき}で{遊|あそ}びます。','{写真|しゃしん}を{撮|と}ります。','もみじを{見|み}ます。'], a:3,
   main:[], sub:['山','桜','見ます','雪','遊ぶ','写真','撮る','もみじ'],
   ex:'「みどり{山|やま}にもみじを{見|み}に{行|い}きませんか」と{書|か}いてあります。',
-  exId:'👉 Cari 「〜を{見|み}に{行|い}きませんか」<br>✅ Tertulis: もみじを{見|み}に{行|い}きませんか<br>✕ {桜|さくら}を{見|み}ます・{雪|ゆき}で{遊|あそ}びます → bukan musim ini<br>✕ {写真|しゃしん}を{撮|と}ります → tidak tertulis'},
+  exId:'👉 Cari 「〜を{見|み}に{行|い}きませんか」<br>✅ Tertulis: もみじを{見|み}に{行|い}きませんか<br>✕ {桜|さくら}を{見|み}ます・{雪|ゆき}で{遊|あそ}びます → bukan musim ini<br>✕ {写真|しゃしん}を{撮|と}ります → tidak tertulis<br>📝 もみじ = daun maple'},
  {id:'F7', passage:'memo', stem:'リナさんは、{土曜日|どようび}、{何時|なんじ}に、どこで{山田|やまだ}さんに{会|あ}いますか。',
   opts:['9{時|じ}に、みどり{山|やま}で{会|あ}います。','3{時|じ}に、さくら{駅|えき}で{会|あ}います。','9{時|じ}に、さくら{駅|えき}で{会|あ}います。','3{時|じ}に、みどり{山|やま}で{会|あ}います。'], a:2,
   main:[], sub:['土曜日','何時','～時','山','駅','会います'],
@@ -760,7 +760,7 @@ const SECTIONS = [
   opts:['{夕方|ゆうがた}、{寒|さむ}くなりますから。','もみじがいちばんきれいですから。','{朝|あさ}9{時|じ}に{会|あ}いますから。','{来週|らいしゅう}の{土曜日|どようび}は、{休|やす}みですから。'], a:0,
   main:[], sub:['夕方','寒い','なる','～時','～ごろ','もみじ','いちばん','きれい（な）','朝','会います','来週','土曜日','休み','遊ぶ','S1から、S2'],
   ex:'「{山|やま}の{上|うえ}は、{夕方|ゆうがた}4{時|じ}ごろから{寒|さむ}くなりますから、3{時|じ}ごろまで{遊|あそ}びましょう」と{書|か}いてあります。',
-  exId:'👉 Tertulis: {夕方|ゆうがた}4{時|じ}ごろから{寒|さむ}くなりますから<br>✅ {夕方|ゆうがた}、{寒|さむ}くなりますから<br>✕ もみじがいちばんきれいですから → alasan mengajak<br>✕ 9{時|じ}に{会|あ}う・{土曜日|どようび}は{休|やす}み → bukan alasan jam 3'}
+  exId:'👉 Tertulis: {夕方|ゆうがた}4{時|じ}ごろから{寒|さむ}くなりますから<br>✅ {夕方|ゆうがた}、{寒|さむ}くなりますから<br>✕ もみじがいちばんきれいですから → alasan mengajak<br>✕ 9{時|じ}に{会|あ}う・{土曜日|どようび}は{休|やす}み → bukan alasan jam 3<br>📝 {夕方|ゆうがた} = sore / {寒|さむ}い = dingin'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -489,7 +489,7 @@ const SECTIONS = [
   opts:['{連絡|れんらく}','{洗濯|せんたく}','{散歩|さんぽ}','{待|ま}ち{合|あ}わせ'], a:0,
   main:['待ち合わせのことば（着く・急ぐ・連絡する・先に・事故・まちがえる）'], sub:['連絡する','洗濯','散歩','待ち合わせする','すみません','明日','サッカー','行きます','V-ることができます','わかりました','ほか','人'],
   ex:'「{連絡|れんらく}します」です。ほかの{人|ひと}にも、{電話|でんわ}やメールで{話|はな}します。',
-  exId:'👉 {連絡|れんらく}する = memberi tahu, menghubungi<br>✕ {待|ま}ち{合|あ}わせ → janji bertemu. Tidak dipakai dengan 「{人|ひと}にも〜します」<br>✕ {洗濯|せんたく}・{散歩|さんぽ} → mencuci / jalan-jalan<br>📖 Bab 7 ({連絡|れんらく}する)'},
+  exId:'👉 {連絡|れんらく}する = memberi tahu, menghubungi<br>✕ {待|ま}ち{合|あ}わせ → janji bertemu. Tidak dipakai dengan 「{人|ひと}にも〜します」<br>✕ {洗濯|せんたく}・{散歩|さんぽ} → mencuci / jalan-jalan<br>📝 ほかの{人|ひと} = orang lain<br>📖 Bab 7 ({連絡|れんらく}する)'},
  {id:'B4', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日は、車がとても多いですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あそこで、（　　）がありましたから。</span></span>',
   opts:['{台風|たいふう}','{事故|じこ}','{散歩|さんぽ}','{掃除|そうじ}'], a:1,
   main:['待ち合わせのことば（着く・急ぐ・連絡する・先に・事故・まちがえる）'], sub:['事故','台風','散歩','掃除','今日','車','とても','多い','あそこ','あります'],
@@ -595,7 +595,7 @@ const SECTIONS = [
   ask:'「　」の{文|ぶん}と{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', askId:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.',
   main:['Nの前に、～','Nのあと（で）、～'], sub:['掃除','前','洗濯','します','寮'],
   ex:'{洗濯|せんたく}が{先|さき}で、{掃除|そうじ}があとです。「{洗濯|せんたく}のあとで、{掃除|そうじ}をします」と{同|おな}じです。',
-  exId:'👉 urutan: ① {洗濯|せんたく} → ② {掃除|そうじ}<br>✕ {洗濯|せんたく}の{前|まえ}に、{掃除|そうじ}をします・{掃除|そうじ}のあとで、{洗濯|せんたく}をします → urutannya terbalik<br>✕ {寮|りょう}の{前|まえ}で〜 → {前|まえ}で = di depan (tempat). 「{掃除|そうじ}の{前|まえ}に」 = sebelum bersih-bersih<br>📖 Bab 8 (Nの{前|まえ}に・Nのあとで)'},
+  exId:'👉 urutan: ① {洗濯|せんたく} → ② {掃除|そうじ}<br>✕ {洗濯|せんたく}の{前|まえ}に、{掃除|そうじ}をします・{掃除|そうじ}のあとで、{洗濯|せんたく}をします → urutannya terbalik<br>✕ {寮|りょう}の{前|まえ}で〜 → {前|まえ}で = di depan (tempat). 「{掃除|そうじ}の{前|まえ}に」 = sebelum bersih-bersih<br>📝 {洗濯|せんたく} = mencuci baju<br>📖 Bab 8 (Nの{前|まえ}に・Nのあとで)'},
  {id:'D9', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">日本の{山|やま}に（　ア　）ことがありますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、去年、登りました。でも、雨が（　イ　）、何も見えませんでした。</span></span>',
   opts:['ア　登って<br>イ　{降|ふ}って','ア　登った<br>イ　{降|お}りて','ア　登った<br>イ　{降|ふ}って','ア　登って<br>イ　{降|お}りて'], a:2, short:false,
   ask:'Pilih kata yang cocok untuk ア dan イ.',
@@ -609,7 +609,7 @@ const SECTIONS = [
   opts:['仕事が休みで、もう公園を{散歩|さんぽ}しました。','友だちが{寮|りょう}に来て、いっしょに{料理|りょうり}を作ります。','仕事がたくさんあって、とても{疲|つか}れました。','仕事が休みで、今から買い{物|もの}に行きます。'], a:2,
   main:['V-て、～ ＜原因・理由＞'], sub:['今から','いっしょに','公園','散歩','V-ませんか','すみません','今日','仕事','休み','Nで、～ ＜原因・理由＞','もう','友だち','寮','来る／来ます','料理','作る','たくさん','あります','とても','疲れる','買い物','行きます','そうですか','ゆっくり','休む','V-てください／V-て'],
   ex:'「{仕事|しごと}がたくさんあって、とても{疲|つか}れました」です。{疲|つか}れましたから、{散歩|さんぽ}しません。ファリドさんの{返事|へんじ}は「ゆっくり{休|やす}んでください」です。',
-  exId:'👉 V-て、〜 = karena ~ : {仕事|しごと}がたくさんあって → {疲|つか}れました<br>✕ {仕事|しごと}が{休|やす}みで、{今|いま}から{買|か}い{物|もの}に{行|い}きます・〜もう{公園|こうえん}を{散歩|さんぽ}しました・{友|とも}だちが{寮|りょう}に{来|き}て、〜 → alasan menolak juga, tetapi tidak cocok dengan ゆっくり{休|やす}んでください<br>📖 Bab 7 (V-て、〜)'},
+  exId:'👉 V-て、〜 = karena ~ : {仕事|しごと}がたくさんあって → {疲|つか}れました (lelah)<br>✕ {仕事|しごと}が{休|やす}みで、{今|いま}から{買|か}い{物|もの}に{行|い}きます・〜もう{公園|こうえん}を{散歩|さんぽ}しました・{友|とも}だちが{寮|りょう}に{来|き}て、〜 → tidak cocok dengan ゆっくり{休|やす}む (beristirahat)<br>📖 Bab 7 (V-て、〜)'},
  {id:'E2', scene:'Di kantin pabrik. Anda mengobrol dengan Imai-san, senior Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今井|いまい}さん、{寮|りょう}のファリドさんに（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{今井|いまい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、ありますよ。いっしょにサッカーをしました。</span></span>',
   opts:['会ったことがありますか。','もう会いましたか。','いっしょに会いませんか。','会いませんでしたか。'], a:0,

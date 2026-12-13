@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -529,7 +529,7 @@ const SECTIONS = [
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Pilih kata yang cocok untuk ア dan イ.',
   main:['こい','うすい'], sub:['スープ','ちょっと','味','しょうゆ','あります','どうぞ','今度','少し','お湯','～ください'],
   ex:'ア「うすい」、イ「こい」です。あじがうすいので、しょうゆがほしいです。そのあと、こくなったので、おゆがほしいです。',
-  exId:'👉 うすい = (rasa) ringan, kurang bumbu ↔ こい = (rasa) kuat, pekat<br>✅ ア うすい → perlu kecap asin<br>✅ イ こい → perlu air panas<br>✕ ア　こい　イ　うすい → terbalik<br>✕ ア　うすい　イ　うすい・ア　こい　イ　こい → tidak cocok dengan kecap dan air panas'},
+  exId:'👉 うすい = (rasa) ringan, kurang bumbu ↔ こい = (rasa) kuat, pekat<br>✅ ア うすい → しょうゆ (kecap asin)<br>✅ イ こい → おゆ (air panas)<br>✕ ア　こい　イ　うすい → terbalik<br>✕ ア　うすい　イ　うすい・ア　こい　イ　こい → tidak cocok dengan kecap dan air panas'},
  {id:'B5', stem:'「このスープは、しょっぱいです。」',
   opts:['このスープは、{砂糖|さとう}をたくさん{使|つか}っています。','このスープは、{塩|しお}をあまり{使|つか}っていません。','このスープは、{塩|しお}をたくさん{使|つか}っています。','このスープは、{砂糖|さとう}をあまり{使|つか}っていません。'], a:2, short:false,
   ask:'「　」と、{意味|いみ}がだいたいおなじ{文|ぶん}を{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Di soal ini, pilih kalimat yang artinya hampir sama dengan kalimat di dalam 「　」.',
@@ -654,7 +654,7 @@ const SECTIONS = [
   opts:['{生|なま}の{卵|たまご}は、ちょっと…。','{卵|たまご}は、ちょっと…。','{卵焼|たまごや}きは、ちょっと…。','{卵|たまご}の{料理|りょうり}は、ちょっと…。'], a:0,
   main:['生'], sub:['卵','ご飯','かける','食べます','すみません','卵焼き','～はちょっと…','焼く','料理'],
   ex:'「{生|なま}の{卵|たまご}は、ちょっと…」です。{山田|やまだ}さんは「そう。じゃあ、{焼|や}くね」と{言|い}いました。',
-  exId:'👉 {生|なま} = mentah<br>✅ {生|なま}の{卵|たまご}は、ちょっと…<br>✕ {卵|たまご}は… → semua telur ditolak, tapi lalu {焼|や}くね<br>✕ {卵焼|たまごや}きは…・{卵|たまご}の{料理|りょうり}は… → {焼|や}くね jadi aneh<br>💡 Di Jepang ada yang makan telur mentah dengan nasi.'},
+  exId:'👉 {生|なま} = mentah<br>✅ {生|なま}の{卵|たまご}は、ちょっと…<br>✕ {卵|たまご}は… → semua telur ditolak, tapi lalu {焼|や}くね<br>✕ {卵焼|たまごや}きは…・{卵|たまご}の{料理|りょうり}は… → {焼|や}く (menggoreng) jadi aneh<br>💡 Di Jepang ada yang makan telur mentah dengan nasi.'},
  {id:'E4', scene:'Anda datang ke kamar teman akrab (orang Indonesia). Teman sedang memasak di dapur.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こんにちは。……（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。{今|いま}、ナシゴレンを{作|つく}っているよ。</span></span>',
   opts:['すっぱくて、{苦手|にがて}です。','おいしかったです。','いい{天気|てんき}ですね。','いいにおいですね。'], a:3,
@@ -701,13 +701,13 @@ const SECTIONS = [
   opts:['ふりかけを{取|と}り{出|だ}します。','{熱湯|ねっとう}を{注|そそ}ぎます。','フタを{閉|と}じて、{待|ま}ちます。','たれをかけて、{混|ま}ぜます。'], a:3,
   main:[], sub:['お湯','捨てる','そのあと','何','ふりかけ','たれ','取り出す','熱湯','注ぐ','フタ','閉じる','待つ','かける','混ぜる'],
   ex:'③「お{湯|ゆ}を{捨|す}てます」のつぎは、④「たれをかけて、よく{混|ま}ぜます」です。',
-  exId:'👉 Setelah ③ お{湯|ゆ}を{捨|す}てます → ④<br>✅ ④ たれをかけて、よく{混|ま}ぜます = tuang sausnya, lalu aduk<br>✕ ふりかけを{取|と}り{出|だ}します → ①<br>✕ {熱湯|ねっとう}を{注|そそ}ぎます・フタを{閉|と}じて、{待|ま}ちます → ②'},
+  exId:'👉 Setelah ③ お{湯|ゆ}を{捨|す}てます → ④<br>✅ ④ たれをかけて、よく{混|ま}ぜます = tuang sausnya, lalu aduk<br>✕ ふりかけを{取|と}り{出|だ}します → ①<br>✕ {熱湯|ねっとう}を{注|そそ}ぎます・フタを{閉|と}じて、{待|ま}ちます → ②<br>📝 {捨|す}てる = membuang'},
  {id:'F5', passage:'notice', stem:'アディさんは、{熱湯|ねっとう}を{注|そそ}いで、どのぐらい{待|ま}ちますか。',
   opts:['3{分|ぷん}です。','1{分|ぷん}です。','4{分|ぷん}です。','2{分|ふん}です。'], a:2, short:false,
   ask:'{袋|ふくろ}とアディさんの{文|ぶん}を{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca bungkus dan pesan Adi-san, lalu jawab.',
   main:[], sub:['熱湯','注ぐ','どのぐらい','～分','待つ','袋'],
   ex:'{袋|ふくろ}は「3{分|ぷん}{待|ま}ちます」です。アディさんは「あと1{分|ぷん}{待|ま}ちます」と{書|か}いています。3{分|ぷん}＋1{分|ぷん}で、4{分|ぷん}です。',
-  exId:'👉 Baca 2 informasi: bungkus + pesan Adi-san<br>✅ Bungkus: 3{分|ぷん}. Adi-san: あと1{分|ぷん} (1 menit lagi) → 3 + 1 = 4{分|ぷん}<br>✕ 3{分|ぷん}です。 → waktu di bungkus saja<br>✕ 1{分|ぷん}です。 → hanya tambahannya<br>✕ 2{分|ふん}です。 → bukan 3 − 1'},
+  exId:'👉 Baca 2 informasi: bungkus + pesan Adi-san<br>✅ Bungkus: 3{分|ぷん}. Adi-san: あと1{分|ぷん} (1 menit lagi) → 3 + 1 = 4{分|ぷん}<br>✕ 3{分|ぷん}です。 → waktu di bungkus saja<br>✕ 1{分|ぷん}です。 → hanya tambahannya<br>✕ 2{分|ふん}です。 → bukan 3 − 1<br>📝 {待|ま}つ = menunggu'},
  {id:'F6', passage:'memo', stem:'{土曜日|どようび}のお{好|この}み{焼|や}きに、{豚肉|ぶたにく}は{入|はい}っていますか。',
   opts:['はい。{豚肉|ぶたにく}とエビが{入|はい}っています。','いいえ。エビとイカが{入|はい}っています。','はい。{豚肉|ぶたにく}とイカが{入|はい}っています。','いいえ。{野菜|やさい}だけが{入|はい}っています。'], a:1,
   main:[], sub:['土曜日','お好み焼き','豚肉','入っている','エビ','イカ','野菜'],

@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -520,7 +520,7 @@ const SECTIONS = [
   opts:['{相手|あいて}','{先輩|せんぱい}','{家族|かぞく}','{友|とも}だち'], a:0,
   main:['相手'], sub:['お姉さん','結婚（する）','銀行','人','先輩','家族','友だち'],
   ex:'けっこんした{人|ひと}は、「{相手|あいて}」です。',
-  exId:'✅ {相手|あいて} = pasangan (orang yang dinikahi)<br>✕ {先輩|せんぱい} = senior・{友|とも}だち = teman<br>✕ {家族|かぞく} = keluarga (bukan 1 orang)<br>📝 {相手|あいて} juga = lawan bicara/main ({話|はな}す{相手|あいて})'},
+  exId:'✅ {相手|あいて} = pasangan (orang yang dinikahi)<br>✕ {先輩|せんぱい} = senior・{友|とも}だち = teman<br>✕ {家族|かぞく} = keluarga (bukan 1 orang)<br>📝 {相手|あいて} juga = lawan bicara/main ({話|はな}す{相手|あいて})<br>📝 けっこんする = menikah'},
  {id:'B4', stem:'<span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{来月|らいげつ}、アディさんが{寮|りょう}を{出|で}ますね。</span></span><br><span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ。{毎日|まいにち}いっしょにご{飯|はん}を{食|た}べていましたから、（　　）なりますね。</span></span>',
   opts:['{楽|たの}しく','うるさく','さびしく','{忙|いそが}しく'], a:2,
   main:['さびしい'], sub:['来月','寮','出る','毎日','いっしょに','ご飯を食べます','楽しい','うるさい','忙しい','～になる'],
@@ -673,7 +673,7 @@ const SECTIONS = [
   opts:['ありがとうございます。','おめでとうございます。','お{大事|だいじ}に。','{残念|ざんねん}でしたね。'], a:1,
   main:['おめでとう（ございます）'], sub:['弟さん','大学','合格する','弟','たくさん','S（普通形）そうです','ありがとうございます','毎日','勉強します','お大事に','残念です'],
   ex:'うれしいニュースを{聞|き}いたら、「おめでとうございます」と{言|い}います。',
-  exId:'👉 kabar baik → おめでとうございます<br>✅ おめでとうございます = selamat<br>✕ ありがとうございます → yang berterima kasih: Rina-san<br>✕ お{大事|だいじ}に → orang sakit・{残念|ざんねん}でしたね → kabar tidak baik'},
+  exId:'👉 kabar baik → おめでとうございます<br>✅ おめでとうございます = selamat<br>✕ ありがとうございます → yang berterima kasih: Rina-san<br>✕ お{大事|だいじ}に → orang sakit・{残念|ざんねん}でしたね → kabar tidak baik<br>📝 {合格|ごうかく}する = lulus'},
  {id:'E2', scene:'Di kantor, saat istirahat. Atasan Anda, Tanaka-san, bercerita.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}から、{家族|かぞく}と{北海道|ほっかいどう}に{行|い}くんです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。（　　）</span></span>',
   opts:['{楽|たの}しみですね。','{大変|たいへん}ですね。','おめでとうございます。','{残念|ざんねん}ですね。'], a:0,
@@ -730,7 +730,7 @@ const SECTIONS = [
   opts:['カラオケで{歌|うた}いました。','{寮|りょう}で{料理|りょうり}を{作|つく}りました。','レストランで{食事|しょくじ}をしました。','{田中|たなか}さんに{会|あ}いました。'], a:0,
   main:[], sub:['誕生日','夜','何','カラオケ','歌う','V1-たり、V2-たり（します）','寮','料理','作る','レストラン','食事','会います'],
   ex:'「{夜|よる}は、…カラオケに{行|い}きました。たくさん{歌|うた}ったり」とあります。',
-  exId:'✅ Tertulis: {夜|よる}は、…カラオケ…たくさん{歌|うた}ったり<br>✕ {寮|りょう}で{料理|りょうり}を{作|つく}りました。・レストランで{食事|しょくじ}をしました。 → tidak ada<br>✕ {田中|たなか}さんに{会|あ}いました。 → hanya menulis di SNS'},
+  exId:'✅ Tertulis: {夜|よる}は、…カラオケ…たくさん{歌|うた}ったり<br>✕ {寮|りょう}で{料理|りょうり}を{作|つく}りました。・レストランで{食事|しょくじ}をしました。 → tidak ada<br>✕ {田中|たなか}さんに{会|あ}いました。 → hanya menulis di SNS<br>📝 {歌|うた}う = menyanyi'},
  {id:'F2', passage:'sns', stem:'デウィさんは、リナさんに{何|なに}をあげましたか。',
   opts:['かわいいハンカチです。','お{店|みせ}のケーキです。','{自分|じぶん}で{作|つく}ったケーキです。','{誕生日|たんじょうび}のメッセージです。'], a:2,
   main:[], sub:['あげる','かわいい','ハンカチ','店','ケーキ','自分で','作る','誕生日','メッセージ'],
@@ -756,12 +756,12 @@ const SECTIONS = [
   opts:['{友|とも}だちがたくさんいました。','{毎日|まいにち}{楽|たの}しかったです。','{料理|りょうり}がおいしかったです。','さびしかったです。'], a:3,
   main:[], sub:['日本','来る','～とき（に）、～','どう','友だち','たくさん','さびしい','料理','おいしい','毎日','楽しい'],
   ex:'「はじめは{友|とも}だちがいませんでした。さびしかったです」とあります。',
-  exId:'👉 {日本|にほん}に{来|き}たとき = はじめ<br>✅ はじめは…さびしかったです<br>✕ {友|とも}だちがたくさんいました。 → awalnya tidak ada<br>✕ {料理|りょうり}がおいしかったです。 → pesta kemarin<br>✕ {毎日|まいにち}{楽|たの}しかったです。 → setelah bertemu teman'},
+  exId:'👉 {日本|にほん}に{来|き}たとき = はじめ<br>✅ はじめは…さびしかったです (kesepian)<br>✕ {友|とも}だちがたくさんいました。 → awalnya tidak ada<br>✕ {料理|りょうり}がおいしかったです。 → pesta kemarin<br>✕ {毎日|まいにち}{楽|たの}しかったです。 → setelah bertemu teman'},
  {id:'F7', passage:'memo', stem:'アディさんは、もらった{時計|とけい}を、どうしますか。',
   opts:['{部屋|へや}に{飾|かざ}ります。','{毎日|まいにち}{使|つか}います。','{寮|りょう}に{置|お}いて{帰|かえ}ります。','{家族|かぞく}にあげます。'], a:1,
   main:[], sub:['もらう','時計','どう','部屋','飾る','毎日','使います','寮','置く','帰る','家族','あげる'],
   ex:'「すてきな{時計|とけい}も、ありがとうございました。インドネシアに{帰|かえ}っても、{毎日|まいにち}{使|つか}います」とあります。',
-  exId:'✅ Tertulis: {時計|とけい}…{毎日|まいにち}{使|つか}います<br>✕ {部屋|へや}に{飾|かざ}ります。 → yang dipajang: foto<br>✕ {寮|りょう}に{置|お}いて{帰|かえ}ります。・{家族|かぞく}にあげます。 → tidak ada di email'}
+  exId:'✅ Tertulis: {時計|とけい}…{毎日|まいにち}{使|つか}います<br>✕ {部屋|へや}に{飾|かざ}ります。 → yang dipajang: foto<br>✕ {寮|りょう}に{置|お}いて{帰|かえ}ります。・{家族|かぞく}にあげます。 → tidak ada di email<br>📝 {使|つか}う = memakai'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

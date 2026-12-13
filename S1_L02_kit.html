@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -528,7 +528,7 @@ const SECTIONS = [
   opts:['{駅|えき}','{工場|こうじょう}','{市|し}','{公園|こうえん}'], a:2,
   main:['市'], sub:['駅','工場','公園','住んでいます'],
   ex:'「{市|し}」です。さくら{市|し}に{住|す}んでいます。{駅|えき}・{工場|こうじょう}・{公園|こうえん}には、{住|す}みません。',
-  exId:'👉 さくら{市|し} = kota Sakura<br>✅ さくら{市|し}に{住|す}んでいます<br>✕ {駅|えき} = stasiun<br>✕ {工場|こうじょう} = pabrik<br>✕ {公園|こうえん} = taman'},
+  exId:'👉 さくら{市|し} = kota Sakura<br>✅ さくら{市|し}に{住|す}んでいます<br>✕ {駅|えき} = stasiun<br>✕ {工場|こうじょう} = pabrik<br>✕ {公園|こうえん} = taman<br>📝 {住|す}む = tinggal'},
  {id:'B7', stem:'スポーツが{好|す}きです。（　　）、バドミントンをよくします。',
   opts:['いろいろ','とくに','ときどき','いつも'], a:1,
   main:['特に'], sub:['いろいろ（な）','ときどき','いつも','スポーツ','好きです','バドミントン'],
@@ -538,7 +538,7 @@ const SECTIONS = [
   opts:['{行|い}きません','きません','{入|はい}りません','{出|で}かけません'], a:3,
   main:['出かける'], sub:['行きます','来る／来ます','入ります','休みの日','あまり','家','ゆっくりします'],
   ex:'「{出|で}かけません」です。{家|いえ}にいます。「{行|い}きます」「{来|き}ます」「{入|はい}ります」は、「〜に」といっしょに{使|つか}います。',
-  exId:'👉 {出|で}かける = keluar rumah<br>✅ あまり{出|で}かけません → di rumah saja<br>✕ {行|い}きません → perlu tempat: 〜に{行|い}く<br>✕ きません → perlu tempat: 〜に{来|く}る<br>✕ {入|はい}りません → perlu tempat: 〜に{入|はい}る'},
+  exId:'👉 {出|で}かける = keluar rumah<br>✅ あまり{出|で}かけません → di rumah saja<br>✕ {行|い}きません → perlu tempat: 〜に{行|い}く<br>✕ きません → perlu tempat: 〜に{来|く}る<br>✕ {入|はい}りません → perlu tempat: 〜に{入|はい}る<br>📝 {家|いえ} = rumah / ゆっくりする = bersantai'},
  {id:'B9', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{好|す}きな{映画|えいが}は、{何|なん}ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）。{映画|えいが}は、あまり{見|み}ません。</span></span>',
   opts:['{特|とく}にないです','{大好|だいす}きです','{特|とく}に{好|す}きです','いろいろです'], a:0,
   main:['特にない'], sub:['大好き（な）','特に','いろいろ（な）','映画','好きです','あまり','見ます'],
@@ -701,13 +701,13 @@ const SECTIONS = [
   opts:['{山|やま}は、どこですか。','だれと{行|い}きますか。','{山|やま}で、{何|なに}をしますか。','{何人|なんにん}{家族|かぞく}ですか。'], a:2,
   main:['【人】と【場所】でV-ます'], sub:['日曜日','家族','山','行きます','つり','子ども','大好き（な）','何人','～人家族'],
   ex:'{山田|やまだ}さんの「つりです」に{合|あ}うのは、「{山|やま}で、{何|なに}をしますか」です。',
-  exId:'👉 つりです = kegiatan → tanya {何|なに}を<br>✅ {山|やま}で、{何|なに}をしますか<br>✕ {山|やま}は、どこですか → tempat<br>✕ だれと{行|い}きますか → {家族|かぞく}と sudah dikatakan<br>✕ {何人|なんにん}{家族|かぞく}ですか → jumlah orang'},
+  exId:'👉 つりです = kegiatan → tanya {何|なに}を<br>✅ {山|やま}で、{何|なに}をしますか<br>✕ {山|やま}は、どこですか → tempat<br>✕ だれと{行|い}きますか → {家族|かぞく}と sudah dikatakan<br>✕ {何人|なんにん}{家族|かぞく}ですか → jumlah orang<br>📝 つり = memancing'},
  {id:'E7', scene:'Di kafe, Anda berbicara dengan Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{趣味|しゅみ}は、{何|なん}ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{料理|りょうり}をすることです。あと、（　　）。</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。{私|わたし}も、{音楽|おんがく}が{大好|だいす}きです。</span></span>',
   opts:['{映画|えいが}を{見|み}るのも{好|す}きです','{音楽|おんがく}を{聞|き}くのは、あまり{好|す}きじゃないです','{映画|えいが}を{見|み}るのは、あまり{好|す}きじゃないです','{音楽|おんがく}を{聞|き}くのも{好|す}きです'], a:3,
   main:['V-るのが好きです'], sub:['趣味','料理','V-ることです','こと','あと','音楽','聞きます','大好き（な）','映画','見ます','あまり','好きです'],
   ex:'{山田|やまだ}さんの「{私|わたし}も、{音楽|おんがく}が{大好|だいす}きです」に{合|あ}うのは、「{音楽|おんがく}を{聞|き}くのも{好|す}きです」です。',
-  exId:'👉 {私|わたし}も = saya juga → Anda suka {音楽|おんがく}<br>✅ {音楽|おんがく}を{聞|き}くのも{好|す}きです<br>✕ 〜のは、あまり{好|す}きじゃないです → tidak suka<br>✕ {映画|えいが}を{見|み}るのも{好|す}きです → bukan {音楽|おんがく}<br>📝 あと = selain itu'},
+  exId:'👉 {私|わたし}も = saya juga → Anda suka {音楽|おんがく}<br>✅ {音楽|おんがく}を{聞|き}くのも{好|す}きです<br>✕ 〜のは、あまり{好|す}きじゃないです → tidak suka<br>✕ {映画|えいが}を{見|み}るのも{好|す}きです → bukan {音楽|おんがく}<br>📝 あと = selain itu<br>📝 {音楽|おんがく} = musik / {映画|えいが} = film'},
  {id:'E8', star:true, scene:'Di supermarket, Anda berbicara dengan Yamada-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}は、{毎週|まいしゅう}{日曜日|にちようび}に、{公園|こうえん}でテニスをしています。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。{私|わたし}も、テニスが{好|す}きです。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。{何時|なんじ}がいいですか。</span></span>',
   opts:['{今度|こんど}、いっしょにしましたか。','{今度|こんど}、いっしょにしませんか。','{毎週|まいしゅう}、{何時|なんじ}にしますか。','{毎週|まいしゅう}、どこでしますか。'], a:1,
@@ -727,32 +727,32 @@ const SECTIONS = [
   opts:['アウンさんです。','ハイさんです。','アウンさんの{家族|かぞく}です。','ハイさんの{家族|かぞく}です。'], a:0,
   main:[], sub:['休みの日','山','行きます','家族'],
   ex:'「② アウン」に「{休|やす}みの{日|ひ}は、よく{山|やま}に{行|い}って、{写真|しゃしん}を{撮|と}ります」と{書|か}いてあります。',
-  exId:'👉 Cari 「{山|やま}」<br>✅ ② アウン: よく{山|やま}に{行|い}って、{写真|しゃしん}を{撮|と}ります<br>✕ ハイさんです → ① ハイ: {山|やま} tidak tertulis<br>✕ アウンさんの{家族|かぞく}です → tidak tertulis<br>✕ ハイさんの{家族|かぞく}です → ada di Vietnam'},
+  exId:'👉 Cari 「{山|やま}」<br>✅ ② アウン: よく{山|やま}に{行|い}って、{写真|しゃしん}を{撮|と}ります<br>✕ ハイさんです → ① ハイ: {山|やま} tidak tertulis<br>✕ アウンさんの{家族|かぞく}です → tidak tertulis<br>✕ ハイさんの{家族|かぞく}です → ada di Vietnam<br>📝 {山|やま} = gunung'},
  {id:'F2', passage:'board', stem:'ハイさんは、{休|やす}みの{日|ひ}に、{何|なに}をしますか。',
   opts:['{寮|りょう}の{人|ひと}と{山|やま}で{写真|しゃしん}を{撮|と}ります。','{寮|りょう}の{人|ひと}とバドミントンをします。','{家族|かぞく}と{山|やま}で{写真|しゃしん}を{撮|と}ります。','{家族|かぞく}とバドミントンをします。'], a:1,
   main:[], sub:['山','写真','撮る','寮','人','バドミントン','家族'],
   ex:'「① ハイ」に「{休|やす}みの{日|ひ}は、{寮|りょう}の{人|ひと}とバドミントンをします」と{書|か}いてあります。{山|やま}で{写真|しゃしん}を{撮|と}るのは、アウンさんです。ハイさんの{家族|かぞく}は、ベトナムにいます。',
-  exId:'✅ ① ハイ: {寮|りょう}の{人|ひと}とバドミントンをします<br>✕ {寮|りょう}の{人|ひと}と{山|やま}で{写真|しゃしん}を{撮|と}ります → ② アウンさん<br>✕ {家族|かぞく}とバドミントンをします → keluarga di Vietnam<br>✕ {家族|かぞく}と{山|やま}で{写真|しゃしん}を{撮|と}ります → salah'},
+  exId:'✅ ① ハイ: {寮|りょう}の{人|ひと}とバドミントンをします<br>✕ {寮|りょう}の{人|ひと}と{山|やま}で{写真|しゃしん}を{撮|と}ります → ② アウンさん<br>✕ {家族|かぞく}とバドミントンをします → keluarga di Vietnam<br>✕ {家族|かぞく}と{山|やま}で{写真|しゃしん}を{撮|と}ります → salah<br>📝 {休|やす}みの{日|ひ} = hari libur'},
  {id:'F3', passage:'board', stem:'アウンさんは、{寮|りょう}で{何|なに}をしていますか。',
   opts:['バドミントンをしています。','{写真|しゃしん}を{撮|と}っています。','{日本語|にほんご}を{習|なら}っています。','{料理|りょうり}を{作|つく}っています。'], a:2,
   main:[], sub:['V-ています ②','寮','日本語','習う','写真','撮る','バドミントン','料理','作る'],
   ex:'「② アウン」に「{今|いま}、{寮|りょう}で{日本語|にほんご}を{習|なら}っています」と{書|か}いてあります。{写真|しゃしん}は、{山|やま}で{撮|と}ります。',
-  exId:'✅ ② アウン: {寮|りょう}で{日本語|にほんご}を{習|なら}っています<br>✕ {写真|しゃしん}を{撮|と}っています → di gunung, bukan di asrama<br>✕ バドミントンをしています・{料理|りょうり} → ① ハイさん'},
+  exId:'✅ ② アウン: {寮|りょう}で{日本語|にほんご}を{習|なら}っています<br>✕ {写真|しゃしん}を{撮|と}っています → di gunung, bukan di asrama<br>✕ バドミントンをしています・{料理|りょうり} → ① ハイさん<br>📝 {習|なら}う = belajar'},
  {id:'F4', passage:'sns', stem:'デウィさんは、{土曜日|どようび}に、だれとテニスをしましたか。',
   opts:['{寮|りょう}の{友|とも}だちです。','{会社|かいしゃ}の{人|ひと}です。','{家族|かぞく}です。','{1人|ひとり}でしました。'], a:1,
   main:[], sub:['土曜日','テニス','寮','友だち','会社','人','家族','1人'],
   ex:'「{市|し}の{体育館|たいいくかん}で、{会社|かいしゃ}の{人|ひと}とテニスをしました」と{書|か}いてあります。',
-  exId:'✅ Tertulis: {会社|かいしゃ}の{人|ひと}とテニスをしました<br>✕ {寮|りょう}の{友|とも}だちです → tidak tertulis<br>✕ {家族|かぞく}です・{1人|ひとり}でしました → tidak tertulis'},
+  exId:'✅ Tertulis: {会社|かいしゃ}の{人|ひと}とテニスをしました<br>✕ {寮|りょう}の{友|とも}だちです → tidak tertulis<br>✕ {家族|かぞく}です・{1人|ひとり}でしました → tidak tertulis<br>📝 {会社|かいしゃ}の{人|ひと} = orang kantor'},
  {id:'F5', passage:'sns', stem:'デウィさんは、{日曜日|にちようび}に、{何|なに}をしましたか。',
   opts:['{体育館|たいいくかん}でテニスをしました。','みんなでご{飯|はん}を{食|た}べました。','{寮|りょう}で{音楽|おんがく}を{聞|き}きました。','{友|とも}だちと{出|で}かけました。'], a:2,
   main:[], sub:['日曜日','体育館','テニス','ご飯','寮','音楽','聞きます','友だち','出かける'],
   ex:'「{日曜日|にちようび}は、どこにも{出|で}かけませんでした。{寮|りょう}で{部屋|へや}の{掃除|そうじ}をして、そのあと、{音楽|おんがく}を{聞|き}きました」と{書|か}いてあります。',
-  exId:'👉 Cari 「{日曜日|にちようび}」<br>✅ {掃除|そうじ}をして、そのあと、{音楽|おんがく}を{聞|き}きました<br>✕ テニス・ご{飯|はん} → hari Sabtu<br>✕ {友|とも}だちと{出|で}かけました → どこにも{出|で}かけませんでした'},
+  exId:'👉 Cari 「{日曜日|にちようび}」<br>✅ {掃除|そうじ}をして、そのあと、{音楽|おんがく}を{聞|き}きました<br>✕ テニス・ご{飯|はん} → hari Sabtu<br>✕ {友|とも}だちと{出|で}かけました → どこにも{出|で}かけませんでした<br>📝 {掃除|そうじ} = bersih-bersih / {音楽|おんがく} = musik'},
  {id:'F6', passage:'sns', stem:'デウィさんは、{来週|らいしゅう}の{土曜日|どようび}、{何|なに}をしますか。',
   opts:['{日本|にほん}の{料理|りょうり}を{教|おし}えます。','{日本|にほん}の{料理|りょうり}を{習|なら}います。','インドネシアの{料理|りょうり}を{習|なら}います。','インドネシアの{料理|りょうり}を{教|おし}えます。'], a:3,
   main:[], sub:['会社','人','日本','料理','習う','インドネシア','教える'],
   ex:'「{来週|らいしゅう}の{土曜日|どようび}は、{会社|かいしゃ}の{人|ひと}に、インドネシアの{料理|りょうり}を{教|おし}えます」と{書|か}いてあります。',
-  exId:'✅ インドネシアの{料理|りょうり}を{教|おし}えます<br>✕ {日本|にほん}の{料理|りょうり}を{教|おし}えます・{習|なら}います → bukan {日本|にほん}の{料理|りょうり}<br>✕ インドネシアの{料理|りょうり}を{習|なら}います → terbalik: Dewi yang mengajar'}
+  exId:'✅ インドネシアの{料理|りょうり}を{教|おし}えます<br>✕ {日本|にほん}の{料理|りょうり}を{教|おし}えます・{習|なら}います → bukan {日本|にほん}の{料理|りょうり}<br>✕ インドネシアの{料理|りょうり}を{習|なら}います → terbalik: Dewi yang mengajar<br>📝 {教|おし}える = mengajari / {習|なら}う = belajar'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

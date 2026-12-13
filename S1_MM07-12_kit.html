@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -488,7 +488,7 @@ const SECTIONS = [
   opts:['と{似|に}ています','と{同|おな}じです','が{上手|じょうず}です','と{違|ちが}います'], a:3,
   main:['勉強と教室のことば：得意・違う（9課）'], sub:['違う','似ている','同じ','上手（な）','日本語','文法','インドネシア語','ちょっと','難しい','ナA-です／イA-いです から'],
   ex:'「{違|ちが}います」です。{日本語|にほんご}の{文法|ぶんぽう}は、インドネシア{語|ご}の{文法|ぶんぽう}と{同|おな}じではありません。ですから、{難|むずか}しいです。',
-  exId:'👉 N1とN2が{違|ちが}います = berbeda<br>✅ と{違|ちが}います → karena berbeda, {難|むずか}しい<br>✕ と{似|に}ています・と{同|おな}じです → mirip/sama, jadi seharusnya mudah<br>✕ が{上手|じょうず}です → bukan alasan 「{難|むずか}しい」<br>📖 Bab 9 ({違|ちが}う)'}
+  exId:'👉 N1とN2が{違|ちが}います = berbeda<br>✅ と{違|ちが}います → karena berbeda, {難|むずか}しい<br>✕ と{似|に}ています・と{同|おな}じです → mirip/sama, jadi seharusnya mudah<br>✕ が{上手|じょうず}です → bukan alasan 「{難|むずか}しい」<br>📝 {難|むずか}しい = sulit<br>📖 Bab 9 ({違|ちが}う)'}
 ]},
 {k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'5{分|ふん}',
  instr:{jp:'{漢字|かんじ}のことばの{問題|もんだい}です。', en:'Soal tentang kata-kata kanji Bab 7–12.'}, items:[
@@ -543,7 +543,7 @@ const SECTIONS = [
   opts:['{紙|かみ}はどうですか','{紙|かみ}のほうがいいです','アプリはどうですか','アプリのほうがいいです'], a:1,
   main:['Nのほうがいいです','決めるときの言い方：はどうですか・でもいいですか（7課）・どっちがいいですか・のほうがいいです・【疑問詞】でもいいです（11課）'], sub:['先生','漢字','練習','紙','スマホ','アプリ','N1とN2（と）、どっちがいいですか？／S。どれがいいですか？','Nはどうですか？','書く','覚える','V-るのが好きです','S1から、S2'],
   ex:'「{紙|かみ}のほうがいいです」です。{先生|せんせい}は「どっちがいいですか」と{聞|き}きました。メリアさんは、{書|か}いて{覚|おぼ}えるのが{好|す}きですから、{紙|かみ}を{選|えら}びます。',
-  exId:'👉 どっちがいいですか → Nのほうがいいです<br>✅ {書|か}いて{覚|おぼ}えるのが{好|す}き<br>✕ アプリのほうがいいです → alasannya<br>✕ {紙|かみ}はどうですか・アプリは〜 → bukan memilih<br>📖 Bab 11 (Nのほうがいいです)'},
+  exId:'👉 どっちがいいですか → Nのほうがいいです<br>✅ {書|か}いて{覚|おぼ}えるのが{好|す}き<br>✕ アプリのほうがいいです → alasannya<br>✕ {紙|かみ}はどうですか・アプリは〜 → bukan memilih<br>📝 {紙|かみ} = kertas / {覚|おぼ}える = menghafal<br>📖 Bab 11 (Nのほうがいいです)'},
  {id:'D5', stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">先週、漢字のアプリを教えましたね。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。毎日、練習しています。とても便利です。</span></span>',
   opts:['{使|つか}ってみますか。','{使|つか}ってもらえませんか。','{使|つか}ってみましたか。','{使|つか}って行きますか。'], a:2,
   main:['V-てみます','「て」と「で」の働き：原因・理由の て・で（7課）・手段の で（9課）・て行きます／て来ます（11課）・てみます・くて（12課）'], sub:['先週','漢字','アプリ','教える','使う','V-てもらえませんか？','V-て行きます','はい','毎日','練習','V-ています ②','とても','便利（な）'],
@@ -554,7 +554,7 @@ const SECTIONS = [
   ask:'「　」の{文|ぶん}と{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', askId:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.',
   main:['V-方','N1はN2がナA-です／イA-いです ①','NはV-るのがナA-／イA-いです ①'], sub:['漢字','書く','難しい','読む','V-たことがあります','簡単（な）','N1は、～。（でも、）N2は、～。 ＜対比＞'],
   ex:'「{書|か}くのが{難|むずか}しいです」です。「{書|か}き{方|かた}が{難|むずか}しい」は、「{書|か}くのが{難|むずか}しい」と{同|おな}じ{意味|いみ}です。',
-  exId:'👉 V-{方|かた}が〜 = V-るのが〜<br>✕ この{漢字|かんじ}は、{書|か}くのも{読|よ}むのも、{難|むずか}しくないです → kebalikannya<br>✕ {書|か}いたことがありません・{読|よ}むのが{難|むずか}しい → artinya lain<br>📖 Bab 9 (V-{方|かた})'},
+  exId:'👉 V-{方|かた}が〜 = V-るのが〜<br>✕ この{漢字|かんじ}は、{書|か}くのも{読|よ}むのも、{難|むずか}しくないです → kebalikannya<br>✕ {書|か}いたことがありません・{読|よ}むのが{難|むずか}しい → artinya lain<br>📝 {書|か}き{方|かた} = cara menulis / {難|むずか}しい = sulit<br>📖 Bab 9 (V-{方|かた})'},
  {id:'D7', type:'input', stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こすもす町の{海|うみ}は、夏、とてもきれいですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。私は、まだ、日本の{海|うみ}で（　　　）ことがありません。</span></span><br>〔{泳|およ}ぎます〕',
   accept:['泳いだ','およいだ'], answers:['{泳|およ}いだ'],
   ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.',
@@ -598,7 +598,7 @@ const SECTIONS = [
   opts:['どっちでもいいですよ。','どっちがいいですか。','お茶のほうがいいですよ。','ジュースのほうがいいですよ。'], a:0,
   main:['【疑問詞】でもいいです','N1とN2（と）、どっちがいいですか？／S。どれがいいですか？','決めるときの言い方：はどうですか・でもいいですか（7課）・どっちがいいですか・のほうがいいです・【疑問詞】でもいいです（11課）'], sub:['パーティー','飲み物','お茶','ジュース','Nのほうがいいです','みんな','両方','飲みます','S1から、S2','安い','買う'],
   ex:'「どっちでもいいですよ」です。みんなは、お{茶|ちゃ}もジュースも{飲|の}みますから、どっちでもいいです。',
-  exId:'👉 どっちでもいいです = yang mana saja<br>✅ みんな、{両方|りょうほう}{飲|の}みますから<br>✕ お{茶|ちゃ}のほうがいいですよ・ジュースの〜 → tidak cocok dengan 「{両方|りょうほう}{飲|の}みます」<br>✕ どっちがいいですか → bertanya balik<br>📖 Bab 11 (【kata tanya】でもいいです)'},
+  exId:'👉 どっちでもいいです = yang mana saja<br>✅ みんな、{両方|りょうほう}{飲|の}みますから<br>✕ お{茶|ちゃ}のほうがいいですよ・ジュースの〜 → tidak cocok dengan 「{両方|りょうほう}{飲|の}みます」<br>✕ どっちがいいですか → bertanya balik<br>📝 {両方|りょうほう} = keduanya<br>📖 Bab 11 (【kata tanya】でもいいです)'},
  {id:'E4', scene:'Di asrama. Melia-san baru datang ke Jepang bulan lalu. Di dinding ada kertas pengumuman dari asrama.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">メリア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この{寮|りょう}の{紙|かみ}、漢字がたくさんありますね。私は、まだ読むことができません。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">メリア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{本当|ほんとう}ですか。お{願|ねが}いします。</span></span>',
   opts:['読んでもらえませんか。','読みましょうか。','読みたいんですが…。','読みに行きませんか。'], a:1,
@@ -629,7 +629,7 @@ const SECTIONS = [
   opts:['甘いお{菓子|かし}です。','辛いソースです。','インドネシアの{果物|くだもの}です。','インドネシアの飲み物です。'], a:1,
   main:['聞き返し'], sub:['サンバル','どうぞ','日本語','どういう','意味','甘い','お菓子','辛い','ソース','インドネシア','果物','飲み物','そうですか','では','ご飯','少し','かける'],
   ex:'「{辛|から}いソースです」です。{桜井|さくらい}さんは「サンバル」の{意味|いみ}を{聞|き}きました。そして、「ご{飯|はん}にかけます」と{言|い}いました。',
-  exId:'👉 どういう{意味|いみ}ですか → arti kata<br>✅ 「ご{飯|はん}に{少|すこ}しかけます」<br>✕ {甘|あま}いお{菓子|かし}です・〜{果物|くだもの}です → tidak dituang ke nasi<br>✕ 〜{飲|の}み{物|もの}です → tidak cocok<br>📖 Bab 10 (bertanya ulang arti kata)'},
+  exId:'👉 どういう{意味|いみ}ですか → arti kata<br>✅ 「ご{飯|はん}に{少|すこ}しかけます」<br>✕ {甘|あま}いお{菓子|かし}です・〜{果物|くだもの}です → tidak dituang ke nasi<br>✕ 〜{飲|の}み{物|もの}です → tidak cocok<br>📝 {辛|から}い = pedas<br>📖 Bab 10 (bertanya ulang arti kata)'},
  {id:'E9', scene:'Saat istirahat di pabrik. Sakurai-san, senior Anda, mengajak Anda pergi pada hari libur.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今度の休みに、いっしょに出かけませんか。どこがいいですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）{山|やま}の上から、{海|うみ}がよく見えますよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。そうしましょう。</span></span>',
   opts:['こすもす{山|やま}はどうですか。','こすもす{山|やま}でもいいですか。','こすもす{山|やま}のほうがいいです。','どこでもいいです。'], a:0,
@@ -641,7 +641,7 @@ const SECTIONS = [
   opts:['甘くないですか。','甘そうですね。','甘いのが好きですか。','甘くなくて、いいですね。'], a:0,
   main:['イA-くないですか？'], sub:['おいしい','ちょっと','甘い','ナA-／イA- そうです','イA-い のが 好きです','イA-くて、～／イA-くなくて、～','いい','そうですか','砂糖','～つ','入れる','S1から、S2'],
   ex:'「{甘|あま}くないですか」です。あなたは、もうコーヒーを{飲|の}みました。ちょっと{甘|あま}いです。イクバルさんは、{砂糖|さとう}を3つ{入|い}れました。',
-  exId:'👉 ちょっと〜くないですか = agak ~, ya? (halus)<br>✅ sudah diminum + {砂糖|さとう}を3つ<br>✕ {甘|あま}そうですね → sebelum diminum<br>✕ {甘|あま}いのが{好|す}きですか → bertanya suka atau tidak, bukan rasa kopi ini<br>✕ {甘|あま}くなくて、いいですね → {砂糖|さとう}を3つ = manis<br>📖 Bab 12 (〜くないですか？)'},
+  exId:'👉 ちょっと〜くないですか = agak ~, ya? (halus)<br>✅ sudah diminum + {砂糖|さとう} (gula) を3つ<br>✕ {甘|あま}そうですね → sebelum diminum<br>✕ {甘|あま}いのが{好|す}きですか → bertanya suka atau tidak, bukan rasa kopi ini<br>✕ {甘|あま}くなくて、いいですね → {砂糖|さとう}を3つ = manis<br>📖 Bab 12 (〜くないですか？)'},
  {id:'E11', scene:'Istirahat di pabrik. Sakurai-san, senior Anda, memuji bahasa Jepang Melia-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">メリアさんは、日本語の{発音|はつおん}が、とてもきれいですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">メリア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ、{本当|ほんとう}に{上手|じょうず}ですよ。</span></span>',
   opts:['ありがとうございます。{発音|はつおん}は{得意|とくい}です。','そうですね。とてもきれいですね。','そんなことないです。まだまだです。','はい。日本語は、{簡単|かんたん}です。'], a:2,
@@ -660,7 +660,7 @@ const SECTIONS = [
   opts:['店の人に、卵を、もう1つお{願|ねが}いします。','テーブルの卵を、{自分|じぶん}で、もう1つ{入|い}れます。','店の人に、ご{飯|はん}を、もう1つお{願|ねが}いします。','テーブルのご{飯|はん}を、{自分|じぶん}で、もう1つ{入|い}れます。'], a:2,
   main:['N1は、～。（でも、）N2は、～。 ＜対比＞'], sub:['だし','たくさん','入れる','味','とても','こい','お金','もう','使う','V-たいです','どう','店','人','卵','もう1つ','お願いします','テーブル','自分で','ご飯'],
   ex:'{味|あじ}がこいですから、ご{飯|はん}か{卵|たまご}を、もう1つ{入|い}れます。「ご{飯|はん}は、{店|みせ}の{人|ひと}に{言|い}ってください。もう1つ、{無料|むりょう}です。でも、{卵|たまご}は、もう1つ、100{円|えん}です」と{書|か}いてあります。お{金|かね}は、もう{使|つか}いたくないですから、{店|みせ}の{人|ひと}に、ご{飯|はん}をお{願|ねが}いします。',
-  exId:'👉 こい → tambah nasi. 「ご{飯|はん}は、{店|みせ}の{人|ひと}に{言|い}ってください。もう1つ、{無料|むりょう}です。でも、{卵|たまご}は、もう1つ、100{円|えん}です」<br>✕ {店|みせ}の{人|ひと}に、{卵|たまご}を、もう1つお{願|ねが}いします → telur 100{円|えん}; Anda tidak mau bayar<br>✕ テーブルの{卵|たまご}を、{自分|じぶん}で、もう1つ{入|い}れます → telur 100{円|えん}, dan tidak ada di meja<br>✕ テーブルのご{飯|はん}を、{自分|じぶん}で、もう1つ{入|い}れます → nasi: minta ke {店|みせ}の{人|ひと}<br>📖 Bab 9 (N1は〜。でも、N2は〜)'},
+  exId:'👉 こい → tambah nasi. 「ご{飯|はん}は、{店|みせ}の{人|ひと}に{言|い}ってください。もう1つ、{無料|むりょう} (gratis) です。でも、{卵|たまご}は、もう1つ、100{円|えん}です」<br>✕ {店|みせ}の{人|ひと}に、{卵|たまご}を、もう1つお{願|ねが}いします → telur 100{円|えん}; Anda tidak mau bayar<br>✕ テーブルの{卵|たまご}を、{自分|じぶん}で、もう1つ{入|い}れます → telur 100{円|えん}, dan tidak ada di meja<br>✕ テーブルのご{飯|はん}を、{自分|じぶん}で、もう1つ{入|い}れます → nasi: minta ke {店|みせ}の{人|ひと}<br>📖 Bab 9 (N1は〜。でも、N2は〜)'},
  {id:'F3', passage:'hiyoko', stem:'あなたの仕事は、朝7時半から夕方4時までです。仕事の{日|ひ}に、この店で、ゆっくり食べたいです。何時ごろ、店に行きますか。', short:false,
   opts:['朝6時ごろです。','朝7時ごろです。','朝8時ごろです。','夕方4時半ごろです。'], a:0,
   main:['Nのほうがいいです'], sub:['仕事','朝','～時','～半','～から','～まで','夕方','店','ゆっくり','食べます','V-たいです','何時','～ごろ','行きます'],
@@ -670,12 +670,12 @@ const SECTIONS = [
   opts:['{卵焼|たまごや}きでもいいですよ。50円ですよ。','温泉卵でもいいですよ。100円ですよ。','{卵焼|たまごや}きでもいいですよ。100円ですよ。','温泉卵でもいいですよ。50円ですよ。'], a:3,
   main:['Nでもいいですか？'], sub:['友だち','店','行きます','生','卵','苦手（な）','何','言う','卵焼き','温泉','～円'],
   ex:'「{生|なま}の{卵|たまご}が{苦手|にがて}ですか。{温泉|おんせん}{卵|たまご}でもいいですよ。{温泉|おんせん}{卵|たまご}は、{生|なま}の{卵|たまご}じゃありません。1つ50{円|えん}です」と{書|か}いてあります。{卵焼|たまごや}きは、{書|か}いてありません。',
-  exId:'👉 Nでもいいですよ = N juga boleh (pengganti): 「{温泉|おんせん}{卵|たまご}でもいいですよ。…1つ50{円|えん}です」<br>✕ {卵焼|たまごや}きでもいいですよ。50{円|えん}ですよ → {卵焼|たまごや}き tidak tertulis<br>✕ {温泉|おんせん}{卵|たまご}でもいいですよ。100{円|えん}ですよ → {温泉|おんせん}{卵|たまご} 50{円|えん} (100{円|えん} itu telur tambahan)<br>✕ {卵焼|たまごや}きでもいいですよ。100{円|えん}ですよ → {卵焼|たまごや}き tidak tertulis; {温泉|おんせん}{卵|たまご} 50{円|えん}<br>📖 Bab 7 (Nでもいいですか？)'},
+  exId:'👉 Nでもいいですよ = N juga boleh (pengganti): 「{温泉|おんせん}{卵|たまご}でもいいですよ。…1つ50{円|えん}です」<br>✕ {卵焼|たまごや}きでもいいですよ。50{円|えん}ですよ → {卵焼|たまごや}き tidak tertulis<br>✕ {温泉|おんせん}{卵|たまご}でもいいですよ。100{円|えん}ですよ → {温泉|おんせん}{卵|たまご} 50{円|えん} (100{円|えん} itu telur tambahan)<br>✕ {卵焼|たまごや}きでもいいですよ。100{円|えん}ですよ → {卵焼|たまごや}き tidak tertulis<br>📝 {生|なま} = mentah / {苦手|にがて} = kurang suka<br>📖 Bab 7 (Nでもいいですか？)'},
  {id:'F5', passage:'yama', stem:'去年の冬、15人は、どうして、{山|やま}の上から{帰|かえ}ることができませんでしたか。', short:false,
   opts:['雪で、バスの時間に{遅|おく}れましたから。','電車が、雪で止まりましたから。','雪で、道がわかりませんでしたから。','雪で、バスがありませんでしたから。'], a:3,
   main:['Nで、～ ＜原因・理由＞','V-て、～ ＜原因・理由＞','「て」と「で」の働き：原因・理由の て・で（7課）・手段の で（9課）・て行きます／て来ます（11課）・てみます・くて（12課）'], sub:['去年','冬','～人','どうして','山','上','帰る','V-ることができます','雪','バス','時間','遅れる','あります','電車','止まる','道','わかる','S1から、S2'],
   ex:'「{雪|ゆき}で、バスが{止|と}まって、15{人|にん}が、{山|やま}の{上|うえ}から{帰|かえ}ることができませんでした」と{書|か}いてあります。{雪|ゆき}で、バスが{止|と}まりました。バスがありませんでしたから、{帰|かえ}ることができませんでした。',
-  exId:'👉 Nで、〜・V-て、〜 = karena ~ (sebab)<br>✅ {雪|ゆき}で → バスが{止|と}まって → {帰|かえ}ることができませんでした<br>✕ {雪|ゆき}で、バスの{時間|じかん}に{遅|おく}れましたから → bukan terlambat; busnya berhenti<br>✕ {電車|でんしゃ}が、{雪|ゆき}で{止|と}まりましたから → yang berhenti bus (バス), bukan kereta<br>✕ {雪|ゆき}で、{道|みち}がわかりませんでしたから → tidak tertulis; busnya berhenti<br>📖 Bab 7 (Nで・V-て ＜sebab＞)'},
+  exId:'👉 Nで、〜・V-て、〜 = karena ~ (sebab)<br>✅ {雪|ゆき} (salju) で → バスが{止|と}まって → {帰|かえ}ることができませんでした<br>✕ {雪|ゆき}で、バスの{時間|じかん}に{遅|おく}れましたから → bukan terlambat; busnya berhenti<br>✕ {電車|でんしゃ}が、{雪|ゆき}で{止|と}まりましたから → yang berhenti bus (バス), bukan kereta<br>✕ {雪|ゆき}で、{道|みち}がわかりませんでしたから → tidak tertulis; busnya berhenti<br>📖 Bab 7 (Nで・V-て ＜sebab＞)'},
  {id:'F6', passage:'yama', stem:'あなたは、今週、②のカフェが午後2時までの{日|ひ}に、仕事が休みです。その{日|ひ}に、{山|やま}の上のカフェに行きます。どうしますか。', short:false,
   opts:['バスで行って、カフェで休みます。','{歩|ある}いて行きます。2時間ぐらいかかります。','バスはありませんから、{歩|ある}いて行きます。','{歩|ある}いて行って、カフェで、ごみを{捨|す}てます。'], a:2,
   main:['N1は、～。（でも、）N2は、～。 ＜対比＞'], sub:['今週','カフェ','午後','～時','～まで','仕事','休み','その','山','上','行きます','どう','バス','休む','歩いて','～時間','～ぐらい','かかる','あります','ごみ','捨てる'],

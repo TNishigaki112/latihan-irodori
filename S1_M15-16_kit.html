@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -475,7 +475,7 @@ const SECTIONS = [
   opts:['ぶつけました','{洗|あら}いました','{触|さわ}りました','{見|み}せました'], a:0,
   main:['体の具合と病院のことば（ぶつける・運転する・つらい・守る・薬局・お大事に）'], sub:['ぶつける','洗う','触る','見せる','痛い','だいじょうぶ（な）','はい','ちょっと','頭'],
   ex:'「ぶつけました」です。{頭|あたま}をぶつけて、{痛|いた}いです。',
-  exId:'👉 ぶつける = membentur (kepala kena sesuatu)<br>✕ {洗|あら}いました・{触|さわ}りました・{見|み}せました → tidak cocok dengan 「あ、{痛|いた}い」<br>📖 Bab 15 (ぶつける)'},
+  exId:'👉 ぶつける = membentur (kepala kena sesuatu)<br>✕ {洗|あら}いました・{触|さわ}りました・{見|み}せました → tidak cocok dengan 「あ、{痛|いた}い」<br>📝 {痛|いた}い = sakit<br>📖 Bab 15 (ぶつける)'},
  {id:'B2', stem:'（{中野|なかの}クリニックで）<br><span style="display:inline-flex"><span style="flex:none">医者：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">どこが痛いですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）です。大きい{箱|はこ}をたくさん持って、痛くなりました。</span></span>',
   opts:['{歯|は}','{鼻|はな}','{腰|こし}','{目|め}'], a:2,
   main:['体と健康のことば（腰・耳・増える・うがい・調子が悪い・気をつける）'], sub:['腰','歯','鼻','目','クリニック','医者','どこ','痛い','大きい','箱','たくさん','持つ','Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','Nに／ナA-に／イA-く なります'],
@@ -624,19 +624,19 @@ const SECTIONS = [
   opts:['{試|ため}してみます。','お{大事|だいじ}に。','お{先|さき}に{失礼|しつれい}します。','{気|き}をつけてくださいね。'], a:3,
   main:['体と健康のことば（腰・耳・増える・うがい・調子が悪い・気をつける）'], sub:['気をつける','V-てください','お大事に','試す','V-てみます','お先に失礼します','週末','何','します','明日','子ども','山','登る','いい','（どうも）ありがとう'],
   ex:'「{気|き}をつけてくださいね」です。あした{山|やま}に{行|い}く{人|ひと}に{話|はな}します。',
-  exId:'👉 {気|き}をつけてください = hati-hati ya (kepada orang yang akan pergi)<br>✕ お{大事|だいじ}に → kepada orang sakit ・ {試|ため}してみます → jawaban atas saran<br>✕ お{先|さき}に{失礼|しつれい}します → ucapan orang yang pulang duluan<br>📝 {気|き}をつける juga = menjaga ({健康|けんこう}のために)<br>📖 Bab 16 ({気|き}をつける)'},
+  exId:'👉 {気|き}をつけてください = hati-hati ya (kepada orang yang akan pergi)<br>✕ お{大事|だいじ}に → kepada orang sakit ・ {試|ため}してみます → jawaban atas saran<br>✕ お{先|さき}に{失礼|しつれい}します → pulang duluan<br>📝 {気|き}をつける juga = menjaga ({健康|けんこう}のために)<br>📝 {登|のぼ}る = naik (gunung)<br>📖 Bab 16 ({気|き}をつける)'},
  {id:'E5', scene:'Di kantor. Miura-san, senior Anda, menawarkan kue kepada Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このお{菓子|かし}、おいしいですよ。1つ、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。{健康|けんこう}のためですね。</span></span>',
   opts:['でも、今、お{腹|なか}がいっぱいなんです。','でも、{最近|さいきん}、甘い物は、食べないようにしているんです。','{最近|さいきん}、甘い物を、よく食べるようにしているんです。','でも、甘い物は、あまり好きじゃないんです。'], a:1,
   main:['V-ないように しています'], sub:['V-るようにしています','お腹がいっぱい（な）','好き（な）','あまり','～んです ①','この','お菓子','おいしい','1つ','どうぞ','ありがとうございます','でも','今','最近','甘い','もの','よく','食べます','そうですか','健康'],
   ex:'「{食|た}べないようにしているんです」です。{健康|けんこう}のために、{甘|あま}い{物|もの}を{食|た}べません。',
-  exId:'👉 〜ないようにしているんです = menolak dengan halus (untuk kesehatan)<br>✕ 〜{今|いま}、お{腹|なか}がいっぱいなんです・〜あまり{好|す}きじゃないんです → bukan soal kesehatan (「{健康|けんこう}のためですね」)<br>✕ 〜よく{食|た}べるようにしているんです → berusaha sering makan, bukan menolak<br>📖 Bab 16 (V-ないようにしています)'},
+  exId:'👉 〜ないようにしているんです = menolak dengan halus (untuk kesehatan)<br>✕ 〜{今|いま}、お{腹|なか}がいっぱいなんです・〜あまり{好|す}きじゃないんです → bukan soal kesehatan (「{健康|けんこう}のためですね」)<br>✕ 〜よく{食|た}べるようにしているんです → berusaha sering makan, bukan menolak<br>📝 {甘|あま}い{物|もの} = makanan manis<br>📖 Bab 16 (V-ないようにしています)'},
  {id:'E6', scene:'Di resepsionis Klinik Nakano. Anda datang karena sakit.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">受付の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">どうされましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">受付の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。それは、{大変|たいへん}ですね。では、そこで、少し待ってください。</span></span>',
   opts:['きのうの夜から、頭が痛くて、熱もあるんです。','熱があるときは、何を食べるといいんですか。','頭が痛いときは、この薬を飲んでください。','きのうの夜は、熱がありました。でも、もう元気なんです。'], a:0,
   main:['～んです ②'], sub:['～んです ①','Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','～とき（に）、～','V-るといいです（よ）','V-てください','受付','人','どうされましたか？','昨日','夜','頭','痛い','熱がある','何','食べます','この','薬','飲む','でも','もう','元気（な）','そうですか','大変ですね','では','そこ','少し','待つ'],
   ex:'「{頭|あたま}が{痛|いた}くて、{熱|ねつ}もあるんです」です。{今|いま}の{具合|ぐあい}を「〜んです」で{話|はな}しています。',
-  exId:'👉 どうされましたか = ada keluhan apa? → jawab gejalanya dengan 〜んです<br>✕ 〜{食|た}べるといいんですか → bertanya saran<br>✕ 〜{飲|の}んでください → kata-kata dokter<br>✕ 〜もう{元気|げんき}なんです → tidak cocok dengan 「{大変|たいへん}ですね」<br>📖 Bab 15 (〜んです ②)'}
+  exId:'👉 どうされましたか = ada keluhan apa? → jawab gejalanya dengan 〜んです<br>✕ 〜{食|た}べるといいんですか → bertanya saran<br>✕ 〜{飲|の}んでください → kata-kata dokter<br>✕ 〜もう{元気|げんき}なんです → bukan gejala<br>📝 {頭|あたま}が{痛|いた}い = sakit kepala / {熱|ねつ} = demam<br>📖 Bab 15 (〜んです ②)'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -659,7 +659,7 @@ const SECTIONS = [
   opts:['もう{一度|いちど}、病院に行って、医者と話します。','{宮本|みやもと}さんに、病院の{紙|かみ}を見せて、話します。','18日までに、病院の{紙|かみ}を、{事務室|じむしつ}に持って行きます。','{次|つぎ}の{健康|けんこう}チェックのときに、医者に病院の{紙|かみ}を見せます。'], a:2,
   main:[], sub:['病院','行きます','人','何','V-なければなりません','もう','一度','医者','話す','紙','見せる','～日','～までに','事務室','持って行く','次','健康','チェックする','Nのとき、～'],
   ex:'②に「{病院|びょういん}でもらった{紙|かみ}を、12{月|がつ}18{日|にち}までに、{事務室|じむしつ}に{出|だ}してください」と{書|か}いてあります。',
-  exId:'👉 ② 「{病院|びょういん}でもらった{紙|かみ}を、12{月|がつ}18{日|にち}までに、{事務室|じむしつ}に{出|だ}してください」<br>✕ もう{一度|いちど}、{病院|びょういん}に{行|い}って、{医者|いしゃ}と{話|はな}します → tidak tertulis<br>✕ {宮本|みやもと}さんに、{病院|びょういん}の{紙|かみ}を{見|み}せて、{話|はな}します → bukan ke Miyamoto-san, tapi ke {事務室|じむしつ}<br>✕ {次|つぎ}の{健康|けんこう}チェックのときに、{医者|いしゃ}に{病院|びょういん}の{紙|かみ}を{見|み}せます → sampai 12{月|がつ}18{日|にち}, ke {事務室|じむしつ}<br>📖 Bab 15 (membaca)'},
+  exId:'👉 ② 「{病院|びょういん}でもらった{紙|かみ}を、12{月|がつ}18{日|にち}までに、{事務室|じむしつ}に{出|だ}してください」<br>✕ もう{一度|いちど}、{病院|びょういん}に{行|い}って、{医者|いしゃ}と{話|はな}します → tidak tertulis<br>✕ {宮本|みやもと}さんに、{病院|びょういん}の{紙|かみ}を{見|み}せて、{話|はな}します → {出|だ}す (menyerahkan) ke {事務室|じむしつ}<br>✕ {次|つぎ}の{健康|けんこう}チェックのときに、{医者|いしゃ}に{病院|びょういん}の{紙|かみ}を{見|み}せます → sampai 12{月|がつ}18{日|にち}, ke {事務室|じむしつ}<br>📖 Bab 15 (membaca)'},
  {id:'F5', passage:'kenko', stem:'12月4日の朝、あなたは、{会議室|かいぎしつ}で、何をしますか。',
   opts:['{胸|むね}のチェックをします。','目のチェックをします。','耳のチェックをします。','{歯|は}のチェックをします。'], a:1,
   main:[], sub:['～日','朝','あなた','会議室','何','します','胸','目','耳','歯','チェックする'],

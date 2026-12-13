@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -517,7 +517,7 @@ const SECTIONS = [
   opts:['テキスト','チケット','チラシ','カレンダー'], a:2,
   main:['チラシ'], sub:['紙','料理','クラス','駅','あります','場所','時間','費用','わかります','テキスト','チケット','カレンダー'],
   ex:'{駅|えき}にあった{紙|かみ}で、クラスの{場所|ばしょ}・{時間|じかん}・{費用|ひよう}がわかります。「チラシ」です。',
-  exId:'👉 チラシ = brosur, selebaran<br>✅ {紙|かみ} di {駅|えき}, ada info {場所|ばしょ}・{時間|じかん}・{費用|ひよう} → チラシ<br>✕ テキスト = buku teks<br>✕ チケット = tiket<br>✕ カレンダー = kalender'},
+  exId:'👉 チラシ = brosur, selebaran<br>✅ {紙|かみ} di {駅|えき}, ada info {場所|ばしょ}・{時間|じかん}・{費用|ひよう} → チラシ<br>✕ テキスト = buku teks<br>✕ チケット = tiket<br>✕ カレンダー = kalender<br>📝 {場所|ばしょ} = tempat / {費用|ひよう} = biaya'},
  {id:'B5', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{英語|えいご}のクラスは、1か{月|げつ}3,000{円|えん}ですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。それから、テキスト（　　）が1,500{円|えん}です。</span></span>',
   opts:['{代|だい}','{枚|まい}','{番|ばん}','{歳|さい}'], a:0,
   main:['～代'], sub:['英語','クラス','～か月','～円','それから','テキスト','～枚','～番','～歳'],
@@ -542,7 +542,7 @@ const SECTIONS = [
   opts:['{最初|さいしょ}','ずっと','いつも','{今|いま}'], a:0,
   main:['最初'], sub:['書道','クラス','どう','難しい','でも','たくさん','練習','少し','上手（な）','なる','ずっと','いつも','今'],
   ex:'「{最初|さいしょ}は{難|むずか}しかった。でも、{少|すこ}し{上手|じょうず}になった」です。',
-  exId:'👉 {最初|さいしょ}は〜。でも、〜 = awalnya …, tetapi …<br>✅ {最初|さいしょ}は{難|むずか}しかった → sekarang lebih bisa<br>✕ ずっと = terus-menerus / いつも = selalu → tidak cocok dengan 「{上手|じょうず}になりました」<br>✕ {今|いま} → tidak cocok dengan 〜かったです'},
+  exId:'👉 {最初|さいしょ}は〜。でも、〜 = awalnya …, tetapi …<br>✅ {最初|さいしょ}は{難|むずか}しかった → sekarang lebih bisa<br>✕ ずっと = terus-menerus / いつも = selalu → tidak cocok dengan 「{上手|じょうず}になりました」<br>✕ {今|いま} → tidak cocok dengan 〜かったです<br>📝 {難|むずか}しい = sulit / {上手|じょうず}（な） = pandai'},
  {id:'B10', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日本語|にほんご}の{勉強|べんきょう}は、{毎日|まいにち}しますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{毎日|まいにち}30{分|ぷん}です。でも、（　　）{勉強|べんきょう}したいです。</span></span>',
   opts:['{少|すこ}し','すぐ','ときどき','もっと'], a:3,
   main:['もっと'], sub:['日本語','勉強します','毎日','～分','でも','少し','すぐ','ときどき'],
@@ -552,7 +552,7 @@ const SECTIONS = [
   opts:['やさしい','いそがしい','きびしい','おもしろい'], a:2,
   main:['きびしい'], sub:['日本語','先生','どんな','ちょっと','クラス','いつも','話します','インドネシア語','だめ（な）','やさしい','忙しい','おもしろい'],
   ex:'「いつも{日本語|にほんご}。インドネシア{語|ご}はだめ」は、きびしい{先生|せんせい}です。',
-  exId:'👉 きびしい = tegas, ketat<br>✅ selalu bahasa Jepang・インドネシア{語|ご}はだめ → aturannya ketat<br>✕ やさしい = baik, lembut<br>✕ いそがしい = sibuk<br>✕ おもしろい = lucu, menarik'},
+  exId:'👉 きびしい = tegas, ketat<br>✅ selalu bahasa Jepang・インドネシア{語|ご}はだめ → aturannya ketat<br>✕ やさしい = baik, lembut<br>✕ いそがしい = sibuk<br>✕ おもしろい = lucu, menarik<br>📝 だめ（な） = tidak boleh'},
  {id:'B12', stem:'{日本語|にほんご}のクラスは、{火曜日|かようび}と{金曜日|きんようび}です。（　ア　）に{2日|ふつか}です。<br>バドミントンのクラスは、{10日|とおか}と25{日|にち}です。（　イ　）に{2日|ふつか}です。',
   opts:['ア　{週|しゅう}<br>イ　{週|しゅう}','ア　{月|つき}<br>イ　{週|しゅう}','ア　{週|しゅう}<br>イ　{月|つき}','ア　{月|つき}<br>イ　{月|つき}'], a:2, short:false,
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Pilih kata yang cocok untuk ア dan イ.',
@@ -664,7 +664,7 @@ const SECTIONS = [
   opts:['{書道|しょどう}に{興味|きょうみ}がありますか。','{書道|しょどう}をやったことがありますか。','{書道|しょどう}は、{上手|じょうず}ですか。','{書道|しょどう}のクラスは、いつありますか。'], a:0,
   main:['興味がある'], sub:['書道','一度','やる','V-たことがあります','上手（な）','クラス','いつ','あります'],
   ex:'「はい、あります。やってみたいです」ですから、「{興味|きょうみ}がありますか」です。',
-  exId:'👉 Nに{興味|きょうみ}があります = tertarik pada N<br>✅ → はい、あります！やってみたいです<br>✕ {書道|しょどう}をやったことがありますか。 → tidak cocok dengan 「やってみたい」<br>✕ {上手|じょうず}・いつ → jawabannya lain'},
+  exId:'👉 Nに{興味|きょうみ}があります = tertarik pada N<br>✅ → はい、あります！やってみたいです<br>✕ {書道|しょどう}をやったことがありますか。 → tidak cocok dengan 「やってみたい」<br>✕ {上手|じょうず}・いつ → jawabannya lain<br>📝 やってみたい = ingin mencoba'},
  {id:'E3', scene:'Di kantor. Rekan kerja Anda, Adi-san, mau ikut kelas bahasa Jepang.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">アディさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日本語|にほんご}のクラスのチラシがほしいです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}の{部屋|へや}にありますよ。{明日|あした}、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">アディさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。お{願|ねが}いします。</span></span>',
   opts:['{持|も}って{来|き}てください。','{持|も}って{来|き}ませんか。','{持|も}って{来|き}てもらえませんか。','{持|も}って{来|き}ましょうか。'], a:3,
@@ -676,7 +676,7 @@ const SECTIONS = [
   opts:['いくらですか。','{必要|ひつよう}ですか。','ありますか。','{高|たか}いですか。'], a:1,
   main:['必要（な）'], sub:['バドミントン','クラス','行きます','V-たいんですが…','受付','人','タオル','～枚','持って来る','いくら','あります','高い'],
   ex:'「はい。タオルを{持|も}って{来|き}てください」ですから、「タオルは、{必要|ひつよう}ですか」です。',
-  exId:'👉 Nは{必要|ひつよう}ですか = Apakah N perlu?<br>✅ → はい。タオルを1{枚|まい}、{持|も}って{来|き}てください<br>✕ ありますか。 → kalau ada, tidak perlu dibawa<br>✕ いくら・{高|たか}いですか → tidak cocok dengan jawaban'},
+  exId:'👉 Nは{必要|ひつよう}ですか = Apakah N perlu?<br>✅ → はい。タオルを1{枚|まい}、{持|も}って{来|き}てください<br>✕ ありますか。 → kalau ada, tidak perlu dibawa<br>✕ いくら・{高|たか}いですか → tidak cocok dengan jawaban<br>📝 {持|も}って{来|く}る = membawa'},
  {id:'E5', scene:'Di loket balai warga. Anda ingin ikut kelas yoga.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{受付|うけつけ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{土曜日|どようび}のクラスは、もういっぱいです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{受付|うけつけ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。あと3{人|にん}、だいじょうぶですよ。</span></span>',
   opts:['{日曜日|にちようび}のクラスも、もういっぱいですか。','{土曜日|どようび}のクラスは、まだ{空|あ}いていますか。','{土曜日|どようび}のクラスは、もういっぱいですか。','{日曜日|にちようび}のクラスは、まだ{空|あ}いていますか。'], a:3,
@@ -720,12 +720,12 @@ const SECTIONS = [
   opts:['{日本|にほん}の{日本語|にほんご}{教室|きょうしつ}です。','インドネシアの{高校|こうこう}です。','{日本|にほん}の{高校|こうこう}です。','インドネシアの{日本語|にほんご}{教室|きょうしつ}です。'], a:1,
   main:[], sub:['前に','どこ','日本語','勉強します','日本','インドネシア','高校','教室'],
   ex:'「{国|くに}（インドネシア）の{高校|こうこう}で、1{年|ねん}、{勉強|べんきょう}しました」です。{日本|にほん}の{日本語|にほんご}{教室|きょうしつ}には、{今|いま}、{申|もう}し{込|こ}みをしています。',
-  exId:'👉 Cari 〜ました (masa lalu)<br>✅ {国|くに}の{高校|こうこう}で{勉強|べんきょう}しました<br>✕ {日本|にほん}の{日本語|にほんご}{教室|きょうしつ}です。 → sekarang mendaftar<br>✕ ほかの2つ → tidak tertulis'},
+  exId:'👉 Cari 〜ました (masa lalu)<br>✅ {国|くに}の{高校|こうこう}で{勉強|べんきょう}しました<br>✕ {日本|にほん}の{日本語|にほんご}{教室|きょうしつ}です。 → sekarang mendaftar<br>✕ ほかの2つ → tidak tertulis<br>📝 {高校|こうこう} = SMA'},
  {id:'F2', passage:'memo', stem:'ニアさんは、どんなとき、{日本語|にほんご}を{使|つか}いますか。',
   opts:['{高校|こうこう}のとき、{先輩|せんぱい}と{話|はな}しました。','{仕事|しごと}のとき、{先輩|せんぱい}と{話|はな}します。','{仕事|しごと}のとき、{漢字|かんじ}を{読|よ}みます。','{高校|こうこう}のとき、{漢字|かんじ}を{読|よ}みました。'], a:1,
   main:[], sub:['どんな','日本語','使います','高校','Nのとき、～','仕事','先輩','話します','漢字','読みます'],
   ex:'「{工場|こうじょう}で{働|はたら}いています。{仕事|しごと}のとき、{先輩|せんぱい}と{日本語|にほんご}で{話|はな}します」です。{高校|こうこう}は、{前|まえ}に{勉強|べんきょう}した{所|ところ}です。',
-  exId:'👉 Cari 「{仕事|しごと}のとき」 (sekarang)<br>✅ {仕事|しごと}のとき、{先輩|せんぱい}と{話|はな}します<br>✕ {仕事|しごと}のとき、{漢字|かんじ}を{読|よ}みます。 → {漢字|かんじ}は、あまりわかりません<br>✕ {高校|こうこう}のとき… → dulu, bukan sekarang'},
+  exId:'👉 Cari 「{仕事|しごと}のとき」 (sekarang)<br>✅ {仕事|しごと}のとき、{先輩|せんぱい}と{話|はな}します<br>✕ {仕事|しごと}のとき、{漢字|かんじ}を{読|よ}みます。 → {漢字|かんじ}は、あまりわかりません<br>✕ {高校|こうこう}のとき… → dulu, bukan sekarang<br>📝 {先輩|せんぱい} = senior'},
  {id:'F3', passage:'sns', stem:'リナさんは、いつ{日本語|にほんご}{教室|きょうしつ}に{行|い}っていますか。',
   opts:['{毎週|まいしゅう}{火曜日|かようび}です。','{毎週|まいしゅう}{火曜日|かようび}と{金曜日|きんようび}です。','{毎週|まいしゅう}{金曜日|きんようび}です。','{毎週|まいしゅう}{月曜日|げつようび}です。'], a:2,
   main:[], sub:['いつ','日本語','教室','行きます','毎週','火曜日','金曜日','月曜日'],
@@ -745,13 +745,13 @@ const SECTIONS = [
   opts:['はい、{自分|じぶん}の{道具|どうぐ}を{持|も}って{行|い}きます。','いいえ、{公民館|こうみんかん}が{用意|ようい}します。','はい、{自分|じぶん}で{用意|ようい}します。','いいえ、{道具|どうぐ}は500{円|えん}で{買|か}います。'], a:1,
   main:[], sub:['書道','教室','道具','持って行って（ください）','自分で','公民館','用意する','～円','買います'],
   ex:'②{書道|しょどう}{教室|きょうしつ}に「{道具|どうぐ}は、こちらで{用意|ようい}します」とあります。「こちら」は{公民館|こうみんかん}です。',
-  exId:'👉 ②: {道具|どうぐ}は、こちらで{用意|ようい}します<br>✅ こちら = {公民館|こうみんかん} → balai warga yang menyiapkan alat<br>✕ はい、{自分|じぶん}で{用意|ようい}します。 → bukan sendiri<br>✕ {自分|じぶん}の{道具|どうぐ}・500{円|えん}で{買|か}います → tidak tertulis'},
+  exId:'👉 ②: {道具|どうぐ}は、こちらで{用意|ようい}します<br>✅ こちら = {公民館|こうみんかん} → balai warga yang menyiapkan alat<br>✕ はい、{自分|じぶん}で{用意|ようい}します。 → bukan sendiri<br>✕ {自分|じぶん}の{道具|どうぐ}・500{円|えん}で{買|か}います → tidak tertulis<br>📝 {道具|どうぐ} = alat / {用意|ようい}する = menyiapkan'},
  {id:'F7', passage:'notice', stem:'ニアさんは、リナさんと、もう1つ、どの{教室|きょうしつ}に{行|い}ってみたいですか。',
   opts:['{日本語|にほんご}{教室|きょうしつ}です。','{料理|りょうり}{教室|きょうしつ}です。','{書道|しょどう}{教室|きょうしつ}です。','{料理|りょうり}{教室|きょうしつ}と{書道|しょどう}{教室|きょうしつ}です。'], a:1, short:false,
   ask:'{公民館|こうみんかん}のチラシとニアさんの{文|ぶん}を{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca brosur balai warga dan pesan Nia-san, lalu jawab.',
   main:[], sub:['どの','教室','日本語','料理','書道','公民館','チラシ'],
   ex:'ニアさんは「{土曜日|どようび}と{日曜日|にちようび}の{午後|ごご}は{仕事|しごと}」「{午前|ごぜん}はだいじょうぶ」です。③{料理|りょうり}{教室|きょうしつ}は{土曜日|どようび}の10:00〜12:00（{午前|ごぜん}）です。②{書道|しょどう}{教室|きょうしつ}は13:00から（{午後|ごご}）です。',
-  exId:'👉 Baca 2 informasi: pesan Nia-san + brosur<br>✅ Nia-san: pagi bisa → ③ {料理|りょうり} 10:00〜12:00<br>✕ {書道|しょどう}{教室|きょうしつ}です。 → 13:00〜 (siang), Nia-san kerja<br>✕ {日本語|にほんご}{教室|きょうしつ}です。 → 「〜のほかに」 = selain kelas bahasa Jepang'}
+  exId:'👉 Baca 2 informasi: pesan Nia-san + brosur<br>✅ Nia-san: pagi bisa → ③ {料理|りょうり} 10:00〜12:00<br>✕ {書道|しょどう}{教室|きょうしつ}です。 → 13:00〜 (siang), Nia-san kerja<br>✕ {日本語|にほんご}{教室|きょうしつ}です。 → 「〜のほかに」 = selain kelas bahasa Jepang<br>📝 {午前|ごぜん} = pagi / {午後|ごご} = siang, sore'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];

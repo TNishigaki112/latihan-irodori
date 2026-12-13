@@ -201,9 +201,9 @@ p.cap{text-align:center;margin:0 auto 14px;max-width:32em;line-height:2;font-wei
 .pdesk,.pboard{max-width:470px;margin:0 auto 14px;padding:14px 10px;border-radius:10px}
 .pdesk{background:var(--desk)}
 .pboard{padding:18px 12px 14px;background:#b98a52;box-shadow:inset 0 0 0 6px #7a5530}
-.pdesk .memo,.pdesk .notice,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
+.pdesk .memo,.pdesk .notice,.pboard .memo,.pboard .notice{--ink:#1a1a1f;--muted:#5b5b67;--line:#ddd5c4;--surface:#fffdf8;--surface-2:#f6f1e4;--ng:#b3261e;--accent-big:#bf7c00;
   position:relative;max-width:none;margin:0;color:#1a1a1f;background:#fffdf8;border:0;border-radius:2px;box-shadow:0 2px 0 #e9e2d4,0 6px 14px rgba(0,0,0,.25)}
-.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px}
+.pboard .memo h3,.pboard .notice h3{padding:2px 6px;border:2px solid #1a1a1f;font-size:19px;text-align:center}
 .pin{position:absolute;top:-6px;width:13px;height:13px;border-radius:50%;box-shadow:0 2px 2px rgba(0,0,0,.4)}
 .pin.l{left:14px;background:#e03131}
 .pin.r{right:14px;background:#1c7ed6}
@@ -498,7 +498,7 @@ const SECTIONS = [
   opts:['{奥|おく}さん','{妻|つま}','{息子|むすこ}','お{母|かあ}さん'], a:0,
   main:['人とのつきあいのことば：奥さん（17課）・友だちができる・大切にする（18課）'], sub:['奥さん','妻','息子','お母さん','先輩','先月','結婚（する）','どこ','会います','～んです ①','友だち'],
   ex:'「{奥|おく}さん」です。{森本|もりもと}さんが{結婚|けっこん}した{人|ひと}のことを{聞|き}いています。ほかの{人|ひと}の{家族|かぞく}ですから、「{奥|おく}さん」と{言|い}います。',
-  exId:'👉 {奥|おく}さん = istri orang lain<br>✅ {森本|もりもと}さん、{結婚|けっこん}しましたね<br>✕ {妻|つま} → istri sendiri (dipakai suaminya)<br>✕ {息子|むすこ}・お{母|かあ}さん → anak laki-laki・ibu<br>📖 Bab 17 ({奥|おく}さん)'}
+  exId:'👉 {奥|おく}さん = istri orang lain<br>✅ {森本|もりもと}さん、{結婚|けっこん}しましたね<br>✕ {妻|つま} → istri sendiri (dipakai suaminya)<br>✕ {息子|むすこ}・お{母|かあ}さん → anak laki-laki・ibu<br>📝 {結婚|けっこん}する = menikah<br>📖 Bab 17 ({奥|おく}さん)'}
 ]},
 {k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'5{分|ふん}',
  instr:{jp:'{漢字|かんじ}のことばの{問題|もんだい}です。', en:'Soal tentang kata-kata kanji Bab 13–18.'}, items:[
@@ -553,12 +553,12 @@ const SECTIONS = [
   opts:['もらいました','くれました','{借|か}りました','あげました'], a:3,
   main:['【人】に【物】をあげます','物のやりとりの言い方：もらいます・くれます（17課）・あげます（18課）'], sub:['先輩','いつも','机','上','V（普通形）＋N ②','辞書','あります','ええ','工場','新しい','【人】に【物】をもらいます','【人】が【物】をくれます','借りる','私','もう','使う','S1から、S2'],
   ex:'「あげました」です。あなたは、もう{辞書|じしょ}を{使|つか}いません。それで、{工場|こうじょう}の{新|あたら}しい{人|ひと}に{辞書|じしょ}をあげました。',
-  exId:'👉 Nに あげます = memberi kepada N<br>✅ もう{使|つか}いませんから → memberi<br>✕ もらいました・{借|か}りました・くれました → saya yang menerima<br>📖 Bab 18 (あげます) & 17'},
+  exId:'👉 Nに あげます = memberi kepada N<br>✅ もう{使|つか}いませんから → memberi<br>✕ もらいました・{借|か}りました・くれました → saya yang menerima<br>📝 {使|つか}う = memakai<br>📖 Bab 18 (あげます) & 17'},
  {id:'D5', stem:'<span style="display:inline-flex"><span style="flex:none">インドラ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日の夕方、雨が（　　）。朝、テレビで言っていました。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。では、{傘|かさ}を持って行きます。</span></span>',
   opts:['{降|ふ}りそうです','{降|ふ}るそうです','{降|ふ}らないそうです','{降|ふ}るんですが…'], a:1,
   main:['S（普通形）そうです','V-そうです','見たこと・聞いたこと・思うこと：V-そうです（13課）・S（普通形）そうです・と言っていました・と思います（18課）'], sub:['今日','夕方','雨','降る','ナイ形','～んですが…','朝','テレビ','言う','そうですか','では','傘','持って行く'],
   ex:'「{降|ふ}るそうです」です。インドラさんは、テレビで{聞|き}いたことを{言|い}っています。{聞|き}いたことは「{普通形|ふつうけい}＋そうです」です。',
-  exId:'👉 bentuk biasa + そうです = katanya<br>✅ テレビで{言|い}っていました<br>✕ {降|ふ}りそうです → kelihatannya<br>✕ {降|ふ}らないそうです → tidak cocok dengan {傘|かさ}を{持|も}って{行|い}きます<br>✕ {降|ふ}るんですが… → tidak berarti katanya<br>📖 Bab 18 (S (bentuk biasa) そうです) & 13'},
+  exId:'👉 bentuk biasa + そうです = katanya<br>✅ テレビで{言|い}っていました<br>✕ {降|ふ}りそうです → kelihatannya<br>✕ {降|ふ}らないそうです → tidak cocok dengan {傘|かさ} (payung) を{持|も}って{行|い}きます<br>✕ {降|ふ}るんですが… → tidak berarti katanya<br>📖 Bab 18 (S (bentuk biasa) そうです) & 13'},
  {id:'D6', stem:'「{藤原|ふじわら}さんは、『明日の{会議|かいぎ}は、10時からです』と言っていました。」',
   opts:['明日の{会議|かいぎ}は、10時からだと思います。','明日の{会議|かいぎ}は、10時からになりそうです。','明日の{会議|かいぎ}は、10時からだそうです。','明日の{会議|かいぎ}は、10時からになると思います。'], a:2, short:false,
   ask:'「　」の{文|ぶん}と{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', askId:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.',
@@ -606,13 +606,13 @@ const SECTIONS = [
   opts:['{寮|りょう}に{忘|わす}れたそうです。','{寮|りょう}に{忘|わす}れたんですが…。','{寮|りょう}に{忘|わす}れないようにしています。','持って来ないでください。'], a:1, short:false,
   main:['～んですが…','わけを言う言い方：んですが…（13課）・んです・原因・理由・それで（14課）・んです（15課）'], sub:['すみません','保険証','寮','忘れる','S（普通形）そうです','V-ないように しています','持って来る','V-ないでください','受付','わかる','では','今日','紙','名前','住所','書く','V-てください'],
   ex:'「{寮|りょう}に{忘|わす}れたんですが…」です。{困|こま}ったことを{伝|つた}えて、どうしたらいいか、{受付|うけつけ}の{人|ひと}の{答|こた}えを{待|ま}ちます。{受付|うけつけ}の{人|ひと}は「では、{今日|きょう}は、この{紙|かみ}に…」と、ほかのやり{方|かた}を{言|い}いました。',
-  exId:'👉 〜んですが… = menyampaikan masalah<br>✅ では、{今日|きょう}は、この{紙|かみ}に…<br>✕ {寮|りょう}に{忘|わす}れたそうです → katanya<br>✕ {忘|わす}れないようにしています・{持|も}って{来|こ}ないでください → tidak cocok<br>📖 Bab 13 (〜んですが…)'},
+  exId:'👉 〜んですが… = menyampaikan masalah<br>✅ では、{今日|きょう}は、この{紙|かみ}に…<br>✕ {寮|りょう}に{忘|わす}れたそうです → katanya<br>✕ {忘|わす}れないようにしています・{持|も}って{来|こ}ないでください → tidak cocok<br>📝 {保険証|ほけんしょう} = kartu asuransi / {忘|わす}れる = lupa<br>📖 Bab 13 (〜んですが…)'},
  {id:'E2', scene:'Di asrama. Dania-san, teman Anda, menunjukkan foto di HP-nya kepada Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">ダニア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシアの兄に、昨日、男の子が生まれたんです。{写真|しゃしん}を見てください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">かわいいですね。（　　）</span></span>',
   opts:['お{大事|だいじ}にしてください。','お幸せに。','おめでとうございます。','お元気で。'], a:2,
   main:['お祝いとお見舞いの言い方：おめでとう（ございます）・お幸せに・お元気で（18課）・お大事に（15課）'], sub:['おめでとう（ございます）','お大事に','お幸せに','お元気で','インドネシア','昨日','男の子','生まれる','～んです ②','写真','見る','V-てください','かわいい'],
   ex:'「おめでとうございます」です。お{兄|にい}さんに、{子|こ}どもが{生|う}まれました。うれしいことですから、「おめでとうございます」と{言|い}います。',
-  exId:'👉 おめでとうございます = selamat<br>✅ {男|おとこ}の{子|こ}が{生|う}まれたんです<br>✕ お{大事|だいじ}にしてください → orang sakit<br>✕ お{幸|しあわ}せに・お{元気|げんき}で → menikah・berpisah<br>📖 Bab 18 (おめでとう) & 15'},
+  exId:'👉 おめでとうございます = selamat<br>✅ {男|おとこ}の{子|こ}が{生|う}まれたんです<br>✕ お{大事|だいじ}にしてください → orang sakit<br>✕ お{幸|しあわ}せに・お{元気|げんき}で → menikah・berpisah<br>📝 {生|う}まれる = lahir<br>📖 Bab 18 (おめでとう) & 15'},
  {id:'E3', scene:'Di klinik. Anda periksa ke dokter karena batuk.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">医者：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">せきが出ますね。熱は、ありませんか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）昨日の夜から、38{度|ど}ぐらいです。</span></span>',
   opts:['いいえ、あります。','はい、ありません。','はい、あります。','いいえ、ありません。'], a:0,
@@ -630,19 +630,19 @@ const SECTIONS = [
   opts:['だるいけど、{一日中|いちにちじゅう}寝ていたんです。','だるくて、{一日中|いちにちじゅう}寝ていたんです。','だるくて、{一日中|いちにちじゅう}寝ているんです。','だるいけど、{一日中|いちにちじゅう}寝ているんです。'], a:1, short:false,
   main:['Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','～んです ①','わけを言う言い方：んですが…（13課）・んです・原因・理由・それで（14課）・んです（15課）'], sub:['先輩','昨日','工場','来る／来ます','すみません','体','だるい','イA-いけど、～','一日中','寝る','V-ています ①','そうですか','もう','だいじょうぶ'],
   ex:'「だるくて、{一日中|いちにちじゅう}{寝|ね}ていたんです」です。{体|からだ}がだるかったから、{一日中|いちにちじゅう}、{寝|ね}ていました。{昨日|きのう}のわけを{話|はな}していますから、「{寝|ね}ていたんです」です。',
-  exId:'👉 〜くて (sebab) + 〜んです (alasan)<br>✅ {昨日|きのう}は、{来|き}ませんでしたね<br>✕ だるいけど、{一日中|いちにちじゅう}{寝|ね}ていたんです → けど = tetapi, bukan sebab<br>✕ {寝|ね}ているんです → bukan {昨日|きのう}<br>📖 Bab 14 (〜くて・〜んです)'},
+  exId:'👉 〜くて (sebab) + 〜んです (alasan)<br>✅ {昨日|きのう}は、{来|き}ませんでしたね<br>✕ だるいけど、{一日中|いちにちじゅう}{寝|ね}ていたんです → けど = tetapi, bukan sebab<br>✕ {寝|ね}ているんです → bukan {昨日|きのう}<br>📝 だるい = lemas<br>📖 Bab 14 (〜くて・〜んです)'},
  {id:'E6', scene:'Pagi hari. Anda menelepon Fujiwara-san, atasan Anda, dari asrama.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{藤原|ふじわら}さん、おはようございます。すみません。ねぼうしました。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{藤原|ふじわら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。{気|き}をつけて来てくださいね。</span></span>',
   opts:['でも、30分ぐらい{遅|おそ}くなります。','それで、今日は休みを取ります。','でも、今日は休みを取ります。','それで、30分ぐらい{遅|おそ}くなります。'], a:3, short:false,
   main:['S1。それで、S2','わけを言う言い方：んですが…（13課）・んです・原因・理由・それで（14課）・んです（15課）'], sub:['上司','おはようございます','すみません','ねぼうする','でも','～分','～ぐらい','遅くなる','今日','休みを取る','わかる','気をつける','来る／来ます','V-てください'],
   ex:'「それで、30{分|ぷん}ぐらい{遅|おそ}くなります」です。ねぼうしたことが、わけです。それで、{遅|おく}れます。{藤原|ふじわら}さんは「{気|き}をつけて{来|き}てくださいね」と{言|い}いましたから、{休|やす}みではありません。',
-  exId:'👉 それで = karena itu (akibat)<br>✅ {気|き}をつけて{来|き}てくださいね<br>✕ でも、30{分|ぷん}ぐらい{遅|おそ}くなります → bukan sebab<br>✕ {休|やす}みを{取|と}ります → tidak cocok<br>📖 Bab 14 (それで)'},
+  exId:'👉 それで = karena itu (akibat)<br>✅ {気|き}をつけて{来|き}てくださいね<br>✕ でも、30{分|ぷん}ぐらい{遅|おそ}くなります → bukan sebab<br>✕ {休|やす}みを{取|と}ります → tidak cocok<br>📝 ねぼうする = kesiangan<br>📖 Bab 14 (それで)'},
  {id:'E7', scene:'Waktu istirahat di pabrik. Anda bicara dengan Morimoto-san, senior di pabrik.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{森本|もりもと}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おとといから、のどが少し痛いんです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。うがいをしたり、マスクをしたり（　　）私も、のどが痛いとき、いつもそうしています。</span></span>',
   opts:['するといいですよ。','しないでください。','してもいいですか。','しなければなりませんか。'], a:0,
   main:['V-るといいです（よ）','ゆるし・おねがい・すすめの言い方：てもいいですか・てもいいでしょうか・なければなりません（14課）・ないでください（15課）・るといいです（16課）'], sub:['先輩','おととい','のど','少し','痛い','～んです ②','そうですか','うがい','V1-たり、V2-たり（します）','マスク','する','V-てもいいですか？','V-ないでください','V-なければなりません','私','～とき（に）、～','いつも'],
   ex:'「するといいですよ」です。{森本|もりもと}さんに、のどにいいことをすすめています。あなたも、いつもそうしています。',
-  exId:'👉 V-るといいですよ = sebaiknya V<br>✅ {私|わたし}も、いつもそうしています<br>✕ してもいいですか → minta izin<br>✕ しないでください・しなければなりませんか → tidak cocok<br>📖 Bab 16 (V-るといいです)'},
+  exId:'👉 V-るといいですよ = sebaiknya V<br>✅ {私|わたし}も、いつもそうしています<br>✕ してもいいですか → minta izin<br>✕ しないでください・しなければなりませんか → tidak cocok<br>📝 のどが{痛|いた}い = sakit tenggorokan<br>📖 Bab 16 (V-るといいです)'},
  {id:'E8', scene:'Di pabrik. Fujiwara-san, atasan Anda, melihat dompet Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{藤原|ふじわら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">その{財布|さいふ}、新しいですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{藤原|ふじわら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。いい友だちですね。</span></span>',
   opts:['インドネシアに{帰国|きこく}した友だちに、あげたんです。','インドネシアに{帰国|きこく}した友だちが、もらったんです。','先週、{自分|じぶん}で、駅の前の店で買ったんです。','インドネシアに{帰国|きこく}した友だちが、くれたんです。'], a:3, short:false,
@@ -667,7 +667,7 @@ const SECTIONS = [
   opts:['{先輩|せんぱい}と話すことができませんから。','家族と話すことができませんから。','{先輩|せんぱい}と、いっしょに{野球|やきゅう}をすることができませんから。','家族と、いっしょに{野球|やきゅう}をすることができませんから。'], a:0, short:false,
   main:['～んですが…','S1。それで、S2'], sub:['休み時間','さびしい','気持ち','どうして','先輩','話す','V-ることができます','家族','いっしょに','野球','S1から、S2'],
   ex:'ラフィさんは「{先輩|せんぱい}と{話|はな}したいんですが…」と{書|か}いています。でも、「それで、いつも{1人|ひとり}で」、スマホを{見|み}ています。{話|はな}したいですが、{話|はな}すことができません。',
-  exId:'👉 「{先輩|せんぱい}と{話|はな}したいんですが…」 ＋ 「それで、いつも{1人|ひとり}で…」 → ingin bicara dengan {先輩|せんぱい}, tetapi tidak bisa<br>✕ {家族|かぞく}と{話|はな}すことができませんから → keluarga tidak tertulis<br>✕ {先輩|せんぱい}と、いっしょに{野球|やきゅう}をすることができませんから → ia tidak mengerti {野球|やきゅう}; {先輩|せんぱい} hanya membicarakannya, tidak bermain<br>✕ {家族|かぞく}と、いっしょに{野球|やきゅう}をすることができませんから → keluarga dan bermain {野球|やきゅう} tidak tertulis<br>📖 Bab 13 (〜んですが…) & 14 (それで)'},
+  exId:'👉 「{先輩|せんぱい}と{話|はな}したいんですが…」 ＋ 「それで、いつも{1人|ひとり}で…」 → ingin bicara dengan {先輩|せんぱい}, tetapi tidak bisa<br>✕ {家族|かぞく}と{話|はな}すことができませんから → keluarga tidak tertulis<br>✕ {先輩|せんぱい}と、いっしょに{野球|やきゅう}をすることができませんから → {先輩|せんぱい} hanya membicarakan {野球|やきゅう}, tidak bermain<br>✕ {家族|かぞく}と、いっしょに{野球|やきゅう}をすることができませんから → keluarga dan bermain {野球|やきゅう} tidak tertulis<br>📝 さびしい = kesepian<br>📖 Bab 13 (〜んですが…) & 14 (それで)'},
  {id:'F3', passage:'soudan', stem:'{菅原|すがわら}さんの{答|こた}えを読んで、ラフィさんは、{次|つぎ}の休み時間に、どうしますか。',
   opts:['スマホで{野球|やきゅう}を見て、{先輩|せんぱい}に{野球|やきゅう}のことを聞きます。','スマホで{野球|やきゅう}を見て、{先輩|せんぱい}に{野球|やきゅう}のことを教えます。','スマホをかばんに{入|い}れて、{先輩|せんぱい}に{野球|やきゅう}のことを聞きます。','スマホをかばんに{入|い}れて、{先輩|せんぱい}に{野球|やきゅう}のことを教えます。'], a:2, short:false,
   main:['V-るといいです（よ）','V-たいとき、～','～とき（に）、～'], sub:['読む','次','休み時間','どう','スマホ','野球','見る','先輩','聞く','教える','かばん','入れる'],
@@ -682,7 +682,7 @@ const SECTIONS = [
   opts:['食堂の前です。','{事務室|じむしつ}の{隣|となり}です。','{事務室|じむしつ}の前です。','食堂の{隣|となり}です。'], a:3, short:false,
   main:[], sub:['お祈り','部屋','どこ','食堂','前','事務室','隣'],
   ex:'①に「{食堂|しょくどう}の{隣|となり}の{小|ちい}さい{部屋|へや}で、お{祈|いの}りをすることができます」と{書|か}いてあります。{事務室|じむしつ}の{前|まえ}にあるのは、②の{紙|かみ}です。',
-  exId:'👉 ① 「{食堂|しょくどう}の{隣|となり}の{小|ちい}さい{部屋|へや}で、お{祈|いの}りをすることができます」<br>✕ {食堂|しょくどう}の{前|まえ}です → bukan {前|まえ}, tetapi {隣|となり}<br>✕ {事務室|じむしつ}の{隣|となり}です → bukan {事務室|じむしつ}, tetapi {食堂|しょくどう}<br>✕ {事務室|じむしつ}の{前|まえ}です → di depan {事務室|じむしつ} ada kertas ②, bukan ruangan<br>📖 Bab 14 (お{祈|いの}り)'},
+  exId:'👉 ① 「{食堂|しょくどう}の{隣|となり} (sebelah) の{小|ちい}さい{部屋|へや}で、お{祈|いの}りをすることができます」<br>✕ {食堂|しょくどう}の{前|まえ}です → bukan {前|まえ}, tetapi {隣|となり}<br>✕ {事務室|じむしつ}の{隣|となり}です → bukan {事務室|じむしつ}, tetapi {食堂|しょくどう}<br>✕ {事務室|じむしつ}の{前|まえ}です → di depan {事務室|じむしつ} ada kertas ②, bukan ruangan<br>📖 Bab 14 (お{祈|いの}り)'},
  {id:'F6', passage:'inori', stem:'インドラさんは、どうして、{事務室|じむしつ}の前の{紙|かみ}を見なければなりませんか。',
   opts:['チームで、昼の{休憩|きゅうけい}の時間がちがいますから。','水曜日は、お{祈|いの}りの{部屋|へや}を使うことができませんから。','{来月|らいげつ}から、昼の{休憩|きゅうけい}が1時間になりますから。','インドラさんは、{来月|らいげつ}から、{事務室|じむしつ}で仕事をしますから。'], a:0, short:false,
   ask:'①と②を{読|よ}んで、{答|こた}えましょう。', askId:'Baca ① dan ②, lalu jawab.',
