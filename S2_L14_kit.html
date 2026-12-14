@@ -479,7 +479,7 @@ const PASSAGES = {
     <div class="notice" style="margin-top:12px"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📮 ポストに{入|はい}っていました</p><h3>ご{不在|ふざい}のお{知|し}らせ</h3>
     <div style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #1a1a1f"><b>デウィ{様|さま}</b><span>あおば{郵便局|ゆうびんきょく}</span></div>
     <p class="note" style="margin:4px 0 8px;text-align:left">{荷物|にもつ}を{届|とど}けに{来|き}ましたが、だれもいませんでした。</p>
-    <p class="note" style="margin:0;padding:4px 10px;border:1px solid #999;text-align:left"><b>■ {郵便局|ゆうびんきょく}の{窓口|まどぐち}で{受|う}け{取|と}る</b><br>この{紙|かみ}と、{名前|なまえ}と{住所|じゅうしょ}がわかる{物|もの}（{在留|ざいりゅう}カード・{保険証|ほけんしょう}など）を{持|も}って{来|き}てください。</p>
+    <p class="note" style="margin:0;padding:4px 10px;border:1px solid #999;text-align:left"><b>■ {郵便局|ゆうびんきょく}の{窓口|まどぐち}で{受|う}け{取|と}る</b><br>この{紙|かみ}と、{名前|なまえ}と{住所|じゅうしょ}がわかる{物|もの}（{在留|ざいりゅう}カード・マイナンバーカードなど）を{持|も}って{来|き}てください。</p>
     <div style="padding:4px 10px 10px;border:1px solid #999;border-top:0"><p class="note" style="margin:0;text-align:left;word-break:normal"><b>■ {再配達|さいはいたつ}をたのむ</b><br>・インターネットか{電話|でんわ}で{申|もう}し{込|こ}んでください。<br>・きょうの{再配達|さいはいたつ}は、17:00までに{申|もう}し{込|こ}んでください。<br>・{時間|じかん}</p>
     <table style="width:100%;margin:0;border-collapse:collapse;text-align:center;line-height:1.9;font-variant-numeric:tabular-nums">
     <tr><td style="border:1px solid #999;padding:3px 6px;text-align:center">{午前中|ごぜんちゅう}</td><td style="border:1px solid #999;padding:3px 6px;text-align:center">14:00〜16:00</td></tr>
@@ -544,10 +544,10 @@ const SECTIONS = [
   ex:'「{暗証番号|あんしょうばんごう}」です。カードのあとに{入|い}れる、{自分|じぶん}だけが{知|し}っている{数字|すうじ}です。',
   exId:'👉 あんしょうばんごう ({暗証番号|あんしょうばんごう}) = nomor PIN<br>✕ {金額|きんがく} = jumlah uang. Kalau salah, kartu tidak terkunci<br>✕ {電話番号|でんわばんごう}・{郵便番号|ゆうびんばんごう} → tidak dimasukkan di ATM<br>📝 まちがえる = keliru / {使|つか}う = memakai'},
  {id:'B6', stem:'<span style="display:inline-flex"><span style="flex:none">{先輩|せんぱい}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{病院|びょういん}に{行|い}くときは、（　　）を{忘|わす}れないでくださいね。ないと、お{金|かね}がたくさんかかりますよ。</span></span>',
-  opts:['キャッシュカード','ポイントカード','{保険証|ほけんしょう}','{印鑑|いんかん}'], a:2,
+  opts:['キャッシュカード','ポイントカード','マイナ{保険証|ほけんしょう}','{印鑑|いんかん}'], a:2,
   main:['保険証'], sub:['先輩','病院','行く','忘れる','V-ないでください','お金','たくさん','かかる','キャッシュカード','ポイントカード','印鑑'],
-  ex:'「{保険証|ほけんしょう}」です。{病院|びょういん}で{保険証|ほけんしょう}を{見|み}せると、{払|はら}うお{金|かね}が{少|すく}なくなります。',
-  exId:'👉 ほけんしょう ({保険証|ほけんしょう}) = kartu asuransi kesehatan<br>✕ キャッシュカード = kartu ATM<br>✕ ポイントカード = kartu poin (toko)<br>✕ いんかん ({印鑑|いんかん}) = stempel nama (hanko)<br>📝 {病院|びょういん} = rumah sakit<br>📝 お{金|かね}がかかる = perlu biaya'},
+  ex:'「マイナ{保険証|ほけんしょう}」です。{保険証|ほけんしょう}になるマイナンバーカードです。{病院|びょういん}で{使|つか}うと、{払|はら}うお{金|かね}が{少|すく}なくなります。',
+  exId:'👉 マイナほけんしょう (マイナ{保険証|ほけんしょう}) = kartu My Number yang juga kartu asuransi<br>✕ キャッシュカード = kartu ATM<br>✕ ポイントカード = kartu poin (toko)<br>✕ いんかん ({印鑑|いんかん}) = stempel nama<br>📝 {病院|びょういん} = rumah sakit<br>📝 お{金|かね}がかかる = perlu biaya<br>📝 Atau bawa {資格確認書|しかくかくにんしょ} (bukti asuransi)'},
  {id:'B7', stem:'{来週|らいしゅう}、{会社|かいしゃ}で（　　）があります。{前|まえ}の{日|ひ}の{夜|よる}9{時|じ}からは、{何|なに}も{食|た}べないでください。',
   opts:['{研修|けんしゅう}','{試験|しけん}','{健康診断|けんこうしんだん}','{面接|めんせつ}'], a:2,
   main:['健康診断'], sub:['来週','会社','ある','前','日','夜','～時','何も','食べる','V-ないでください','研修','試験','面接'],
@@ -719,7 +719,7 @@ const SECTIONS = [
  {id:'F5', passage:'sns', stem:'{郵便局|ゆうびんきょく}の{窓口|まどぐち}で{受|う}け{取|と}るとき、{何|なに}を{持|も}って{行|い}きますか。',
   opts:['この{紙|かみ}だけ{持|も}って{行|い}きます。','この{紙|かみ}と、{在留|ざいりゅう}カードを{持|も}って{行|い}きます。','{在留|ざいりゅう}カードだけ{持|も}って{行|い}きます。','この{紙|かみ}と、{印鑑|いんかん}を{持|も}って{行|い}きます。'], a:1,
   main:[], sub:['郵便局','窓口','受け取る','何','持つ','行く','紙','～だけ','在留カード','印鑑'],
-  ex:'「この{紙|かみ}と、{名前|なまえ}と{住所|じゅうしょ}がわかる{物|もの}（{在留|ざいりゅう}カード・{保険証|ほけんしょう}など）」です。',
+  ex:'「この{紙|かみ}と、{名前|なまえ}と{住所|じゅうしょ}がわかる{物|もの}（{在留|ざいりゅう}カード・マイナンバーカードなど）」です。',
   exId:'👉 Cari 「{窓口|まどぐち}で{受|う}け{取|と}る」<br>✅ この{紙|かみ} + {在留|ざいりゅう}カード (kartu yang ada nama dan alamat)<br>✕ この{紙|かみ}だけ{持|も}って{行|い}きます・{在留|ざいりゅう}カードだけ → perlu dua-duanya<br>✕ {印鑑|いんかん} → tidak tertulis<br>📝 {窓口|まどぐち} = loket / {受|う}け{取|と}る = menerima'},
  {id:'F6', passage:'sns', stem:'デウィさんは、いつの{再配達|さいはいたつ}をたのみますか。',
   opts:['きょうの16{時|じ}〜18{時|じ}です。','あしたの16{時|じ}〜18{時|じ}です。','きょうの18{時|じ}〜21{時|じ}です。','あしたの18{時|じ}〜21{時|じ}です。'], a:3, short:false,
