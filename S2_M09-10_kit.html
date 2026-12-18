@@ -458,7 +458,7 @@ const PASSAGES = {
     <p style="margin:8px 0">{寮|りょう}の人は、5時半に{寮|りょう}の前に{集|あつ}まってください。</p>
     <p style="margin:10px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)">{上野|うえの}</p>
     <div aria-hidden="true" style="display:flex;gap:8px;margin-top:14px;font-size:14px"><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↩ {返信|へんしん}</span><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↪ {転送|てんそう}</span></div></div>
-    <div class="notice" style="margin-top:12px"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📄 ② はなまる食堂のチラシ</p><h3>パーティーのコース（1{人|ひとり}）</h3>
+    <div class="notice" style="margin-top:12px"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📄 ② はなまる食堂のチラシ</p><h3>パーティーのコース（1人）</h3>
     <table style="margin:0 auto 8px;border-collapse:collapse;text-align:center;width:100%;max-width:330px">
     <tr><td style="border:1px solid #999;padding:6px 4px;width:22%"><b>A</b></td><td style="border:1px solid #999;padding:6px 4px">肉</td><td style="border:1px solid #999;padding:6px 4px;width:34%">4,000円</td></tr>
     <tr><td style="border:1px solid #999;padding:6px 4px"><b>B</b></td><td style="border:1px solid #999;padding:6px 4px">魚</td><td style="border:1px solid #999;padding:6px 4px">4,500円</td></tr>
@@ -675,10 +675,10 @@ const SECTIONS = [
   main:[], sub:['パーティー','何','～時間'],
   ex:'① に「1{月|がつ}23{日|にち}（{土|ど}）の{夜|よる}6{時|じ}から」とあります。② に「パーティー：{土|ど}・{日|にち}は2{時間|じかん}」とあります。23{日|にち}は{土曜日|どようび}なので、2{時間|じかん}です。3{時間|じかん}は、{月曜日|げつようび}から{金曜日|きんようび}のパーティーの{時間|じかん}です。6{時間|じかん}は、{店|みせ}の{時間|じかん}（17:00〜23:00）です。5{時間|じかん}は、パーティーの6{時|じ}から、{店|みせ}が{終|お}わる23:00（{夜|よる}11{時|じ}）までです。',
   exId:'👉 ① 23{日|にち}（{土|ど}） ＋ ② {土|ど}・{日|にち}は2{時間|じかん}<br>✅ 2{時間|じかん}<br>✕ 3{時間|じかん} → Senin–Jumat<br>✕ 6{時間|じかん} → jam buka restoran (17:00〜23:00)<br>✕ 5{時間|じかん} → dari jam 6 sampai restoran tutup<br>📝 {土|ど}・{日|にち} = Sabtu & Minggu<br>📖 Bab 9 & 10 (membaca)'},
- {id:'F4', passage:'party', stem:'パーティーの{日|ひ}に、1{人|ひとり}いくら{払|はら}いますか。',
+ {id:'F4', passage:'party', stem:'パーティーの{日|ひ}に、1人いくら{払|はら}いますか。',
   opts:['1,500円','2,000円','2,500円','3,000円'], a:0,
   main:[], sub:['パーティー','日','1人','いくら','払う','～円'],
-  ex:'① に「{今年|ことし}は{野菜|やさい}が{多|おお}いコースにしました」「お{金|かね}は、{会社|かいしゃ}が{半分|はんぶん}{払|はら}います」とあります。② で、{野菜|やさい}のコースは、C の3,000{円|えん}です。{会社|かいしゃ}が{半分|はんぶん}{払|はら}うので、1{人|ひとり}1,500{円|えん}です。2,000{円|えん}は A（{肉|にく}）の{半分|はんぶん}、2,500{円|えん}は D の{半分|はんぶん}です。3,000{円|えん}は、C のお{金|かね}の{全部|ぜんぶ}です。',
+  ex:'① に「{今年|ことし}は{野菜|やさい}が{多|おお}いコースにしました」「お{金|かね}は、{会社|かいしゃ}が{半分|はんぶん}{払|はら}います」とあります。② で、{野菜|やさい}のコースは、C の3,000{円|えん}です。{会社|かいしゃ}が{半分|はんぶん}{払|はら}うので、{1人|ひとり}1,500{円|えん}です。2,000{円|えん}は A（{肉|にく}）の{半分|はんぶん}、2,500{円|えん}は D の{半分|はんぶん}です。3,000{円|えん}は、C のお{金|かね}の{全部|ぜんぶ}です。',
   exId:'👉 ① {野菜|やさい}・{会社|かいしゃ}が{半分|はんぶん} ＋ ② C 3,000{円|えん}<br>✅ 1,500{円|えん}<br>✕ 2,000{円|えん} → setengah dari A ({肉|にく})<br>✕ 2,500{円|えん} → setengah dari D<br>✕ 3,000{円|えん} → belum dibagi dua<br>📝 {野菜|やさい} = sayur / {半分|はんぶん} = setengah<br>📖 Bab 9 & 10 (membaca)'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}

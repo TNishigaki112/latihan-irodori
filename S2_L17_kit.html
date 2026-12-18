@@ -497,10 +497,10 @@ const SECTIONS = [
   ex:'{第|だい}4{課|か}の「いためる」です。フライパンで、まぜながら{料理|りょうり}することです。',
   exId:'✅ やさいをいためています = menumis, dari Bab 4<br>✕ やさいをあげています = menggoreng<br>✕ やさいをゆでています = merebus<br>✕ やさいをにています = memasak berkuah'},
  {id:'A4', star:true, pic:PIC.bunbetsu, stem:'この{人|ひと}は、{何|なに}をしていますか。',
-  opts:['ひろっています','あらっています','そうじしています','ぶんべつしています'], a:3,
-  main:['★分別する'], sub:['拾う','洗う','掃除'],
+  opts:['ごみをひろっています','かんをあらっています','そうじしています','ぶんべつしています'], a:3,
+  main:['★分別する'], sub:['ごみ','拾う','缶','洗う','掃除'],
   ex:'{第|だい}15{課|か}の「{分別|ぶんべつ}する」です。ごみを、{缶|かん}・びん・ペットボトルなどに{分|わ}けることです。',
-  exId:'✅ ぶんべつしています ({分別|ぶんべつ}する) = memilah sampah, dari Bab 15<br>✕ ひろっています ({拾|ひろ}う) = memungut<br>✕ そうじしています ({掃除|そうじ}する) = bersih-bersih<br>✕ あらっています ({洗|あら}う) = mencuci'},
+  exId:'✅ ぶんべつしています ({分別|ぶんべつ}する) = memilah sampah, dari Bab 15<br>✕ ごみをひろっています = memungut sampah<br>✕ かんをあらっています = mencuci kaleng<br>✕ そうじしています ({掃除|そうじ}する) = bersih-bersih'},
  {id:'A5', star:true, pic:PIC.juuden, stem:'この{人|ひと}は、{何|なに}をしていますか。',
   opts:['じゅうでんしています','メッセージをおくっています','しゃしんをとっています','でんわをかけています'], a:0,
   main:['★充電'], sub:['メッセージ','送る','写真','撮る','電話','かける'],
@@ -694,6 +694,7 @@ const LEX = {
     'お金','待つ','予約する','野菜','揚げる','ゆでる','煮る','拾う','買う','借りる',
     '撮る',
     'テスト','難しい','門','頭',
+    'ごみ','缶',
     '★注文する','★いためる','★分別する','★充電','★練習','★生活',
     '★V-るようにしています','★V-（られ）なくなります','★Nに／ナA-に／イA-く なります',
     '★V-てもいいですか？','★それは、よかったですね','★まだまだです','★久しぶり'],
@@ -724,6 +725,7 @@ const WORD_ID = {
 'お金':'uang','待つ':'menunggu','予約する':'memesan tempat, reservasi','野菜':'sayur','揚げる':'menggoreng (dengan banyak minyak)','ゆでる':'merebus. Bentuk ます: ゆでます','煮る':'memasak dengan kuah berbumbu','拾う':'memungut','買う':'membeli','借りる':'meminjam',
 '撮る':'memotret',
 'テスト':'tes, ujian','難しい':'sulit','門':'gerbang','頭':'kepala',
+'ごみ':'sampah','缶':'kaleng',
 '★注文する':'memesan (makanan, barang) (Bab 3)','★いためる':'menumis (Bab 4)','★分別する':'memilah sampah (Bab 15)',
 '★充電':'mengisi baterai, isi baterai (Bab 12)','★練習':'latihan (Shokyu 1 Bab 9)','★生活':'kehidupan (sehari-hari) (Shokyu 1 Bab 1)',
 '★V-るようにしています':'selalu berusaha V (kebiasaan): 毎日、水をたくさん飲むようにしています (Shokyu 1 Bab 16)',
@@ -745,6 +747,7 @@ const WORD_READING = {
   'お金':'おかね','待つ':'まつ','予約する':'よやくする','野菜':'やさい','揚げる':'あげる','煮る':'にる','拾う':'ひろう','買う':'かう','借りる':'かりる',
   '撮る':'とる',
   '難しい':'むずかしい','門':'もん','頭':'あたま',
+  '缶':'かん',
   '★注文する':'ちゅうもんする','★分別する':'ぶんべつする','★充電':'じゅうでん','★練習':'れんしゅう','★生活':'せいかつ','★久しぶり':'ひさしぶり'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');

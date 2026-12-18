@@ -452,7 +452,7 @@ const PASSAGES = {
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {休憩室|きゅうけいしつ}のお{知|し}らせ</p><h3>{環境|かんきょう}のためのお{願|ねが}い</h3>
     <p class="note" style="margin:0;text-align:left;line-height:2">{事務室|じむしつ}から、{休憩室|きゅうけいしつ}を{使|つか}うみなさんへのお{願|ねが}いです。{環境|かんきょう}のために、{来月|らいげつ}から、{休憩室|きゅうけいしつ}に{紙|かみ}コップを{置|お}きません。{自分|じぶん}のコップを{持|も}って{来|き}てください。</p>
     <p class="note" style="margin:8px 0 0;text-align:left;line-height:2">・{休憩室|きゅうけいしつ}を{出|で}るときは、{電気|でんき}とエアコンを{消|け}してください。<br>・{夏|なつ}は、エアコンの{温度|おんど}を28{度|ど}にしてください。<br>・{食器|しょっき}を{洗|あら}うときは、{水|みず}を{出|だ}したままにしないでください。<br>・{燃|も}えるごみは{白|しろ}い{箱|はこ}、ペットボトルは{青|あお}い{箱|はこ}、{缶|かん}は{黄色|きいろ}い{箱|はこ}に{入|い}れてください。</p>
-    <p class="note" style="margin:6px 0 0;text-align:right">9{月|がつ}20{日|はつか}　{事務室|じむしつ}</p></div>`,
+    <p class="note" style="margin:6px 0 0;text-align:right">9{月|がつ}{20日|はつか}　{事務室|じむしつ}</p></div>`,
 
   memo:`<div class="memo"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📄 あおば{市|し}の ごみの{出|だ}し{方|かた}</p><h3>ごみの{出|だ}し{方|かた}</h3>
     <p class="note" style="margin:0 0 6px">あおば{市|し}から、{市|し}に{住|す}んでいるみなさんへ。ごみは、{決|き}まった{日|ひ}の{朝|あさ}8{時|じ}までに、{集積所|しゅうせきじょ}に{出|だ}してください。</p>
@@ -508,10 +508,10 @@ const SECTIONS = [
   ex:'「ペットボトル」です。キャップとラベルを{取|と}って、{中|なか}を{洗|あら}ってから{出|だ}します。',
   exId:'✅ ペットボトル = botol plastik (minuman)<br>✕ すいとう ({水筒|すいとう}) = botol minum dari logam (dipakai berkali-kali)<br>✕ ぎゅうにゅうパック ({牛乳|ぎゅうにゅう}パック) = kotak susu dari kertas<br>✕ コップ = gelas (tanpa tutup)'},
  {id:'A6', pic:PIC.haru, stem:'この{人|ひと}は、{何|なに}をしていますか。',
-  opts:['あらっています','はっています','かいています','ふいています'], a:1,
-  main:['貼る'], sub:['人','洗う','書く','ふく'],
-  ex:'「{貼|は}っています」です。',
-  exId:'✅ はっています ({貼|は}っています) = menempel<br>✕ あらっています ({洗|あら}っています) = mencuci<br>✕ かいています ({書|か}いています) = menulis<br>✕ ふいています = mengelap (dengan kain)'}
+  opts:['テーブルをあらっています','シールをはっています','シールになまえをかいています','テーブルをふいています'], a:1,
+  main:['貼る'], sub:['人','テーブル','洗う','シール','名前','書く','ふく'],
+  ex:'「シールをはっています（{貼|は}る）」です。',
+  exId:'✅ シールをはっています ({貼|は}る) = menempel stiker<br>✕ テーブルをあらっています = mencuci meja<br>✕ シールになまえをかいています = menulis nama di stiker → tidak ada pena<br>✕ テーブルをふいています → tidak ada kain'}
 ]},
 {k:'B', title:'ことば ②　文の中で', en:'Kosakata ② — di dalam kalimat', min:'8{分|ぷん}',
  instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。', en:'Pilih kata yang cocok untuk mengisi bagian kosong.'}, items:[
@@ -732,6 +732,7 @@ const LEX = {
     '違う','昨日','今日',
     '並ぶ','木','シャンプー','シャワー','高い','なる','掃除する','もう',
     'ここ','ある',
+    '名前',
     '★階段','★V-ないように しています','★【疑問詞】V-ばいいですか？','★気をつける','★ご利用になりますか？'],
   taishogai:['クールビズ・実施中・軽装・ノー ～（不要。Claude の案 2026-11-30）',
     '両面印刷（不要。Claude の案 2026-11-30）',
@@ -774,6 +775,7 @@ const WORD_ID = {
 '違う':'berbeda; bukan, salah','昨日':'kemarin','今日':'hari ini',
 '並ぶ':'berbaris','木':'pohon','シャンプー':'sampo','シャワー':'shower, pancuran','高い':'mahal; tinggi','なる':'menjadi','掃除する':'membersihkan. Bentuk ます: 掃除します','もう':'sudah',
 'ここ':'di sini','ある':'ada (benda)',
+'名前':'nama',
 '★階段':'tangga (Pemula Bab 7)','★V-ないように しています':'berusaha tidak V (V bentuk ない + ように) (Shokyu 1 Bab 16)',
 '★【疑問詞】V-ばいいですか？':'sebaiknya V apa/di mana/bagaimana? (bertanya cara, aturan) (Bab 10)','★気をつける':'berhati-hati (Shokyu 1 Bab 16)',
 '★ご利用になりますか？':'Mau memakai? (sangat sopan, pegawai toko) (Bab 12)'};
@@ -789,6 +791,7 @@ const WORD_READING = {'水筒':'すいとう','電気製品':'でんきせいひ
   '火曜日':'かようび','相談':'そうだん','入る':'はいる','朝':'あさ',
   '違う':'ちがう','昨日':'きのう','今日':'きょう',
   '並ぶ':'ならぶ','木':'き','高い':'たかい','掃除する':'そうじする',
+  '名前':'なまえ',
   '★階段':'かいだん','★気をつける':'きをつける','★ご利用になりますか？':'ごりようになりますか？'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');

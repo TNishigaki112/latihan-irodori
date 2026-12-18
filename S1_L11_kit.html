@@ -463,8 +463,8 @@ const PASSAGES = {
     <table style="width:100%;table-layout:fixed;margin:0;border-collapse:collapse;text-align:left;line-height:1.9;word-break:normal;font-variant-numeric:tabular-nums">
     <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;width:93px;box-sizing:border-box;white-space:nowrap;font-size:15px">{原材料名|げんざいりょうめい}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">ご{飯|はん}、{鶏肉|とりにく}、{小麦粉|こむぎこ}、しょうゆ、{塩|しお}</td></tr>
     <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">アレルギー<br>{物質|ぶっしつ}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">{小麦|こむぎ}・{大豆|だいず}・{鶏肉|とりにく}</td></tr>
-    <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">{製造日時|せいぞうにちじ}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">10{月|がつ}20{日|はつか}　6:00</td></tr>
-    <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">{消費期限|しょうひきげん}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">10{月|がつ}20{日|はつか}　20:00</td></tr>
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">{製造日時|せいぞうにちじ}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">10{月|がつ}{20日|はつか}　6:00</td></tr>
+    <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">{消費期限|しょうひきげん}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">10{月|がつ}{20日|はつか}　20:00</td></tr>
     <tr><th style="border:1px solid #1a1a1f;padding:2px 8px;white-space:nowrap;font-size:15px">{保存方法|ほぞんほうほう}</th><td style="border:1px solid #1a1a1f;padding:2px 8px">すずしいところに{置|お}いてください。</td></tr></table>
     </div>
     <div class="notice" style="margin-top:12px"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 おにぎりの{所|ところ}の{紙|かみ}</p>
@@ -518,10 +518,10 @@ const SECTIONS = [
   ex:'「ソース」です。',
   exId:'✅ ソース = saus (kental, cokelat tua)<br>✕ しょうゆ = kecap asin Jepang (cair)<br>✕ マヨネーズ = mayones (putih)<br>✕ ケチャップ = saus tomat (merah)'},
  {id:'A8', pic:PIC.yaku, stem:'{絵|え}の{人|ひと}は、{何|なに}をしていますか。',
-  opts:['たべています','やいています','きっています','まぜています'], a:1,
-  main:['焼く'], sub:['人','食べます','切る','混ぜる'],
-  ex:'「{焼|や}いています」です。{肉|にく}を{焼|や}いています。',
-  exId:'✅ やいています ({焼|や}く) = sedang memanggang, membakar<br>✕ たべています = sedang makan<br>✕ きっています ({切|き}る) = sedang memotong<br>✕ まぜています ({混|ま}ぜる) = sedang mengaduk'}
+  opts:['にくをたべています','にくをやいています','やさいをきっています','やさいをまぜています'], a:1,
+  main:['焼く'], sub:['人','肉','食べます','野菜','切る','混ぜる'],
+  ex:'「にくをやいています」です（{焼|や}く）。',
+  exId:'✅ にくをやいています ({焼|や}く) = memanggang daging<br>✕ にくをたべています → masih di atas api<br>✕ やさいをきっています = memotong sayur → tidak ada pisau<br>✕ やさいをまぜています = mengaduk sayur'}
 ]},
 {k:'B', title:'ことば ②　文の中で', en:'Kosakata ② — di dalam kalimat', min:'4{分|ぷん}',
  instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。', en:'Pilih kata yang cocok untuk mengisi bagian kosong.'}, items:[
@@ -734,10 +734,10 @@ const SECTIONS = [
   main:[], sub:['卵','アレルギー','人','おにぎり','食べます','小麦','入っている'],
   ex:'{原材料名|げんざいりょうめい}とアレルギー{物質|ぶっしつ}に、{卵|たまご}はありません。ですから、{食|た}べることができます。',
   exId:'👉 Lihat {原材料名|げんざいりょうめい} dan アレルギー{物質|ぶっしつ}<br>✅ Tidak ada {卵|たまご} (telur) → boleh makan<br>✕ いいえ。{小麦|こむぎ}が{入|はい}っています → bukan telur<br>✕ いいえ。{卵|たまご}が{入|はい}っています → tidak ada<br>✕ はい。{小麦|こむぎ}は{入|はい}っていません → ada<br>📝 {小麦|こむぎ} = gandum'},
- {id:'F4', passage:'notice', stem:'このおにぎりは、10{月|がつ}20{日|はつか}の{何時|なんじ}までに{食|た}べますか。',
+ {id:'F4', passage:'notice', stem:'このおにぎりは、10{月|がつ}{20日|はつか}の{何時|なんじ}までに{食|た}べますか。',
   opts:['{午後|ごご}6{時|じ}までです。','{午前|ごぜん}8{時|じ}までです。','{午後|ごご}8{時|じ}までです。','{午前|ごぜん}6{時|じ}までです。'], a:2,
   main:[], sub:['おにぎり','～月','～日','何時','～までに','食べます','午後','午前','～時'],
-  ex:'{消費期限|しょうひきげん}に「10{月|がつ}20{日|はつか}　20:00」とあります。20:00は、{午後|ごご}8{時|じ}です。6:00は、{作|つく}った{時間|じかん}です。18:00は、{半額|はんがく}になる{時間|じかん}です。',
+  ex:'{消費期限|しょうひきげん}に「10{月|がつ}{20日|はつか}　20:00」とあります。20:00は、{午後|ごご}8{時|じ}です。6:00は、{作|つく}った{時間|じかん}です。18:00は、{半額|はんがく}になる{時間|じかん}です。',
   exId:'👉 Lihat {消費期限|しょうひきげん} (batas aman dimakan)<br>✅ 20:00 = {午後|ごご}8{時|じ} (jam 8 malam)<br>✕ {午前|ごぜん}8{時|じ}までです = jam 8 pagi<br>✕ {午後|ごご}6{時|じ}までです → 18:00 = mulai {半額|はんがく}<br>✕ {午前|ごぜん}6{時|じ}までです → {製造日時|せいぞうにちじ} = waktu dibuat<br>📝 {半額|はんがく} = setengah harga'},
  {id:'F5', passage:'memo', stem:'デウィさんは、{何時|なんじ}ごろ{木村|きむら}さんの{家|いえ}に{行|い}きますか。',
   opts:['5{時|じ}{半|はん}ごろです。','5{時|じ}ごろです。','6{時|じ}ごろです。','6{時|じ}{半|はん}ごろです。'], a:0,

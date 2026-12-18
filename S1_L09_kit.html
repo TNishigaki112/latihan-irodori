@@ -448,7 +448,7 @@ const PIC = {
 
 const PASSAGES = {
   sns:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
-    <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>{日本語|にほんご}の{質問|しつもん}サイト</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">アディさんの{質問|しつもん}と、2{人|ふたり}の{返事|へんじ}</span></div>
+    <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>{日本語|にほんご}の{質問|しつもん}サイト</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">アディさんの{質問|しつもん}と、{2人|ふたり}の{返事|へんじ}</span></div>
     <p><b>アディ</b><br>{日本|にほん}に{来|き}て、3か{月|げつ}になります。{会話|かいわ}が{苦手|にがて}です。{日本人|にほんじん}の{友|とも}だちがいませんから、あまり{日本語|にほんご}を{話|はな}しません。{会話|かいわ}の{練習|れんしゅう}は、どうやってしますか。</p>
     <p><b>{鈴木|すずき}</b><br>{日本語|にほんご}のアニメがおすすめです。{好|す}きなアニメの{会話|かいわ}を、{何回|なんかい}も{聞|き}いてください。</p>
     <p><b>{木村|きむら}</b><br>{昼休|ひるやす}みに、{会社|かいしゃ}の{日本人|にほんじん}といっしょにご{飯|はん}を{食|た}べてください。たくさん{話|はな}すことができますよ。</p>
@@ -486,15 +486,15 @@ const SECTIONS = [
   ex:'「かいわ」です。',
   exId:'✅ かいわ = percakapan → dua orang saling berbicara<br>✕ でんわ = telepon → tidak ada HP<br>✕ けんか = bertengkar → mereka tidak marah<br>✕ スピーチ = pidato → bukan satu orang di depan banyak orang'},
  {id:'A3', pic:PIC.sagasu,
-  opts:['おとします','まちます','ひろいます','さがします'], a:3,
-  main:['探す'], sub:['落とす','待つ','拾う'],
-  ex:'「さがします」です。',
-  exId:'✅ さがします = mencari → tangan di dalam tas<br>✕ ひろいます = memungut → tidak dari lantai<br>✕ おとします = menjatuhkan → tidak ada yang jatuh<br>✕ まちます = menunggu → dia tidak diam'},
+  opts:['スマホをおとします','ともだちをまちます','ごみをひろいます','スマホをさがします'], a:3,
+  main:['探す'], sub:['スマホ','落とす','友だち','待つ','ごみ','拾う'],
+  ex:'「スマホをさがします」です。',
+  exId:'✅ スマホをさがします = mencari HP<br>✕ スマホをおとします = menjatuhkan HP → tidak ada yang jatuh<br>✕ ともだちをまちます → tangannya di tas<br>✕ ごみをひろいます = memungut sampah → tidak dari lantai'},
  {id:'A4', pic:PIC.miseru,
-  opts:['しゃしんをとります','でんわをかけます','みせます','おします'], a:2,
-  main:['見せる'], sub:['写真','撮る','電話をかける','押す'],
-  ex:'「みせます」です。',
-  exId:'✅ みせます = memperlihatkan → layar ke teman<br>✕ しゃしんをとります = memotret → layar tidak ke dia<br>✕ でんわをかけます = menelepon → tidak di telinga<br>✕ おします = menekan → tidak ada tombol'}
+  opts:['しゃしんをとります','でんわをかけます','しゃしんをみせます','ボタンをおします'], a:2,
+  main:['見せる'], sub:['写真','撮る','電話をかける','ボタン','押す'],
+  ex:'「しゃしんをみせます」です。',
+  exId:'✅ しゃしんをみせます = memperlihatkan foto → layar ke teman<br>✕ しゃしんをとります = memotret → layar tidak ke dia<br>✕ でんわをかけます → HP tidak di telinga<br>✕ ボタンをおします = menekan tombol'}
 ]},
 {k:'B', title:'ことば ②　文の中で', en:'Kosakata ② — di dalam kalimat', min:'6{分|ぷん}',
  instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。', en:'Pilih kata yang cocok untuk mengisi bagian kosong.'}, items:[
@@ -792,7 +792,7 @@ const LEX = {
     '苦手（な）',
     'ひらがな','カタカナ','教科書','先生','貸す',
     '意味','～枚','電話番号','はじめて','人','サッカー','日曜日','近く','先輩','送る','できる','たくさん','何年','半年','毎晩','何時間','Nでもいいですか？','文','早い','V-たいです','少し','～回','ポスター','ゲーム','かばん','Nができます',
-    '傘','ペン','タオル','スマホ','消しゴム','カレンダー','食堂','更衣室','玄関','学生','子ども','友だち','電話します','写真','散歩','寝ます','休む','起きます','待つ','作る','押す','買います',
+    '傘','ペン','タオル','スマホ','ボタン','消しゴム','カレンダー','食堂','更衣室','玄関','学生','子ども','友だち','電話します','写真','散歩','寝ます','休む','起きます','待つ','作る','押す','買います',
     '料理','おいしい','静か','にぎやか（な）','だいじょうぶ（な）','日本語','毎日','使います','カメラ','チケット','ドリンク','長い','もう','～年','学校','行きます','あとで','たぶん','ぜんぜん',
     'まちがえる','よく','住んでいます','知っている','ことば','名前','聞きます','いつも','あまり','難しい','なる','何か','スポーツ','毎週','試合','不便（な）','親切（な）','わかる','（どうも）ありがとう',
     '兄','英語','インドネシア語','何','妹','ここ','好き（な）','借ります','ちょっと','駅','大変（な）','読みます','習う','V-たことがあります','楽しい','でも','それに',
@@ -806,6 +806,7 @@ const LEX = {
     '連絡する',
     '撮る','お金','じゃあ','すみません','はい',
     'となり',
+    'ごみ',
     '★タ形','★ゆっくり','★苦手（な）','★～ぐらい','★貸します'],
   taishogai:['モンゴル語（モンゴル語。不要。先生 2026-10-14〈2回目〉）',
     '知恵・拝借する・トップ・カテゴリー・ランキング・わし（不要。先生のチェックずみ 2026-10-14）',
@@ -817,6 +818,7 @@ const LEX = {
 };
 const WORD_ID = {
 'となり':'sebelah',
+'ごみ':'sampah',
 '★タ形':'bentuk た: 行く → 行った, 食べる → 食べた (Bab 8)','★ゆっくり':'pelan-pelan (Pemula Bab 2)','★苦手（な）':'kurang suka, tidak tahan; tidak pandai (Bab 3)','★～ぐらい':'kira-kira (lamanya): 30分ぐらい (Pemula Bab 13)','★貸します':'meminjamkan (Pemula Bab 10)',
 'Nで ＜手段＞':'N で = dengan N (alat, cara): アニメで勉強しました',
 'N1はN2がナA-です／イA-いです ①':'N1 は N2 が + kata sifat = N1, bagian N2-nya ~: 日本語は文字が難しいです',
@@ -833,7 +835,7 @@ const WORD_ID = {
 '高校':'SMA','貸す':'meminjamkan',
 'ラジオ':'radio','書類':'dokumen','サイト':'situs (internet)','検索':'pencarian (di internet)','おしゃべりする':'mengobrol','シャドーイングする':'shadowing (latihan mengikuti suara)','ボランティア':'sukarelawan',
 '苦手（な）':'kurang suka, tidak tahan; tidak pandai',
-'傘':'payung','ペン':'pena, pulpen','タオル':'handuk','スマホ':'HP, smartphone','消しゴム':'penghapus','カレンダー':'kalender','食堂':'kantin','更衣室':'ruang ganti','玄関':'pintu masuk rumah','学生':'pelajar, siswa','子ども':'anak','友だち':'teman','電話します':'menelepon','写真':'foto','散歩':'jalan-jalan santai','寝ます':'tidur','休む':'beristirahat; libur','起きます':'bangun','待つ':'menunggu','作る':'membuat','押す':'menekan, mendorong','買います':'membeli',
+'傘':'payung','ペン':'pena, pulpen','タオル':'handuk','スマホ':'HP, smartphone','ボタン':'tombol','消しゴム':'penghapus','カレンダー':'kalender','食堂':'kantin','更衣室':'ruang ganti','玄関':'pintu masuk rumah','学生':'pelajar, siswa','子ども':'anak','友だち':'teman','電話します':'menelepon','写真':'foto','散歩':'jalan-jalan santai','寝ます':'tidur','休む':'beristirahat; libur','起きます':'bangun','待つ':'menunggu','作る':'membuat','押す':'menekan, mendorong','買います':'membeli',
 '料理':'masakan, memasak','おいしい':'enak','静か':'tenang, sepi','にぎやか（な）':'ramai','だいじょうぶ（な）':'tidak apa-apa','日本語':'bahasa Jepang','毎日':'setiap hari','使います':'memakai','カメラ':'kamera','チケット':'tiket','ドリンク':'minuman','長い':'panjang, lama','もう':'sudah','～年':'~ tahun','学校':'sekolah','行きます':'pergi','あとで':'nanti','たぶん':'mungkin','ぜんぜん':'sama sekali (tidak)',
 'まちがえる':'keliru, membuat kesalahan','よく':'sering; baik-baik','住んでいます':'tinggal','知っている':'tahu','ことば':'kata, bahasa','名前':'nama','聞きます':'mendengar','いつも':'selalu','あまり':'tidak terlalu','難しい':'sulit','なる':'menjadi','何か':'sesuatu','スポーツ':'olahraga','毎週':'setiap minggu','試合':'pertandingan','不便（な）':'tidak praktis','親切（な）':'baik hati','わかる':'mengerti','（どうも）ありがとう':'terima kasih',
 '兄':'kakak laki-laki (saya)','英語':'bahasa Inggris','インドネシア語':'bahasa Indonesia','何':'apa','妹':'adik perempuan (saya)','ここ':'di sini','好き（な）':'suka','借ります':'meminjam','ちょっと':'sebentar; sedikit','駅':'stasiun','大変（な）':'berat, repot','読みます':'membaca','習う':'belajar (dari orang lain)','V-たことがあります':'pernah ~','楽しい':'menyenangkan','でも':'tetapi','それに':'lagi pula, selain itu',

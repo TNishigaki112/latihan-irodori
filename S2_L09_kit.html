@@ -481,10 +481,10 @@ const SECTIONS = [
   ex:'「きもの（{着物|きもの}）」です。{日本|にほん}の{伝統的|でんとうてき}な{服|ふく}で、{成人|せいじん}の{日|ひ}にも{着|き}ます。',
   exId:'✅ きもの ({着物|きもの}) = kimono (pakaian tradisional Jepang, ada obi di pinggang)<br>✕ ワンピース = gaun terusan (baju model Barat)<br>✕ うわぎ ({上着|うわぎ}) = jaket (dipakai di luar baju)<br>✕ シャツ = kemeja'},
  {id:'A3', star:true, pic:PIC.kazaru, stem:'この{人|ひと}は、{何|なに}をしていますか。',
-  opts:['ならべています','かざっています','かいています','えらんでいます'], a:1,
-  main:['★飾る'], sub:['並べる','書く','選ぶ'],
-  ex:'「かざっています（{飾|かざ}る）」です。{初級|しょきゅう}1{第|だい}18{課|か}のことばです。{七夕|たなばた}の{飾|かざ}りをつけています。',
-  exId:'✅ かざっています ({飾|かざ}る) = menghias (memasang hiasan Tanabata) (Shokyu 1 Bab 18)<br>✕ ならべています ({並|なら}べる) = menata berjajar<br>✕ かいています ({書|か}く) = menulis<br>✕ えらんでいます ({選|えら}ぶ) = memilih'},
+  opts:['いすをならべています','かざりをかざっています','なまえをかいています','かざりをえらんでいます'], a:1,
+  main:['★飾る'], sub:['いす','並べる','名前','書く','飾り','選ぶ'],
+  ex:'「かざりをかざっています（{飾|かざ}る）」です。{初級|しょきゅう}1{第|だい}18{課|か}のことばです。{七夕|たなばた}の{飾|かざ}りをつけています。',
+  exId:'✅ かざりをかざっています ({飾|かざ}る) = memasang hiasan (Tanabata) (Shokyu 1 Bab 18)<br>✕ かざりをえらんでいます = memilih hiasan → hiasannya sudah dipasang<br>✕ いすをならべています = menata kursi<br>✕ なまえをかいています = menulis nama'},
  {id:'A4', star:true, pic:PIC.okashi, stem:'これは、{何|なん}ですか。',
   opts:['パン','くだもの','ケーキ','おかし'], a:3,
   main:['★お菓子'], sub:['パン','果物','ケーキ'],
@@ -543,10 +543,10 @@ const SECTIONS = [
   main:['断食'], sub:['食事','休憩','運動','ラマダン'],
   ex:'「{断食|だんじき}」です。{断食|だんじき}の{間|あいだ}は、{朝|あさ}から{夕方|ゆうがた}まで{何|なに}も{食|た}べません。',
   exId:'👉 だんじき ({断食|だんじき}) = puasa<br>✅ ラマダンの{間|あいだ}は{断食|だんじき}をします<br>✕ {食事|しょくじ} = makan<br>✕ {休憩|きゅうけい} = istirahat<br>✕ {運動|うんどう} = olahraga'},
- {id:'B11', stem:'おしょうがつに、{大|おお}きいお{餅|もち}を（　　）に{切|き}って、{友|とも}だちと2{人|り}で{食|た}べました。',
+ {id:'B11', stem:'おしょうがつに、{大|おお}きいお{餅|もち}を（　　）に{切|き}って、{友|とも}だちと{2人|ふたり}で{食|た}べました。',
   opts:['{半分|はんぶん}','{全部|ぜんぶ}','{半年|はんとし}','{半額|はんがく}'], a:0,
   main:['半分'], sub:['全部','半年','半額','お餅'],
-  ex:'「{半分|はんぶん}」です。1つのお{餅|もち}を2つにして、2{人|り}で{食|た}べました。',
+  ex:'「{半分|はんぶん}」です。1つのお{餅|もち}を2つにして、{2人|ふたり}で{食|た}べました。',
   exId:'👉 はんぶん ({半分|はんぶん}) = setengah<br>✅ {半分|はんぶん}に{切|き}って = dipotong menjadi dua bagian yang sama<br>✕ {全部|ぜんぶ} = semua<br>✕ {半年|はんとし} = setengah tahun (6 bulan)<br>✕ {半額|はんがく} = setengah harga'},
  {id:'B12', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシアには、{大|おお}きい{行事|ぎょうじ}がいくつかあります。（　　）、レバランです。</span></span>',
   opts:['だから','でも','{例|たと}えば','それで'], a:2,
@@ -562,7 +562,7 @@ const SECTIONS = [
   opts:['ア　{寮|りょう}<br>イ　{親戚|しんせき}','ア　{実家|じっか}<br>イ　{親戚|しんせき}','ア　{実家|じっか}<br>イ　{両親|りょうしん}','ア　{寮|りょう}<br>イ　{両親|りょうしん}'], a:1, short:false,
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Pilih kata yang cocok untuk ア dan イ.',
   main:['実家','親戚'], sub:['寮','両親'],
-  ex:'ア「{実家|じっか}」、イ「{親戚|しんせき}」です。{両親|りょうしん}は、お{父|とう}さんとお{母|かあ}さんの2{人|り}です。',
+  ex:'ア「{実家|じっか}」、イ「{親戚|しんせき}」です。{両親|りょうしん}は、お{父|とう}さんとお{母|かあ}さんの{2人|ふたり}です。',
   exId:'👉 じっか ({実家|じっか}) = rumah orang tua, しんせき ({親戚|しんせき}) = kerabat<br>✅ ア {実家|じっか}・イ {親戚|しんせき}<br>✕ {寮|りょう} → asrama, bukan rumah keluarga<br>✕ {両親|りょうしん} → ayah dan ibu saja (2 orang)'}
 ]},
 {k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'6{分|ぷん}',
@@ -772,6 +772,7 @@ const LEX = {
     '入場料','子ども','～について','スーパー','毎月','毎日','町','お土産','温泉','約','役所','毎週','先生','東京',
     '掃除','カラオケ','今月','神社','昨年','～式',
     'お知らせ','～日','休み','用事',
+    'いす','名前',
     '★飾る','★お菓子','★遊園地'],
   taishogai:['ひな祭り・こどもの日（不要。先生（2026-11-30） 2026-11-30）',
     '市長（不要。先生（2026-12-03 の見なおし） 2026-11-30）',
@@ -809,6 +810,7 @@ const WORD_ID = {
 'だから':'karena itu','でも':'tetapi','それで':'karena itu, lalu','予定':'rencana','理由':'alasan','住所':'alamat','イベント':'acara','寮':'asrama','両親':'orang tua (ayah dan ibu)',
 '入場料':'biaya masuk','子ども':'anak-anak','～について':'tentang ~','スーパー':'supermarket','毎月':'setiap bulan','毎日':'setiap hari','町':'kota kecil','お土産':'oleh-oleh','温泉':'pemandian air panas','約':'kira-kira','役所':'kantor pemerintah','毎週':'setiap minggu','先生':'guru','東京':'Tokyo','掃除':'bersih-bersih','カラオケ':'karaoke','今月':'bulan ini','神社':'kuil Shinto (ada torii)',
 'お知らせ':'pemberitahuan, pengumuman','～日':'… hari, tanggal …','休み':'libur; tutup (toko, kios)','用事':'urusan, keperluan',
+'いす':'kursi','名前':'nama',
 '★飾る':'menghias, memajang (Shokyu 1 Bab 18)','★お菓子':'kue, camilan (Pemula Bab 16)','★遊園地':'taman hiburan (Bab 5)'};
 const WORD_READING = {
   '行事':'ぎょうじ','正月':'しょうがつ','話':'はなし','お米':'おこめ','若い':'わかい','必ず':'かならず','過ごす':'すごす','実家':'じっか',
@@ -826,6 +828,7 @@ const WORD_READING = {
   '予定':'よてい','理由':'りゆう','住所':'じゅうしょ','寮':'りょう','両親':'りょうしん',
   '入場料':'にゅうじょうりょう','子ども':'こども','毎月':'まいつき','毎日':'まいにち','町':'まち','お土産':'おみやげ','温泉':'おんせん','約':'やく','役所':'やくしょ','毎週':'まいしゅう','先生':'せんせい','東京':'とうきょう','掃除':'そうじ','今月':'こんげつ','神社':'じんじゃ',
   'お知らせ':'おしらせ','～日':'～にち','休み':'やすみ','用事':'ようじ',
+  '名前':'なまえ',
   '★飾る':'かざる','★お菓子':'おかし','★遊園地':'ゆうえんち'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
