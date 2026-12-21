@@ -465,10 +465,10 @@ const SECTIONS = [
 {k:'B', title:'ことば', en:'Kosakata', min:'5{分|ふん}',
  instr:{jp:'（　　）に{入|はい}ることばや、{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', en:'Pilih kata yang cocok untuk bagian kosong, atau kalimat yang artinya sama.'}, items:[
  {id:'B1', stem:'<span style="display:inline-flex"><span style="flex:none">ウィンダ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">明日のバーベキュー、楽しみですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。今から、その（　　）です。スーパーで、飲み物とお皿を買います。</span></span>',
-  opts:['{準備|じゅんび}','{掃除|そうじ}','{写真|しゃしん}','{相談|そうだん}'], a:0,
-  main:['パーティーと買い物のことば（準備・今日中に・もつ・材料・両方・手伝う・入っている）'], sub:['準備','掃除','写真','相談','明日','バーベキュー','楽しみ','はい','今から','その','スーパー','飲み物','お皿','買います'],
+  opts:['{準備|じゅんび}','{説明|せつめい}','{練習|れんしゅう}','{相談|そうだん}'], a:0,
+  main:['パーティーと買い物のことば（準備・今日中に・もつ・材料・両方・手伝う・入っている）'], sub:['準備','相談','明日','バーベキュー','楽しみ','はい','今から','その','スーパー','飲み物','お皿','買います','説明する','練習'],
   ex:'「{準備|じゅんび}」です。バーベキューの{前|まえ}に、{飲|の}み{物|もの}とお{皿|さら}を{買|か}います。',
-  exId:'👉 {準備|じゅんび} = persiapan<br>✕ {掃除|そうじ} = bersih-bersih<br>✕ {写真|しゃしん} = foto<br>✕ {相談|そうだん} = konsultasi, diskusi. Anda akan berbelanja, bukan berdiskusi<br>📖 Bab 11 ({準備|じゅんび})'},
+  exId:'👉 {準備|じゅんび} = persiapan<br>✕ {説明|せつめい} = penjelasan<br>✕ {練習|れんしゅう} = latihan<br>✕ {相談|そうだん} = konsultasi, diskusi. Anda akan berbelanja, bukan berdiskusi<br>📖 Bab 11 ({準備|じゅんび})'},
  {id:'B2', stem:'<span style="display:inline-flex"><span style="flex:none">{松井|まつい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この仕事、（　　）できますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。5時までに{終|お}わります。</span></span>',
   opts:['{明日|あした}から','{毎日|まいにち}','{今度|こんど}','{今日中|きょうじゅう}に'], a:3,
   main:['パーティーと買い物のことば（準備・今日中に・もつ・材料・両方・手伝う・入っている）'], sub:['今日中に','今日','明日','～から','毎日','今度','この','仕事','できます','はい','～時','～までに','終わる'],
@@ -687,7 +687,8 @@ const LEX = {
     '昨日',
     '朝','安い','早い',
     '先月','うーん','じゃあ','ごみ袋','保存方法','熱湯','果物','小さい','日本語','教室','近く','本当に','あと',
-    'よかったです'],
+    'よかったです',
+    '説明する','練習'],
   taishogai:['松井・ウィンダ・小池（まとめの人）','やまぶき寮（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
@@ -922,7 +923,8 @@ const WORD_ID = {
 '昨日':'kemarin',
 '朝':'pagi','安い':'murah','早い':'cepat; pagi',
 '先月':'bulan lalu','うーん':'hmm (sambil berpikir)','じゃあ':'kalau begitu','ごみ袋':'kantong sampah','保存方法':'cara menyimpan','熱湯':'air mendidih','果物':'buah-buahan','小さい':'kecil','日本語':'bahasa Jepang','教室':'ruang kelas; kursus (日本語教室 = kursus bahasa Jepang)','近く':'dekat','本当に':'sungguh, benar-benar','あと':'setelah (N のあと)',
-'よかったです':'bagus (lampau dari いい); syukurlah'};
+'よかったです':'bagus (lampau dari いい); syukurlah',
+'説明する':'menjelaskan','練習':'latihan'};
 const WORD_READING = {
   'パーティーと買い物のことば（準備・今日中に・もつ・材料・両方・手伝う・入っている）':'パーティーとかいもののことば（じゅんび・きょうじゅうに・もつ・ざいりょう・りょうほう・てつだう・はいっている）',
   '料理と味のことば（生・捨てる・苦い・うすい・お腹がいっぱい・混ぜる）':'りょうりとあじのことば（なま・すてる・にがい・うすい・おなかがいっぱい・まぜる）',
@@ -1051,7 +1053,8 @@ const WORD_READING = {
   '飲み物':'のみもの','お皿':'おさら','待つ':'まつ','来週':'らいしゅう','水曜日':'すいようび','物':'もの','原材料名':'げんざいりょうめい','アレルギー物質':'アレルギーぶっしつ','手伝う':'てつだう','苦手（な）':'にがて（な）','また今度':'またこんど','読む':'よむ',
   '昨日':'きのう',
   '朝':'あさ','安い':'やすい','早い':'はやい',
-  '先月':'せんげつ','ごみ袋':'ごみぶくろ','保存方法':'ほぞんほうほう','熱湯':'ねっとう','果物':'くだもの','小さい':'ちいさい','日本語':'にほんご','教室':'きょうしつ','近く':'ちかく','本当に':'ほんとうに'};
+  '先月':'せんげつ','ごみ袋':'ごみぶくろ','保存方法':'ほぞんほうほう','熱湯':'ねっとう','果物':'くだもの','小さい':'ちいさい','日本語':'にほんご','教室':'きょうしつ','近く':'ちかく','本当に':'ほんとうに',
+  '説明する':'せつめいする','練習':'れんしゅう'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

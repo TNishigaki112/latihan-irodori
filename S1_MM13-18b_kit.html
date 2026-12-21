@@ -616,11 +616,11 @@ const SECTIONS = [
   main:['V-ると、～','V-たいとき、～','時と条件の言い方：たいとき・と（13課）・る前に・たあと・とき（に）（15課）'], sub:['飲み物','買う','エレベーター','乗る','V-てください','～階','降りる','右','自動販売機','あります'],
   ex:'ア「{買|か}いたいときは」、イ「{降|お}りると」です。「〜てください」の{前|まえ}に、「と」は{使|つか}いません。3{階|かい}で{降|お}りると、いつも、{右|みぎ}に{自動販売機|じどうはんばいき}があります。',
   exId:'👉 V-たいときは = kalau ingin V<br>👉 V-ると = kalau V, pasti begitu hasilnya<br>✕ {買|か}うと、…{乗|の}ってください → 「と」 tidak dipakai dengan 〜てください<br>✕ {降|お}りたいときは → letaknya selalu sama<br>📖 Bab 13 (V-ると・V-たいとき)'},
- {id:'D7', stem:'<span style="display:inline-flex"><span style="flex:none">ギタ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">たくさん、お{菓子|かし}を買いましたね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ、お{土産|みやげ}です。今度、インドネシアに（　　）、国の家族と食べます。</span></span>',
+ {id:'D7', stem:'<span style="display:inline-flex"><span style="flex:none">ギタ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">休みは、何をしましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシアに（　　）、毎日、母の料理を食べました。</span></span>',
   opts:['帰るとき','帰る前に','帰りたいとき','帰ったとき'], a:3,
-  main:['～とき（に）、～','時と条件の言い方：たいとき・と（13課）・る前に・たあと・とき（に）（15課）'], sub:['たくさん','お菓子','買う','ええ','お土産','今度','インドネシア','帰る','V-る前に、～','V-たいとき、～','国','家族','食べる'],
-  ex:'「{帰|かえ}ったとき」です。{家族|かぞく}はインドネシアにいますから、{着|つ}いてから、いっしょに{食|た}べます。',
-  exId:'👉 V-たとき = ketika sudah V<br>✕ {帰|かえ}るとき・{帰|かえ}る{前|まえ}に → masih di Jepang<br>✕ {帰|かえ}りたいとき → baru ingin pulang<br>📝 お{土産|みやげ} = oleh-oleh<br>📖 Bab 15 (〜とき（に）) & 13'},
+  main:['～とき（に）、～','時と条件の言い方：たいとき・と（13課）・る前に・たあと・とき（に）（15課）'], sub:['インドネシア','帰る','V-る前に、～','V-たいとき、～','食べる','休み','何','毎日','母','料理'],
+  ex:'「{帰|かえ}ったとき」です。{母|はは}はインドネシアにいます。インドネシアに{着|つ}いてから、{毎日|まいにち}、{母|はは}の{料理|りょうり}を{食|た}べました。',
+  exId:'👉 V-たとき = ketika sudah V<br>✅ {毎日|まいにち}、{母|はは}の{料理|りょうり} → {帰|かえ}ったとき<br>✕ {帰|かえ}るとき・{帰|かえ}る{前|まえ}に → belum sampai di Indonesia<br>✕ {帰|かえ}りたいとき → baru ingin pulang<br>📖 Bab 15 (〜とき（に）) & 13'},
  {id:'D8', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">これ、見てください。来週の、ギタさんの誕生日に、（　　）プレゼントです。</span></span><br><span style="display:inline-flex"><span style="flex:none">テディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">きれいですね。</span></span>',
   opts:['あげる','あげた','くれる','くれた'], a:0,
   main:['V（普通形）＋N ①','【人】に【物】をあげます','物のやりとりの言い方：もらいます・くれます（17課）・あげます（18課）'], sub:['見る','V-てください','来週','誕生日','【人】が【物】をくれます','プレゼント','きれい（な）'],
@@ -830,7 +830,8 @@ const LEX = {
     '車','ここ','冬','寒い',
     '～年',
     'います','歯','V-ませんか？','それ','気をつける','服','飲み物','自動販売機','お土産','申し訳ありません','市役所','漢字','難しい','教える','レストラン',
-    '住む'],
+    '住む',
+    '母'],
   taishogai:['水野・谷口・ギタ・テディ（まとめの人）','なずな町・なずな駅・なずなホテル・なずな寮・なずなクリニック（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
@@ -1100,7 +1101,8 @@ const WORD_ID = {
 '車':'mobil','ここ':'di sini','冬':'musim dingin','寒い':'dingin (cuaca)',
 '～年':'~ tahun',
 'います':'ada (untuk orang dan hewan)','歯':'gigi','V-ませんか？':'bagaimana kalau ~? (mengajak)','それ':'itu (dekat lawan bicara)','気をつける':'berhati-hati, memperhatikan, menjaga','服':'pakaian','飲み物':'minuman','自動販売機':'mesin penjual otomatis','お土産':'oleh-oleh','申し訳ありません':'mohon maaf (sopan)','市役所':'kantor wali kota','漢字':'kanji','難しい':'sulit','教える':'mengajar, mengajari, memberi tahu','レストラン':'restoran',
-'住む':'tinggal (bentuk kamus)'};
+'住む':'tinggal (bentuk kamus)',
+'母':'ibu (saya)'};
 const WORD_READING = {
   '絵のことば：棚（13課）・並べる（13課）・転ぶ（15課）・洗う（16課）・飾る（18課）・腰（16課）・歌う（18課）・ハンコ（14課）・休憩（14課）':'たな・ならべる・ころぶ・あらう・かざる・こし・うたう・ハンコ・きゅうけい',
   '仕事のことば：いる（14課）・つく（13課）・出る（15課）':'いる・つく・でる',
@@ -1255,7 +1257,8 @@ const WORD_READING = {
   '車':'くるま','冬':'ふゆ','寒い':'さむい',
   '～年':'～ねん',
   '歯':'は','気をつける':'きをつける','服':'ふく','飲み物':'のみもの','自動販売機':'じどうはんばいき','お土産':'おみやげ','申し訳ありません':'もうしわけありません','市役所':'しやくしょ','漢字':'かんじ','難しい':'むずかしい','教える':'おしえる',
-  '住む':'すむ'};
+  '住む':'すむ',
+  '母':'はは'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
