@@ -586,11 +586,11 @@ const SECTIONS = [
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'9{分|ふん}',
  instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。「Arti」がある{問題|もんだい}は、{同|おな}じ{意味|いみ}になるように{書|か}きましょう。', en:'Lengkapi bagian kosong supaya percakapannya nyambung. Kalau ada 「Arti」, ikuti artinya.'}, items:[
- {id:'D1', scene:'Anda datang ke Jepang bulan Maret. Sekarang bulan Juni. Di taman, Anda bertemu Yamada-san, kenalan Anda.', stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日本|にほん}に{来|き}て、どのぐらいですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">3（　　）になります。</span></span>',
+ {id:'D1', scene:'Sekarang bulan Juni. Di taman, Anda bertemu Yamada-san, kenalan Anda.', stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日本|にほん}に{来|き}て、どのぐらいですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">3（　　）になります。</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。{日本|にほん}の{夏休|なつやす}みは、はじめてですね。</span></span>',
   opts:['{年|ねん}','か{月|げつ}','{月|がつ}'], a:1,
-  main:['～か月'], sub:['【期間】になります','～になる','来る／来ます','～年','～月','どのぐらい'],
-  ex:'「3か{月|げつ}になります」です。3{月|がつ}から6{月|がつ}まで、3か{月|げつ}です。「3{月|がつ}」は「いつ」で、「3か{月|げつ}」は「どのぐらい」です。',
-  exId:'👉 Lamanya (berapa bulan) → 〜か{月|げつ}<br>✅ Maret → Juni = 3か{月|げつ}になります<br>✕ 3{月|がつ} = bulan Maret (kapan), bukan lamanya<br>✕ 3{年|ねん} = 3 tahun'},
+  main:['～か月'], sub:['【期間】になります','～になる','来る／来ます','～年','～月','どのぐらい','夏休み','はじめて'],
+  ex:'「3か{月|げつ}になります」です。「3{月|がつ}」は「いつ」で、「3か{月|げつ}」は「どのぐらい」です。{日本|にほん}の{夏休|なつやす}みは、はじめてですから、「3{年|ねん}」じゃないです。',
+  exId:'👉 Lamanya (berapa bulan) → 〜か{月|げつ}<br>✅ 3か{月|げつ}になります = sudah 3 bulan<br>✕ 3{月|がつ} = bulan Maret (kapan), bukan lamanya<br>✕ 3{年|ねん} = 3 tahun → bukan はじめて<br>📝 {夏休|なつやす}み = libur musim panas<br>📝 はじめて = pertama kali'},
  {id:'D2', stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いつ、{日本|にほん}に{来|き}ましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{先月|せんげつ}の{20日|はつか}（　　）{来|き}ました。</span></span>',
   opts:['で','と','を','に'], a:3,
   main:['【時点】（に）来ました'], sub:['先月','～日','来る／来ます','いつ'],
@@ -637,21 +637,21 @@ const SECTIONS = [
 ]},
 {k:'E', title:'会話で使う', en:'Dipakai dalam percakapan', min:'6{分|ぷん}', items:[
  {id:'E1', scene:'Di supermarket, Anda bertemu Yamada-san, kenalan Anda yang lebih tua. Sudah lama Anda tidak bertemu. Anda dan Yamada-san tidak terlalu akrab.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、{山田|やまだ}さん。（　　）</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、{山田|やまだ}さん。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ、{元気|げんき}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">よかったです。</span></span>',
   opts:['{久|ひさ}しぶり。{元気|げんき}？','お{久|ひさ}しぶりです。お{元気|げんき}ですか。','お{久|ひさ}しぶりです。{元気|げんき}？','{久|ひさ}しぶり。お{元気|げんき}ですか。'], a:1,
-  main:['丁寧体・普通体','久しぶり'], sub:['元気（な）'],
-  ex:'{山田|やまだ}さんは{知|し}り{合|あ}いです。「お{久|ひさ}しぶりです。お{元気|げんき}ですか。」と、2つとも{丁寧体|ていねいたい}で{話|はな}します。「{久|ひさ}しぶり。{元気|げんき}？」は{友|とも}だちに{使|つか}います。',
-  exId:'👉 Kenalan lebih tua, tidak akrab → semua sopan ({丁寧体|ていねいたい})<br>✅ お{久|ひさ}しぶりです。お{元気|げんき}ですか。<br>✕ {久|ひさ}しぶり。{元気|げんき}？ → santai: untuk teman<br>✕ お{久|ひさ}しぶりです。{元気|げんき}？ → campur gaya<br>✕ {久|ひさ}しぶり。お{元気|げんき}ですか。 → campur gaya'},
+  main:['丁寧体・普通体','久しぶり'], sub:['元気（な）','よかったです'],
+  ex:'{山田|やまだ}さんは{知|し}り{合|あ}いです。「お{久|ひさ}しぶりです。お{元気|げんき}ですか。」と、2つとも{丁寧体|ていねいたい}で{話|はな}します。あとの「よかったです」も{丁寧体|ていねいたい}です。「{久|ひさ}しぶり。{元気|げんき}？」は{友|とも}だちに{使|つか}います。',
+  exId:'👉 Kenalan lebih tua, tidak akrab → gaya sopan ({丁寧体|ていねいたい}), seperti よかったです<br>✅ お{久|ひさ}しぶりです。お{元気|げんき}ですか。<br>✕ {久|ひさ}しぶり。{元気|げんき}？ → santai: untuk teman<br>✕ お{久|ひさ}しぶりです。{元気|げんき}？ → campur gaya<br>✕ {久|ひさ}しぶり。お{元気|げんき}ですか。 → campur gaya'},
  {id:'E2', scene:'Di stasiun, Anda bertemu Tanaka-san. Dulu Tanaka-san senior Anda di pabrik. Sudah lama Anda tidak bertemu. Tanaka-san biasa berbicara santai kepada Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あれ？　{元気|げんき}？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、{田中|たなか}さん。こんにちは。お{久|ひさ}しぶりです。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ああ、{元気|げんき}？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['うん、{元気|げんき}。','{久|ひさ}しぶり。','{田中|たなか}さんは、お{元気|げんき}ですか。','はい、おかげさまで。'], a:3,
-  main:['丁寧体・普通体','おかげさまで'], sub:['久しぶり','元気（な）'],
+  main:['丁寧体・普通体','おかげさまで'], sub:['久しぶり','元気（な）','こんにちは'],
   ex:'{田中|たなか}さんは{先輩|せんぱい}です。{先輩|せんぱい}が{普通体|ふつうたい}で{話|はな}しても、あなたは{丁寧体|ていねいたい}で{話|はな}します。「はい、おかげさまで」です。「うん、{元気|げんき}」は{友|とも}だちに{使|つか}います。',
-  exId:'👉 Senior bicara santai → Anda tetap sopan<br>✅ はい、おかげさまで = baik, berkat doa Anda<br>✕ うん、{元気|げんき}。 → santai: untuk teman<br>✕ {久|ひさ}しぶり。 → santai, dan tidak menjawab<br>✕ {田中|たなか}さんは、お{元気|げんき}ですか。 → tidak menjawab'},
+  exId:'👉 Senior bicara santai → Anda tetap sopan<br>✅ はい、おかげさまで = baik, berkat doa Anda<br>✕ うん、{元気|げんき}。 → santai: untuk teman<br>✕ {久|ひさ}しぶり。・{田中|たなか}さんは、お{元気|げんき}ですか。 → tidak menjawab'},
  {id:'E3', scene:'Di kantin pabrik. Sato-san, senior Anda, biasa berbicara santai.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日本|にほん}に{来|き}て、どのぐらい？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{佐藤|さとう}さん、おはようございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはよう。{日本|にほん}に{来|き}て、どのぐらい？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['1{年|ねん}。','1{年|ねん}になります。','{工場|こうじょう}で{働|はたら}いている。','{工場|こうじょう}で{働|はたら}いています。'], a:1,
-  main:['丁寧体・普通体','1年'], sub:['【期間】になります','～になる','来る／来ます','工場','働く','V-ています ①'],
+  main:['丁寧体・普通体','1年'], sub:['【期間】になります','～になる','来る／来ます','工場','働く','V-ています ①','おはよう（ございます）'],
   ex:'「どのぐらい？」は「どのぐらいですか」です。{先輩|せんぱい}には、{丁寧体|ていねいたい}の「1{年|ねん}になります」です。「{工場|こうじょう}で{働|はたら}いています」は、どこで{働|はたら}いているかです。',
   exId:'👉 どのぐらい？ = どのぐらいですか (lamanya)<br>✅ 1{年|ねん}になります (sopan)<br>✕ 1{年|ねん}。 → santai (ke senior: です／ます)<br>✕ {工場|こうじょう}で{働|はたら}いている。・{工場|こうじょう}で{働|はたら}いています。 → bukan lamanya'},
  {id:'E4', scene:'Anda datang ke Jepang minggu lalu. Kimura-san, atasan Anda, bertanya.', sceneEn:'',
@@ -756,6 +756,7 @@ const LEX = {
     'すみません',
     '～だけ',
     'わかりました',
+    '夏休み','はじめて','こんにちは',
     '★【場所】に住んでいます','★【場所】から来ました','★ナA-です／イA-いです','元気（な）'],
   taishogai:['日本語学校・専門学校（不要。先生 2026-10-14「日本語学校、専門学校は不要」。「日本語学校に通う」の場面は「学校に通っています」にする）',
     '主夫（不要。先生の判断 2026-10-14。場面は 主婦 で作る）',
@@ -787,6 +788,7 @@ const WORD_ID = {'V-てください':'tolong ~ (meminta)','あまり':'jarang, t
 'すみません':'permisi (untuk memanggil pelayan)',
 '～だけ':'hanya ~ (明日だけ = hanya besok)',
 'わかりました':'baik, saya mengerti',
+'夏休み':'libur musim panas','はじめて':'untuk pertama kali','こんにちは':'selamat siang, halo (saat bertemu orang pada siang hari)',
 '★【場所】に住んでいます':'tinggal di ~ (partikel に) (Pemula Bab 4)','★【場所】から来ました':'datang dari [tempat]: ジャカルタから来ました (Pemula Bab 3)','★ナA-です／イA-いです':'kalimat kata sifat: 静かです / 広いです (Pemula Bab 7)'};
 const WORD_READING = {
   'ラーメン屋':'ラーメンや','居酒屋':'いざかや','空港':'くうこう','病院':'びょういん','駐車場':'ちゅうしゃじょう','造船':'ぞうせん','引っ越し':'ひっこし','売ります':'うります','洗います':'あらいます',
@@ -805,7 +807,8 @@ const WORD_READING = {
   '1人で':'ひとりで','楽しい':'たのしい','今度':'こんど',
   '弟':'おとうと','日本':'にほん','毎日':'まいにち','ご飯':'ごはん','姉':'あね','今':'いま','近く':'ちかく','国／お国':'くに／おくに','何':'なん／なに','散歩':'さんぽ','東京':'とうきょう','大きい':'おおきい',
   '今日':'きょう',
-  '明日':'あした'};
+  '明日':'あした',
+  '夏休み':'なつやすみ'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

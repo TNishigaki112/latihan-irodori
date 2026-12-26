@@ -565,9 +565,9 @@ const SECTIONS = [
 ]},
 {k:'E', title:'会話', en:'Percakapan', min:'7{分|ふん}', items:[
  {id:'E1', scene:'Di pabrik. Nakajima-san, senior Anda di tempat kerja, biasa berbicara santai kepada Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{中島|なかじま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">仕事、忙しい？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{中島|なかじま}さん、おはようございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中島|なかじま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはよう。仕事、忙しい？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['はい、{少|すこ}し忙しいです。','うん、{少|すこ}し忙しい。','はい、{少|すこ}し忙しい。','うん、{少|すこ}し忙しいです。'], a:0,
-  main:['丁寧体・普通体'], sub:['仕事','忙しい','少し'],
+  main:['丁寧体・普通体'], sub:['仕事','忙しい','少し','おはよう（ございます）'],
   ex:'{先輩|せんぱい}には、{丁寧体|ていねいたい}で{話|はな}します。{中島|なかじま}さんは{普通体|ふつうたい}で{話|はな}しますが、{私|わたし}は「です」を{使|つか}います。',
   exId:'👉 Kepada senior ({先輩|せんぱい}): gaya sopan ({丁寧体|ていねいたい}: です・ます)<br>✕ うん、{少|すこ}し{忙|いそが}しい。 → gaya santai ({普通体|ふつうたい})<br>✕ はい、〜{忙|いそが}しい。・うん、〜です。 → bercampur<br>📖 Bab 1 (gaya sopan・gaya santai)'},
 
@@ -723,7 +723,8 @@ const LEX = {
     'どちら','銀行','はじめまして','本当に','明日','市役所','あまり','兄',
     'くつ','だいじょうぶ（な）',
     '引っ越し',
-    'スポーツ'],
+    'スポーツ',
+    'おはよう（ございます）'],
   taishogai:['中島・北川・アグン・ラトナ・ラン・ニナ・ジョコ・ハルニ・マデ・ダナ・ゲデ・ニョマン・丸山・大石・マウン（まとめの人）','ゆり寮・ゆり工場・ゆり公園・ジャカルタ・ゆり駅・ゆりホテル・ゆり食堂・まるや・さかえ（まとめの名前）'],
   c_only:[],
   yomi_ok:['2人','1年','2年','10か月','3年']
@@ -884,7 +885,8 @@ const WORD_ID = {
 'どちら':'di mana / yang mana (sopan)','銀行':'bank','はじめまして':'salam saat pertama kali bertemu','本当に':'sungguh, benar-benar: 本当にありがとう, 本当に楽しいです','明日':'besok','市役所':'balai kota','あまり':'jarang, tidak begitu (dengan bentuk negatif)','兄':'kakak laki-laki (saya)',
 'くつ':'sepatu','だいじょうぶ（な）':'tidak apa-apa; (jadwal) hari/jam itu cocok',
 '引っ越し':'pindahan (rumah)',
-'スポーツ':'olahraga'};
+'スポーツ':'olahraga',
+'おはよう（ございます）':'selamat pagi (おはよう: santai / おはようございます: sopan)'};
 const WORD_READING = {
   '国／お国':'くに／おくに',
   '今のようすのことば（まだ・疲れる）':'まだ・つかれる',

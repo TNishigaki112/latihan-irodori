@@ -564,8 +564,8 @@ const SECTIONS = [
   main:['花粉症'], sub:['何','薬','買います','春','なる','V-ると、～','いつも','くしゃみ','鼻水','出る','S1から、S2','インフルエンザ','吐き気','熱'],
   ex:'「{花粉症|かふんしょう}」です。{春|はる}に、いつも、くしゃみと{鼻水|はなみず}が{出|で}ますから、{花粉症|かふんしょう}のくすりを{買|か}います。',
   exId:'👉 {花粉症|かふんしょう} = alergi serbuk sari<br>✅ {春|はる} → くしゃみ・{鼻水|はなみず} → {花粉症|かふんしょう}のくすり<br>✕ インフルエンザ (flu)・{吐|は}き{気|け} (mual)・ねつ (demam) → tidak berhubungan dengan musim semi<br>📝 くしゃみ = bersin / {鼻水|はなみず} = ingus'},
- {id:'B20', scene:'Di drugstore. Rina-san berdiri di depan rak obat flu, lalu memanggil Anda dari jauh.',
-  stem:'<span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">かぜのくすりは、（　　）にありますよ。{来|き}てください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{今|いま}、{行|い}きます。</span></span>',
+ {id:'B20', scene:'Di drugstore. Anda berbelanja dengan teman Anda, Rina-san.',
+  stem:'<span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">かぜのくすり、ありましたよ。（　　）に{来|き}てください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{今|いま}、{行|い}きます。</span></span>',
   opts:['そっち','あっち','こっち','どっち'], a:2,
   main:['こっち'], sub:['かぜ','薬','あります','来る','V-てください','今','行きます','そっち','あっち','どっち'],
   ex:'「こっち」です。くすりはリナさんの{近|ちか}くにありますから、「{来|き}てください」と{言|い}っています。',
@@ -785,11 +785,11 @@ const SECTIONS = [
   ex:'{痛|いた}そうな{人|ひと}には、「だいじょうぶですか」と{聞|き}きます（{入門|にゅうもん}{第|だい}5{課|か}の{言|い}い{方|かた}）。',
   exId:'✅ だいじょうぶですか。 → orang terlihat sakit (Pemula Bab 5)<br>✕ どうでしたか。 → bertanya kesan<br>✕ お{大事|だいじ}に。 → saat berpisah<br>✕ お{疲|つか}れさまです。 → salam kerja'},
  {id:'E7', star:true, scene:'Di kantor. Atasan Anda, Tanaka-san, bicara dengan Anda. Tanaka-san berbicara dengan gaya santai.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">だいじょうぶ？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、おはようございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはよう。{具合|ぐあい}が{悪|わる}い？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['うん、ちょっと{頭|あたま}が{痛|いた}い。','はい、ちょっと{頭|あたま}が{痛|いた}いんです。','うん、ちょっと{頭|あたま}が{痛|いた}いんです。','はい、ちょっと{頭|あたま}が{痛|いた}い。'], a:1, short:false,
-  main:['★丁寧体・普通体'], sub:['だいじょうぶ（な）','ちょっと','頭','痛い','～んです ②'],
+  main:['★丁寧体・普通体'], sub:['具合が悪い','おはようございます','ちょっと','頭','痛い','～んです ②'],
   ex:'{上司|じょうし}には、{丁寧体|ていねいたい}で{答|こた}えます。{田中|たなか}さんが{普通体|ふつうたい}で{話|はな}しても、あなたは「はい、〜んです」です。',
-  exId:'👉 Kepada atasan → gaya sopan (Bab 1)<br>✅ はい、ちょっと{頭|あたま}が{痛|いた}いんです。<br>✕ うん、〜{痛|いた}い。 → gaya santai, tidak sopan<br>✕ はい、〜{痛|いた}い。・うん、〜んです。 → gaya bercampur'}
+  exId:'👉 Kepada atasan → gaya sopan (Bab 1)<br>✅ はい、ちょっと{頭|あたま}が{痛|いた}いんです。<br>✕ うん、〜{痛|いた}い。 → gaya santai, tidak sopan<br>✕ はい、〜{痛|いた}い。・うん、〜んです。 → gaya bercampur<br>📝 {具合|ぐあい}が{悪|わる}い = tidak enak badan'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'10{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -887,6 +887,7 @@ const LEX = {
     'タオル','古い','牛乳','何回も','大変ですね','あります','そっち','あっち','どっち','はじめて',
     'それから','いくつ',
     '財布',
+    '具合が悪い','おはようございます',
     '★V-てもいいですか？','★V-なければなりません','★丁寧体・普通体','★だいじょうぶですか？',
     'くつ下'],
   taishogai:['田中・山田・デウィ・リナ・アディ・ニア・プトリ（アプリの人名）',
@@ -1170,6 +1171,7 @@ const WORD_ID = {'ドラッグストア':'toko obat (juga menjual makanan, dll.)
 'タオル':'handuk','古い':'tua, lama (benda)','牛乳':'susu sapi','何回も':'berkali-kali','大変ですね':'wah, berat ya','あります':'ada (benda)','そっち':'(santai) situ, yang itu','あっち':'(santai) sana','どっち':'yang mana (dari 2)','はじめて':'pertama kali',
 'それから':'lalu, setelah itu','いくつ':'berapa (buah)',
 '財布':'dompet',
+'具合が悪い':'tidak enak badan','おはようございます':'selamat pagi (sopan)',
 '★V-てもいいですか？':'bolehkah saya ~? (Bab 14): 借りてもいいですか',
 '★V-なければなりません':'harus V (Bab 14): 毎日、日本語を勉強しなければなりません',
 '★丁寧体・普通体':'gaya sopan (丁寧体) dan gaya santai (普通体) (Bab 1)',
@@ -1350,7 +1352,8 @@ const WORD_READING = {'くつ下':'くつした','★丁寧体・普通体':'て
   '連絡する':'れんらくする',
   '友だち':'ともだち','山':'やま','読みます':'よみます',
   '古い':'ふるい','牛乳':'ぎゅうにゅう','何回も':'なんかいも','大変ですね':'たいへんですね',
-  '財布':'さいふ'};
+  '財布':'さいふ',
+  '具合が悪い':'ぐあいがわるい'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 

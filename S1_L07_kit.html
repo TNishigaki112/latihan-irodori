@@ -653,9 +653,9 @@ const SECTIONS = [
   ex:'「{先|さき}に{始|はじ}めてください」です。{私|わたし}は{遅|おく}れます。みんなは、{先|さき}に{食|た}べてください。',
   exId:'👉 {先|さき}に = lebih dulu (sebelum saya datang)<br>✅ {先|さき}に{始|はじ}めてください<br>✕ {先|さき}に{始|はじ}めましょう → ayo bersama. Tapi Anda belum datang<br>✕ あとで〜 → あとで = nanti<br>📝 {遅|おく}れる = terlambat / {始|はじ}める = memulai'},
  {id:'E7', scene:'Pesan untuk senior Anda, Tanaka-san.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。ゆっくり{来|き}てください。</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、おはようございます。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。ゆっくり{来|き}てください。</span></span>',
   opts:['ごめん。{雪|ゆき}で、30{分|ぷん}ぐらい{遅|おく}れる。','すみません。{雪|ゆき}で、{今日|きょう}は{行|い}きません。','すみません。{雪|ゆき}で、30{分|ぷん}ぐらい{遅|おく}れます。'], a:2, short:false,
-  main:['Nで、～ ＜原因・理由＞'], sub:['すみません','ごめん','雪','～分','～ぐらい','遅れる','今日','行きます','丁寧体・普通体','わかりました','ゆっくり','来る／来ます','V-てください／V-て'],
+  main:['Nで、～ ＜原因・理由＞'], sub:['すみません','ごめん','雪','～分','～ぐらい','遅れる','今日','行きます','丁寧体・普通体','わかりました','ゆっくり','来る／来ます','V-てください／V-て','おはよう（ございます）'],
   ex:'「すみません。{雪|ゆき}で、30{分|ぷん}ぐらい{遅|おく}れます。」です。「{来|き}てください」ですから、{行|い}きます。{先輩|せんぱい}には{丁寧体|ていねいたい}です。',
   exId:'👉 Ke senior → gaya sopan. {来|き}てください → Anda tetap datang<br>✅ すみません。{雪|ゆき}で、30{分|ぷん}ぐらい{遅|おく}れます。<br>✕ ごめん。〜{遅|おく}れる。 → gaya santai<br>✕ 〜{今日|きょう}は{行|い}きません。 → tidak datang'},
  {id:'E6',
@@ -737,7 +737,8 @@ const LEX = {
     '電話','朝','隣','乗り換えます','じゃあ','みなさん','橋','自転車','電話します','車','ところ','間','来てください','出口','昨日','テニス','ゆっくり','読みます','どう','～ごろ','日本',
     '会います','働く',
     'そうですか','昼','暑い',
-    '夕方'],
+    '夕方',
+    'おはよう（ございます）'],
   taishogai:['平和（不要。先生 2026-10-14〈2回目〉）',
     'デウィ・リナ・アディ・ニア・田中・山田（アプリの人名）',
     'さくら駅・ひかり駅・さくら公園・ひかり公園・ポチ（アプリの地名・像の名前）'],
@@ -783,7 +784,8 @@ const WORD_ID = {
 '電話':'telepon','朝':'pagi','隣':'sebelah','乗り換えます':'pindah kendaraan, ganti kereta/bus','じゃあ':'kalau begitu','みなさん':'Anda semua, semuanya','橋':'jembatan','自転車':'sepeda','電話します':'menelepon','車':'mobil','ところ':'tempat','間':'antara (AとBの間 = di antara A dan B)','来てください':'tolong datang','出口':'pintu keluar','昨日':'kemarin','テニス':'tenis','ゆっくり':'pelan-pelan','読みます':'membaca','どう':'bagaimana','～ごろ':'sekitar (jam): 9時ごろ','日本':'Jepang',
 '会います':'bertemu','働く':'bekerja',
 'そうですか':'oh, begitu','昼':'siang','暑い':'panas (cuaca)',
-'夕方':'sore'};
+'夕方':'sore',
+'おはよう（ございます）':'selamat pagi'};
 const WORD_READING = {
   '渋滞':'じゅうたい','降ります':'おります','並びます':'ならびます',
   '受付':'うけつけ','集合（する）':'しゅうごう（する）','案内する':'あんないする','待ち合わせ':'まちあわせ','始まる':'はじまる','～前':'～まえ','待ち合わせする':'まちあわせする','それ、何ですか？':'それ、なんですか？',
