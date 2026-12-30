@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -568,7 +579,7 @@ const SECTIONS = [
   main:['Nの前に、～'], sub:['寮','日曜日','試合','チケット','どこ','買います','前','公園','入口','V-ましょう','あと','～から'],
   ex:'「{試合|しあい}の{前|まえ}に」です。チケットがありませんから、{試合|しあい}を{見|み}ることができません。チケットを{先|さき}に{買|か}います。',
   exId:'👉 kata benda + の{前|まえ}に = sebelum ~ (tiket dibeli dulu)<br>✕ のあとで → tidak cocok: tanpa tiket, tidak bisa menonton<br>✕ から → {試合|しあい}から = dari pertandingan<br>📖 Bab 8 (Nの{前|まえ}に、〜)'},
- {id:'D5', type:'input', cue:'Farid: Hari libur nanti, mau pergi ke kuil tua untuk memotret?', stem:'<span style="display:inline-flex"><span style="flex:none">ファリド：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今度の休みに、古いお寺に、{写真|しゃしん}を（　　　）行きませんか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。私も、{写真|しゃしん}が好きです。</span></span>',
+ {id:'D5', type:'input', cue:'Farid-san: Hari libur nanti, mau pergi ke kuil tua untuk memotret?', stem:'<span style="display:inline-flex"><span style="flex:none">ファリド：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今度の休みに、古いお寺に、{写真|しゃしん}を（　　　）行きませんか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。私も、{写真|しゃしん}が好きです。</span></span>',
   accept:['撮りに','とりに'], answers:['{撮|と}りに'],
   ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.',
   main:['V-に行きませんか？'], sub:['今度','休み','古い','お寺','写真','撮る','行きます','いい','私','好き（な）'],
@@ -599,31 +610,31 @@ const SECTIONS = [
   main:['V-て、～ ＜原因・理由＞'], sub:['今から','いっしょに','公園','散歩','V-ませんか','すみません','今日','お腹がすく','食堂','行きます','友だち','寮','来る／来ます','料理','作る','仕事','たくさん','あります','とても','疲れる','休み','Nで、～ ＜原因・理由＞','買い物','V-たいです','そうですか','ゆっくり','休む','V-てください／V-て'],
   ex:'「{仕事|しごと}がたくさんあって、とても{疲|つか}れました」です。{疲|つか}れましたから、{散歩|さんぽ}しません。ファリドさんの{返事|へんじ}は「ゆっくり{休|やす}んでください」です。',
   exId:'👉 V-て = karena (lelah → istirahat)<br>✕ お{腹|なか}がすいて、{今|いま}から{食堂|しょくどう}に{行|い}きます → pergi, bukan istirahat<br>✕ {友|とも}だちが〜・{仕事|しごと}が{休|やす}みで、〜 → ada rencana, bukan istirahat<br>📖 Bab 7 (V-て、〜)'},
- {id:'E2', scene:'Di kantin pabrik. Hari Minggu nanti, Anda akan pergi ke Museum Wakakusa dengan Farid-san. Anda bicara dengan Ishihara-san, rekan kerja Anda.', sceneEn:'',
+ {id:'E2', scene:'Di kantin pabrik. Ishihara-san adalah rekan kerja Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{石原|いしはら}さん、わかくさ博物館に（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{石原|いしはら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{先月|せんげつ}、子どもと行きました。とても楽しかったですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。私は、今度の日曜日に、ファリドさんと行きます。</span></span>',
   opts:['行きませんか。','いつ行きますか。','どうやって行きますか。','行ったことがありますか。'], a:3,
   main:['V-たことがあります'], sub:['博物館','行きます','V-ませんか','いつ','どうやって','はい','先月','子ども','とても','楽しい','そうですか','私','今度','日曜日'],
   ex:'「{行|い}ったことがありますか」です。{石原|いしはら}さんの{返事|へんじ}は「はい。{先月|せんげつ}、{子|こ}どもと{行|い}きました」です。{石原|いしはら}さんは、{行|い}ったことがあります。',
   exId:'👉 V-たことがありますか = pernah ~?<br>✕ {行|い}きませんか → mengajak, tidak cocok dengan 「はい。{先月|せんげつ}、{行|い}きました」<br>✕ いつ〜・どうやって{行|い}きますか → jawabannya bukan はい<br>📖 Bab 8 (V-たことがあります)'},
- {id:'E3', scene:'Hari Minggu, di Taman Wakakusa. Anda akan menonton pertandingan bisbol dengan Imai-san.', sceneEn:'',
+ {id:'E3', scene:'Hari Minggu. Anda dan Imai-san akan menonton pertandingan bisbol di Taman Wakakusa.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{今井|いまい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もうすぐ、試合が{始|はじ}まりますね。中に入りましょう。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。ちょっとトイレに（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{今井|いまい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですよ。じゃあ、私は、{先|さき}に入っていますね。</span></span>',
   opts:['行きますか。','行きませんか。','行きたいんですが…。','行ってください。'], a:2,
   main:['V-たいんですが…'], sub:['もうすぐ','試合','始まる','中','入る','V-ましょう','すみません','ちょっと','トイレ','行きます','V-ませんか','V-てください','いい','じゃあ','私','先に','V-ています ①'],
   ex:'「{行|い}きたいんですが…」です。あなたは、トイレに{行|い}きたいです。{今井|いまい}さんの{返事|へんじ}は「いいですよ」です。{今井|いまい}さんは、{先|さき}に{入|はい}ります。',
   exId:'👉 V-たいんですが… = minta izin dengan halus<br>✕ {行|い}きますか・{行|い}きませんか → bertanya / mengajak Imai-san<br>✕ {行|い}ってください → menyuruh Imai-san<br>📖 Bab 8 (V-たいんですが…)'},
- {id:'E4', scene:'Hari Sabtu. Anda janji bertemu Farid-san, teman asrama Anda, di Stasiun Wakakusa. Anda menunggu di stasiun, lalu menelepon Farid-san.', sceneEn:'',
+ {id:'E4', scene:'Anda menunggu Farid-san, teman asrama Anda, di Stasiun Wakakusa, lalu menelepon.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし、ファリドさん。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ファリド：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ、まだです。今、バスの中です。</span></span>',
   opts:['いっしょに駅に行きませんか。','今、どこにいますか。','もう、駅に着きましたか。','何時に着きますか。'], a:2,
   main:['もうV-ました'], sub:['もしもし','いっしょに','駅','行きます','V-ませんか','今','どこ','います','着く','もう','何時','いえ／いいえ','まだ','バス','中'],
   ex:'「もう、{駅|えき}に{着|つ}きましたか」です。ファリドさんの{返事|へんじ}は「いいえ、まだです」です。',
   exId:'👉 もう V-ましたか → いいえ、まだです<br>✕ {今|いま}、どこにいますか・{何時|なんじ}に{着|つ}きますか → jawabannya bukan いいえ<br>✕ いっしょに{駅|えき}に{行|い}きませんか → Anda sudah di stasiun<br>📖 Bab 8 (もうV-ました)'},
  {id:'E5', scene:'Di Kebun Binatang Wakakusa. Anda dan Farid-san sudah makan siang.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">ファリド：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{次|つぎ}は、何を見ますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ファリド：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。サルは、あっちですよ。</span></span>',
-  opts:['サルを、もう見ましたか。','サルは、かわいかったですね。','サルを、見たことがありますか。','サルは、どうですか。'], a:3,
-  main:['Nはどうですか？'], sub:['次','何','見ます','サル','もう','かわいい','V-たことがあります','どう','いい','あっち'],
-  ex:'「サルは、どうですか」です。あなたは、{次|つぎ}にサルを{見|み}たいです。ファリドさんの{返事|へんじ}は「いいですね」です。',
-  exId:'👉 Nはどうですか = bagaimana kalau N?<br>✕ サルを、もう{見|み}ましたか・{見|み}たことが〜 → bertanya, bukan usul<br>✕ サルは、かわいかったですね → sudah melihat<br>📖 Bab 7 (Nはどうですか)'},
- {id:'E6', scene:'Hari Minggu jam 11. Anda janji bertemu Imai-san di depan Taman Wakakusa, tetapi Anda belum sampai. Imai-san menelepon Anda.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">ファリド：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{次|つぎ}は、何を見ますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ファリド：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。日本の{鳥|とり}は、あっちですよ。</span></span>',
+  opts:['日本の{鳥|とり}を、もう見ましたか。','日本の{鳥|とり}は、かわいかったですね。','日本の{鳥|とり}を、見たことがありますか。','日本の{鳥|とり}は、どうですか。'], a:3,
+  main:['Nはどうですか？'], sub:['次','何','見ます','鳥','もう','かわいい','V-たことがあります','どう','いい','あっち','日本'],
+  ex:'「{日本|にほん}の{鳥|とり}は、どうですか」です。あなたは、{次|つぎ}に{日本|にほん}の{鳥|とり}を{見|み}たいです。ファリドさんの{返事|へんじ}は「いいですね」です。',
+  exId:'👉 Nはどうですか = bagaimana kalau N?<br>✕ {日本|にほん}の{鳥|とり}を、もう{見|み}ましたか・{見|み}たことが〜 → bertanya, bukan usul<br>✕ {日本|にほん}の{鳥|とり}は、かわいかったですね → sudah melihat<br>📖 Bab 7 (Nはどうですか)'},
+ {id:'E6', scene:'Anda janji bertemu Imai-san jam 11, tetapi belum sampai. Imai-san menelepon Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{今井|いまい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし、{大丈夫|だいじょうぶ}ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{今井|いまい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。近くに、何が見えますか。</span></span>',
   opts:['ねぼうしました。','道に{迷|まよ}いました。','電車が{遅|おく}れました。','今日は、行くことができません。'], a:1,
   main:['待ち合わせのことば（急ぐ・連絡する・事故・遅れる・集合・道に迷う・まちがえる）'], sub:['もしもし','大丈夫（な）','すみません','ねぼうする','道に迷う','電車','遅れる','今日','行きます','V-ることができます','そうですか','近く','何','見える'],
@@ -722,10 +733,11 @@ const LEX = {
     '新しい',
     'だれ','知る','子ども','野球','好き（な）','国','ナA-です／イA-いです から','何階','飲み物','店',
     '案内する','雪','けんか','遊ぶ','大変（な）','みなさん','ぜひ','暑い','ねぼうする','じゃあ','パン','どうぞ','遅れる','体育館','また','月曜日','来週','なる','すぐ','あと','お茶','この','町','もうすぐ','ちょっと','トイレ','次','あっち','大丈夫（な）','道に迷う','どうやって',
-    'わかります','先月','サル','かわいい','イベント','毎週','スクリーン',
+    'わかります','先月','かわいい','イベント','毎週','スクリーン',
     '晴れ','S1から、S2','会います',
     '博物館',
-    '安い','にぎやか（な）','母'],
+    '安い','にぎやか（な）','母',
+    '鳥'],
   taishogai:['今井・ファリド・石原・山中・イルハム（まとめの人）','ねこと海（映画の名前）','わかくさ寮・わかくさ駅・わかくさ公園・わかくさ動物園・わかくさ映画館・わかくさ温泉・わかくさ博物館（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
@@ -949,10 +961,11 @@ const WORD_ID = {
   '大丈夫（な）':'tidak apa-apa, baik-baik saja',
   '道に迷う':'tersesat (tidak tahu jalan)',
   'どうやって':'bagaimana caranya',
-'わかります':'mengerti, tahu','先月':'bulan lalu','サル':'monyet','かわいい':'lucu, imut','イベント':'acara','毎週':'setiap minggu','スクリーン':'studio (ruang menonton film di bioskop)',
+'わかります':'mengerti, tahu','先月':'bulan lalu','かわいい':'lucu, imut','イベント':'acara','毎週':'setiap minggu','スクリーン':'studio (ruang menonton film di bioskop)',
 '晴れ':'cerah','S1から、S2':'karena S1, (maka) S2: 暑いですから、海に行きます','会います':'bertemu',
 '博物館':'museum',
-'安い':'murah','にぎやか（な）':'ramai, meriah','母':'ibu (saya)'};
+'安い':'murah','にぎやか（な）':'ramai, meriah','母':'ibu (saya)',
+'鳥':'burung'};
 const WORD_READING = {
   '待ち合わせのことば（急ぐ・連絡する・事故・遅れる・集合・道に迷う・まちがえる）':'まちあわせのことば（いそぐ・れんらくする・じこ・おくれる・しゅうごう・みちにまよう・まちがえる）',
   '出かけるときのことば（やる・お腹がすく・足りない・感動する・難しい）':'でかけるときのことば（やる・おなかがすく・たりない・かんどうする・むずかしい）',
@@ -1095,7 +1108,8 @@ const WORD_READING = {
   '先月':'せんげつ','毎週':'まいしゅう',
   '晴れ':'はれ','会います':'あいます',
   '博物館':'はくぶつかん',
-  '安い':'やすい','母':'はは'};
+  '安い':'やすい','母':'はは',
+  '鳥':'とり'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
@@ -1357,6 +1371,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = [];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1374,7 +1418,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1410,7 +1454,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1431,7 +1475,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

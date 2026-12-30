@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -586,10 +597,10 @@ const SECTIONS = [
   ex:'「こちらこそ、いつもお{世話|せわ}になっています」です。{仕事|しごと}で、いつもいっしょにしている{会社|かいしゃ}の{人|ひと}に{言|い}います。「お{世話|せわ}になりました」は{最後|さいご}の{日|ひ}のあいさつ、「おかげさまで」は「{仕事|しごと}は、どうですか」などと{聞|き}かれたときの{返事|へんじ}です。',
   exId:'👉 「いつもありがとうございます」→ balas: こちらこそ + いつもお{世話|せわ}になっています<br>✕ おかげさまで → jawaban saat ditanya kabar<br>✕ いつもお{世話|せわ}になりました → saat berpisah<br>📖 Bab 17 (こちらこそ・お{世話|せわ}になっています)'},
  {id:'E2',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{池田|いけだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今度の日曜日、うちに{遊|あそ}びに来ませんか。お昼ご{飯|はん}を、いっしょに食べましょう。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。（　　）</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{池田|いけだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今度の日曜日、うちに{遊|あそ}びに来ませんか。お昼ご{飯|はん}を、ごちそうしますよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。（　　）</span></span>',
   opts:['楽しみです。','楽しかったです。','楽しいです。','がんばってください。'], a:0,
   ask:'Pilih ucapan yang cocok.',
-  main:['お祝いと別れのあいさつ（楽しみですね・おめでとう・お元気で）'], sub:['楽しみですね','楽しい','がんばってください','今度','日曜日','うち','遊びに来る','V-ませんか？','昼ご飯','いっしょに','食べます','V-ましょう','ありがとうございます'],
+  main:['お祝いと別れのあいさつ（楽しみですね・おめでとう・お元気で）'], sub:['楽しみですね','楽しい','がんばってください','今度','日曜日','うち','遊びに来る','V-ませんか？','昼ご飯','食べます','V-ましょう','ありがとうございます','ごちそうする'],
   ex:'「{楽|たの}しみです」です。これからのことを、{楽|たの}しく{待|ま}っています。「{楽|たの}しいです・{楽|たの}しかったです」は、{今|いま}していること・したことに{言|い}います。',
   exId:'👉 diajak (acara nanti) → {楽|たの}しみです<br>✕ {楽|たの}しいです・{楽|たの}しかったです → sedang / sudah<br>✕ がんばってください → sebelum ujian, dll.<br>📖 Bab 18 ({楽|たの}しみですね)'},
  {id:'E3', scene:'Di restoran dekat asrama. Anda membayar di kasir, lalu akan keluar.', sceneEn:'',
@@ -605,13 +616,13 @@ const SECTIONS = [
   main:['お祝いと別れのあいさつ（楽しみですね・おめでとう・お元気で）'], sub:['おめでとう（ございます）','それは、よかったですね','ありがとうございます','楽しみですね','今日','私','誕生日','～んです ①','そうですか'],
   ex:'「おめでとうございます」です。{誕生日|たんじょうび}の{人|ひと}に{言|い}います。',
   exId:'👉 ulang tahun → おめでとうございます<br>✕ よかったですね → kabar baik (sudah sembuh, dll.), bukan ulang tahun<br>✕ ありがとうございます → yang diberi selamat<br>✕ {楽|たの}しみですね → untuk nanti<br>📖 Bab 18 (おめでとう（ございます）)'},
- {id:'E5', scene:'Minggu depan, anak laki-laki Ikeda-san pergi belajar ke Indonesia. Hari ini dia datang ke asrama Anda untuk bertanya tentang kehidupan di Indonesia.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{池田|いけだ}さんの{息子|むすこ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日は、よろしくお願いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）。食堂で、話しましょう。こちらです。</span></span><br>……<br><span style="display:inline-flex"><span style="flex:none">{息子|むすこ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシアの生活のことが、よくわかりました。じゃあ、帰ります。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。インドネシアでも、（　イ　）。</span></span>',
-  opts:['ア　おじゃまします<br>イ　お幸せに','ア　いらっしゃい<br>イ　お幸せに','ア　おじゃまします<br>イ　お元気で','ア　いらっしゃい<br>イ　お元気で'], a:3, short:false,
+ {id:'E5', scene:'Anak Ikeda-san datang ke asrama Anda. Minggu depan ia pergi belajar ke Indonesia.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{池田|いけだ}さんの{息子|むすこ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日は、よろしくお願いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）。食堂で、話しましょう。こちらです。</span></span><br>……<br><span style="display:inline-flex"><span style="flex:none">{息子|むすこ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシアの生活のことが、よくわかりました。ありがとうございました。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ。インドネシアでも、（　イ　）。</span></span>',
+  opts:['ア　おじゃまします<br>イ　お{大事|だいじ}に','ア　いらっしゃい<br>イ　お{大事|だいじ}に','ア　おじゃまします<br>イ　お元気で','ア　いらっしゃい<br>イ　お元気で'], a:3, short:false,
   ask:'Pilih kata yang cocok untuk ア dan イ.',
-  main:['人に会う・人の家のあいさつ（こちらこそ・お世話になっています・ごちそうさまでした・いらっしゃい・ごめんください）','お祝いと別れのあいさつ（楽しみですね・おめでとう・お元気で）'], sub:['いらっしゃい','おじゃまします','お元気で','お幸せに','息子さん','今日','（どうぞ）よろしくお願いします','食堂','話す','V-ましょう','こちら','インドネシア','生活','こと','よく','わかる','じゃあ','帰る','はい','でも'],
+  main:['人に会う・人の家のあいさつ（こちらこそ・お世話になっています・ごちそうさまでした・いらっしゃい・ごめんください）','お祝いと別れのあいさつ（楽しみですね・おめでとう・お元気で）'], sub:['いらっしゃい','おじゃまします','お元気で','お大事に','息子さん','今日','（どうぞ）よろしくお願いします','食堂','話す','V-ましょう','こちら','インドネシア','生活','こと','よく','わかる','でも','ありがとうございました','いいえ'],
   ex:'ア「いらっしゃい」、イ「お{元気|げんき}で」です。',
-  exId:'👉 ア: tamu datang ke asrama Anda → いらっしゃい ・ イ: berpisah lama → お{元気|げんき}で<br>✕ ア　おじゃまします → diucapkan tamu<br>✕ イ　お{幸|しあわ}せに → untuk orang yang menikah<br>📖 Bab 17 (いらっしゃい) & 18 (お{元気|げんき}で)'},
+  exId:'👉 ア: tamu datang ke asrama Anda → いらっしゃい ・ イ: berpisah lama → お{元気|げんき}で<br>✕ ア　おじゃまします → diucapkan tamu<br>✕ イ　お{大事|だいじ}に → untuk orang sakit<br>📖 Bab 17 (いらっしゃい) & 18 (お{元気|げんき}で)'},
  {id:'E6', scene:'Di tempat kerja. Ota-san, senior Anda, memberi Anda sebuah buku.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{太田|おおた}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">前に、料理が好きだと言っていましたね。この日本の料理の本、私は、もう使いませんから、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。（　　）</span></span>',
   opts:['お元気で。','{大切|たいせつ}にします。','お{大事|だいじ}に。','ごちそうさまでした。'], a:1,
@@ -697,7 +708,7 @@ const LEX = {
     '来週','本','こちらこそ','お世話になっています','お世話になりました','本当に','おかげさまで','いえ、けっこうです','こんにちは','いつも',
     '楽しみですね','いらっしゃい','お先に失礼します','お大事に','今度','うち','遊びに来る','V-ませんか？','昼ご飯','いっしょに',
     'V-ましょう','ごちそうさまでした','いただきます','おやすみ（なさい）','お腹がいっぱい（な）','おめでとう（ございます）','がんばってください','これ','プレゼント','お元気で',
-    'おじゃましました','お幸せに','お疲れさま（でした）','ありがとうございました','いろいろ（な）','～から','では','また','月曜日','何時',
+    'おじゃましました','お疲れさま（でした）','ありがとうございました','いろいろ（な）','～から','では','また','月曜日','何時',
     '半','持って行く','V-るといいです（よ）','写真','お母さん','あなた','持って来る','コーヒー','何曜日','レストラン',
     'V-ることができます','土曜日','火曜日','ただ','ジュース','デザート','サービス','半額','友だち','メッセージ',
     'お祝い','2人','いい','前','よく','飲む','使う','カップ','すてき（な）','V-たいです',
@@ -714,8 +725,7 @@ const LEX = {
     'おじいさん',
     'はじめまして','日本語','冬','暖かい','旅行','休憩（する）','連絡する','休み','兄','姉','お知らせ','楽しい','それは、よかったですね','おじゃまします','入る','ごめんください','上がる',
     'いいえ','生活','こと','ようこそ','メール','曜日','返事',
-    'じゃあ',
-    'うれしい','聞く','こちら'],
+    'うれしい','聞く','こちら','ごちそうする'],
   taishogai:['池田・太田・カルティカ・ヨハン・杉本・ウィダ・イフサン（まとめの人）','ききょう寮・ききょう工場・ききょう駅・大翔（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
@@ -918,7 +928,6 @@ const WORD_ID = {
   'プレゼント':'hadiah',
   'お元気で':'jaga diri baik-baik (saat berpisah lama)',
   'おじゃましました':'permisi, maaf sudah mengganggu (saat pulang dari rumah orang)',
-  'お幸せに':'semoga bahagia (kepada orang yang menikah)',
   'お疲れさま（でした）':'salam di tempat kerja (terima kasih atas kerja kerasnya)',
   'ありがとうございました':'terima kasih (atas yang sudah dilakukan)',
   'いろいろ（な）':'bermacam-macam (いろいろな + kata benda)',
@@ -969,8 +978,9 @@ const WORD_ID = {
 'おじいさん':'kakek',
 'はじめまして':'salam saat pertama kali bertemu','日本語':'bahasa Jepang','冬':'musim dingin','暖かい':'hangat (udara)','旅行':'perjalanan, jalan-jalan','休憩（する）':'istirahat (sebentar)','連絡する':'menghubungi, memberi kabar','休み':'libur','兄':'kakak laki-laki (saya)','姉':'kakak perempuan (saya)','お知らせ':'pengumuman, pemberitahuan','楽しい':'menyenangkan','それは、よかったですね':'syukurlah, bagus ya (untuk yang sudah terjadi)','おじゃまします':'permisi (saat masuk ke rumah orang)','入る':'masuk (公園に入る; 角を右に入る = belok masuk ke jalan)','ごめんください':'permisi (di depan pintu rumah orang)','上がる':'masuk (ke rumah, naik dari genkan)',
 'いいえ':'tidak; bukan','生活':'kehidupan','こと':'hal','ようこそ':'selamat datang','メール':'email','曜日':'hari (Senin, Selasa, ...)','返事':'balasan',
-'じゃあ':'kalau begitu',
-'うれしい':'senang, gembira','聞く':'mendengar (音を聞く); bertanya (人に聞く)','こちら':'di sini (sopan)'};
+
+'うれしい':'senang, gembira','聞く':'mendengar (音を聞く); bertanya (人に聞く)','こちら':'di sini (sopan)',
+'ごちそうする':'mentraktir'};
 const WORD_READING = {
   '家族と人の家のことば（米・調味料・息子・経験・といいます）':'かぞくとひとのいえのことば（こめ・ちょうみりょう・むすこ・けいけん・といいます）',
   'お祝いと別れのことば（相手・これまで・あいさつ・帰国）':'おいわいとわかれのことば（あいて・これまで・あいさつ・きこく）',
@@ -1090,7 +1100,6 @@ const WORD_READING = {
   '昼ご飯':'ひるごはん',
   'お腹がいっぱい（な）':'おなかがいっぱい（な）',
   'お元気で':'おげんきで',
-  'お幸せに':'おしあわせに',
   'お疲れさま（でした）':'おつかれさま（でした）',
   '月曜日':'げつようび',
   '何時':'なんじ',
@@ -1381,6 +1390,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = ['C2','C4','C7'];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1398,7 +1437,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1434,7 +1473,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1455,7 +1494,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

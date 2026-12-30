@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -455,7 +466,7 @@ const PASSAGES = {
     <p><b>{鈴木|すずき}</b><br>{来週|らいしゅう}の{日曜日|にちようび}は、バーベキューですね。{肉|にく}、{飲|の}み{物|もの}、{焼|や}きそばの{材料|ざいりょう}、お{皿|さら}とコップ、{果物|くだもの}、ごみ{袋|ぶくろ}が{必要|ひつよう}です。みなさん、{何|なに}を{持|も}って{行|い}きますか。</p>
     <p><b>リナ</b><br>{飲|の}み{物|もの}は、{私|わたし}が{買|か}って{行|い}きます。お{茶|ちゃ}と{水|みず}でいいですか。</p>
     <p><b>ニア</b><br>{私|わたし}は、{焼|や}きそばの{材料|ざいりょう}を{持|も}って{行|い}きます。みんなで{作|つく}りましょう。</p>
-    <p><b>{鈴木|すずき}</b><br>ありがとうございます。{肉|にく}とごみ{袋|ぶくろ}は、{私|わたし}が{買|か}って{行|い}きますね。{紙|かみ}のお{皿|さら}とコップも、{家|いえ}から{持|も}って{行|い}きます。</p>
+    <p><b>{鈴木|すずき}</b><br>ありがとうございます。{肉|にく}とごみ{袋|ぶくろ}は、{私|わたし}が{買|か}って{行|い}きますね。{紙|かみ}のお{皿|さら}とコップと、わりばしも、{家|いえ}から{持|も}って{行|い}きます。リナさん、{飲|の}み{物|もの}は、{冷|ひ}やして{持|も}って{来|き}てくださいね。</p>
     <p><b>アディ</b><br>わかりました。じゃあ、{足|た}りない{物|もの}は、{私|わたし}が{買|か}って{行|い}きますね。</p>
   </div></div>`,
 
@@ -493,15 +504,15 @@ const SECTIONS = [
   ex:'「コップ」です。',
   exId:'✅ コップ = gelas (untuk minum air)<br>✕ ちゃわん = mangkuk nasi<br>✕ ペットボトル = botol plastik<br>✕ スプーン = sendok'},
  {id:'A3', pic:PIC.ringo, stem:'{何|なん}ですか。',
-  opts:['りんご','トマト','なし','みかん'], a:0,
-  main:['りんご'], sub:['トマト','梨','みかん'],
+  opts:['りんご','トマト','ぶどう','みかん'], a:0,
+  main:['りんご'], sub:['トマト','ぶどう','みかん'],
   ex:'「りんご」です。',
-  exId:'✅ りんご = apel (merah, di pohon)<br>✕ トマト = tomat<br>✕ なし ({梨|なし}) = pir Jepang (kuning kecokelatan)<br>✕ みかん = jeruk mandarin (oranye)'},
+  exId:'✅ りんご = apel (merah, di pohon)<br>✕ トマト = tomat<br>✕ ぶどう = anggur (kecil, banyak dalam satu tandan)<br>✕ みかん = jeruk mandarin (oranye)'},
  {id:'A4', pic:PIC.ebi, stem:'{何|なん}ですか。',
-  opts:['カニ','ホタテ','エビ','さかな'], a:2,
-  main:['エビ'], sub:['カニ','ホタテ','魚'],
+  opts:['カニ','イカ','エビ','さかな'], a:2,
+  main:['エビ'], sub:['カニ','イカ','魚'],
   ex:'「エビ」です。',
-  exId:'✅ エビ = udang<br>✕ カニ = kepiting<br>✕ ホタテ = kerang (scallop)<br>✕ さかな ({魚|さかな}) = ikan'},
+  exId:'✅ エビ = udang<br>✕ カニ = kepiting<br>✕ イカ = cumi-cumi<br>✕ さかな ({魚|さかな}) = ikan'},
  {id:'A5', pic:PIC.seafood, stem:'{何|なん}の{絵|え}ですか。',
   opts:['にく','くだもの','シーフード','すし'], a:2,
   main:['シーフード'], sub:['肉','果物','すし'],
@@ -540,6 +551,13 @@ const SECTIONS = [
   main:['両方'], sub:['焼き鳥','塩','たれ','好き','買います','少し','先に','一度'],
   ex:'「{両方|りょうほう}」です。{塩|しお}とたれの2つを{買|か}います。3つ{以上|いじょう}なら「{全部|ぜんぶ}」です。',
   exId:'👉 りょうほう ({両方|りょうほう}) = keduanya (2 hal)<br>✅ {塩|しお}もたれも → {両方|りょうほう}{買|か}いましょう<br>✕ {少|すこ}し = sedikit<br>✕ {先|さき}に = lebih dulu<br>✕ {一度|いちど} = sekali<br>📝 3 hal atau lebih → {全部|ぜんぶ}'},
+ {id:'B9', scene:'Makan siang di rumah Sato-san, teman Anda.',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。でも、ご{飯|はん}が、ちょっと{多|おお}い。</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、{残|のこ}してね。だいじょうぶだよ。</span></span>',
+  opts:['がんばって、{全部|ぜんぶ}{食|た}べます。','{全部|ぜんぶ}は、{食|た}べません。','ご{飯|はん}は、ぜんぜん{食|た}べません。','もっと、{食|た}べます。'], a:1,
+  ask:'あなたは、どうしますか。', askId:'Apa yang Anda lakukan?',
+  main:['残す'], sub:['だいじょうぶ（な）','ご飯','ちょっと','買います','食べます','全部'],
+  ex:'「{残|のこ}す」は、{全部|ぜんぶ}は{食|た}べないことです。{少|すこ}し{食|た}べて、{少|すこ}し{残|のこ}します。',
+  exId:'👉 {残|のこ}してね = sisakan saja, ya<br>✅ {全部|ぜんぶ}は、{食|た}べません = tidak dimakan semuanya<br>✕ {全部|ぜんぶ}{食|た}べます = menghabiskan semua<br>✕ ぜんぜん{食|た}べません = tidak makan nasi sama sekali<br>✕ もっと、{食|た}べます = makan lebih banyak lagi'},
  {id:'B6', stem:'（{会社|かいしゃ}のパーティーで）<br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、おさけは、どうですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。おさけは、ちょっと……。（　　）は、{何|なに}がありますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おちゃとジュースがありますよ。</span></span>',
   opts:['コーヒー','ソフトドリンク','デザート','ソフトクリーム'], a:1,
   main:['ソフトドリンク'], sub:['会社','パーティー','お酒','～はちょっと…','何','あります','お茶','ジュース','コーヒー','デザート','ソフトクリーム'],
@@ -554,7 +572,14 @@ const SECTIONS = [
   opts:['チョコレート','チョケレト','チョコレト','チョケレート'], a:0,
   main:['チョコレート'], sub:['会社','パーティー','準備','お菓子','何','買います','どう'],
   ex:'「チョコレート」です。「チョ・コ・レー・ト」です。インドネシア{語|ご}の cokelat とちがって、「コ」で、「レー」は{長|なが}くのばします。',
-  exId:'👉 チョコレート = cokelat<br>✅ チョコレート → チョ・コ・レー・ト<br>✕ チョケレート・チョケレト → bukan ケ (ke), tetapi コ (ko)<br>✕ チョコレト・チョケレト → レー dibaca panjang (rē)'}]},
+  exId:'👉 チョコレート = cokelat<br>✅ チョコレート → チョ・コ・レー・ト<br>✕ チョケレート・チョケレト → bukan ケ (ke), tetapi コ (ko)<br>✕ チョコレト・チョケレト → レー dibaca panjang (rē)'},
+ {id:'B10',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このジュースは、バーベキューまで、ひやしてください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、わかりました。</span></span>',
+  opts:['テーブルの{上|うえ}に{置|お}きます。','{袋|ふくろ}に{入|い}れます。','{車|くるま}に{入|い}れます。','{冷蔵庫|れいぞうこ}に{入|い}れます。'], a:3,
+  ask:'どうしますか。', askId:'Apa yang Anda lakukan?',
+  main:['冷やす'], sub:['バーベキュー','ジュース','冷蔵庫','焼く','作る','売る','わかりました','入れる','車'],
+  ex:'「ひやす」は、{冷|つめ}たくすることです。{冷蔵庫|れいぞうこ}に{入|い}れます。',
+  exId:'👉 ひやします（{冷|ひ}やします） = mendinginkan<br>✅ {冷蔵庫|れいぞうこ} = kulkas<br>✕ テーブル = meja<br>✕ {袋|ふくろ} = kantong<br>✕ {車|くるま} = mobil'}]},
 {k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'6{分|ぷん}',
  instr:{jp:'{漢字|かんじ}のことばの{問題|もんだい}です。', en:'Soal tentang kata-kata kanji bab ini.'}, items:[
  {id:'C1', stem:'（{工場|こうじょう}の{食堂|しょくどう}の{紙|かみ}）<br>（　　）は、{無料|むりょう}です。このコップを{使|つか}ってください。',
@@ -600,7 +625,28 @@ const SECTIONS = [
   ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk bagian kosong.',
   main:['皿','お皿'], sub:['寮','食堂','紙','食事','Nのあと（で）、～','コップ','ここ','置いて（ください）','お金','材料','野菜'],
   ex:'「お皿」です。{食|た}べたあと、お皿とコップを、{決|き}まった{所|ところ}に{置|お}きます。',
-  exId:'✅ お皿 = piring (コップ = gelas)<br>✕ お{金|かね} = uang<br>✕ {材料|ざいりょう} = bahan<br>✕ {野菜|やさい} = sayur<br>📝 {食事|しょくじ} = makan / {置|お}く = menaruh'}]},
+  exId:'✅ お皿 = piring (コップ = gelas)<br>✕ お{金|かね} = uang<br>✕ {材料|ざいりょう} = bahan<br>✕ {野菜|やさい} = sayur<br>📝 {食事|しょくじ} = makan / {置|お}く = menaruh'},
+ {id:'C10',
+  stem:'（お{菓子|かし}の{袋|ふくろ}の、アレルギーの{字|じ}を{読|よ}みます）<br>{木村|きむら}さんの{子|こ}どもは、パンも、うどんも、{食|た}べることができません。どの{字|じ}があるお{菓子|かし}が、だめですか。',
+  opts:['卵','小麦','牛肉','豚肉'], a:1,
+  ask:'{袋|ぶくろ}の{漢字|かんじ}を{見|み}て、{選|えら}びましょう。', askId:'Lihat kanji di bungkusnya. Pilih yang cocok.',
+  main:['小麦'], sub:['アレルギー','お菓子','パン','卵','だめ（な）','読みます','牛肉','豚肉'],
+  ex:'「{小麦|こむぎ}」です。パンも、うどんも、{小麦|こむぎ}で{作|つく}ります。',
+  exId:'👉 パン、うどん = dibuat dari tepung gandum<br>✅ {小麦|こむぎ}（こむぎ） = gandum<br>✕ {卵|たまご}（たまご） = telur<br>✕ {牛肉|ぎゅうにく}（ぎゅうにく） = daging sapi<br>✕ {豚肉|ぶたにく}（ぶたにく） = daging babi'},
+ {id:'C11',
+  stem:'（{食品|しょくひん}の{紙|かみ}）<br>「{豚肉|ぶたにく}が<u class="target">含まれて</u>います。」',
+  opts:['{豚肉|ぶたにく}がだめな{人|ひと}も、{食|た}べることができます。','この{豚肉|ぶたにく}は、もう{焼|や}きました。','{豚肉|ぶたにく}がだめな{人|ひと}は、{食|た}べることができません。','この{豚肉|ぶたにく}は、とても{新|あたら}しいです。'], a:2,
+  ask:'この{紙|かみ}を{読|よ}んで、{何|なに}がわかりますか。', askId:'Apa yang bisa diketahui dari kertas ini?',
+  main:['含まれる'], sub:['豚肉','紙','焼く','何','だめ（な）','人','V-ることができます'],
+  ex:'「{豚肉|ぶたにく}が{含|ふく}まれています」ですから、{豚肉|ぶたにく}がだめな{人|ひと}は、{食|た}べることができません。',
+  exId:'✅ {含|ふく}まれています（ふくまれています） = mengandung<br>✕ {食|た}べることができます = bisa dimakan<br>✕ もう{焼|や}きました = sudah dipanggang<br>✕ {新|あたら}しいです = segar<br>📝 {豚肉|ぶたにく}がだめな{人|ひと} = orang yang tidak makan babi'},
+ {id:'C12',
+  stem:'（{肉|にく}の{袋|ふくろ}の{紙|かみ}）<br>「{家|いえ}に{帰|かえ}って、すぐに<u class="target">冷凍</u>してください。」',
+  opts:['アイスクリームと{同|おな}じ{所|ところ}に{置|お}きます。','{牛乳|ぎゅうにゅう}やジュースと{同|おな}じ{所|ところ}に{置|お}きます。','すぐに、ぜんぶ{焼|や}きます。','{電子|でんし}レンジで、{温|あたた}めます。'], a:0,
+  ask:'どうしますか。', askId:'Apa yang Anda lakukan?',
+  main:['冷凍'], sub:['焼く','すぐ','アイスクリーム','ジュース','牛乳','紙','肉','電子レンジ','温めます','置いて（ください）','家'],
+  ex:'「{冷凍|れいとう}」は、アイスクリームのように、とても{冷|つめ}たくすることです。',
+  exId:'✅ {冷凍|れいとう}（れいとう） = beku → taruh di freezer<br>✕ {牛乳|ぎゅうにゅう}やジュース → dingin, tetapi tidak beku<br>✕ {焼|や}きます = memanggang<br>✕ {温|あたた}めます = menghangatkan<br>📝 {肉|にく}の{袋|ふくろ} = bungkus daging'}]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'8{分|ぷん}',
  instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。「Arti」がある{問題|もんだい}は、{同|おな}じ{意味|いみ}になるように{書|か}きましょう。', en:'Lengkapi bagian kosong supaya percakapannya nyambung. Kalau ada 「Arti」, ikuti artinya.'}, items:[
  {id:'D1', scene:'Di kantor. Besok ada pesta di rumah Sato-san. Nia-san tidak ikut.', stem:'<span style="display:inline-flex"><span style="flex:none">ニアさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}は、パーティーですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{佐藤|さとう}さんの{家|いえ}に、{飲|の}み{物|もの}を（　　）。</span></span>',
@@ -628,12 +674,12 @@ const SECTIONS = [
   main:['Nのほうがいいです','鶏肉'], sub:['牛肉','あります','ちょっと','高い','苦手（な）'],
   ex:'「{鶏肉|とりにく}のほうがいいです」です。{牛肉|ぎゅうにく}は{高|たか}いですから、{鶏肉|とりにく}を{選|えら}びます。',
   exId:'👉 Nのほうがいいです = lebih baik N<br>✅ {牛肉|ぎゅうにく}は{高|たか}い (mahal) → {鶏肉|とりにく}のほう<br>✕ {牛肉|ぎゅうにく}のほう → tidak cocok dengan “mahal”<br>✕ ～は{苦手|にがて}です = kurang suka (bukan soal harga)<br>📝 {鶏肉|とりにく} = daging ayam'},
- {id:'D6', type:'input', cue:'A: Gelasnya tidak ada, ya. B: Saya ambil dari mobil, lalu kembali ke sini.', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">コップがありませんね。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}が{車|くるま}から（　　）。</span></span>',
-  accept:['取って来ます','とって来ます','取ってきます','とってきます','取って来ますね','取ってきますね','とってきますね','取って来ますよ','取ってきますよ','とってきますよ','とって来ますよ','とって来ますね','持って来ます','持ってきます','もってきます','もって来ます','持って来ますね','持ってきますね','もってきますね','持って来ますよ','持ってきますよ','もってきますよ'], answers:['{取|と}って{来|き}ます'],
+ {id:'D6', type:'input', cue:'A: Gelasnya tidak ada, ya. B: Akan saya bawakan dari mobil.', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">コップがありませんね。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}が{車|くるま}から（　　）。</span></span>',
+  accept:['持って来ます','持ってきます','もってきます','もって来ます','持って来ますね','持ってきますね','もってきますね','持って来ますよ','持ってきますよ','もってきますよ','取って来ます','とって来ます','取ってきます','とってきます','取って来ますね','取ってきますね','とってきますね','取って来ますよ','取ってきますよ','とってきますよ','とって来ますよ','とって来ますね','持って来ましょう','持って来ましょうか','持ってきましょう','持ってきましょうか','もってきましょう','もってきましょうか','もって来ましょう','もって来ましょうか','取って来ましょう','取って来ましょうか','取ってきましょう','取ってきましょうか','とってきましょう','とってきましょうか','とって来ましょう','とって来ましょうか'], answers:['{持|も}って{来|き}ます'],
   ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.',
   main:['V-て来ます'], sub:['コップ','あります','私','車','取って（ください）'],
-  ex:'「{取|と}って{来|き}ます」です。{車|くるま}でコップを{取|と}って、ここにもどります。「{持|も}って{来|き}ます」もいいです。',
-  exId:'👉 V-て + {来|き}ます = V dulu, lalu kembali ke sini<br>✅ {取|と}って{来|き}ます = ambil, lalu kembali<br>📝 {持|も}って{来|き}ます juga benar<br>✕ とりて → ○ とって (Grup 1: -る → -って)'},
+  ex:'「{持|も}って{来|き}ます」です。{車|くるま}からコップを{持|も}って、ここにもどります。「{取|と}って{来|き}ます」もいいです。',
+  exId:'👉 V-て + {来|き}ます = V dulu, lalu kembali ke sini<br>✅ {持|も}って{来|き}ます = membawa ke sini<br>📝 {取|と}って{来|き}ます (mengambil, lalu kembali) juga benar<br>✕ もちて → ○ もって (Grup 1: 〜つ → 〜って)'},
  {id:'D5', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}のパーティーで、{何|なに}を{作|つく}りましょうか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）。{田中|たなか}さんの{料理|りょうり}は、いつもおいしいですから。</span></span>',
   opts:['{何|なん}でもいいですよ','{何|なに}か{買|か}いましょう','{何|なに}もほしくないです','{何|なに}がいいですか'], a:0,
   main:['【疑問詞】でもいいです'], sub:['明日','パーティー','何','作る','V-ましょうか？','料理','いつも','おいしい','何か','買います','ほしい','いい'],
@@ -645,9 +691,15 @@ const SECTIONS = [
   main:['V-て行きます','持って行く'], sub:['明日','バーベキュー','ごみ袋','私','家'],
   ex:'「{持|も}って{行|い}きます」です。{家|いえ}のごみ{袋|ぶくろ}を{持|も}って、バーベキューに{行|い}きます。',
   exId:'👉 {持|も}って + {行|い}きます = membawa ke sana<br>✅ {家|いえ}から{持|も}って{行|い}きます = membawa dari rumah ke sana<br>✕ {持|も}って{来|き}ます → membawa ke sini (tempat bicara sekarang)<br>✕ もちて → ○ もって (Grup 1: -つ → -って)'},
- {id:'D11', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{佐藤|さとう}さんの{家|いえ}には、{電車|でんしゃ}で{行|い}きましょうか。{車|くるま}で{行|い}きましょうか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{飲|の}み{物|もの}をたくさん{持|も}って{行|い}きますから、（　　）。</span></span>',
+ {id:'D12',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{来週|らいしゅう}、{国|くに}から、{母|はは}が{来|き}ます。{母|はは}を、{動物園|どうぶつえん}に（　　）。</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。</span></span>',
+  opts:['{持|も}って{行|い}きます','{連|つ}れて{行|い}きます','{買|か}って{行|い}きます','{置|お}いて{行|い}きます'], a:1,
+  main:['連れて行く／連れて来る'], sub:['行きます','置いて（ください）','いい','母','来週'],
+  ex:'「{連|つ}れて{行|い}きます」です。{人|ひと}は「{連|つ}れて{行|い}きます」、{物|もの}は「{持|も}って{行|い}きます」です。',
+  exId:'👉 {母|はは} = ibu saya (orang)<br>✅ {連|つ}れて{行|い}きます = mengajak, membawa orang<br>✕ {持|も}って{行|い}きます = membawa barang<br>✕ {買|か}って{行|い}きます = membeli dulu, lalu pergi<br>✕ {置|お}いて{行|い}きます = pergi dengan meninggalkan'},
+ {id:'D11', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{佐藤|さとう}さんの{家|いえ}には、{電車|でんしゃ}で{行|い}きましょうか。{車|くるま}で{行|い}きましょうか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{電車|でんしゃ}は{速|はや}いけど、{飲|の}み{物|もの}をたくさん{持|も}って{行|い}きますから、（　　）。</span></span>',
   opts:['どっちでもいいですよ','{車|くるま}のほうがいいですね','{電車|でんしゃ}がいいですね','{歩|ある}いて{行|い}きましょう'], a:1,
-  main:['Nのほうがいいです'], sub:['家','電車','車','行きます','V-ましょうか？','飲み物','たくさん','どっち','歩いて','持って行く'],
+  main:['Nのほうがいいです'], sub:['家','電車','車','行きます','V-ましょうか？','飲み物','たくさん','どっち','歩いて','持って行く','速い'],
   ex:'「{車|くるま}のほうがいいですね」です。{飲|の}み{物|もの}をたくさん{持|も}って{行|い}きますから、{車|くるま}が{便利|べんり}です。',
   exId:'👉 Nのほうがいいです = lebih baik N<br>✅ membawa banyak minuman → {車|くるま}のほう<br>✕ どっちでもいいですよ = yang mana saja<br>✕ {電車|でんしゃ}がいいですね → repot dibawa naik kereta<br>✕ {歩|ある}いて{行|い}きましょう → terlalu berat dibawa<br>📝 たくさん = banyak'},
  {id:'D9', star:true, type:'input', cue:'A: Pernah membuat onigiri? B: Belum pernah. Susah?', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おにぎりを（　　）がありますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ、ありません。{難|むずか}しいですか。</span></span>',
@@ -670,30 +722,30 @@ const SECTIONS = [
   ex:'{店|みせ}の{人|ひと}は、「ハラルじゃないです」と{言|い}わないで、「{豚肉|ぶたにく}を{使|つか}っています」と{言|い}います。{意味|いみ}は{同|おな}じです。',
   exId:'👉 ハラル = halal / {豚肉|ぶたにく} = daging babi<br>✅ {豚肉|ぶたにく}を{使|つか}っています → tidak halal<br>✕ {豚肉|ぶたにく}は{使|つか}っていません = tidak pakai babi<br>✕ {野菜|やさい}を{使|つか}っています = pakai sayur<br>✕ {野菜|やさい}は{使|つか}っていません = tidak pakai sayur<br>📝 {使|つか}う = memakai'},
  {id:'E2', scene:'Di pesta, di rumah teman Jepang Anda, Sato-san. Sato-san bicara dengan gaya santai.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このエビのピザ、おいしいよ。{食|た}べる？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうなんだ。じゃあ、この{鶏肉|とりにく}と{野菜|やさい}のピザはどう？</span></span>',
-  opts:['でも、もう、たくさん{食|た}べたから……。','エビ、{大好|だいす}き。{一|ひと}つ{食|た}べるね。','でも、エビのアレルギーがあるから……。','でも、ピザは{苦手|にがて}だから……。'], a:2,
-  main:['アレルギー'], sub:['エビ','ピザ','おいしい','たくさん','食べます','苦手（な）','鶏肉','野菜'],
-  ex:'{佐藤|さとう}さんは、エビがないピザをすすめました。ですから、「エビのアレルギーがあるから」です。',
-  exId:'👉 アレルギー = alergi<br>✅ エビのアレルギー → ditawari tanpa udang<br>✕ たくさん{食|た}べたから = sudah makan banyak<br>✕ ピザは{苦手|にがて}だから = kurang suka pizza<br>✕ エビ、{大好|だいす}き = suka sekali udang<br>📝 {鶏肉|とりにく} = daging ayam'},
- {id:'E3', scene:'Di toko roti. Ada makanan yang tidak bisa dimakan oleh teman Anda, Nia-san. Anda bertanya kepada pegawai.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このエビの{焼|や}きそば、おいしいよ。{食|た}べる？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうなんだ。じゃあ、この{鶏肉|とりにく}と{野菜|やさい}の{焼|や}きそばはどう？</span></span>',
+  opts:['でも、もう、たくさん{食|た}べたから……。','エビ、{大好|だいす}き。{食|た}べるね。','でも、エビのアレルギーがあるから……。','でも、{焼|や}きそばは{苦手|にがて}だから……。'], a:2,
+  main:['アレルギー'], sub:['エビ','焼きそば','おいしい','たくさん','食べます','苦手（な）','鶏肉','野菜'],
+  ex:'{佐藤|さとう}さんは、エビがない{焼|や}きそばをすすめました。ですから、「エビのアレルギーがあるから」です。',
+  exId:'👉 アレルギー = alergi<br>✅ エビのアレルギー → ditawari tanpa udang<br>✕ たくさん{食|た}べたから = sudah makan banyak<br>✕ {焼|や}きそばは{苦手|にがて}だから = kurang suka mi goreng<br>✕ エビ、{大好|だいす}き = suka sekali udang<br>📝 {鶏肉|とりにく} = daging ayam'},
+ {id:'E3', scene:'Di toko roti. Ada makanan yang tidak bisa dimakan oleh Nia-san, teman Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。このパン、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{使|つか}っています。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。じゃあ、あのパンにします。</span></span>',
   opts:['{卵|たまご}が{入|はい}っていますか。','{卵|たまご}といっしょに{食|た}べますか。','{今日|きょう}、{作|つく}りましたか。','{人気|にんき}がありますか。'], a:0,
   main:['入っている'], sub:['パン','卵','いっしょに','食べます','今日','作る','人気','使います','あの','Nにします','店','人'],
   ex:'「{卵|たまご}が{入|はい}っていますか」と{聞|き}きます。{店|みせ}の{人|ひと}の「{使|つか}っています」は、「{入|はい}っています」という{意味|いみ}です。',
   exId:'👉 N が{入|はい}っていますか = ada N di dalamnya?<br>✅ → はい、{使|つか}っています (ya, ada telurnya)<br>✕ {卵|たまご}といっしょに{食|た}べますか = dimakan bersama telur?<br>✕ {今日|きょう}、{作|つく}りましたか = dibuat hari ini?<br>✕ {人気|にんき}がありますか = populer?'},
- {id:'E4', scene:'Di supermarket. Di depan Anda ada rak berisi cokelat dan kue-kue lain. Anda memegang cokelat.', sceneEn:'',
+ {id:'E4', scene:'Di supermarket, di depan rak cokelat dan kue. Anda memegang cokelat.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。このチョコレートは、ハラルですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。このコーナーの{商品|しょうひん}は、すべてハラルですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。（　　）</span></span>',
   opts:['ハラルのお{菓子|かし}は、これ{一|ひと}つですね。','ハラルのお{菓子|かし}は、どこにありますか。','{隣|となり}のお{菓子|かし}は、だめですね。','{隣|となり}のお{菓子|かし}も、だいじょうぶですね。'], a:3,
   main:['商品','すべて'], sub:['チョコレート','コーナー','ハラル','お菓子','これ','どこ','あります','隣','だめ（な）','だいじょうぶ（な）','店','人'],
   ex:'「このコーナーの{商品|しょうひん}は、すべて」は、「このコーナーの{物|もの}は、{全部|ぜんぶ}」です。ですから、{隣|となり}のお{菓子|かし}もハラルです。',
   exId:'👉 {商品|しょうひん} = barang dagangan / すべて = semua<br>✅ semuanya halal → {隣|となり}のお{菓子|かし}も<br>✕ これ{一|ひと}つですね = hanya ini<br>✕ {隣|となり}のお{菓子|かし}は、だめですね → itu juga halal<br>✕ どこにありますか → ada di depan Anda<br>📝 {隣|となり} = sebelah'},
- {id:'E5', scene:'Di supermarket. Anda membeli ikan untuk pesta besok malam. Anda bertanya kepada pegawai.', sceneEn:'',
+ {id:'E5', scene:'Di supermarket. Anda membeli ikan untuk pesta besok malam.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。この{魚|さかな}、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{明日|あした}の{夜|よる}も、だいじょうぶですよ。</span></span>',
   opts:['{明日|あした}まで、もちますか。','{明日|あした}、{持|も}って{行|い}きますか。','{明日|あした}、{安|やす}くなりますか。','{明日|あした}は、いくらですか。'], a:0,
   main:['もつ'], sub:['魚','明日','持って行く','安い','なる','いくら','夜','だいじょうぶ（な）','～まで','店','人'],
   ex:'「もちますか」は、「{食|た}べても、だいじょうぶですか」という{意味|いみ}です。「{持|も}って{行|い}く」の「{持|も}って」とはちがいます。',
   exId:'👉 もつ = awet, bertahan (tidak cepat basi)<br>✅ {明日|あした}まで、もちますか<br>✕ {明日|あした}、{持|も}って{行|い}きますか = mau dibawa besok? ({持|も}って = membawa, bukan tahan)<br>✕ {明日|あした}、{安|やす}くなりますか = besok jadi murah?<br>✕ いくらですか = berapa?'},
- {id:'E6', scene:'Di ruang istirahat kantor. Senior Anda, Tanaka-san, melihat kue dari Indonesia di meja Anda.', sceneEn:'',
+ {id:'E6', scene:'Di kantor. Tanaka-san, senior Anda, melihat kue dari Indonesia di meja Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">それ、インドネシアのお{菓子|かし}ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　　）、{一|ひと}つどうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。いただきます。</span></span>',
   opts:['いただきます','{失礼|しつれい}します','よかったら'], a:2, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk bagian kosong.',
   main:['よかったら'], sub:['インドネシア','お菓子','失礼します','いただきます','どうぞ'],
@@ -705,13 +757,13 @@ const SECTIONS = [
   main:['★どこで買えますか？'], sub:['ハラル','肉','駅','近く','インドネシア','店','売る','いくら','～ぐらい','どこ','食べます','どんな','料理','使います'],
   ex:'{山田|やまだ}さんは、{売|う}っている{店|みせ}を{教|おし}えました。ですから、「どこで{買|か}えますか」です（{入門|にゅうもん}{第15課|だいじゅうごか}）。',
   exId:'👉 どこで{買|か}えますか = beli di mana? (Pemula Bab 15)<br>✅ → {店|みせ}で{売|う}っています = dijual di toko<br>✕ いくらぐらいですか = berapa harganya?<br>✕ どこで{食|た}べましたか = makan di mana?<br>✕ どんな{料理|りょうり}に{使|つか}いますか = untuk masakan apa?'},
- {id:'E8', scene:'Di tempat barbeku. Senior Anda, Tanaka-san, sedang menyiapkan sayur. Sayurnya banyak sekali.', sceneEn:'',
+ {id:'E8', scene:'Di tempat barbeku. Tanaka-san, senior Anda, sedang menyiapkan banyak sayur.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。では、いっしょに{切|き}りましょう。</span></span>',
   opts:['{手伝|てつだ}ってください。','{手伝|てつだ}いましょうか。','{買|か}って{来|き}ましょうか。','{買|か}って{来|き}てください。'], a:1,
   main:['手伝う'], sub:['切る','いっしょに','買います','V-て来ます','V-ましょうか？','V-てください'],
   ex:'「{手伝|てつだ}いましょうか」は、「{私|わたし}が{手伝|てつだ}います。いいですか」です（{第10課|だいじゅっか}）。',
   exId:'👉 {手伝|てつだ}う = membantu / ～ましょうか (Bab 10)<br>✅ {手伝|てつだ}いましょうか = mau saya bantu?<br>✕ {手伝|てつだ}ってください = tolong bantu saya<br>✕ {買|か}って{来|き}ましょうか = mau saya belikan?<br>✕ {買|か}って{来|き}てください = tolong belikan<br>📝 {切|き}る = memotong'},
- {id:'E9', star:true, scene:'Rapat persiapan barbeku kantor. Anda yang mengatur. Rekan kerja Anda, Yamada-san, bertanya.', sceneEn:'',
+ {id:'E9', star:true, scene:'Rapat persiapan barbeku. Anda yang mengatur. Yamada-san adalah rekan kerja Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}は、{何|なに}を{持|も}って{行|い}きましょうか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">では、コップを（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。{紙|かみ}のコップを{買|か}って{行|い}きますね。</span></span>',
   opts:['{持|も}って{行|い}きます。','{借|か}りて{来|き}ます。','{買|か}いました。','お{願|ねが}いします。'], a:3,
   main:['★N、お願いします／N、ください'], sub:['私','何','持って行く','わかりました','紙','コップ','買います','借ります','V-て来ます','V-ましょうか？'],
@@ -726,7 +778,7 @@ const SECTIONS = [
   exId:'👉 Cari tulisan ニア<br>✅ Tertulis: {焼|や}きそばの{材料|ざいりょう}を{持|も}って{行|い}きます<br>✕ {肉|にく}です・{紙|かみ}のお{皿|さら}とコップです・お{茶|ちゃ}と{水|みず}です → orang lain yang membawa<br>📝 {材料|ざいりょう} = bahan / {持|も}って{行|い}く = membawa'},
  {id:'F7', passage:'sns', stem:'アディさんは、{何|なに}を{持|も}って{行|い}きますか。',
   opts:['ごみ{袋|ぶくろ}です。','{紙|かみ}のお{皿|さら}です。','{飲|の}み{物|もの}です。','{果物|くだもの}です。'], a:3,
-  main:[], sub:['何','持って行く','ごみ袋','紙','お皿','飲み物','果物','必要（な）','足りない'],
+  main:[], sub:['何','持って行く','ごみ袋','紙','お皿','飲み物','果物','必要（な）','足りない','わりばし','冷やす'],
   ex:'{鈴木|すずき}さんの1{回目|かいめ}の{文|ぶん}に、{要|い}る{物|もの}が6つあります。リナさん、ニアさん、{鈴木|すずき}さんが{用意|ようい}しない「{足|た}りない{物|もの}」は、{果物|くだもの}です。',
   exId:'👉 Cek daftar barang dan siapa yang membawa<br>✅ {足|た}りない{物|もの} = yang masih kurang → {果物|くだもの} (buah)<br>✕ ごみ{袋|ぶくろ}です・{紙|かみ}のお{皿|さら}です → {鈴木|すずき}さん<br>✕ {飲|の}み{物|もの}です → リナさん<br>📝 {必要|ひつよう} = perlu'},
  {id:'F3', passage:'notice', stem:'{卵|たまご}アレルギーの{人|ひと}は、このおにぎりを{食|た}べることができますか。',
@@ -771,25 +823,26 @@ const LEX = {
     'コップ','お皿','ごみ袋','準備','持って行く','手伝う','焼く',
     'どっち','どれ','売る','両方',
     'アレルギー','材料','ハラル','入っている','よかったら','もつ','今日中に','商品','すべて',
-    '飲み物','お茶','お酒','野菜','皿','チョコレート'],
-  rikai:['ソーセージ','ホタテ','焼きそば','たれ','わりばし','バーベキュー場','からあげ','カニ','ピーナッツ','そば粉','小麦','小麦粉',
-    '乳製品','バター','ピザ','コーナー','レトルト','大豆','原材料名','保存方法','含まれる','アレルギー物質',
+    '飲み物','お茶','お酒','野菜','皿','チョコレート','連れて行く／連れて来る','残す','冷やす','小麦','含まれる','冷凍'],
+  rikai:['ソーセージ','焼きそば','たれ','わりばし','バーベキュー場','からあげ','カニ','ピーナッツ','そば粉','小麦粉',
+    '乳製品','バター','コーナー','レトルト','大豆','原材料名','保存方法','アレルギー物質',
     'パーティー','バーベキュー','ラーメン','消費期限','賞味期限','イカ',
-    'すぐ','それ','そっち','やる','たくさん','先輩','友だち','間','難しい','なる','中','いちばん','借ります','その','隣','今','部屋',
-    '～ごろ','～まで','～までに','～円','～日','～時','～月','～歳','V-てもらえませんか？','V-に行きます','V-ましょうか？','V-ませんか？','アイスクリーム','あの','あります','いくら','いただきます','いつ','いつも','いろいろ（な）','インドネシア','おいしい','お菓子','お願いします','コーヒー','こちら','ごみ箱','コンビニ','ジュース','しょうゆ','スーパー','だいじょうぶ（な）','タオル','だれ','デザート','どう','どうぞ','どこ','はし','パン','ペン','マヨネーズ','よく','わかりました','一度','人','人気','今日','会社','何','何時','作る','使います','傘','先に','冷たい','冷蔵庫','前','午前','午後','半','半額','卵','取って（ください）','土曜日','塩','夜','大きい','好き','安い','家','少し','少ない','店','払う','料理','日本','早い','明日','来週','果物','案内する','水','焼き鳥','牛乳','用意する','相談','私','紙','肉','苦手（な）','行きます','見ます','説明する','買います','貸します','車','近く','送る','長い','食べます','食べ物','飲みます','駅','高い','魚','～ください','大好き（な）',
-    'すし','お弁当','茶わん','ペットボトル','スプーン','トマト','梨','みかん','ダンボール','ケチャップ','切る','混ぜる','作り方','V-てください','ソフトクリーム','メニュー','ムスリム','焼き肉',
+    'すぐ','それ','そっち','やる','たくさん','先輩','友だち','間','難しい','なる','いちばん','借ります','その','隣','今','部屋',
+    '～ごろ','～まで','～までに','～円','～日','～時','～月','～歳','V-てもらえませんか？','V-に行きます','V-ましょうか？','V-ませんか？','アイスクリーム','あの','あります','いくら','いただきます','いつ','いつも','いろいろ（な）','インドネシア','おいしい','お菓子','お願いします','コーヒー','こちら','ごみ箱','コンビニ','ジュース','しょうゆ','スーパー','だいじょうぶ（な）','タオル','だれ','デザート','どう','どうぞ','どこ','はし','パン','ペン','マヨネーズ','よく','わかりました','一度','人','人気','今日','会社','何','何時','作る','使います','傘','先に','冷たい','冷蔵庫','前','午前','午後','半','半額','卵','取って（ください）','土曜日','塩','夜','大きい','好き','安い','家','少し','店','払う','料理','日本','早い','明日','来週','果物','案内する','水','焼き鳥','牛乳','用意する','相談','私','紙','肉','苦手（な）','行きます','見ます','説明する','買います','貸します','車','近く','送る','長い','食べます','食べ物','飲みます','駅','高い','魚','～ください','大好き（な）',
+    'すし','お弁当','茶わん','ペットボトル','スプーン','トマト','みかん','ダンボール','ケチャップ','切る','混ぜる','作り方','V-てください','ソフトクリーム','メニュー','ムスリム','焼き肉',
     '西','～回',
     'あちら','～はちょっと…','だめ（な）','一日中','レストラン','1つ','お金','スマホ','アプリ','スープ','2人','道具','無料','サラダ','電話します','食堂','ご飯','ほしい','食事','Nのあと（で）、～','ここ','置いて（ください）','白い','青い','黒い','今週','V-たいんですが…','仕事','毎日','日曜日','ちょっと','何か','いい','電車','歩いて','足りない','公園','～ぐらい','どんな','必要（な）','まだ',
     '言う','読みます','これ','V-ることができます','寮','いくつ',
     '工場','買い物','みなさん','忙しい','Nにします','いっしょに','失礼します',
-    '★V-たことがあります','★どこで買えますか？','★N、お願いします／N、ください'],
+    'ぶどう',
+    '★V-たことがあります','★どこで買えますか？','★N、お願いします／N、ください','電子レンジ','温めます','全部','入れる','速い','母'],
   taishogai:['ワイン・日本酒・焼酎（不要。先生 2026-10-14〈2回目〉）',
     '落花生（不要。先生 2026-10-14〈2回目〉）',
     '乳成分・名称・殺菌方法・内容量（不要。先生 2026-10-14〈2回目〉）',
     '販売者・本品（不要。先生のチェックずみ 2026-10-14）',
     'エビピラフ・製造者（不要。先生のチェックずみ 2026-10-14）',
     '～品目（不要。先生のチェックずみ 2026-10-14）',
-    '田中・山田・佐藤・鈴木・木村・デウィ・リナ・アディ・ニア（アプリの人名）'],
+    '田中・山田・佐藤・鈴木・木村・デウィ・リナ・アディ・ニア（アプリの人名）','ホタテ・ピザ（求めない語。先生 2026-12-29）'],
   c_only:['飲み物','お酒','皿'],
   yomi_ok:[]
 };
@@ -803,29 +856,53 @@ const WORD_ID = {
 'アレルギー':'alergi','材料':'bahan','ハラル':'halal','消費期限':'batas aman dimakan (use by; setelah lewat, jangan dimakan)','入っている':'ada di dalamnya, mengandung','よかったら':'kalau mau, kalau tidak keberatan',
 'もつ':'awet, bertahan (makanan tidak cepat basi)','今日中に':'paling lambat hari ini','商品':'barang dagangan, produk','すべて':'semua','賞味期限':'batas rasa enak (baik digunakan sebelum; lewat sedikit masih aman)','チョコレート':'cokelat',
 '飲み物':'minuman','お茶':'teh','お酒':'minuman beralkohol','野菜':'sayur','皿':'piring',
-'ソーセージ':'sosis','ホタテ':'kerang (scallop)','焼きそば':'mi goreng ala Jepang (yakisoba)','たれ':'saus (tare)','わりばし':'sumpit kayu sekali pakai','バーベキュー場':'tempat barbeku',
+'ソーセージ':'sosis','焼きそば':'mi goreng ala Jepang (yakisoba)','たれ':'saus (tare)','わりばし':'sumpit kayu sekali pakai','バーベキュー場':'tempat barbeku',
 'からあげ':'ayam goreng ala Jepang (karaage)','カニ':'kepiting','ピーナッツ':'kacang tanah','そば粉':'tepung soba','小麦':'gandum','小麦粉':'tepung terigu','乳製品':'produk susu',
-'バター':'mentega','ピザ':'pizza','コーナー':'bagian (di toko)','レトルト':'makanan siap saji dalam kemasan','大豆':'kedelai','原材料名':'nama bahan baku','保存方法':'cara menyimpan',
+'バター':'mentega','コーナー':'bagian (di toko)','レトルト':'makanan siap saji dalam kemasan','大豆':'kedelai','原材料名':'nama bahan baku','保存方法':'cara menyimpan',
 '含まれる':'terkandung','アレルギー物質':'bahan penyebab alergi',
 'パーティー':'pesta','バーベキュー':'barbeku','ラーメン':'ramen',
 '西':'barat','～回':'~ kali (3回 = tiga kali)',
 'あちら':'di sana (sopan)','～はちょっと…':'~, kurang cocok… (menolak dengan halus)','だめ（な）':'tidak bisa, tidak boleh','一日中':'sepanjang hari','レストラン':'restoran','1つ':'satu (buah)','お金':'uang','スマホ':'HP, smartphone','アプリ':'aplikasi','スープ':'sup','2人':'2 orang (dibaca ふたり)','道具':'alat, perlengkapan','無料':'gratis','サラダ':'salad','電話します':'menelepon','食堂':'kantin','ご飯':'nasi; makanan','ほしい':'ingin (punya)','食事':'makan, santapan','Nのあと（で）、～':'setelah N: 買い物のあとで、カフェに行きます','ここ':'di sini','置いて（ください）':'(tolong) letakkan','白い':'putih','青い':'biru','黒い':'hitam','今週':'minggu ini','V-たいんですが…':'saya ingin V… (menyampaikan keinginan dengan halus): 日本語を勉強したいんですが…','仕事':'pekerjaan','毎日':'setiap hari','日曜日':'hari Minggu','ちょっと':'sebentar; sedikit','何か':'sesuatu','いい':'baik, bagus','電車':'kereta','歩いて':'(dengan) berjalan kaki','足りない':'kurang (jumlahnya)','公園':'taman','～ぐらい':'kira-kira ~','どんな':'yang seperti apa','必要（な）':'perlu','まだ':'masih; belum',
 '言う':'berkata, menyebut','読みます':'membaca','これ':'ini','V-ることができます':'bisa ~','寮':'asrama','いくつ':'berapa (buah)',
 '工場':'pabrik','買い物':'belanja','みなさん':'semuanya, Anda sekalian','忙しい':'sibuk','Nにします':'saya pilih N (mengatakan pilihan)','いっしょに':'bersama-sama','失礼します':'permisi (saat keluar atau masuk ruangan atasan)',
+'ぶどう':'anggur',
 '★V-たことがあります':'pernah V (Bab 8)','★どこで買えますか？':'bisa beli di mana? (Pemula Bab 15)','★N、お願いします／N、ください':'tolong N, minta N (Pemula Bab 6)',
-'すぐ':'segera','それ':'itu (dekat lawan bicara)','そっち':'(santai) situ, yang itu','やる':'melakukan (bahasa lisan dari する)','たくさん':'banyak','先輩':'senior','友だち':'teman','間':'antara; selama (長い間 = lama)','難しい':'sulit','なる':'menjadi','中':'dalam; di antara','いちばん':'paling','借ります':'meminjam','その':'~ itu (dekat lawan bicara)','隣':'sebelah','今':'sekarang','部屋':'kamar',
-'～ごろ':'kira-kira (titik waktu)','～まで':'sampai ~','～までに':'paling lambat ~','～円':'~ yen','～日':'tanggal (23日)','～時':'jam ~','～月':'bulan ~','～歳':'~ tahun (umur)','V-てもらえませんか？':'Bisakah Anda ~? (meminta tolong dengan sopan): 辞書を貸してもらえませんか','V-に行きます':'pergi untuk ~','V-ましょうか？':'V-ましょうか？ = Mau saya V? (menawarkan bantuan): 写真を撮りましょうか？','V-ませんか？':'bagaimana kalau ~? (mengajak)','アイスクリーム':'es krim','あの':'~ itu (jauh dari keduanya)','あります':'ada (benda)','いくら':'berapa (harga)','いただきます':'diucapkan sebelum makan','いつ':'kapan','いつも':'selalu','いろいろ（な）':'bermacam-macam (いろいろな + kata benda)','インドネシア':'Indonesia','おいしい':'enak','お菓子':'kue, camilan','お願いします':'tolong, mohon','コーヒー':'kopi','こちら':'di sini (sopan)','ごみ箱':'tempat sampah','コンビニ':'minimarket','ジュース':'jus','しょうゆ':'kecap asin Jepang','スーパー':'supermarket','だいじょうぶ（な）':'tidak apa-apa','タオル':'handuk','だれ':'siapa','デザート':'makanan penutup','どう':'bagaimana','どうぞ':'silakan','どこ':'di mana','はし':'sumpit','パン':'roti','ペン':'pena, pulpen','マヨネーズ':'mayones','よく':'sering; baik-baik','わかりました':'baik, saya mengerti','一度':'sekali','人':'orang','人気':'populer (人気があります)','今日':'hari ini','会社':'perusahaan','何':'apa','何時':'jam berapa','作る':'membuat','使います':'memakai','傘':'payung','先に':'lebih dulu, duluan: 先に始めてください','冷たい':'dingin (orang: tidak ramah). 冷たい水 = air dingin','冷蔵庫':'kulkas','前':'depan; ~ yang lalu','午前':'pagi (sebelum jam 12), a.m.','午後':'siang sampai malam (sesudah jam 12), p.m.','半':'setengah (8時半 = jam 8.30)','半額':'setengah harga','卵':'telur','取って（ください）':'(tolong) ambilkan','土曜日':'hari Sabtu','塩':'garam','夜':'malam','大きい':'besar','好き':'suka','安い':'murah','家':'rumah','少し':'sedikit','少ない':'sedikit','店':'toko, restoran','払う':'membayar','料理':'masakan, memasak','日本':'Jepang','早い':'cepat; pagi','明日':'besok','来週':'minggu depan','果物':'buah-buahan','案内する':'memandu, mengantar','水':'air','焼き鳥':'yakitori (sate ayam ala Jepang)','牛乳':'susu sapi','用意する':'menyiapkan','相談':'konsultasi, minta saran','私':'saya','紙':'kertas','肉':'daging','苦手（な）':'kurang suka, tidak tahan; tidak pandai','行きます':'pergi','見ます':'melihat','説明する':'menjelaskan','買います':'membeli','貸します':'meminjamkan','車':'mobil','近く':'dekat','送る':'mengirim','長い':'panjang, lama','食べます':'makan','食べ物':'makanan','飲みます':'minum','駅':'stasiun','高い':'tinggi; mahal','魚':'ikan','～ください':'tolong beri ~, minta ~','大好き（な）':'sangat suka','すし':'sushi','お弁当':'bekal makanan (dalam kotak)','茶わん':'mangkuk nasi','ペットボトル':'botol plastik','スプーン':'sendok','トマト':'tomat','梨':'pir Jepang','みかん':'jeruk mandarin','ダンボール':'kardus','ケチャップ':'saus tomat','切る':'memotong','混ぜる':'mengaduk, mencampur','作り方':'cara membuat, resep','V-てください':'tolong ~, silakan ~ (Pemula)','ソフトクリーム':'es krim (soft serve)','メニュー':'menu','ムスリム':'Muslim, orang Islam','焼き肉':'daging panggang (yakiniku)'};
+'すぐ':'segera','それ':'itu (dekat lawan bicara)','そっち':'(santai) situ, yang itu','やる':'melakukan (bahasa lisan dari する)','たくさん':'banyak','先輩':'senior','友だち':'teman','間':'antara; selama (長い間 = lama)','難しい':'sulit','なる':'menjadi','いちばん':'paling','借ります':'meminjam','その':'~ itu (dekat lawan bicara)','隣':'sebelah','今':'sekarang','部屋':'kamar',
+'～ごろ':'kira-kira (titik waktu)','～まで':'sampai ~','～までに':'paling lambat ~','～円':'~ yen','～日':'tanggal (23日)','～時':'jam ~','～月':'bulan ~','～歳':'~ tahun (umur)','V-てもらえませんか？':'Bisakah Anda ~? (meminta tolong dengan sopan): 辞書を貸してもらえませんか','V-に行きます':'pergi untuk ~','V-ましょうか？':'V-ましょうか？ = Mau saya V? (menawarkan bantuan): 写真を撮りましょうか？','V-ませんか？':'bagaimana kalau ~? (mengajak)','アイスクリーム':'es krim','あの':'~ itu (jauh dari keduanya)','あります':'ada (benda)','いくら':'berapa (harga)','いただきます':'diucapkan sebelum makan','いつ':'kapan','いつも':'selalu','いろいろ（な）':'bermacam-macam (いろいろな + kata benda)','インドネシア':'Indonesia','おいしい':'enak','お菓子':'kue, camilan','お願いします':'tolong, mohon','コーヒー':'kopi','こちら':'di sini (sopan)','ごみ箱':'tempat sampah','コンビニ':'minimarket','ジュース':'jus','しょうゆ':'kecap asin Jepang','スーパー':'supermarket','だいじょうぶ（な）':'tidak apa-apa','タオル':'handuk','だれ':'siapa','デザート':'makanan penutup','どう':'bagaimana','どうぞ':'silakan','どこ':'di mana','はし':'sumpit','パン':'roti','ペン':'pena, pulpen','マヨネーズ':'mayones','よく':'sering; baik-baik','わかりました':'baik, saya mengerti','一度':'sekali','人':'orang','人気':'populer (人気があります)','今日':'hari ini','会社':'perusahaan','何':'apa','何時':'jam berapa','作る':'membuat','使います':'memakai','傘':'payung','先に':'lebih dulu, duluan: 先に始めてください','冷たい':'dingin (orang: tidak ramah). 冷たい水 = air dingin','冷蔵庫':'kulkas','前':'depan; ~ yang lalu','午前':'pagi (sebelum jam 12), a.m.','午後':'siang sampai malam (sesudah jam 12), p.m.','半':'setengah (8時半 = jam 8.30)','半額':'setengah harga','卵':'telur','取って（ください）':'(tolong) ambilkan','土曜日':'hari Sabtu','塩':'garam','夜':'malam','大きい':'besar','好き':'suka','安い':'murah','家':'rumah','少し':'sedikit','店':'toko, restoran','払う':'membayar','料理':'masakan, memasak','日本':'Jepang','早い':'cepat; pagi','明日':'besok','来週':'minggu depan','果物':'buah-buahan','案内する':'memandu, mengantar','水':'air','焼き鳥':'yakitori (sate ayam ala Jepang)','牛乳':'susu sapi','用意する':'menyiapkan','相談':'konsultasi, minta saran','私':'saya','紙':'kertas','肉':'daging','苦手（な）':'kurang suka, tidak tahan; tidak pandai','行きます':'pergi','見ます':'melihat','説明する':'menjelaskan','買います':'membeli','貸します':'meminjamkan','車':'mobil','近く':'dekat','送る':'mengirim','長い':'panjang, lama','食べます':'makan','食べ物':'makanan','飲みます':'minum','駅':'stasiun','高い':'tinggi; mahal','魚':'ikan','～ください':'tolong beri ~, minta ~','大好き（な）':'sangat suka','すし':'sushi','お弁当':'bekal makanan (dalam kotak)','茶わん':'mangkuk nasi','ペットボトル':'botol plastik','スプーン':'sendok','トマト':'tomat','みかん':'jeruk mandarin','ダンボール':'kardus','ケチャップ':'saus tomat','切る':'memotong','混ぜる':'mengaduk, mencampur','作り方':'cara membuat, resep','V-てください':'tolong ~, silakan ~ (Pemula)','ソフトクリーム':'es krim (soft serve)','メニュー':'menu','ムスリム':'Muslim, orang Islam','焼き肉':'daging panggang (yakiniku)',
+'連れて行く／連れて来る':'mengajak, membawa (orang)',
+'残す':'menyisakan',
+'冷やす':'mendinginkan',
+'冷凍':'beku',
+'電子レンジ':'microwave',
+'温めます':'menghangatkan',
+
+'全部':'semua',
+
+'入れる':'memasukkan',
+'速い':'cepat',
+'母':'ibu (saya)'};
 const WORD_READING = {
   '牛肉':'ぎゅうにく','豚肉':'ぶたにく','鶏肉':'とりにく','お皿':'おさら','ごみ袋':'ごみぶくろ','準備':'じゅんび','持って行く':'もっていく','手伝う':'てつだう',
   '焼く':'やく','売る':'うる','両方':'りょうほう','材料':'ざいりょう','消費期限':'しょうひきげん','入っている':'はいっている','今日中に':'きょうじゅうに','商品':'しょうひん',
   '賞味期限':'しょうみきげん','飲み物':'のみもの','お茶':'おちゃ','お酒':'おさけ','野菜':'やさい','皿':'さら','焼きそば':'やきそば','バーベキュー場':'バーベキューじょう',
   'そば粉':'そばこ','小麦':'こむぎ','小麦粉':'こむぎこ','乳製品':'にゅうせいひん','大豆':'だいず','原材料名':'げんざいりょうめい','保存方法':'ほぞんほうほう','含まれる':'ふくまれる',
-  'アレルギー物質':'アレルギーぶっしつ','★どこで買えますか？':'★どこでかえますか？','先輩':'せんぱい','友だち':'ともだち','間':'あいだ','難しい':'むずかしい','中':'なか','今':'いま','借ります':'かります','隣':'となり','部屋':'へや',
-  '～円':'～えん','～日':'～にち','～時':'～じ','～歳':'～さい','お願いします':'おねがいします','一度':'いちど','人':'ひと','今日':'きょう','会社':'かいしゃ','何':'なに','何時':'なんじ','作る':'つくる','使います':'つかいます','傘':'かさ','午前':'ごぜん','午後':'ごご','半':'はん','土曜日':'どようび','夜':'よる','少し':'すこし','払う':'はらう','料理':'りょうり','日本':'にほん','明日':'あした','来週':'らいしゅう','果物':'くだもの','用意する':'よういする','相談':'そうだん','私':'わたし','紙':'かみ','行きます':'いきます','見ます':'みます','買います':'かいます','貸します':'かします','近く':'ちかく','駅':'えき','高い':'たかい','前':'まえ','早い':'はやい','案内する':'あんないする','苦手（な）':'にがて（な）','説明する':'せつめいする','送る':'おくる','長い':'ながい','～月':'～がつ','お菓子':'おかし','安い':'やすい','店':'みせ','食べます':'たべます','飲みます':'のみます','先に':'さきに','大きい':'おおきい','車':'くるま','人気':'にんき','冷たい':'つめたい','少ない':'すくない','魚':'さかな','冷蔵庫':'れいぞうこ','水':'みず','家':'いえ','卵':'たまご','牛乳':'ぎゅうにゅう','肉':'にく','食べ物':'たべもの','好き':'すき','焼き鳥':'やきとり','ごみ箱':'ごみばこ','取って（ください）':'とって（ください）','塩':'しお','半額':'はんがく','大好き（な）':'だいすき（な）','お弁当':'おべんとう','茶わん':'ちゃわん','梨':'なし','切る':'きる','混ぜる':'まぜる','作り方':'つくりかた','焼き肉':'やきにく',
+  'アレルギー物質':'アレルギーぶっしつ','★どこで買えますか？':'★どこでかえますか？','先輩':'せんぱい','友だち':'ともだち','間':'あいだ','難しい':'むずかしい','今':'いま','借ります':'かります','隣':'となり','部屋':'へや',
+  '～円':'～えん','～日':'～にち','～時':'～じ','～歳':'～さい','お願いします':'おねがいします','一度':'いちど','人':'ひと','今日':'きょう','会社':'かいしゃ','何':'なに','何時':'なんじ','作る':'つくる','使います':'つかいます','傘':'かさ','午前':'ごぜん','午後':'ごご','半':'はん','土曜日':'どようび','夜':'よる','少し':'すこし','払う':'はらう','料理':'りょうり','日本':'にほん','明日':'あした','来週':'らいしゅう','果物':'くだもの','用意する':'よういする','相談':'そうだん','私':'わたし','紙':'かみ','行きます':'いきます','見ます':'みます','買います':'かいます','貸します':'かします','近く':'ちかく','駅':'えき','高い':'たかい','前':'まえ','早い':'はやい','案内する':'あんないする','苦手（な）':'にがて（な）','説明する':'せつめいする','送る':'おくる','長い':'ながい','～月':'～がつ','お菓子':'おかし','安い':'やすい','店':'みせ','食べます':'たべます','飲みます':'のみます','先に':'さきに','大きい':'おおきい','車':'くるま','人気':'にんき','冷たい':'つめたい','魚':'さかな','冷蔵庫':'れいぞうこ','水':'みず','家':'いえ','卵':'たまご','牛乳':'ぎゅうにゅう','肉':'にく','食べ物':'たべもの','好き':'すき','焼き鳥':'やきとり','ごみ箱':'ごみばこ','取って（ください）':'とって（ください）','塩':'しお','半額':'はんがく','大好き（な）':'だいすき（な）','お弁当':'おべんとう','茶わん':'ちゃわん','切る':'きる','混ぜる':'まぜる','作り方':'つくりかた','焼き肉':'やきにく',
   '西':'にし','～回':'～かい',
   '一日中':'いちにちじゅう','お金':'おかね','2人':'ふたり','道具':'どうぐ','無料':'むりょう','電話します':'でんわします','食堂':'しょくどう','ご飯':'ごはん','食事':'しょくじ','置いて（ください）':'おいて（ください）','白い':'しろい','青い':'あおい','黒い':'くろい','今週':'こんしゅう','仕事':'しごと','毎日':'まいにち','日曜日':'にちようび','何か':'なにか','電車':'でんしゃ','歩いて':'あるいて','足りない':'たりない','公園':'こうえん','必要（な）':'ひつよう（な）',
   '言う':'いう','読みます':'よみます','寮':'りょう',
-  '工場':'こうじょう','買い物':'かいもの','忙しい':'いそがしい','失礼します':'しつれいします'};
+  '工場':'こうじょう','買い物':'かいもの','忙しい':'いそがしい','失礼します':'しつれいします',
+'連れて行く／連れて来る':'つれていく／つれてくる',
+'残す':'のこす',
+'冷やす':'ひやす',
+'冷凍':'れいとう',
+'電子レンジ':'でんしレンジ',
+'温めます':'あたためます',
+
+'全部':'ぜんぶ',
+'入れる':'いれる',
+'速い':'はやい',
+'母':'はは'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
@@ -1087,6 +1164,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = ['C1','C4','C9','C11','C12'];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1104,7 +1211,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1140,7 +1247,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1161,7 +1268,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

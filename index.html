@@ -66,6 +66,16 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .hero h1{font-family:var(--font-head);font-size:32px;font-weight:900;line-height:1.5;letter-spacing:.02em}
 .lead{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
 
+.manual{margin-top:20px;display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 16px;border-radius:16px;border:1.5px solid var(--line-strong);background:var(--surface);transition:background-color .15s ease}
+.manual:hover{background:var(--hover)}
+.manual:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.manual svg{width:24px;height:24px;flex-shrink:0;stroke-width:2}
+.manual b{font-size:17px;font-weight:800;line-height:1.3}
+.manual .first{font-size:14px;color:var(--muted)}
+.manual::after{content:"";width:20px;height:20px;margin-left:auto;flex-shrink:0;background:var(--muted);-webkit-mask:var(--chev) center / contain no-repeat;mask:var(--chev) center / contain no-repeat}
+.lead.pick{margin-top:24px}
+.lead.pick+.books{margin-top:10px}
+
 .books{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .book,.soon{position:relative;overflow:hidden;display:grid;grid-template-columns:88px minmax(0,1fr) 44px;align-items:center;column-gap:14px;row-gap:10px;min-height:112px;padding:14px 16px 14px 18px;border-radius:20px}
 .book{transition:transform .15s ease}
@@ -98,37 +108,6 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .soon .ti .tag{margin-top:6px;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:999px;background:var(--bg);color:var(--muted);font-size:12px;font-weight:700;line-height:1.5}
 .soon .tag svg{width:14px;height:14px;flex-shrink:0;stroke-width:2.4}
 
-.info{margin-top:36px;display:flex;flex-direction:column;gap:10px}
-.info h2{padding:0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.box{background:var(--surface);border-radius:18px;overflow:hidden}
-.box details+details{border-top:1px solid var(--line)}
-.info summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 16px 0 18px;font-size:16px;font-weight:600;transition:background-color .15s ease}
-.info summary::-webkit-details-marker{display:none}
-.info summary:hover{background:var(--hover)}
-.info summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
-.info summary::after{content:"";width:20px;height:20px;flex-shrink:0;background:var(--muted);-webkit-mask:var(--chev) center / contain no-repeat;mask:var(--chev) center / contain no-repeat;transition:transform .15s}
-.info details[open] summary::after{transform:rotate(90deg)}
-.info .body{padding:2px 18px 18px;display:grid;gap:10px;line-height:1.7}
-.info p{margin:0}
-.tagline{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--accent)}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
-.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;counter-increment:s}
-.steps li::before{content:counter(s);grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px}
-.steps b{line-height:1.6}
-.steps span{color:var(--muted);font-size:15px}
-.info h3.sub{font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin:4px 0 0}
-
-.notes{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.notes li{display:grid;padding-left:12px;border-left:2px solid var(--line-strong)}
-.notes b{line-height:1.6}
-.notes span{color:var(--muted);font-size:15px}
-.whys{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.whys li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px}
-.whys li::before{content:"?";grid-row:1 / span 2;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:700}
-.whys b{line-height:1.6}
-.whys span{color:var(--muted);font-size:15px}
-.closing{font-weight:700}
-
 .rec{margin-top:20px;display:grid;gap:12px}
 #bMove{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:background-color .15s ease}
 #bMove:hover,#bMove[aria-pressed="true"]{background:var(--hover)}
@@ -149,74 +128,24 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .source{margin:28px 0 0;font-size:13px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .source span{display:block}
 .source span+span{margin-top:4px}
-@media (prefers-reduced-motion: reduce){.book,.info summary,.info summary::after,#bMove{transition:none}.book:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){.book,.manual,#bMove{transition:none}.book:hover{transform:none}}
 </style>
 
 <main>
   <div class="brand" lang="ja"><span class="iro" role="img" aria-label="いろどり"><span>い</span><span>ろ</span><span>ど</span><span>り</span></span><span class="bar" aria-hidden="true"></span><span class="sub">生活の日本語</span></div>
   <section class="hero">
     <h1 lang="ja">ふくしゅう<ruby>問題集<rt>もんだいしゅう</rt></ruby></h1>
-    <p class="lead">Pilih buku yang Anda pelajari.</p>
   </section>
 
+  <a class="manual" href="panduan.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5v13C7 17.5 10 18 12 19.5c2-1.5 5-2 8.5-2v-13C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/></svg><b>Panduan</b><span class="first" id="panduanFirst" hidden>Baca dulu</span></a>
+
+  <p class="lead pick">Pilih buku yang Anda pelajari.</p>
   <nav class="books" aria-label="Pilih buku">
     <a class="book" href="nyumon.html" data-book="nyumon"><span class="wm" aria-hidden="true" lang="ja">入</span><span class="lv"><span class="name" lang="ja"><ruby>入門<rt>にゅうもん</rt></ruby></span><span class="lvl">A1</span></span><span class="ti"><b>Pemula</b><span>Bab 1–18</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="last" hidden></span></a>
     <a class="book" href="shokyu1.html" data-book="s1"><span class="wm" aria-hidden="true" lang="ja">初</span><span class="lv"><span class="name" lang="ja"><ruby>初級<rt>しょきゅう</rt></ruby>1</span><span class="lvl">A2.1</span></span><span class="ti"><b>Shokyu 1</b><span>Bab 1–18</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="last" hidden></span></a>
 
     <a class="book" href="shokyu2.html" data-book="s2"><span class="wm" aria-hidden="true" lang="ja">初</span><span class="lv"><span class="name" lang="ja"><ruby>初級<rt>しょきゅう</rt></ruby>2</span><span class="lvl">A2.2</span></span><span class="ti"><b>Shokyu 2</b><span>Bab 1–18</span></span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span><span class="last" hidden></span></a>
   </nav>
-
-  <section class="info" aria-labelledby="panduan">
-    <h2 id="panduan">Panduan</h2>
-    <div class="box">
-
-    <details>
-      <summary>Kenapa aplikasi ini dibuat?</summary>
-      <div class="body">
-        <p class="tagline">いつでも、どこでも、<ruby>何度<rt>なんど</rt></ruby>でも</p>
-        <ol class="steps">
-          <li><b>Kapan saja, di mana saja, berapa kali pun</b><span>Anda bisa belajar dengan HP saat istirahat kerja, di perjalanan, atau sebelum tidur. Soal yang sama boleh dikerjakan berkali-kali.</span></li>
-          <li><b>Mengulang adalah cara tercepat untuk maju</b><span>Kalau hanya belajar sekali, biasanya cepat lupa. Kalau sering diulang, Anda ingat lebih lama dan makin lancar berbahasa Jepang sehari-hari. Tidak apa-apa kalau salah.</span></li>
-        </ol>
-        <p class="closing">Sedikit demi sedikit, lama-lama menjadi bukit. Semangat!</p>
-      </div>
-    </details>
-
-    <details>
-      <summary>Cara belajar</summary>
-      <div class="body">
-        <h3 class="sub">Urutan yang disarankan</h3>
-        <ol class="steps">
-          <li><b>Soal setiap bab</b><span>Paling mudah. Mengulang isi satu bab: kata, kanji, bentuk kalimat, percakapan, dan bacaan.</span></li>
-          <li><b>まとめ untuk 2 bab</b><span>Sedikit lebih sulit. Isi dua bab dicampur. Pertama kali, 70% sudah bagus. Kalau di bawah 70%, ulangi Bab N dulu.</span></li>
-          <li><b>まとめ untuk 6 bab</b><span>Latihan yang paling menantang. Isi enam bab dicampur, tidak berurutan. Jawaban langsung muncul, jadi jangan takut salah. Pertama kali, 70% sudah bagus. Kalau di bawah 70%, ulangi Bab N dulu.</span></li>
-        </ol>
-        <ul class="notes">
-          <li><b>Shokyu 1</b><span>Bab yang perlu diulang ada di "Ulangi: Bab N" di halaman hasil まとめ. Ada juga まとめ ②: soal baru untuk enam bab yang sama. Kerjakan setelah まとめ yang pertama. Kalau hasil まとめ yang pertama di bawah 70%, ulangi dulu bab yang ada di "Ulangi", lalu kerjakan まとめ ②.</span></li>
-          <li><b>Pemula</b><span>Setelah semua bab, ada 総まとめ dan 力試し. Penjelasannya ada di tab 総まとめ di daftar bab Pemula.</span></li>
-        </ul>
-        <h3 class="sub">Ingat juga</h3>
-        <ul class="notes">
-          <li><b>Tidak perlu benar semua pada kali pertama</b><span>Baca penjelasannya, lalu coba lagi soal yang salah.</span></li>
-          <li><b>Soal yang salah muncul lagi</b><span>Soal yang salah dicatat di まちがいノート (Catatan salah), lalu muncul lagi di きょうの10問 (Soal hari ini) pada hari lain.</span></li>
-          <li><b>Catatan hanya ada di HP ini</b><span>Semua catatan Anda (hasil dan Catatan salah) hanya disimpan di HP ini, di browser ini. Kalau ganti HP atau browser, pakai "Simpan / pindahkan catatan" di bawah.</span></li>
-        </ul>
-      </div>
-    </details>
-    <details>
-      <summary>Kalau salah, cari tahu kenapa</summary>
-      <div class="body">
-        <p>Yang penting bukan jumlah jawaban yang benar, tetapi mengerti <b>kenapa</b>. Setelah menjawab, selalu baca penjelasan di bawah ○ atau ×.</p>
-        <p>Kalau salah, pikirkan dua hal ini:</p>
-        <ol class="whys">
-          <li><b>Kenapa saya memilih jawaban itu?</b><span>Apa yang saya pikirkan waktu memilih? Bagian mana yang saya salah pahami?</span></li>
-          <li><b>Kenapa jawaban yang benar adalah itu?</b><span>Kata atau petunjuk mana di soal yang menentukan jawabannya?</span></li>
-        </ol>
-        <p>Walaupun jawaban Anda benar, baca juga penjelasannya. Mungkin Anda hanya menebak.</p>
-      </div>
-    </details>
-    </div>
-  </section>
 
   <section class="rec">
     <button type="button" id="bMove" aria-pressed="false" aria-controls="tMove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h14"/><path d="m17 20 4-4-4-4"/><path d="M21 16H7"/></svg>Simpan / pindahkan catatan</button>
@@ -234,7 +163,7 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
     </div>
   </section>
 
-  <p class="source"><span>出典：国際交流基金『いろどり 生活の日本語』入門（A1）・初級1（A2.1）。問題・文章・絵は、教科書の内容をもとに、このアプリのために作ったものです。</span><span>Sumber: The Japan Foundation, 『いろどり 生活の日本語』 (IRODORI: Japanese for Life in Japan) Pemula (A1) dan Shokyu 1 (A2.1). Soal, bacaan, dan gambar di sini dibuat khusus untuk aplikasi ini berdasarkan isi buku tersebut.</span></p>
+  <p class="source"><span>出典：国際交流基金『いろどり 生活の日本語』入門（A1）・初級1（A2.1）・初級2（A2.2）。問題・文章・絵は、教科書の内容をもとに、このアプリのために作ったものです。教科書の語彙リストにないことばも、足しています。</span><span>Sumber: The Japan Foundation, 『いろどり 生活の日本語』 (IRODORI: Japanese for Life in Japan) Pemula (A1), Shokyu 1 (A2.1), dan Shokyu 2 (A2.2). Soal, bacaan, dan gambar di sini dibuat khusus untuk aplikasi ini berdasarkan isi buku tersebut. Beberapa kata yang tidak ada di daftar kata buku juga ditambahkan.</span></p>
 </main>
 <script>
 (function(){
@@ -271,6 +200,10 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
   }
   renderBooks();
   window.addEventListener('pageshow', renderBooks);
+
+  function renderPanduan(){ document.getElementById('panduanFirst').hidden = !!get('latihan-panduan-dibuka'); }
+  renderPanduan();
+  window.addEventListener('pageshow', renderPanduan);
 
   var bMove = document.getElementById('bMove'), tMove = document.getElementById('tMove');
   bMove.addEventListener('click', function(){

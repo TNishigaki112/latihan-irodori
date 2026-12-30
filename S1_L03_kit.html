@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -496,10 +507,10 @@ const SECTIONS = [
   ex:'「{遊|あそ}んでいます」です。{子|こ}どもが、{公園|こうえん}で{遊|あそ}んでいます。',
   exId:'✅ あそんでいます = bermain (main perosotan, ayunan)<br>✕ さんぽしています = jalan-jalan santai<br>✕ はしっています ({走|はし}る) = berlari<br>✕ おどっています ({踊|おど}る) = menari'},
  {id:'A6', pic:PIC.budou, stem:'これは、{何|なん}ですか。',
-  opts:['ぶどう','ブルーベリー','さくらんぼ','なし'], a:0,
-  main:['ぶどう'], sub:['ブルーベリー','さくらんぼ','梨'],
+  opts:['ぶどう','ブルーベリー','さくらんぼ','みかん'], a:0,
+  main:['ぶどう'], sub:['ブルーベリー','さくらんぼ','みかん'],
   ex:'「ぶどう」です。',
-  exId:'✅ ぶどう = anggur (banyak buah dalam satu tandan)<br>✕ ブルーベリー = blueberry (buahnya kecil)<br>✕ さくらんぼ = ceri (tangkainya panjang)<br>✕ なし ({梨|なし}) = pir Jepang (besar, bulat)'},
+  exId:'✅ ぶどう = anggur (banyak buah dalam satu tandan)<br>✕ ブルーベリー = blueberry (buahnya kecil)<br>✕ さくらんぼ = ceri (tangkainya panjang)<br>✕ みかん = jeruk mandarin (warna oranye)'},
  {id:'A7', pic:PIC.samui, stem:'（　　）ですね。',
   opts:['いそがしい','さむい','げんき'], a:1,
   main:['寒い'], sub:['忙しい','元気（な）'],
@@ -508,7 +519,7 @@ const SECTIONS = [
 ]},
 {k:'B', title:'ことば ②　文の中で', en:'Kosakata ② — di dalam kalimat', min:'7{分|ふん}',
  instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。', en:'Pilih kata yang cocok untuk mengisi bagian kosong.'}, items:[
- {id:'B1', scene:'Bulan Juli. Rapat pagi di pabrik. Kimura-san, atasan Anda, berbicara kepada semua pekerja.',
+ {id:'B1', scene:'Bulan Juli, rapat pagi di pabrik. Kimura-san, atasan Anda, berbicara.',
   stem:'<span style="display:inline-flex"><span style="flex:none">{木村|きむら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}の{昼|ひる}は、35（　　）ぐらいです。{水|みず}を{持|も}ってきてください。</span></span>',
   opts:['{人|にん}','{度|ど}','{分|ふん}'], a:1,
   main:['～度'], sub:['明日','昼','～人','～分','～ぐらい','水','持って来て（ください）'],
@@ -526,13 +537,13 @@ const SECTIONS = [
   main:['降る'], sub:['昨日','夜','雪','はじめて','見ます','降りる','なる','入ります'],
   ex:'「{降|ふ}りました」です。「{雪|ゆき}が{降|ふ}る」です。「{降|お}ります」は「バスを{降|お}ります」です。',
   exId:'👉 {雪|ゆき}が{降|ふ}る = salju turun<br>✅ {雪|ゆき}がふりました<br>✕ おりました ({降|お}りる) = turun dari bus. Kanjinya sama!<br>✕ なりました (なる) = menjadi<br>✕ はいりました ({入|はい}る) = masuk'},
- {id:'B3', scene:'Hari Senin. Di pabrik, Tanaka-san, rekan kerja Anda, bertanya tentang festival hari Minggu.',
+ {id:'B3', scene:'Hari Senin, di pabrik. Tanaka-san, rekan kerja Anda, bertanya kepada Anda.',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日曜日|にちようび}の{夏祭|なつまつ}りは、どうでしたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{人|ひと}が（　　）いました。{楽|たの}しかったです。</span></span>',
   opts:['とても','{多|おお}い','{大|おお}きい','たくさん'], a:3,
   main:['たくさん'], sub:['日曜日','夏祭り','どう','人','楽しい','とても','多い','大きい'],
   ex:'「たくさん」です。「{人|ひと}がたくさんいます」。「とても」は「とても{楽|たの}しい」、「{多|おお}い」は「{人|ひと}が{多|おお}いです」のように{使|つか}います。',
   exId:'👉 たくさん + V (います・あります) = banyak<br>✅ {人|ひと}がたくさんいました = ada banyak orang<br>✕ とても = sangat → + kata sifat: とても{楽|たの}しい<br>✕ {多|おお}い → {人|ひと}が{多|おお}かったです (tanpa います)<br>✕ {大|おお}きい = besar'},
- {id:'B5', scene:'Bulan Januari, hari Senin. Di pabrik, Anda berbicara dengan Tanaka-san, rekan kerja Anda.',
+ {id:'B5', scene:'Bulan Januari, hari Senin, di pabrik. Tanaka-san adalah rekan kerja Anda.',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{昨日|きのう}は、{朝|あさ}から（　　）{雪|ゆき}でしたね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{寮|りょう}で、ゆっくりしました。</span></span>',
   opts:['いつも','ずっと','よく','とても'], a:1,
   main:['ずっと'], sub:['昨日','朝','雪','寮','ゆっくりします','いつも','よく','とても'],
@@ -550,7 +561,7 @@ const SECTIONS = [
   main:['★もう'], sub:['雪','降る','先週','まだ','いつも','ずっと'],
   ex:'{第|だい}1{課|か}の「もう」です。「はい、{先週|せんしゅう}{降|ふ}りました」ですから、「もう{降|ふ}りましたか」です。',
   exId:'👉 もう 〜ましたか = sudah ~? (Bab 1)<br>✅ もう{降|ふ}りましたか → はい、{先週|せんしゅう}{降|ふ}りました<br>✕ まだ = belum → tidak dipakai dengan 〜ましたか<br>✕ いつも = selalu (kebiasaan)<br>✕ ずっと = terus-menerus'},
- {id:'B10', scene:'Bulan Desember. Di pabrik, Tanaka-san, rekan kerja Anda, berbicara tentang libur akhir tahun.',
+ {id:'B10', scene:'Bulan Desember, di pabrik. Tanaka-san adalah rekan kerja Anda.',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{会社|かいしゃ}の{休|やす}みは、12{月|がつ}28{日|にち}から1{月|がつ}4{日|か}までですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）{休|やす}みですね。{国|くに}の{家族|かぞく}に{会|あ}いに{行|い}きます。</span></span>',
   opts:['{大|おお}きい','{長|なが}い','{多|おお}い'], a:1,
   main:['長い'], sub:['会社','休み','～月','～日','国','家族','会います','V-に行きます','大きい','多い'],
@@ -722,7 +733,7 @@ const SECTIONS = [
   main:['★どうして'], sub:['夏','いちばん','好き（な）','夏祭り','楽しい','ナA-です／イA-いです から'],
   ex:'{入門|にゅうもん}{第|だい}18{課|か}の「どうして」です。「〜ですから」に{合|あ}うのは、「どうしてですか」です。',
   exId:'👉 bertanya alasan: どうしてですか (Pemula Bab 18)<br>✅ どうしてですか。 → 〜ですから (karena …)<br>✕ どうですか。 = bagaimana?<br>✕ どうやってですか。 = dengan cara apa?<br>✕ いつですか。 = kapan?'},
- {id:'E11', star:true, scene:'Bulan Januari. Di kantin pabrik. Sato-san, senior Anda, biasa berbicara santai kepada Anda.', sceneEn:'',
+ {id:'E11', star:true, scene:'Bulan Januari, di kantin pabrik. Anda berbicara dengan Sato-san, senior Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{佐藤|さとう}さん、{今日|きょう}も、{寒|さむ}いですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">うん、{寒|さむ}いね。インドネシアは、{今|いま}、{雨季|うき}？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['はい、{雨季|うき}です。','うん、{雨季|うき}。','はい、{雨季|うき}。','うん、{雨季|うき}です。'], a:0,
   main:['★丁寧体・普通体'], sub:['インドネシア','今','雨季','今日','寒い'],
@@ -808,7 +819,7 @@ const LEX = {
     '～人','1つ','静か',
     '元気（な）',
     '★どうして','★V-るのが好きです','★V-たいです','★丁寧体・普通体','★もう',
-    'ブルーベリー','さくらんぼ'],
+    'ブルーベリー','さくらんぼ','みかん'],
   taishogai:['セミ・鳴く（不要。先生 2026-10-14〈2回目〉。教科書では、梅雨・夏のナレーションと、ことばの準備の中だけの語）',
     '山田・佐藤・木村・田中・デウィ・リナ・アウン（アプリの人名）',
     '北海道・ジャカルタ・みどり山・さくら駅（アプリの地名）'],
@@ -847,7 +858,8 @@ const WORD_ID = {
 '国':'negara','店':'toko','SNS':'media sosial','番号':'nomor','V-に行きます':'pergi untuk ~ (V bentuk ます tanpa ます + に行きます): 見に行きます','おはようございます':'selamat pagi (sopan)','おつかれさま（でした）':'terima kasih atas kerja kerasnya (salam setelah bekerja)','イA-くないです':'bentuk negatif kata sifat い: {高|たか}い → {高|たか}くないです (Pemula Bab 7)',
 '～人':'(じん) orang [negara]: ミャンマー人 = orang Myanmar; (にん) jumlah orang: 3人','1つ':'satu (buah)','静か':'tenang, sepi',
 '元気（な）':'sehat, bersemangat',
-'★どうして':'kenapa (Pemula Bab 18)','★V-るのが好きです':'suka melakukan ~ (V bentuk kamus + のが好きです): 映画を見るのが好きです (Bab 2)','★V-たいです':'ingin melakukan ~ (Pemula Bab 18)','★丁寧体・普通体':'gaya sopan (丁寧体) dan gaya santai (普通体): kepada senior, pakai gaya sopan (Bab 1)','★もう':'sudah (Bab 1)','ブルーベリー':'blueberry','さくらんぼ':'ceri'};
+'★どうして':'kenapa (Pemula Bab 18)','★V-るのが好きです':'suka melakukan ~ (V bentuk kamus + のが好きです): 映画を見るのが好きです (Bab 2)','★V-たいです':'ingin melakukan ~ (Pemula Bab 18)','★丁寧体・普通体':'gaya sopan (丁寧体) dan gaya santai (普通体): kepada senior, pakai gaya sopan (Bab 1)','★もう':'sudah (Bab 1)','ブルーベリー':'blueberry','さくらんぼ':'ceri',
+'みかん':'jeruk mandarin'};
 const WORD_READING = {
   '走る':'はしる','踊る':'おどる','手紙':'てがみ','新聞':'しんぶん','長靴':'ながぐつ',
 '大好き（な）':'だいすき（な）',
@@ -1129,6 +1141,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = [];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1146,7 +1188,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1182,7 +1224,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1203,7 +1245,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

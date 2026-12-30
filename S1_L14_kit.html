@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -465,12 +476,12 @@ const PASSAGES = {
   notice:`<div class="notice"><p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 {工場|こうじょう}のホワイトボード</p><h3>10{月|がつ}21{日|にち}（{水|すい}）</h3>
     <table style="margin:0 auto;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums">
     <tr><th style="padding:2px 14px;border-bottom:1px solid #868e96">{名前|なまえ}</th><th style="padding:2px 14px;border-bottom:1px solid #868e96"></th><th style="padding:2px 14px;border-bottom:1px solid #868e96">{時間|じかん}</th></tr>
-    <tr><td style="padding:2px 14px;border-bottom:1px solid #868e96">{山田|やまだ}</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">{休|やす}み</td><td style="padding:2px 14px;border-bottom:1px solid #868e96"></td></tr>
+    <tr><td style="padding:2px 14px;border-bottom:1px solid #868e96">{山田|やまだ}</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">{有休|ゆうきゅう}</td><td style="padding:2px 14px;border-bottom:1px solid #868e96"></td></tr>
     <tr><td style="padding:2px 14px;border-bottom:1px solid #868e96">リナ</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">{遅刻|ちこく}</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">10:00〜</td></tr>
     <tr><td style="padding:2px 14px;border-bottom:1px solid #868e96">ニア</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">{早退|そうたい}</td><td style="padding:2px 14px;border-bottom:1px solid #868e96">〜14:00</td></tr></table></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>{田中|たなか}</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 {田中|たなか}さんから、あなた（デウィさん）へ</span></div>
-    <p>デウィさん、おはようございます。{今日|きょう}は、ニアさんが{役所|やくしょ}に{行|い}かなければならないんです。それで、{早退|そうたい}します。そのあとで、ニアさんの{仕事|しごと}をお{願|ねが}いします。リナさんは、{午前|ごぜん}、{病院|びょういん}に{行|い}きます。</p>
+    <p>デウィさん、おはようございます。{今日|きょう}は、ニアさんが{役所|やくしょ}に{行|い}かなければならないんです。それで、{早退|そうたい}します。そのあとは、ニアさんと{交代|こうたい}してください。{仕事|しごと}は、{倉庫|そうこ}の{整理|せいり}です。リナさんは、{午前|ごぜん}、{病院|びょういん}に{行|い}きます。</p>
   </div></div>`
 };
 
@@ -488,10 +499,10 @@ const SECTIONS = [
   ex:'「せき」です。',
   exId:'✅ せき = batuk → tangan di mulut<br>✕ あくび = menguap → tidak mengantuk<br>✕ しょくじ = makan → tidak ada makanan<br>✕ マスク = masker → tidak dipakai'},
  {id:'A3', pic:PIC.hanko, stem:'これは、{何|なん}ですか。',
-  opts:['ハンコ','ペン','のり','シール'], a:0,
-  main:['ハンコ'], sub:['ペン','のり','シール','何'],
+  opts:['ハンコ','ペン','はさみ','シール'], a:0,
+  main:['ハンコ'], sub:['ペン','はさみ','シール','何'],
   ex:'「ハンコ」です。',
-  exId:'✅ ハンコ = cap nama → ditekan ke kertas, ada tinta merah<br>✕ ペン = pulpen → tidak menulis<br>✕ のり = lem (stik) → tidak menempelkan kertas<br>✕ シール = stiker → ada tanda merah bulat dari tinta'},
+  exId:'✅ ハンコ = cap nama → ditekan ke kertas, ada tinta merah<br>✕ ペン = pulpen → tidak menulis<br>✕ はさみ = gunting → tidak memotong kertas<br>✕ シール = stiker → tanda merah itu dari tinta, bukan stiker'},
  {id:'A4', pic:PIC.tabako, stem:'たばこを（　　）います。',
   opts:['すてて','おいて','さがして','すって'], a:3,
   main:['吸う'], sub:['捨てる','置く','探す'],
@@ -519,7 +530,7 @@ const SECTIONS = [
   opts:['{遅|おく}れます','{休|やす}みます','{残業|ざんぎょう}します','{急|いそ}ぎます'], a:1,
   main:['休む'], sub:['朝','工場','まだ','今日','仕事','私','明日','来る','遅れる','残業','急ぐ'],
   ex:'「{休|やす}みます」です。リナさんは、{今日|きょう}は、{工場|こうじょう}にいません。リナさんの{仕事|しごと}は、{山田|やまだ}さんがします。',
-  exId:'👉 {休|やす}む = tidak masuk kerja (libur)<br>✅ hari ini tidak datang → {休|やす}みます<br>✕ {遅|おく}れます = terlambat (hari ini tetap datang)<br>✕ {残業|ざんぎょう}します・{急|いそ}ぎます → Rina tidak ada<br>📝 Bab 8: {少|すこ}し{休|やす}む = istirahat'},
+  exId:'👉 {休|やす}む = tidak masuk kerja (libur)<br>✅ hari ini tidak datang → {休|やす}みます<br>✕ {遅|おく}れます = terlambat (hari ini tetap datang)<br>✕ {残業|ざんぎょう}します・{急|いそ}ぎます → Rina-san tidak ada<br>📝 Bab 8: {少|すこ}し{休|やす}む = istirahat'},
  {id:'B3', stem:'（1{月|がつ}、{会社|かいしゃ}で）<br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、きのうは{休|やす}みましたね。だいじょうぶですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。きのうは、（　　）が38{度|ど}ありました。でも、{今日|きょう}は、もう{元気|げんき}です。</span></span>',
   opts:['{気温|きおん}','{熱|ねつ}','せき','お{湯|ゆ}'], a:1,
   main:['熱','熱がある'], sub:['～月','会社','昨日','休む','だいじょうぶ（な）','～度','ある','でも','今日','もう','元気（な）','気温','お湯','せき'],
@@ -560,6 +571,12 @@ const SECTIONS = [
   main:['普通'], sub:['雪','朝','会社','降る','電車','遅れる','いつも','同じ','時間','着く','大変（な）','不便（な）','だめ（な）'],
   ex:'「{普通|ふつう}」です。{電車|でんしゃ}は、いつもと{同|おな}じでした。{遅|おく}れませんでした。',
   exId:'👉 {普通|ふつう} = biasa, seperti biasanya<br>✅ いいえ、{普通|ふつう}でした → kereta tidak terlambat<br>✕ {大変|たいへん}・{不便|ふべん}・だめ → tidak cocok dengan いつもと{同|おな}じ'},
+ {id:'B19',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、かぜは、どうですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。もう（　　）。{今日|きょう}から、また{仕事|しごと}をします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">よかったです。</span></span>',
+  opts:['{慣|な}れました','{治|なお}りました','{忘|わす}れました','{着|つ}きました'], a:1,
+  main:['直る／治る'], sub:['忘れる','もう','今日','仕事','着く','また','慣れる'],
+  ex:'「{治|なお}りました」です。もう、{元気|げんき}です。',
+  exId:'👉 かぜ = masuk angin, flu<br>✅ {治|なお}りました = sudah sembuh<br>✕ {慣|な}れました = sudah terbiasa<br>✕ {忘|わす}れました = lupa<br>✕ {着|つ}きました = sudah sampai'},
  {id:'B10', stem:'<span style="display:inline-flex"><span style="flex:none">{会社|かいしゃ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ここに、{名前|なまえ}を{書|か}いてください。ペン、（　　）いますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{今|いま}、かばんの{中|なか}にあります。</span></span>',
   opts:['{持|も}って','{待|ま}って','{使|つか}って','{売|う}って'], a:0,
   main:['持っている','持つ'], sub:['会社','人','ここ','名前','書く','V-てください','ペン','今','かばん','中','ある','待つ','使う','売る'],
@@ -580,6 +597,20 @@ const SECTIONS = [
   main:['伝える'], sub:['電話する','すみません','電車','止まる','～分','～ぐらい','遅れる','みなさん','V-てください','わかりました','手伝う','見せる','会います'],
   ex:'「{伝|つた}えて」です。アディさんが{遅|おく}れます。それを、{田中|たなか}さんが、みなさんに{話|はな}します。',
   exId:'👉 {伝|つた}える = menyampaikan (kabar)<br>✅ みなさんに{伝|つた}えてください → tolong sampaikan bahwa saya terlambat<br>✕ {手伝|てつだ}って = membantu, bukan menyampaikan<br>✕ {見|み}せて・{会|あ}って → bukan menyampaikan kabar'},
+ {id:'B20',
+  stem:'（{工場|こうじょう}で）<br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{山田|やまだ}さんは、{今日|きょう}、3{時|じ}に{帰|かえ}ります。アディさん、3{時|じ}に、{山田|やまだ}さんと{交代|こうたい}してください。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。</span></span>',
+  opts:['{山田|やまだ}さんの{荷物|にもつ}を{持|も}って{行|い}きます。','{山田|やまだ}さんと、いっしょに{帰|かえ}ります。','{山田|やまだ}さんと、{休憩|きゅうけい}します。','{山田|やまだ}さんの{仕事|しごと}をします。'], a:3,
+  ask:'アディさんは、3{時|じ}に、どうしますか。', askId:'Apa yang Adi-san lakukan jam 3?',
+  main:['交代する'], sub:['休憩（する）','帰る','今日','～時','仕事','工場','はい','持つ','行きます','いっしょに','荷物'],
+  ex:'「{交代|こうたい}する」です。3{時|じ}から、アディさんが、{山田|やまだ}さんの{仕事|しごと}をします。',
+  exId:'👉 3{時|じ}に{帰|かえ}ります = pulang jam 3<br>✅ {交代|こうたい}します = bergantian → Adi-san mengerjakan pekerjaan Yamada-san<br>✕ {荷物|にもつ}を{持|も}って{行|い}きます = membawakan barangnya<br>✕ いっしょに{帰|かえ}ります = pulang bersama<br>✕ {休憩|きゅうけい}します = istirahat'},
+ {id:'B21',
+  stem:'（{会社|かいしゃ}で）<br><span style="display:inline-flex"><span style="flex:none">{会社|かいしゃ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この{書類|しょるい}を、{田中|たなか}さんに{渡|わた}してください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、わかりました。</span></span>',
+  opts:['{書類|しょるい}を、{田中|たなか}さんの{所|ところ}に{持|も}って{行|い}きます。','{書類|しょるい}を、{田中|たなか}さんからもらいます。','{書類|しょるい}のことを、{田中|たなか}さんに{聞|き}きます。','{書類|しょるい}のことを、{田中|たなか}さんに{話|はな}します。'], a:0,
+  ask:'どうしますか。', askId:'Apa yang Anda lakukan?',
+  main:['渡す'], sub:['わかりました','書類','会社','この','話す','はい','持つ','行きます','もらう'],
+  ex:'「{渡|わた}す」です。{書類|しょるい}を{持|も}って、{田中|たなか}さんの{所|ところ}に{行|い}きます。',
+  exId:'👉 この{書類|しょるい}を = dokumen ini (barang)<br>✅ {渡|わた}します = menyerahkan (barang) → dibawa ke Tanaka-san<br>✕ もらいます = menerima<br>✕ {聞|き}きます = bertanya<br>✕ {話|はな}します = berbicara'},
  {id:'B13', stem:'（{工場|こうじょう}で）<br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{山田|やまだ}さん、すみません。ちょっと、トイレに（　ア　）。すぐ（　イ　）。</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。</span></span>',
   opts:['ア　{戻|もど}ります<br>イ　{行|い}って{来|き}ます','ア　{戻|もど}ります<br>イ　{戻|もど}ります','ア　{行|い}って{来|き}ます<br>イ　{行|い}って{来|き}ます','ア　{行|い}って{来|き}ます<br>イ　{戻|もど}ります'], a:3, short:false,
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Pilih kata yang cocok untuk ア dan イ.',
@@ -610,27 +641,55 @@ const SECTIONS = [
   ex:'「理由」は「りゆう」です。{国|くに}に{帰|かえ}りますから、{休|やす}みます。',
   exId:'✅ 理由 = りゆう (alasan)<br>✕ りょうり → {料理|りょうり} (理 sama)<br>✕ むり → {無理|むり} (理 sama. Bab 8)<br>✕ ようじ → {用事|ようじ} (keperluan). Kanjinya lain'},
  {id:'C3', stem:'（{会社|かいしゃ}の{休|やす}みの{書類|しょるい}を{書|か}いています）',
-  opts:['理由','住所','期間','氏名'], a:3,
-  ask:'アディさんは、「アディ・プラタマ」を、どこに{書|か}きますか。', askId:'Di kolom mana Adi menulis 「アディ・プラタマ」?',
-  main:['氏名'], sub:['会社','休み','書類','書く','V-ています ①','どこ','理由','住所','期間'],
+  opts:['理由','住所','電話番号','氏名'], a:3,
+  ask:'アディさんは、「アディ・プラタマ」を、どこに{書|か}きますか。', askId:'Di kolom mana Adi-san menulis 「アディ・プラタマ」?',
+  main:['氏名'], sub:['会社','休み','書類','書く','V-ています ①','どこ','理由','住所','電話番号'],
   ex:'「氏名」です。ここに、{名前|なまえ}を{書|か}きます。「しめい」と{読|よ}みます。',
-  exId:'✅ 氏名 (しめい) = nama → tulis nama di sini<br>✕ {理由|りゆう} = alasan・{住所|じゅうしょ} = alamat<br>✕ {期間|きかん} = lamanya (dari tanggal … sampai …)'},
+  exId:'✅ 氏名 (しめい) = nama → tulis nama di sini<br>✕ {理由|りゆう} = alasan・{住所|じゅうしょ} = alamat<br>✕ {電話番号|でんわばんごう} = nomor telepon'},
  {id:'C6', stem:'（{会社|かいしゃ}の{休|やす}みの{書類|しょるい}）',
   opts:['氏名','理由','連絡先','住所'], a:2,
   ask:'{休|やす}みのときの{電話番号|でんわばんごう}は、どこに{書|か}きますか。', askId:'Di kolom mana Anda menulis nomor telepon untuk saat cuti?',
   main:['連絡先'], sub:['会社','休み','書類','書く','Nのとき、～','電話番号','どこ','氏名','理由','住所'],
   ex:'「連絡先」です。ここに、{電話番号|でんわばんごう}やメールを{書|か}きます。',
   exId:'✅ 連絡先 (れんらくさき) = kontak (telepon, email)<br>✕ {氏名|しめい} = nama・{理由|りゆう} = alasan<br>✕ {住所|じゅうしょ} = alamat, bukan nomor telepon'},
+ {id:'C7',
+  stem:'（{会社|かいしゃ}の{休|やす}みの{書類|しょるい}）<br><u class="target">提出</u>　{休|やす}みの{前|まえ}の{日|ひ}まで',
+  opts:['{休|やす}みの{前|まえ}の{日|ひ}までに、{会社|かいしゃ}に{電話|でんわ}します。','{休|やす}みの{前|まえ}の{日|ひ}までに、この{書類|しょるい}を、{会社|かいしゃ}の{人|ひと}に{渡|わた}します。','{休|やす}みのあとで、この{書類|しょるい}を、{会社|かいしゃ}の{人|ひと}に{渡|わた}します。','{休|やす}みのあとで、{会社|かいしゃ}に{電話|でんわ}します。'], a:1,
+  ask:'どうしますか。', askId:'Apa yang Anda lakukan?',
+  main:['提出する'], sub:['休む','あとで','書類','会社','あと','この','～までに','休み','電話','前','日','渡す'],
+  ex:'「{提出|ていしゅつ}」は、{書類|しょるい}を{出|だ}すことです。',
+  exId:'👉 {前|まえ}の{日|ひ}まで = paling lambat sehari sebelumnya<br>✅ {提出|ていしゅつ}（ていしゅつ） = menyerahkan dokumen<br>✕ {電話|でんわ}します = menelepon<br>✕ {休|やす}みのあとで = setelah libur'},
  {id:'C5', star:true, type:'yomi', stem:'（{工場|こうじょう}のホワイトボード）<br>アディ　<u class="target">早退</u>　〜15:00',
   opts:['やすみ','ざんぎょう','そうたい','きゅうけい'], a:2, main:['★早退'], sub:['工場','ホワイトボード','休み','残業','休憩（する）'],
   ex:'「早退」は「そうたい」です（{入門|にゅうもん}{第|だい}9{課|か}のことば）。',
-  exId:'👉 早退 = pulang lebih awal dari kerja (Pemula Bab 9)<br>✅ そうたい<br>✕ やすみ → {休|やす}み (tidak masuk kerja)<br>✕ ざんぎょう → {残業|ざんぎょう} (lembur)・きゅうけい → {休憩|きゅうけい} (istirahat)'}
+  exId:'👉 早退 = pulang lebih awal dari kerja (Pemula Bab 9)<br>✅ そうたい<br>✕ やすみ → {休|やす}み (tidak masuk kerja)<br>✕ ざんぎょう → {残業|ざんぎょう} (lembur)・きゅうけい → {休憩|きゅうけい} (istirahat)'},
+ {id:'C8',
+  stem:'（{工場|こうじょう}のホワイトボード）<br>アディ　<u class="target">有休</u>　5/20',
+  opts:['{残業|ざんぎょう}をしません。','いつもより{早|はや}く{帰|かえ}ります。','{少|すこ}し{遅|おく}れて{来|き}ます。','{会社|かいしゃ}に{来|き}ません。'], a:3,
+  ask:'5{月|がつ}{20日|はつか}、アディさんは、どうしますか。', askId:'Apa yang Adi-san lakukan pada tanggal 20 Mei?',
+  main:['有休'], sub:['早く','帰る','来る','会社','残業','遅れる','日','～日','いつも','工場','ホワイトボード','少し','～月'],
+  ex:'「{有休|ゆうきゅう}」は、{仕事|しごと}の{休|やす}みです。{休|やす}みの{日|ひ}のお{金|かね}も、{会社|かいしゃ}が{払|はら}います。',
+  exId:'✅ {有休|ゆうきゅう}（ゆうきゅう） = cuti berbayar → tidak masuk kerja<br>✕ {残業|ざんぎょう}をしません = tidak lembur<br>✕ {早|はや}く{帰|かえ}ります = pulang cepat<br>✕ {遅|おく}れて{来|き}ます = datang terlambat'},
+ {id:'C9',
+  stem:'（{工場|こうじょう}の{紙|かみ}）<br>「<u class="target">体調</u>が{悪|わる}いときは、すぐ{言|い}ってください。」',
+  opts:['せきがひどいとき','{仕事|しごと}が{多|おお}いとき','{休|やす}みがほしいとき','ペンがないとき'], a:0,
+  ask:'どんなとき、{言|い}いますか。', askId:'Kapan Anda harus memberi tahu?',
+  main:['体調'], sub:['せき','ひどい','休む','ペン','悪い','多い','仕事','紙','休み','すぐ','工場','言う','ほしい'],
+  ex:'「{体調|たいちょう}が{悪|わる}い」は、「{具合|ぐあい}が{悪|わる}い」と{同|おな}じです。',
+  exId:'👉 {言|い}ってください = beri tahu<br>✅ {体調|たいちょう}（たいちょう）が{悪|わる}い = badan tidak sehat → batuk parah<br>✕ {仕事|しごと}が{多|おお}い = pekerjaan banyak<br>✕ {休|やす}みがほしい = ingin libur<br>✕ ペンがない = tidak ada pena'},
+ {id:'C10', scene:'Di pabrik: Tanaka-san ketua tim Anda, Yamada-san senior, Suzuki-san petugas kantor, Rina-san teman.',
+  stem:'（{工場|こうじょう}の{紙|かみ}）<br>チームのみなさんへ<br>「{書類|しょるい}のことは、<u class="target">上司</u>に{聞|き}いてください。」',
+  opts:['{山田|やまだ}さん','{鈴木|すずき}さん','{田中|たなか}さん','リナさん'], a:2,
+  ask:'だれに{聞|き}きますか。', askId:'Anda bertanya kepada siapa?',
+  main:['上司'], sub:['書類','だれ','紙','工場','みなさん','チーム'],
+  ex:'{田中|たなか}さんです。「{上司|じょうし}」は、{会社|かいしゃ}で、あなたの{上|うえ}の{人|ひと}です。',
+  exId:'✅ {上司|じょうし}（じょうし） = atasan → Tanaka-san, ketua tim<br>✕ {山田|やまだ}さん → senior, bukan atasan<br>✕ {鈴木|すずき}さん → petugas kantor<br>✕ リナさん → teman<br>📝 {書類|しょるい}のこと = hal tentang dokumen'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'7{分|ふん}',
  instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。「Arti」がある{問題|もんだい}は、{同|おな}じ{意味|いみ}になるように{書|か}きましょう。', en:'Lengkapi bagian kosong supaya percakapannya nyambung. Kalau ada 「Arti」, ikuti artinya.'}, items:[
- {id:'D1', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、きのうは、だいじょうぶでしたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、もうだいじょうぶです。せきが（　　）、{休|やす}みました。すみませんでした。</span></span>',
+ {id:'D1', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、かぜは、もう{治|なお}りましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、もうだいじょうぶです。きのうは、せきが（　　）、{休|やす}みました。すみませんでした。</span></span>',
   opts:['ひどいけど','ひどくて','ひどくなくて','ひどいで'], a:1,
-  main:['Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','ひどい'], sub:['昨日','だいじょうぶ（な）','もう','せき','休む','すみません','イA-いけど、～'],
+  main:['Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','ひどい'], sub:['昨日','だいじょうぶ（な）','もう','せき','休む','すみません','イA-いけど、～','直る／治る','かぜ'],
   ex:'「ひどくて」です。せきがひどかったですから、{休|やす}みました。「ひどい」→「ひどくて」です。',
   exId:'👉 kata sifat い: 〜い → 〜くて = karena<br>✅ せきがひどくて、{休|やす}みました<br>✕ ひどいけど = tetapi・ひどくなくて = tidak parah → tidak cocok dengan {休|やす}みました<br>✕ ひどいで → ○ ひどくて'},
  {id:'D2', stem:'（{会社|かいしゃ}に、9{時|じ}{半|はん}に{着|つ}きました）<br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、おはようございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはようございます。すみません。（　　）</span></span>',
@@ -643,9 +702,9 @@ const SECTIONS = [
   main:['S1。それで、S2','それで'], sub:['電話する','すみません','電車','中','財布','忘れる','今から','駅','行きます','～時間','～ぐらい','早く','着く','朝','とても','急ぐ','V-ています ①','会社','～時','～ごろ','お金','入る'],
   ex:'「{会社|かいしゃ}には、11{時|じ}ごろ{着|つ}きます。」です。{先|さき}に{駅|えき}に{行|い}きますから、{会社|かいしゃ}には11{時|じ}ごろ{着|つ}きます。',
   exId:'👉 それで = jadi (sesudahnya = akibat)<br>✅ ke stasiun dulu → 11{時|じ}ごろ{着|つ}きます<br>✕ 1{時間|じかん}ぐらい{早|はや}く{着|つ}きます。 → tidak cepat<br>✕ {朝|あさ}、とても{急|いそ}いでいました。・{財布|さいふ}には、お{金|かね}が{入|はい}っています。<br>&nbsp;&nbsp;&nbsp;→ bukan akibat (hanya keadaan)'},
- {id:'D3', stem:'（{休|やす}みの{書類|しょるい}を{書|か}きました）<br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、この{書類|しょるい}は、いつまでに（　　）か。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{休|やす}みの{前|まえ}の{日|ひ}までに、お{願|ねが}いします。</span></span>',
+ {id:'D3', stem:'（{休|やす}みの{書類|しょるい}を{書|か}きました）<br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、この{書類|しょるい}は、いつまでに（　　）か。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{休|やす}みの{前|まえ}の{日|ひ}までに、{提出|ていしゅつ}してください。</span></span>',
   opts:['{出|だ}さないければなりません','{出|だ}しなければなりません','{出|だ}しないければなりません','{出|だ}さなければなりません'], a:3,
-  main:['V-なければなりません'], sub:['休み','書類','書く','この','いつ','～までに','出す','前','日','お願いします','ナイ形'],
+  main:['V-なければなりません'], sub:['休み','書類','書く','この','いつ','～までに','出す','前','日','ナイ形'],
   ex:'「{出|だ}さなければなりません」です。「{出|だ}す」のナイ{形|けい}は「{出|だ}さない」です。',
   exId:'👉 bentuk ない: 〜ない → 〜なければなりません = harus<br>✅ {出|だ}す → {出|だ}さない → {出|だ}さなければ<br>✕ {出|だ}しなければなりません → ○ {出|だ}さ<br>✕ 〜ないければ → ○ 〜なければ'},
  {id:'D4', stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デウィさん、あしたは、8{時|じ}まで{残業|ざんぎょう}です。だいじょうぶですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。あしたは、7{時|じ}から{日本語|にほんご}のクラスが（　　）。</span></span>',
@@ -670,10 +729,10 @@ const SECTIONS = [
   main:['V-てもいいですか？'], sub:['工場','すみません','この','棚','写真','撮る','テ形','寮','また','見ます','いいよ'],
   ex:'「{撮|と}っても」です。「{撮|と}る」→「{撮|と}って」＋「も」です。',
   exId:'👉 V-て + もいいですか = bolehkah saya V?<br>👉 {撮|と}る (Grup 1) → {撮|と}って<br>✅ この{棚|たな}の{写真|しゃしん}を{撮|と}ってもいいですか<br>✕ とりても・とても (= sangat, tanpa っ) → ○ とっても<br>✕ とって → ○ とっても (+ も)'},
- {id:'D10', type:'input', cue:'Yamada-san: Besok hari Minggu, ya. Libur? Adi: Tidak. Besok juga saya harus datang ke kantor jam 8.', stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あしたは{日曜日|にちようび}ですね。{休|やす}みですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ。あしたも、8{時|じ}に{会社|かいしゃ}に（　　）ならないんです。</span></span>',
+ {id:'D10', type:'input', cue:'Yamada-san: Besok hari Minggu, ya. Ada jadwal kerja? / Adi-san: Ya. Besok juga saya harus datang ke kantor jam 8.', stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あしたは、{日曜日|にちようび}ですね。シフトは、{入|はい}っていますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。あしたも、8{時|じ}に{会社|かいしゃ}に（　　）ならないんです。</span></span>',
   accept:['来なければ','こなければ','行かなければ','いかなければ'], answers:['{来|こ}なければ'],
   ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.',
-  main:['V-なければなりません'], sub:['明日','日曜日','休み','～時','会社','来る','ナイ形','～んです ①'],
+  main:['V-なければなりません'], sub:['明日','日曜日','～時','会社','来る','ナイ形','～んです ①','はい','シフト'],
   ex:'「{来|こ}なければ」です。「{来|く}る」のナイ{形|けい}は「{来|こ}ない」です。「{行|い}かなければ」もいいです。「〜なければならない」は「〜なければなりません」の{普通|ふつう}の{形|かたち}です。',
   exId:'👉 {来|く}る → {来|こ}ない → {来|こ}なければならない (harus datang)<br>✅ 8{時|じ}に{会社|かいしゃ}に{来|こ}なければならないんです<br>📝 {行|い}かなければ juga benar<br>✕ きなければ・くなければ → ○ こなければ'},
  {id:'D12', star:true, stem:'（{朝|あさ}、{電話|でんわ}で）<br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、{山田|やまだ}です。すみません。{子|こ}どもの{具合|ぐあい}が{悪|わる}くて、{今|いま}、{病院|びょういん}にいます。{今日|きょう}は、{遅|おそ}く（　　）。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。</span></span>',
@@ -707,19 +766,19 @@ const SECTIONS = [
   main:['あとにしてください'], sub:['飲み物','買います','V-て来ます','V-てもいいですか？','今','仕事','とても','忙しい','それ','早く','先に','V-てください','わかりました','じゃあ','昼休み'],
   ex:'「あとにしてください」です。{今|いま}は、だめです。あなたは「{昼休|ひるやす}みに{買|か}って{来|き}ます」と{言|い}っています。',
   exId:'👉 あとにしてください = nanti saja (belum boleh)<br>✅ → Anda: {昼休|ひるやす}みに{買|か}って{来|き}ます<br>✕ {早|はや}くしてください = tolong cepat<br>✕ {先|さき}にしてください = tolong itu dulu<br>📝 それ = membeli minuman'},
- {id:'E8', scene:'Di kantor. Anda menyerahkan dokumen cuti kepada atasan Anda, Tanaka-san. Dokumen itu perlu cap nama, tetapi cap nama Anda ada di asrama.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、すみません。ハンコが{寮|りょう}にあります。この{書類|しょるい}、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。あしたの{朝|あさ}、お{願|ねが}いします。</span></span>',
-  opts:['{今日|きょう}{出|だ}してもいいでしょうか。','あした{出|だ}してもらえませんか。','あした{出|だ}してもいいでしょうか。','{今日|きょう}{出|だ}してもらえませんか。'], a:2,
-  main:['V-てもいいでしょうか？'], sub:['すみません','ハンコ','寮','ある','この','書類','明日','今日','出す','V-てもらえませんか？','わかりました','朝','お願いします'],
-  ex:'「あした{出|だ}してもいいでしょうか」です。ハンコが{寮|りょう}にありますから、{今日|きょう}は{出|だ}すことができません。{書類|しょるい}は、あなたが{出|だ}します。「〜てもらえませんか」は、{田中|たなか}さんにおねがいしています。',
-  exId:'👉 minta izin → V-てもいいでしょうか<br>✅ あした{出|だ}してもいいでしょうか。<br>✕ {今日|きょう}〜 → cap nama ada di asrama<br>✕ あした{出|だ}してもらえませんか。<br>&nbsp;&nbsp;&nbsp;→ minta Tanaka-san yang menyerahkan'},
+ {id:'E8', scene:'Dokumen cuti Anda perlu cap. Anda bicara dengan Tanaka-san, atasan Anda.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、すみません。ハンコが{寮|りょう}にあります。この{書類|しょるい}、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。あしたの{朝|あさ}、{私|わたし}に{渡|わた}してください。</span></span>',
+  opts:['{今日|きょう}{出|だ}してもいいでしょうか。','あした{出|だ}してもいいですよ。','あした{出|だ}してもいいでしょうか。','{今日|きょう}{出|だ}してもらえませんか。'], a:2,
+  main:['V-てもいいでしょうか？'], sub:['すみません','ハンコ','寮','ある','この','書類','明日','今日','出す','V-てもらえませんか？','わかりました','朝','渡す','私'],
+  ex:'「あした{出|だ}してもいいでしょうか」です。ハンコが{寮|りょう}にありますから、{今日|きょう}は{出|だ}すことができません。「〜てもいいですよ」は、{聞|き}かれて、{答|こた}えるときの{言|い}い{方|かた}です。',
+  exId:'👉 minta izin → V-てもいいでしょうか<br>✅ あした{出|だ}してもいいでしょうか。<br>✕ {今日|きょう}〜 → cap nama ada di asrama<br>✕ あした{出|だ}してもいいですよ。 → memberi izin, bukan minta izin'},
  {id:'E4', scene:'Di kantor, pagi hari. Atasan Anda, Tanaka-san, bicara dengan Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もう9{時|じ}20{分|ぷん}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）{朝|あさ}、ねぼうしました。</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もう9{時|じ}20{分|ぷん}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）{朝|あさ}、ねぼうしました。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。じゃあ、タイムカードを{押|お}してください。</span></span>',
   opts:['{休|やす}んで、{申|もう}し{訳|わけ}ありません。','{遅刻|ちこく}して、{別|べつ}にかまいません。','{休|やす}んで、{別|べつ}にかまいません。','{遅刻|ちこく}して、{申|もう}し{訳|わけ}ありません。'], a:3, short:false,
-  main:['申し訳ありません','遅刻する'], sub:['もう','～時','～分','朝','ねぼうする','休む','別にかまいません','別に','Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞'],
+  main:['申し訳ありません','遅刻する'], sub:['もう','～時','～分','朝','ねぼうする','休む','別にかまいません','別に','Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','わかりました','押す','じゃあ','タイムカード'],
   ex:'「{遅刻|ちこく}して、{申|もう}し{訳|わけ}ありません」です。{遅|おく}れて{来|き}ましたから、「{申|もう}し{訳|わけ}ありません」です。「{別|べつ}にかまいません」は、「いいですよ」の{意味|いみ}です。「すみません」の{意味|いみ}ではありません。',
   exId:'👉 {遅刻|ちこく}する = datang terlambat<br>✅ {遅刻|ちこく}して、{申|もう}し{訳|わけ}ありません。<br>✕ {休|やす}んで〜 → Anda datang, bukan libur<br>✕ {別|べつ}にかまいません → bukan minta maaf<br>📝 {申|もう}し{訳|わけ}ありません = maaf (sopan)'},
- {id:'E5', star:true, scene:'Di pabrik. Anda sedang bicara dengan atasan Anda, Tanaka-san. Senior Anda, Yamada-san, memanggil Anda dari jauh.', sceneEn:'',
+ {id:'E5', star:true, scene:'Anda bicara dengan Tanaka-san, atasan Anda. Yamada-san, senior Anda, memanggil Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今|いま}、ちょっといい？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{今|いま}、{田中|たなか}さんと{話|はな}しています。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかった。{休憩|きゅうけい}のときにね。</span></span>',
   opts:['あした{行|い}きます。','あとで{行|い}きます。','もう{行|い}きました。','{今|いま}、{行|い}きます。'], a:1,
   main:['★あとで'], sub:['今','ちょっと','いい','V-る？','すみません','話す','V-ています ①','明日','行きます','もう','タ形','休憩（する）'],
@@ -731,7 +790,7 @@ const SECTIONS = [
   main:['★V-たいんですが…'], sub:['もしもし','すみません','朝','具合が悪い','Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','今日','休む','V-ませんか？','タ形','V-てください','だいじょうぶ（な）','わかりました','病院','行きます'],
   ex:'「{休|やす}みたいんですが…」です。「〜たいんですが…」で、{上司|じょうし}に、ていねいにお{願|ねが}いします（{第|だい}8{課|か}）。',
   exId:'👉 〜たいんですが… = minta izin halus (Bab 8)<br>✅ {休|やす}みたいんですが…。<br>✕ {休|やす}みませんか。 → mengajak<br>✕ {休|やす}みました。 → lampau<br>✕ {休|やす}んでください。 → menyuruh Tanaka-san'},
- {id:'E7', star:true, scene:'Di pabrik, jam 3 sore. Anda sudah dapat izin pulang jam 3. Senior Anda, Yamada-san, masih bekerja.', sceneEn:'',
+ {id:'E7', star:true, scene:'Jam 3 sore, di pabrik. Anda mau pulang. Yamada-san, senior Anda, masih bekerja.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{山田|やまだ}さん、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{疲|つか}れさまでした。</span></span>',
   opts:['お{世話|せわ}になります。','{行|い}って{来|き}ます。','お{先|さき}に{失礼|しつれい}します。','いただきます。'], a:2,
   main:['★お先に失礼します'], sub:['お疲れさま（でした）','お世話になります','行って来る','いただきます'],
@@ -749,7 +808,7 @@ const SECTIONS = [
   opts:['9{時|じ}です。','9{時|じ}{半|はん}です。','7{時|じ}50{分|ぷん}です。','10{時|じ}です。'], a:3,
   main:[], sub:['会議','何時','会議室','行きます','～時','半','～分'],
   ex:'{田中|たなか}さんの{文|ぶん}に「みなさん、9{時|じ}からの{会議|かいぎ}は、10{時|じ}からにします」とあります。10{時|じ}に{行|い}きます。',
-  exId:'👉 Baca pesan Tanaka-san (みなさん)<br>✅ 〜10{時|じ}からにします → jam 10<br>✕ 9{時|じ}です。 → waktu rapat sebelum diubah<br>✕ 9{時|じ}{半|はん}です。 → Adi sampai di kantor<br>✕ 7{時|じ}50{分|ぷん}です。 → waktu pesan'},
+  exId:'👉 Baca pesan Tanaka-san (みなさん)<br>✅ 〜10{時|じ}からにします → jam 10<br>✕ 9{時|じ}です。 → waktu rapat sebelum diubah<br>✕ 9{時|じ}{半|はん}です。 → Adi-san sampai di kantor<br>✕ 7{時|じ}50{分|ぷん}です。 → waktu pesan'},
  {id:'F3', passage:'memo', stem:'ニアさんは、どうして{休|やす}みを{取|と}りますか。',
   opts:['ニアさんが、{国|くに}に{帰|かえ}りますから。','ニアさんの{家族|かぞく}が、{日本|にほん}に{来|き}ますから。','ニアさんの{妹|いもうと}が、{日本|にほん}で{働|はたら}きますから。','ニアさんの{具合|ぐあい}が{悪|わる}いですから。'], a:1,
   main:[], sub:['どうして','休みを取る','国','帰る','家族','来る','日本','妹','働く','具合が悪い'],
@@ -762,20 +821,20 @@ const SECTIONS = [
   exId:'👉 Cari 16{日|にち} → {午前|ごぜん}・{午後|ごご}<br>✅ {午後|ごご}から、{会社|かいしゃ}に{来|き}ます<br>✕ 13{日|にち}の{午後|ごご}からです。 → libur seharian<br>✕ 13{日|にち}の{朝|あさ}〜 → libur seharian juga<br>✕ 16{日|にち}の{朝|あさ}〜 → pagi ke bandara'},
  {id:'F5', passage:'notice', stem:'{今日|きょう}、だれが、{休|やす}みですか。',
   opts:['{山田|やまだ}さんです。','ニアさんです。','リナさんです。','デウィさんです。'], a:0,
-  main:[], sub:['今日','休み','だれ'],
-  ex:'ホワイトボードに「{山田|やまだ}　{休|やす}み」と{書|か}いてあります。',
-  exId:'👉 Lihat papan tulis: {休|やす}み = tidak masuk<br>✅ {山田|やまだ}　{休|やす}み<br>✕ リナさんです。 → {遅刻|ちこく}: datang terlambat<br>✕ ニアさんです。 → {早退|そうたい}: pulang lebih awal<br>✕ デウィさんです。 → Dewi bekerja hari ini'},
+  main:[], sub:['今日','休み','だれ','有休'],
+  ex:'ホワイトボードに「{山田|やまだ}　{有休|ゆうきゅう}」と{書|か}いてあります。{有休|ゆうきゅう}は、{仕事|しごと}の{休|やす}みです。',
+  exId:'👉 Lihat papan tulis: {有休|ゆうきゅう} = cuti → tidak masuk<br>✅ {山田|やまだ}　{有休|ゆうきゅう}<br>✕ リナさんです。 → {遅刻|ちこく}: datang terlambat<br>✕ ニアさんです。 → {早退|そうたい}: pulang lebih awal<br>✕ デウィさんです。 → Dewi-san bekerja hari ini'},
  {id:'F6', passage:'notice', stem:'ニアさんは、どうして{早退|そうたい}しますか。',
   opts:['{病院|びょういん}に{行|い}かなければなりませんから。','デウィさんの{仕事|しごと}をしますから。','{午前|ごぜん}に、{遅刻|ちこく}しましたから。','{役所|やくしょ}に{行|い}かなければなりませんから。'], a:3,
   main:[], sub:['どうして','早退する','病院','行きます','V-なければなりません','役所','午前','遅刻する','タ形','仕事'],
   ex:'{田中|たなか}さんの{文|ぶん}に「ニアさんが{役所|やくしょ}に{行|い}かなければならないんです。それで、{早退|そうたい}します」とあります。',
-  exId:'✅ {役所|やくしょ}に{行|い}かなければならない<br>✕ {病院|びょういん}に〜 → Rina, bukan Nia<br>✕ 〜{遅刻|ちこく}しましたから → Rina, bukan Nia<br>✕ デウィさんの{仕事|しごと}をしますから。 → Dewi yang mengerjakan pekerjaan Nia<br>📝 {早退|そうたい}する = pulang lebih awal'},
+  exId:'✅ {役所|やくしょ}に{行|い}かなければならない<br>✕ {病院|びょういん}に〜 → Rina-san, bukan Nia-san<br>✕ 〜{遅刻|ちこく}しましたから → Rina-san, bukan Nia-san<br>✕ デウィさんの{仕事|しごと}をしますから。 → Dewi-san yang mengerjakan pekerjaan Nia-san<br>📝 {早退|そうたい}する = pulang lebih awal'},
  {id:'F7', passage:'notice', stem:'あなた（デウィさん）は、{何時|なんじ}から、ニアさんの{仕事|しごと}をしますか。',
   opts:['10{時|じ}からです。','2{時|じ}からです。','{朝|あさ}からです。','4{時|じ}からです。'], a:1, short:false,
   ask:'ホワイトボードと{田中|たなか}さんの{文|ぶん}を{読|よ}みましょう。', askId:'Soal tantangan — boleh salah! Baca papan tulis dan pesan Tanaka-san, lalu jawab.',
-  main:[], sub:['何時','仕事','～時','朝'],
-  ex:'{田中|たなか}さんの{文|ぶん}は「それで、{早退|そうたい}します。そのあとで、ニアさんの{仕事|しごと}をお{願|ねが}いします」です。ホワイトボードに「ニア　{早退|そうたい}　〜14:00」とあります。14:00は、{午後|ごご}2{時|じ}です。2{時|じ}からです。',
-  exId:'👉 Baca pesan + papan tulis<br>✅ ニア: 〜14:00 → そのあとで = 2{時|じ}から<br>✕ 10{時|じ}からです。 → Rina datang<br>✕ {朝|あさ}からです。 → Nia bekerja sampai jam 2<br>✕ 4{時|じ}からです。 → 14:00 = jam 2, bukan jam 4<br>📝 そのあとで = setelah itu'}
+  main:[], sub:['何時','仕事','～時','朝','交代する','整理する'],
+  ex:'{田中|たなか}さんの{文|ぶん}は「それで、{早退|そうたい}します。そのあとは、ニアさんと{交代|こうたい}してください」です。ホワイトボードに「ニア　{早退|そうたい}　〜14:00」とあります。14:00は、{午後|ごご}2{時|じ}です。2{時|じ}からです。',
+  exId:'👉 Baca pesan + papan tulis<br>✅ ニア: 〜14:00 → そのあとは = 2{時|じ}から<br>✕ 10{時|じ}からです。 → Rina-san datang<br>✕ {朝|あさ}からです。 → Nia-san bekerja sampai jam 2<br>✕ 4{時|じ}からです。 → 14:00 = jam 2, bukan jam 4<br>📝 {交代|こうたい}する = bergantian'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];
@@ -800,9 +859,9 @@ const LEX = {
     'お祈り','吸う','行って来る','休憩（する）','戻る',
     '休みを取る','社長','役所','早く','用事','ちょっと、いいでしょうか？','あとにしてください',
     'ハンコ','持っている','持つ','理由','普通','いる',
-    '氏名','連絡先','来月','みなさん','出す','休む'],
-  rikai:['V-て来ます','早退する','できたら','別にかまいません','チーム','期間','～中','備考','提出する',
-    '手帳','筆箱','あくび','マスク','のり','シール','捨てる','探す','選ぶ','昼寝','探し物',
+    '氏名','連絡先','来月','みなさん','出す','休む','直る／治る','交代する','渡す','提出する','有休','体調','上司'],
+  rikai:['V-て来ます','早退する','できたら','別にかまいません','～中','備考',
+    '手帳','筆箱','あくび','マスク','シール','捨てる','探す','選ぶ','昼寝','探し物',
     '帰る','別に','★早退','★あとで','★V-たいんですが…','★お先に失礼します','★V-そうです','かばん','傘','スマホ',
     '何','電話する','食事','掃除','ペン','消しゴム','充電器','売る','置く','散歩',
     '勉強','料理','電話番号','わかる','すみません','覚える','わかりました','まちがえる','もう','朝ご飯',
@@ -810,20 +869,20 @@ const LEX = {
     '今日','元気（な）','気温','事故','時間','あまり','ちょっと','午後','病院','行きます',
     '都合が悪い','いい','悪い','どこ','新しい','寮','来る','S1から、S2','住所','書類',
     '交番','体育館','会社','だれ','作る','今','～年','前','先輩','先生',
-    '友だち','疲れる','～分','～ぐらい','V-ましょう','残業','準備','いつ','国','あと',
+    '疲れる','～分','～ぐらい','V-ましょう','残業','準備','いつ','国','あと',
     '～か月','先月','来週','先週','朝','道','どう','車','多い','イA-かったです',
     '大変（な）','不便（な）','すごい','雨','降る','V-ています ①','中','待つ','使う','います',
     '入ります','ここ','押す','V-てください','明日','朝礼','～時','半','手伝う','見せる',
     'コンビニ','仕事','遅れる','遅い','V-たいです','日','その','書く','この','紙',
     '金曜日','～までに','ナイ形','夜','いっしょに','ご飯','V-ませんか？','日本語','クラス','雪',
-    'たくさん','電車','パソコン','テ形','どうぞ','上司','テレビ','バドミントン','試合','始まる',
+    'たくさん','電車','パソコン','テ形','どうぞ','テレビ','バドミントン','試合','始まる',
     '日曜日','休み','V-る？','丁寧体・普通体','～日','すぐ','はい、どうぞ','まだ','まだわかりません','そうですか',
     'お疲れさま（でした）','お世話になります','いただきます','おやすみ（なさい）','どうして','駅','バス','降ります','動く','会議',
     'Nにします','何時','家族','日本','空港','働く','インドネシア','家','人','午前',
     '水曜日','木曜日','いつも','同じ','買います','【時間】から【時間】まで','（どうぞ）よろしくお願いします',
     '私','練習',
     'まだまだ','休憩所','工場','かかる','終わる','もしもし','寒い','閉める','話す','先に','見ます','妹','撮る','写真','できる','持って来る','窓','ホワイトボード','ゆっくり','なる','止まる','母','お弁当','誕生日','プレゼント','郵便局','送る','部屋','お湯','ほか',
-    'どこか','小さい','～階','学生','着く','名前','トイレ','ぜんぜん','少し','言う','用意する','無理（な）','イA-いけど、～','イA-くて、～／イA-くなくて、～','おはようございます','今から','～時間','～まで','～から','急ぐ','始める','いいよ','お願いします','ねぼうする','銀行','お金','V-ることができます',
+    'どこか','小さい','～階','学生','着く','名前','トイレ','ぜんぜん','少し','言う','用意する','無理（な）','イA-いけど、～','イA-くて、～／イA-くなくて、～','おはようございます','今から','～時間','～まで','～から','急ぐ','始める','いいよ','ねぼうする','銀行','お金','V-ることができます',
     '月曜日','ずっと','棚','また',
     'いちばん','上','～ごろ',
     'Nのとき、～',
@@ -837,19 +896,20 @@ const LEX = {
     '電話','子ども','Nに／ナA-に／イA-く なります',
     '貸す','借ります',
     '飲み物','じゃあ','昼休み',
-    'それ'],
+    'それ',
+    'はさみ','慣れる','ほしい','チーム','もらう','荷物','整理する','かぜ','シフト','タイムカード'],
   taishogai:['田中・山田・デウィ・リナ・アディ・ニア（アプリの人名）',
     '済む（不要。先生 2026-10-14〈2回目〉）',
     '主任（不要。先生 2026-10-14〈1回目〉）',
     '休暇届・フォーム・所属・総務（不要。先生 2026-10-14〈2回目〉）',
     'で・私用（不要。先生 2026-10-14〈1回目〉）',
-    '承認印・事前に（不要。先生 2026-10-14〈2回目〉）'],
+    '承認印・事前に（不要。先生 2026-10-14〈2回目〉）','期間（求めない語。先生 2026-12-29）'],
   c_only:['氏名','連絡先'],
   yomi_ok:[]
 };
 const WORD_ID = {
 'V-て来ます':'V dulu, lalu kembali ke sini: ちょっとコンビニで水を買って来ます','あとにしてください':'jangan sekarang, nanti saja (belum boleh)',
-'手帳':'buku agenda','筆箱':'kotak pensil','あくび':'menguap','マスク':'masker','のり':'lem','シール':'stiker','捨てる':'membuang. Bentuk ます: 捨てます','探す':'mencari. Bentuk ます: 探します','選ぶ':'memilih. Bentuk ます: 選びます','昼寝':'tidur siang','探し物':'mencari barang (yang hilang)',
+'手帳':'buku agenda','筆箱':'kotak pensil','あくび':'menguap','マスク':'masker','シール':'stiker','捨てる':'membuang. Bentuk ます: 捨てます','探す':'mencari. Bentuk ます: 探します','選ぶ':'memilih. Bentuk ます: 選びます','昼寝':'tidur siang','探し物':'mencari barang (yang hilang)',
 'お弁当':'bekal makanan (bento)',
 '止まる':'berhenti','母':'ibu (saya)',
 '誕生日':'hari ulang tahun',
@@ -923,8 +983,7 @@ const WORD_ID = {
 '早退する':'pulang lebih awal (dari kerja)',
 'できたら':'kalau bisa',
 '別にかまいません':'tidak apa-apa',
-'チーム':'tim',
-'期間':'jangka waktu',
+
 '～中':'sedang ~ (休み中 = sedang libur)',
 '備考':'catatan',
 '提出する':'menyerahkan',
@@ -933,7 +992,7 @@ const WORD_ID = {
 '帰る':'pulang',
 '別に':'tidak terlalu, (tidak) apa-apa',
 'みなさん':'semuanya, Anda sekalian',
-'どこか':'ke suatu tempat','小さい':'kecil','～階':'lantai ~','学生':'pelajar, siswa','着く':'sampai, tiba','名前':'nama','トイレ':'toilet','ぜんぜん':'sama sekali (tidak)','少し':'sedikit','言う':'berkata, menyebut','用意する':'menyiapkan','無理（な）':'tidak mungkin, tidak bisa','イA-いけど、～':'kata sifat い → 〜いけど、〜 (tetapi): 古いけど、広いです','イA-くて、～／イA-くなくて、～':'~ dan ~ / karena ~, ~ (alasan): この店は、安くて、いいです','おはようございます':'selamat pagi (sopan)','今から':'(mulai) sekarang','～時間':'~ jam (lamanya)','～まで':'sampai ~','～から':'dari ~, mulai ~','急ぐ':'buru-buru, bergegas','始める':'memulai (sesuatu): 仕事を始めます','いいよ':'boleh, oke','お願いします':'tolong, mohon','ねぼうする':'kesiangan, bangun terlambat','銀行':'bank','お金':'uang','V-ることができます':'bisa ~',
+'どこか':'ke suatu tempat','小さい':'kecil','～階':'lantai ~','学生':'pelajar, siswa','着く':'sampai, tiba','名前':'nama','トイレ':'toilet','ぜんぜん':'sama sekali (tidak)','少し':'sedikit','言う':'berkata, menyebut','用意する':'menyiapkan','無理（な）':'tidak mungkin, tidak bisa','イA-いけど、～':'kata sifat い → 〜いけど、〜 (tetapi): 古いけど、広いです','イA-くて、～／イA-くなくて、～':'~ dan ~ / karena ~, ~ (alasan): この店は、安くて、いいです','おはようございます':'selamat pagi (sopan)','今から':'(mulai) sekarang','～時間':'~ jam (lamanya)','～まで':'sampai ~','～から':'dari ~, mulai ~','急ぐ':'buru-buru, bergegas','始める':'memulai (sesuatu): 仕事を始めます','いいよ':'boleh, oke','ねぼうする':'kesiangan, bangun terlambat','銀行':'bank','お金':'uang','V-ることができます':'bisa ~',
 '月曜日':'hari Senin','ずっと':'terus-menerus','棚':'rak','また':'lagi',
 'いちばん':'paling','上':'atas','～ごろ':'kira-kira (titik waktu)',
 'Nのとき、～':'N + のとき = waktu N: 休みのとき、よく散歩します',
@@ -948,6 +1007,7 @@ const WORD_ID = {
 '貸す':'meminjamkan','借ります':'meminjam',
 '飲み物':'minuman','じゃあ':'kalau begitu','昼休み':'istirahat siang',
 'それ':'itu',
+'はさみ':'gunting',
 '★早退':'pulang lebih awal (Pemula Bab 9)','★あとで':'nanti (Pemula Bab 10)','★V-たいんですが…':'saya ingin V... (meminta dengan halus) (Bab 8)','★お先に失礼します':'saya pulang duluan (Pemula Bab 1)',
 'かばん':'tas',
 '傘':'payung',
@@ -1012,7 +1072,7 @@ const WORD_ID = {
 '前':'depan',
 '先輩':'senior',
 '先生':'guru',
-'友だち':'teman',
+
 '疲れる':'lelah',
 '～分':'~ menit',
 '～ぐらい':'kira-kira ~',
@@ -1118,7 +1178,22 @@ const WORD_ID = {
 '同じ':'sama',
 '買います':'membeli',
 '【時間】から【時間】まで':'dari (jam) ... sampai (jam) ...: 9時から5時まで',
-'（どうぞ）よろしくお願いします':'mohon bantuannya'};
+'（どうぞ）よろしくお願いします':'mohon bantuannya',
+'直る／治る':'sembuh; sudah baik lagi',
+'慣れる':'terbiasa',
+'交代する':'bergantian (tugas)',
+
+'渡す':'menyerahkan (barang)',
+'有休':'cuti berbayar',
+'体調':'kondisi badan',
+'ほしい':'ingin punya',
+'チーム':'tim',
+'もらう':'menerima, mendapat (dari orang lain)',
+'荷物':'barang bawaan',
+'整理する':'merapikan',
+'かぜ':'flu, pilek',
+'シフト':'jadwal kerja (shift)',
+'タイムカード':'kartu absen'};
 const WORD_READING = {
   'V-て来ます':'V-てきます',
   '手帳':'てちょう','筆箱':'ふでばこ','捨てる':'すてる','探す':'さがす','選ぶ':'えらぶ','昼寝':'ひるね','探し物':'さがしもの',
@@ -1173,7 +1248,7 @@ const WORD_READING = {
 '別に':'べつに',
 '早退する':'そうたいする',
 '別にかまいません':'べつにかまいません',
-'期間':'きかん',
+
 '～中':'～ちゅう',
 '備考':'びこう',
 '提出する':'ていしゅつする',
@@ -1223,7 +1298,7 @@ const WORD_READING = {
 '前':'まえ',
 '先輩':'せんぱい',
 '先生':'せんせい',
-'友だち':'ともだち',
+
 '疲れる':'つかれる',
 '～分':'～ふん',
 '残業':'ざんぎょう',
@@ -1293,7 +1368,7 @@ const WORD_READING = {
 '【時間】から【時間】まで':'じかんからじかんまで',
 '（どうぞ）よろしくお願いします':'（どうぞ）よろしくおねがいします',
   '私':'わたし','練習':'れんしゅう',
-  '小さい':'ちいさい','～階':'～かい','学生':'がくせい','着く':'つく','名前':'なまえ','少し':'すこし','言う':'いう','用意する':'よういする','無理（な）':'むり（な）','今から':'いまから','～時間':'～じかん','急ぐ':'いそぐ','始める':'はじめる','お願いします':'おねがいします','銀行':'ぎんこう','お金':'おかね',
+  '小さい':'ちいさい','～階':'～かい','学生':'がくせい','着く':'つく','名前':'なまえ','少し':'すこし','言う':'いう','用意する':'よういする','無理（な）':'むり（な）','今から':'いまから','～時間':'～じかん','急ぐ':'いそぐ','始める':'はじめる','銀行':'ぎんこう','お金':'おかね',
   '月曜日':'げつようび','棚':'たな',
   '上':'うえ',
   '～月':'～がつ','忙しい':'いそがしい','今週':'こんしゅう','お客さん':'おきゃくさん','入る':'はいる','会議室':'かいぎしつ',
@@ -1305,7 +1380,16 @@ const WORD_READING = {
   '電話':'でんわ','子ども':'こども',
   '貸す':'かす','借ります':'かります',
   '飲み物':'のみもの','昼休み':'ひるやすみ',
-'★早退':'そうたい','★お先に失礼します':'おさきにしつれいします'};
+'★早退':'そうたい','★お先に失礼します':'おさきにしつれいします',
+'直る／治る':'なおる',
+'慣れる':'なれる',
+'交代する':'こうたいする',
+
+'渡す':'わたす',
+'有休':'ゆうきゅう',
+'体調':'たいちょう',
+'荷物':'にもつ',
+'整理する':'せいりする'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
@@ -1567,6 +1651,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = ['C2','C5','C7','C8','C9','C10'];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1584,7 +1698,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1620,7 +1734,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1641,7 +1755,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

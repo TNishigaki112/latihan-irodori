@@ -382,6 +382,16 @@ a.btn{display:inline-block;text-decoration:none}
 @media (max-width:359px){.pdesk,.pboard,.pwb{padding:8px 4px}}
 .memo .rows{grid-template-columns:auto minmax(0,1fr)}
 .memo .rows>span{min-width:0;overflow-wrap:anywhere}
+ 
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67}
+.kw ruby{white-space:nowrap}
+ 
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -408,237 +418,105 @@ const PIC = {};
  
  
 const PASSAGES = {
-  sns:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
-    <div class="sns-user"><div class="avatar" aria-hidden="true">🙂</div><div><b>フィトリ</b></div><span style="margin-left:auto;font-size:17px;font-weight:700">7{月|がつ}18{日|にち}</span></div>
-    <p>みずき{寮|りょう}に{来|き}て、2か{月|げつ}です。{私|わたし}の{部屋|へや}は、2{階|かい}の203です。ララスさんと{同|おな}じ{部屋|へや}です。{部屋|へや}は、ちょっとせまいです。でも、{新|あたら}しくて、とてもきれいです。</p>
-    <p>{仕事|しごと}の{日|ひ}は、{毎朝|まいあさ}6{時|じ}ごろ{起|お}きます。{仕事|しごと}は、8{時|じ}{半|はん}から5{時|じ}{半|はん}までです。{夜|よる}は、いつも9{時|じ}ごろ、お{風呂|ふろ}に{入|はい}ります。そのあと、たいてい{部屋|へや}で<span style="white-space:nowrap">マンガ</span>を{読|よ}みます。ときどき、{寮|りょう}の<span style="white-space:nowrap">キッチン</span>で、ララスさんと<span style="white-space:nowrap">インドネシア</span>{料理|りょうり}を{作|つく}ります。</p>
-    <p>{今日|きょう}は{休|やす}みです。{午前|ごぜん}は、{洗濯|せんたく}と{掃除|そうじ}をしました。{午後|ごご}は、{寮|りょう}の{友|とも}だちと、{公園|こうえん}で<span style="white-space:nowrap">バドミントン</span>をします！</p>
+  shift:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Jadwal kerja minggu ini dan grup chat tiga teman seasrama. Anda (Eka) membacanya.</p>
+  <div class="notice" style="padding:14px 8px"><h3>シフト　9{月|がつ}{7日|なのか}〜13{日|にち}</h3>
+    <table style="width:100%;margin:0;border-collapse:collapse;table-layout:fixed;line-height:1.9">
+    <tr><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700"></th><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">{月|げつ}</th><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">{火|か}</th><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">{水|すい}</th><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">{木|もく}</th><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">{金|きん}</th><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">{土|ど}</th><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">{日|にち}</th></tr>
+    <tr><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">エカ</th><td style="border:1px solid #999;padding:3px 0;text-align:center">{早|はや}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{早|はや}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{早|はや}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{遅|おそ}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{遅|おそ}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{休|やす}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{休|やす}</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">マイ</th><td style="border:1px solid #999;padding:3px 0;text-align:center">{遅|おそ}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{遅|おそ}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{遅|おそ}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{遅|おそ}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{遅|おそ}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{休|やす}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{休|やす}</td></tr>
+    <tr><th style="border:1px solid #999;padding:3px 0;text-align:center;font-weight:700">ニン</th><td style="border:1px solid #999;padding:3px 0;text-align:center">{早|はや}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{早|はや}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{早|はや}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{早|はや}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{早|はや}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{休|やす}</td><td style="border:1px solid #999;padding:3px 0;text-align:center">{休|やす}</td></tr></table>
+    <div class="gw" style="padding-left:10px">{早|はや}　7:00〜16:00<br>{遅|おそ}　14:00〜23:00<br>{休|やす}　{休|やす}み</div></div>
+  <div class="sns" style="margin-top:14px"><div class="sns-bar"></div><div class="sns-body">
+    <p style="text-align:center">9{月|がつ}{7日|なのか}（{月|げつ}）</p>
+    <p><b>マイ</b><br>{今週|こんしゅう}、3{人|にん}で、バドミントンをしませんか？　いつがいいですか？<br><br>さくら{体育館|たいいくかん}<br>{水曜日|すいようび}　19:00〜21:00<br>{土曜日|どようび}　14:00〜16:00<br>{日曜日|にちようび}　10:00〜12:00</p>
+    <p><b>ニン</b><br>いいですね！　でも、{日曜日|にちようび}は、だめです。{友|とも}だちと、{買|か}い{物|もの}に{行|い}きます。</p>
+    <p><b>エカ</b><br>わかりました。じゃあ、シフトを{見|み}ますね。</p>
   </div></div>`,
-  dorm:`<div class="notice">
-    <h3>みずき{寮|りょう}</h3>
-    <dl><dt>3F</dt><dd>{部屋|へや}（301〜306）<br>トイレ</dd>
-    <dt>2F</dt><dd>{部屋|へや}（201〜206）<br>トイレ・{洗濯機|せんたくき}（1つ）</dd>
-    <dt>1F</dt><dd>{玄関|げんかん}・{事務室|じむしつ}・{食堂|しょくどう}<br>キッチン・お{風呂|ふろ}<br>{洗濯機|せんたくき}（2つ）</dd></dl>
-    <div class="gw">お{風呂|ふろ}　17:00〜23:00<br>{洗濯機|せんたくき}　7:00〜22:00<br>{事務室|じむしつ}　9:00〜17:00<br>（{土曜日|どようび}・{日曜日|にちようび}は{休|やす}み）</div></div>`,
-  chat:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
-    <p style="margin:0 0 8px"><b>みずき{寮|りょう}のみんな</b>（グループ）</p>
-    <div class="sns-user"><div class="avatar" aria-hidden="true">😀</div><div><b>ユダ</b></div><span style="margin-left:auto;font-size:17px;font-weight:700">7{月|がつ}27{日|にち}</span></div>
-    <p>みなさん、8{月|がつ}{1日|ついたち}と{2日|ふつか}に、<span style="white-space:nowrap">あじさい{公園|こうえん}</span>で{夏祭|なつまつ}りがあります。いっしょに{行|い}きませんか。</p>
-    <div class="sns-user" style="margin-top:12px"><div class="avatar" aria-hidden="true">🙂</div><div><b>フィトリ</b></div></div>
-    <p>いいですね！　{行|い}きましょう。{私|わたし}は、{土曜日|どようび}も{日曜日|にちようび}も、<span style="white-space:nowrap">だいじょうぶです。</span></p>
-    <div class="sns-user" style="margin-top:12px"><div class="avatar" aria-hidden="true">😊</div><div><b>ララス</b></div></div>
-    <p>{私|わたし}も{行|い}きたいです！　でも、{日曜日|にちようび}は、ちょっと……。{土曜日|どようび}は、5{時|じ}まで{仕事|しごと}です。6{時|じ}からは、<span style="white-space:nowrap">だいじょうぶです。</span></p>
-    <div class="sns-user" style="margin-top:12px"><div class="avatar" aria-hidden="true">😀</div><div><b>ユダ</b></div></div>
-    <p>じゃあ、ララスさんの{仕事|しごと}のあとで{行|い}きましょう。6{時|じ}{半|はん}に、{寮|りょう}の{玄関|げんかん}で！</p>
-    <div class="sns-user" style="margin-top:12px"><div class="avatar" aria-hidden="true">🙂</div><div><b>フィトリ</b></div></div>
-    <p>わかりました。{楽|たの}しみですね！</p>
-  </div></div>`,
-  poster:`<div class="notice">
-    <h3>🏮 あじさい{公園|こうえん}<br>{夏祭|なつまつ}り</h3>
-    <dl><dt>8{月|がつ}{1日|ついたち}（{土|ど}）</dt><dd>16:00〜21:00</dd>
-    <dt>8{月|がつ}{2日|ふつか}（{日|にち}）</dt><dd>16:00〜21:00</dd>
-    <dt>{場所|ばしょ}</dt><dd>あじさい{公園|こうえん}の{広場|ひろば}</dd>
-    <dt>{入場料|にゅうじょうりょう}</dt><dd>ありません</dd></dl>
-    <div class="gw"><b>{盆踊|ぼんおど}り</b>　{1日|ついたち}・{2日|ふつか}　19:00〜20:00<br><b>{花火|はなび}</b>　{2日|ふつか}だけ　20:30〜</div>
-    <p class="note">{公園|こうえん}に、{駐車場|ちゅうしゃじょう}は<br>ありません。</p></div>`
+  doni:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Memo di atas meja di kamar Anda (Doni), dan papan di pintu masuk asrama. Mulai Senin, Anda membantu di pabrik lain selama 1 minggu.</p>
+  <div class="memo">
+    <p style="margin:0 0 6px;text-align:right">7{月|がつ}{5日|いつか}（{日|にち}）</p>
+    <p style="margin:0 0 6px"><b>ドニさん</b></p>
+    <p style="margin:0 0 6px">こんにちは。1{週間|しゅうかん}、よろしくお{願|ねが}いします。</p>
+    <p style="margin:0 0 6px">タオルは、いすの{上|うえ}です。<br>エアコンのリモコンは、ベッドの{横|よこ}にあります。</p>
+    <p style="margin:0 0 6px">{明日|あした}の{朝|あさ}、{会社|かいしゃ}の{人|ひと}が{来|き}ます。8{時|じ}に、1{階|かい}の{玄関|げんかん}に{来|き}てください。{朝|あさ}ご{飯|はん}は、{寮|りょう}の{食堂|しょくどう}で{食|た}べてください。</p>
+    <p style="margin:0;text-align:right">{寮|りょう}の{事務室|じむしつ}</p></div>
+  <div class="notice" style="margin-top:14px"><h3>{寮|りょう}</h3>
+    <dl><dt>3{階|かい}</dt><dd>{部屋|へや}（301〜310）<br>{洗濯機|せんたくき}　6:00〜24:00</dd>
+    <dt>2{階|かい}</dt><dd>{部屋|へや}（201〜210）</dd>
+    <dt>1{階|かい}</dt><dd>{玄関|げんかん}<br>{事務室|じむしつ}　9:00〜18:00<br>お{風呂|ふろ}　17:00〜22:00<br>{食堂|しょくどう}　{朝|あさ} 6:30〜8:30<br>　　　　{夜|よる} 18:00〜20:00</dd></dl>
+    <div class="gw">{玄関|げんかん}で、くつを{脱|ぬ}いでください。</div></div>`,
+  bbq:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Pengumuman barbeku dan grup chat orang-orang kantor. Anda (Eka) mengajak mereka.</p>
+  <div class="notice"><h3>ミドリ・フーズの<br>バーベキュー</h3>
+    <dl><dt>いつ</dt><dd>9{月|がつ}{20日|はつか}（{日|にち}）<br>11:00〜14:00</dd>
+    <dt>{場所|ばしょ}</dt><dd>みどり{公園|こうえん}の{広場|ひろば}</dd></dl>
+    <p>{家族|かぞく}も、{友|とも}だちも、どうぞ。</p>
+    <p>9{月|がつ}11{日|にち}（{金|きん}）までに、{事務室|じむしつ}で、{名前|なまえ}を{書|か}いてください。</p>
+    <div class="gw">{駐車場|ちゅうしゃじょう}はありません。</div></div>
+  <div class="sns" style="margin-top:14px"><div class="sns-bar"></div><div class="sns-body">
+    <p style="text-align:center">9{月|がつ}{9日|ここのか}（{水|すい}）</p>
+    <p><b>エカ</b><br>{会社|かいしゃ}のバーベキューに、いっしょに{行|い}きませんか？</p>
+    <p><b>マイ</b><br>もちろん、{行|い}きます！　{楽|たの}しみですね！</p>
+    <p><b>サム</b><br>すみません。{20日|はつか}は、{約束|やくそく}があります。{残念|ざんねん}です……。</p>
+    <p><b>チャン</b><br>{私|わたし}は、{朝|あさ}、サッカーの{試合|しあい}があります。12{時|じ}ごろ、{妻|つま}と、{公園|こうえん}に{行|い}きます。</p>
+    <p><b>ニン</b><br>{私|わたし}は、まだわかりません。{20日|はつか}は、{友|とも}だちが{2人|ふたり}、{寮|りょう}に{来|き}ます。</p>
+    <p><b>エカ</b><br>サムさん、また{今度|こんど}、{行|い}きましょう。ニンさん、{友|とも}だちも、だいじょうぶですよ！</p>
+    <p><b>ニン</b><br>え、だいじょうぶですか！　じゃあ、{友|とも}だちと、3{人|にん}で{行|い}きます！</p>
+    <p><b>マイ</b><br>じゃあ、10{時|じ}{半|はん}に、{寮|りょう}の{玄関|げんかん}に{来|き}てください。いっしょに{行|い}きましょう！</p>
+  </div></div>`
 };
-PASSAGES.home = PASSAGES.sns + PASSAGES.dorm;       
-PASSAGES.matsuri = PASSAGES.chat + PASSAGES.poster;  
 
  
  
 const SECTIONS = [
-{k:'B', title:'ことば', en:'Kosakata', min:'4{分|ぷん}',
- instr:{jp:'（　　）に{入|はい}ることばや、{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', en:'Pilih kata yang cocok untuk bagian kosong, atau kalimat yang artinya sama.'}, items:[
- {id:'B1', stem:'{今日|きょう}は、7{月|がつ}22{日|にち}（{水|すい}）です。テニスの{試合|しあい}は、7{月|がつ}{24日|にじゅうよっか}（{金|きん}）です。<br>{試合|しあい}は、（　　）です。', opts:['{明日|あした}','{来週|らいしゅう}','あさって','{今晩|こんばん}'], a:2,
-  main:['明日・あさって・来週（12課）'], sub:['試合'],
-  ex:'「{試合|しあい}は、あさってです」<br>{今日|きょう}（22{日|にち}）→ {明日|あした}（23{日|にち}）→ あさって（{24日|にじゅうよっか}）', exId:'👉 22日（にち） → 24日（にち）<br>✅ あさって = lusa (2 hari lagi)<br>✕ 明日（あした） = besok (tanggal 23)<br>✕ 来週（らいしゅう） = minggu depan<br>✕ 今晩（こんばん） = malam ini<br>📖 Bab 12'},
- {id:'B2', ask:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.', askId:'', stem:'「{私|わたし}は、{吉田|よしだ}さんに、{充電器|じゅうでんき}を{貸|か}します。」', short:false,
-  opts:['{私|わたし}は、{吉田|よしだ}さんに、{充電器|じゅうでんき}を{借|か}ります。','{吉田|よしだ}さんは、{私|わたし}に、{充電器|じゅうでんき}を{借|か}ります。','{吉田|よしだ}さんは、{私|わたし}に、{充電器|じゅうでんき}を{貸|か}します。','{私|わたし}は、{吉田|よしだ}さんの{充電器|じゅうでんき}を{使|つか}います。'], a:1,
-  main:['貸します・借ります・ありますか（10課）'], sub:['充電器'],
-  ex:'「{私|わたし}は、{吉田|よしだ}さんに{貸|か}します」＝「{吉田|よしだ}さんは、{私|わたし}に{借|か}ります」', exId:'👉 かします = meminjamkan・かります = meminjam<br>✅ 吉田（よしだ）さんは…借（か）ります。<br>✕ 私（わたし）は…借（か）ります・…貸（か）します → terbalik<br>✕ …吉田（よしだ）さんの… → charger: milik saya<br>📖 Bab 10'},
- {id:'B3', ask:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.', askId:'', stem:'「{仕事|しごと}は、8{時|じ}からです。{今日|きょう}、<span style="white-space:nowrap">アルフィさん</span>は、9{時|じ}{半|はん}ごろ{会社|かいしゃ}に{来|き}ます。」', short:false,
-  opts:['アルフィさんは、{早退|そうたい}です。','アルフィさんは、{残業|ざんぎょう}です。','アルフィさんは、{休|やす}みです。','アルフィさんは、{遅刻|ちこく}です。'], a:3,
-  main:['遅刻・早退・残業（9課）'], sub:[],
-  ex:'「9{時|じ}{半|はん}ごろ{来|き}ます」＝「{遅刻|ちこく}です」', exId:'👉 8時（じ）から → 9時（じ）半（はん）ごろ<br>✅ 遅刻（ちこく） = terlambat<br>✕ 早退（そうたい） = pulang lebih awal<br>✕ 残業（ざんぎょう） = lembur<br>✕ 休（やす）み = libur, tidak masuk<br>📖 Bab 9'},
- {id:'B4', ask:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.', askId:'', stem:'「{寮|りょう}の{友|とも}だちは、{毎日|まいにち}、{散歩|さんぽ}をします。」', short:false,
-  opts:['{寮|りょう}の{友|とも}だちは、いつも{散歩|さんぽ}をします。','{寮|りょう}の{友|とも}だちは、ときどき{散歩|さんぽ}をします。','{寮|りょう}の{友|とも}だちは、あまり{散歩|さんぽ}をしません。','{寮|りょう}の{友|とも}だちは、ぜんぜん{散歩|さんぽ}をしません。'], a:0,
-  main:['いつも・たいてい・ときどき・ぜんぜん（11課）'], sub:[],
-  ex:'「{毎日|まいにち}、{散歩|さんぽ}をします」＝「いつも{散歩|さんぽ}をします」', exId:'👉 毎日（まいにち） (setiap hari) → いつも<br>✅ …いつも (selalu) 散歩（さんぽ）をします。<br>✕ ときどき = kadang-kadang<br>✕ あまり…ません = jarang<br>✕ ぜんぜん…ません = sama sekali tidak<br>📖 Bab 9・11'},
- {id:'B5', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Hari Minggu, Anda berkunjung ke rumah Yoshida-san, atasan Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">どうぞ、{入|はい}ってください。くつは、ここで（　ア　）ください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。すみません。トイレは、どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あそこです。どうぞ、（　イ　）ください。</span></span>',
-  opts:['ア　{脱|ぬ}いで<br>イ　{使|つか}って','ア　{入|はい}って<br>イ　{使|つか}って','ア　{脱|ぬ}いで<br>イ　{取|と}って','ア　{使|つか}って<br>イ　{置|お}いて'], a:0,
-  main:['脱いでください・使ってください（7課）'], sub:['V-てください・V-て・V-てくれる？（10課）'],
-  ex:'「くつは、ここで{脱|ぬ}いでください」「どうぞ、{使|つか}ってください」', exId:'✅ ア 脱（ぬ）いで (くつ)／イ 使（つか）って (トイレ)<br>✕ ア 入（はい）って・使（つか）って → bukan untuk くつ<br>✕ イ とって・おいて → bukan untuk トイレ<br>📝 くつ = sepatu<br>📖 Bab 7・10'},
- {id:'B6', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Di kantor. Yoshida-san, atasan Anda, meminta tolong kepada Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">3{時|じ}に、お{客|きゃく}さんが{10人|じゅうにん}{来|き}ます。{会議室|かいぎしつ}に、いすを10、（　ア　）ください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、わかりました。</span></span><br><span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{窓|まど}も、（　イ　）ください。{外|そと}が、ちょっとうるさいです。</span></span>',
-  opts:['ア　{片付|かたづ}けて<br>イ　{閉|し}めて','ア　{並|なら}べて<br>イ　{閉|し}めて','ア　{並|なら}べて<br>イ　{置|お}いて','ア　{捨|す}てて<br>イ　{手伝|てつだ}って'], a:1,
-  main:['お願いのことば（並べて・閉めて・片付けて・置いて など）（10課）'], sub:['V-てください・V-て・V-てくれる？（10課）'],
-  ex:'「いすを10、{並|なら}べてください」「{窓|まど}も、{閉|し}めてください」', exId:'✅ ア 並（なら）べて (tamu 10)／イ 閉（し）めて (berisik)<br>✕ ア 片付（かたづ）けて・捨（す）てて → bukan untuk tamu<br>✕ イ おいて・てつだって → bukan untuk まど<br>📝 いす = kursi / 窓（まど） = jendela<br>📖 Bab 7・10'}
+{k:'B', title:'ことば', en:'Kosakata', min:'5{分|ふん}',
+ instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。', en:'Pilih kata yang tepat untuk bagian kosong.'}, items:[
+ {id:'B7', scene:'Di asrama. Pegawai asrama membawa sebuah buku.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{寮|りょう}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デシさん、この{日本語|にほんご}の{本|ほん}は、だれのですか？　{食堂|しょくどう}にありましたよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）、ニンさんのです。ニンさんは、よく、{食堂|しょくどう}で、{日本語|にほんご}を{勉強|べんきょう}します。</span></span><br><span style="display:inline-flex"><span style="flex:none">{寮|りょう}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。じゃあ、ニンさんの{部屋|へや}に{行|い}きますね。</span></span>', opts:['だいたい','たぶん','たいてい','ときどき'], a:1, main:['たぶん（8課）'], sub:['いつも・たいてい・ときどき・ぜんぜん（11課）','〜時に・〜ごろ（9課）','食堂','部屋','寮','本','勉強します','（場所）でV-ます（8課）','ありました（8課）'], ex:'「たぶん、ニンさんのです。」', exId:'👉 belum pasti, tetapi menurut Anda begitu → たぶん<br>✅ たぶん = mungkin<br>✕ だいたい → jumlah, jam: だいたい8時（じ）<br>✕ たいてい = biasanya<br>✕ ときどき = kadang-kadang'},
+ {id:'B10', scene:'Pukul 6.30 pagi, di kantin asrama.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ウランさん、おはようございます。{今日|きょう}は、{朝|あさ}から、{仕事|しごと}ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（ウラン）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ。{今週|こんしゅう}は、（　　）です。{仕事|しごと}は、よる10{時|じ}からです。{今|いま}から、{寝|ね}ます。</span></span><br><span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。お{疲|つか}れさまです。おやすみなさい。</span></span>', opts:['{残業|ざんぎょう}','{早退|そうたい}','{遅刻|ちこく}','{夜勤|やきん}'], a:3, main:['夜勤（9課）'], sub:['遅刻・早退・残業（9課）','仕事','起きます・寝ます（9課）','〜から〜まで（9課）','今週'], ex:'「{今週|こんしゅう}は、{夜勤|やきん}です。」', exId:'👉 pagi baru tidur → bekerja malam hari<br>✅ 夜勤（やきん） = kerja malam<br>✕ 残業（ざんぎょう） = lembur<br>✕ 早退（そうたい） = pulang lebih awal<br>✕ 遅刻（ちこく） = terlambat'},
+ {id:'B8', scene:'Istirahat siang, di kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">リナさん、{家族|かぞく}に、よく、{電話|でんわ}をしますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（リナ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　　）、{電話|でんわ}をします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へー、{毎日|まいにち}ですか。いいですね。{何時|なんじ}ごろですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（リナ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">よる9{時|じ}ごろです。</span></span>', opts:['{毎朝|まいあさ}','{今晩|こんばん}','{毎晩|まいばん}','ときどき'], a:2, main:['毎晩（9課）'], sub:['毎日・毎朝（9課）','今晩','いつも・たいてい・ときどき・ぜんぜん（11課）','家族','電話','〜時に・〜ごろ（9課）','いいですね（7・11課）'], ex:'「{毎晩|まいばん}、{電話|でんわ}をします。」', exId:'👉 毎日（まいにち） + よる → 毎晩（まいばん）<br>✅ 毎晩（まいばん） = setiap malam<br>✕ 毎朝（まいあさ） = setiap pagi<br>✕ 今晩（こんばん） = malam ini<br>✕ ときどき = kadang-kadang'},
+ {id:'B9', scene:'Istirahat siang, di kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アリさん、{食堂|しょくどう}に{行|い}きませんか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{今|いま}から、（　　）をします。ご{飯|はん}は、あとで{食|た}べます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、そうですか。じゃあ、{会議室|かいぎしつ}を{使|つか}ってください。{静|しず}かですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。</span></span>', opts:['お{祈|いの}り','{買|か}い{物|もの}','{掃除|そうじ}','{散歩|さんぽ}'], a:0, main:['お祈り（9課）'], sub:['掃除','買い物','散歩','会議室','食堂','V-ませんか（12課）','脱いでください・使ってください（7課）','静か（な）','ご飯','あとで'], ex:'「{今|いま}から、お{祈|いの}りをします。」', exId:'👉 perlu ruang yang tenang → berdoa, salat<br>✅ お祈（いの）り = doa, salat<br>✕ 買（か）い物（もの） = belanja<br>✕ 掃除（そうじ） = bersih-bersih<br>✕ 散歩（さんぽ） = jalan-jalan<br>📝 静（しず）か = tenang'},
+ {id:'B12', scene:'Di kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デウィさん、{土曜日|どようび}の{昼|ひる}は、みんなで、すしですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デウィ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{今|いま}から、お{店|みせ}に、（　　）の{電話|でんわ}をします。12{時|じ}から、8{人|にん}ですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。お{願|ねが}いします。</span></span>', opts:['{約束|やくそく}','{予約|よやく}','{残業|ざんぎょう}','{休|やす}み'], a:1, main:['予約（7課）'], sub:['約束','遅刻・早退・残業（9課）','休み','すし・うどん（食べ物）','電話','〜から〜まで（9課）','土曜日'], ex:'「お{店|みせ}に、{予約|よやく}の{電話|でんわ}をします。」', exId:'👉 memberi tahu restoran: jam, jumlah orang<br>✅ 予約（よやく） = reservasi<br>✕ 約束（やくそく） = janji (dengan teman)<br>✕ 残業（ざんぎょう） = lembur<br>✕ 休（やす）み = libur<br>📝 お店（みせ） = restoran, toko'},
+ {id:'B11', scene:'Di pabrik.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、これは、{新|あたら}しい{機械|きかい}です。{今|いま}から、（　　）をします。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ボタンは、2つあります。これは、{電源|でんげん}です。これは、{停止|ていし}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。ありがとうございます。</span></span>', opts:['{予約|よやく}','{残業|ざんぎょう}','{説明|せつめい}','{電話|でんわ}'], a:2, main:['説明（9課）'], sub:['予約（7課）','遅刻・早退・残業（9課）','電話','機械','ボタン（電源・停止）','〜に〜があります（数も）（7課）'], ex:'「{今|いま}から、{説明|せつめい}をします。」', exId:'✅ 説明（せつめい） = penjelasan (cara memakai)<br>✕ 予約（よやく） = reservasi<br>✕ 残業（ざんぎょう） = lembur<br>✕ 電話（でんわ） = telepon<br>📝 電源（でんげん） = listrik・停止（ていし） = stop'},
+ {id:'B13', scene:'Bulan September, di kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{会社|かいしゃ}のバーベキューは、（　ア　）ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はつかです。</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">にちようびです。</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、{休|やす}みですね。じゃあ、{行|い}きます！</span></span>', opts:['ア　{何月|なんがつ}<br>イ　{何曜日|なんようび}','ア　{何日|なんにち}<br>イ　{何時|なんじ}','ア　{何月|なんがつ}<br>イ　{何時|なんじ}','ア　{何日|なんにち}<br>イ　{何曜日|なんようび}'], a:3, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['何日・何曜日（9・12課）'], sub:['バーベキュー','休み','会社','行きます・来ます（9課）','何時・何月'], ex:'「{何日|なんにち}ですか？」「はつかです。」<br>「{何曜日|なんようび}ですか？」「にちようびです。」', exId:'👉 はつか = tanggal 20<br>✅ ア　何日（なんにち） = tanggal berapa<br>✅ イ　何曜日（なんようび） = hari apa<br>✕ ア　何月（なんがつ） = bulan apa<br>✕ イ　何時（なんじ） = jam berapa'}
 ]},
-{k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'6{分|ぷん}', items:[
- {id:'C1', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'<u class="target">今日</u>は、{火曜日|かようび}です。<u class="target">今週</u>の{土曜日|どようび}、いっしょにテニスをしませんか。', opts:['こんにち／こんしゅう','きょう／いましゅう','きょう／こんしゅう','こんにち／いましゅう'], a:2,
-  main:['今（今日・今週）'], sub:[],
-  ex:'「今日（きょう）」「今週（こんしゅう）」<br>（{今|いま}・{今度|こんど}・{今晩|こんばん}）', exId:'✅ 今日 = きょう・今週 = こんしゅう<br>✕ こんにち → ○ きょう (こんにちは)<br>✕ いましゅう → ○ こんしゅう<br>📖 Bab 9・12'},
- {id:'C2', type:'yomi', ask:'Pilih tulisan kanji untuk kata yang bergaris bawah.', askId:'', stem:'<u class="target">ほん</u>は、テレビの<u class="target">した</u>にあります。', opts:['木／下','本／下','本／上','木／上'], a:1,
-  main:['本・下（書き方）'], sub:[],
-  ex:'「ほん」＝「本」、「した」＝「下」<br>（{木曜日|もくようび}の「木」、{上|うえ}）', exId:'✅ 本（ほん）／下（した） = buku／bawah<br>✕ 木（き） → kanji mirip (木曜日（もくようび）)<br>✕ 上（うえ） = atas<br>📖 Bab 8・11'},
- {id:'C3', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'<u class="target">日曜日</u>は、{寮|りょう}で<u class="target">日本語</u>を{勉強|べんきょう}します。', opts:['にちようび／にほんご','ひようび／にほんご','にちようび／にちほんご','ひようび／にちほんご'], a:0,
-  main:['日（日曜日・日本語）'], sub:[],
-  ex:'「日曜日（にちようび）」「日本語（にほんご）」', exId:'✅ 日曜日 = にちようび・日本語 = にほんご<br>✕ ひようび → ○ にち<br>✕ にちほんご → ○ に<br>📖 Bab 4・9'},
- {id:'C4', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'{公園|こうえん}の<u class="target">広場</u>は、とても{広|ひろ}いです。でも、<u class="target">駐車場</u>は、ありません。', opts:['ひろじょう／ちゅうしゃじょう','ひろば／ちゅうしゃば','ひろじょう／ちゅうしゃば','ひろば／ちゅうしゃじょう'], a:3,
-  main:['場（広場・駐車場）'], sub:['広場','駐車場'],
-  ex:'「広場（ひろば）」「駐車場（ちゅうしゃじょう）」<br>（{場所|ばしょ}・{広|ひろ}い）', exId:'✅ 広場 = ひろば・駐車場 = ちゅうしゃじょう<br>✕ ひろじょう → ○ ひろば<br>✕ ちゅうしゃば → ○ じょう<br>📖 Bab 7・12'},
- {id:'C5', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'<u class="target">水曜日</u>、{会議室|かいぎしつ}に、お<u class="target">水</u>を{持|も}って{来|き}てください。', opts:['みずようび／みず','すいようび／みず','すいようび／すい','みずようび／すい'], a:1,
-  main:['水（水曜日・お水）'], sub:[],
-  ex:'「水曜日（すいようび）」「お水（おみず）」', exId:'✅ 水曜日 = すいようび・お水 = おみず<br>✕ みずようび → ○ すい<br>✕ …／すい → ○ みず (air)<br>📖 Bab 5・9'},
- {id:'C6', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}、<u class="target">何時</u>に{起|お}きますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere"><u class="target">4時半</u>です。{仕事|しごと}が、6{時|じ}{半|はん}からです。</span></span>', opts:['なにじ／よじはん','なんじ／よんじはん','なんじ／よじはん','なにじ／よんじはん'], a:2,
-  main:['何時・4時半（読み）'], sub:[],
-  ex:'「何時（なんじ）」「4時半（よじはん）」<br>（{何|なに}を・{何|なに}が）', exId:'✅ 何時 = なんじ・4時半 = よじはん<br>✕ なにじ → ○ なん (なに: なにを・なにが)<br>✕ よんじはん → ○ よじ<br>📖 Bab 9・10'},
- {id:'C7', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'<u class="target">8月</u>{3日|みっか}は、<u class="target">月曜日</u>です。{仕事|しごと}は、{休|やす}みです。', opts:['はちがつ／げつようび','はちげつ／げつようび','はちがつ／がつようび','はちげつ／がつようび'], a:0,
-  main:['月（8月・月曜日）'], sub:[],
-  ex:'「8月（はちがつ）」「月曜日（げつようび）」', exId:'✅ 8月 = はちがつ・月曜日 = げつようび<br>✕ はちげつ → ○ がつ<br>✕ がつようび → ○ げつ<br>📖 Bab 9・12'},
- {id:'C8', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'<u class="target">毎朝</u>、{寮|りょう}の{食堂|しょくどう}でご{飯|はん}を{食|た}べます。<u class="target">昼休み</u>は、{会社|かいしゃ}の{食堂|しょくどう}で{食|た}べます。', opts:['まいにち／ひるやすみ','まいあさ／よるやすみ','まいにち／よるやすみ','まいあさ／ひるやすみ'], a:3,
-  main:['朝・昼（毎朝・昼休み）'], sub:[],
-  ex:'「毎朝（まいあさ）」「昼休み（ひるやすみ）」<br>（{毎日|まいにち}・{夜|よる}）', exId:'✅ 毎朝 = まいあさ・昼休み = ひるやすみ<br>✕ まいにち = 毎日（まいにち）<br>✕ よるやすみ → ○ ひる (よる = malam)<br>📖 Bab 9・10'}
+{k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'4{分|ぷん}', items:[
+ {id:'C14', type:'yomi', scene:'Chat dari Mai-san, teman sekamar Anda (Eka).', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">マイ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、{今日|きょう}の<u class="target">夜</u>は、{友|とも}だちの<u class="target">家</u>で、ご{飯|はん}を{食|た}べます。</span></span>', opts:['ひる ／ いえ','よる ／ へや','よる ／ いえ','ひる ／ へや'], a:2, ask:'{読|よ}み{方|かた}を{選|えら}びましょう。', askId:'Pilih cara membaca yang bergaris bawah.', main:['夜・家（読み）'], sub:['友だち','ご飯','（場所）でV-ます（8課）','部屋','朝・昼'], ex:'「{今日|きょう}の{夜|よる}は、{友|とも}だちの{家|いえ}で、ご{飯|はん}を{食|た}べます。」', exId:'✅ 夜（よる） = malam・家（いえ） = rumah<br>✕ ひる ／ いえ → 昼（ひる） = siang<br>✕ よる ／ へや → 部屋（へや） = kamar<br>✕ ひる ／ へや → dua-duanya salah'},
+ {id:'C9', type:'yomi', scene:'Di pintu masuk asrama. Sam-san belum bisa membaca kanji.', sceneEn:'', stem:'エアコンの{掃除|そうじ}<br><u class="target">7月10日（金）</u>　9:00〜<br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アリさん、これは、{何|なん}ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エアコンの{掃除|そうじ}です。（　　）です。</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。ありがとうございます。</span></span>', opts:['しちがつ　とおか、きんようび','しちがつ　じゅうにち、きんようび','しちがつ　とおか、どようび','しちがつ　じゅうにち、どようび'], a:0, ask:'{読|よ}み{方|かた}を{選|えら}びましょう。', askId:'Pilih cara membaca yang bergaris bawah.', main:['10日・金（読み）'], sub:['エアコン','掃除','〜は、何ですか（11課）','土曜日'], ex:'「7{月|がつ}{10日|とおか}、{金曜日|きんようび}です。」', exId:'✅ 10日（とおか） = tanggal 10<br>✅ （金） = 金曜日（きんようび） = Jumat<br>✕ じゅうにち → 10日 dibaca とおか<br>✕ どようび → 土（ど） = Sabtu'},
+ {id:'C11', scene:'Hari Senin, pukul 4.30 sore, sepulang kerja. Anda dan Nin-san di depan restoran udon.', sceneEn:'', stem:'うどん<br>{昼|ひる}　11:00〜14:00<br>{夜|よる}　17:00〜21:00<br>{休|やす}み　<u class="target">日・月</u><br><span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デシさん、ここ、うどんですよ！　{食|た}べましょう！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、（　　）{来|き}ましょう。</span></span><br><span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。わかりました。</span></span>', opts:['{今|いま}は、{休|やす}みです。{今日|きょう}の{夜|よる}に、','{今日|きょう}は、{休|やす}みです。{明日|あした}の{夜|よる}に、','{今日|きょう}は、{休|やす}みです。にちようびの{昼|ひる}に、'], a:1, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang tepat untuk bagian kosong.', main:['日・月（漢字の意味）'], sub:['V-ましょう（12課）','休み','すし・うどん（食べ物）','明日・あさって・来週（12課）','朝・昼','行きます・来ます（9課）'], ex:'「{今日|きょう}は、{休|やす}みです。{明日|あした}の{夜|よる}に、{来|き}ましょう。」', exId:'👉 日（にち）・月（げつ） = Minggu, Senin<br>✅ …明日（あした）の夜（よる）… → Selasa, buka<br>✕ …今日（きょう）の夜（よる）… → Senin, libur<br>✕ …にちようびの昼（ひる）… → libur'},
+ {id:'C13', scene:'Sedang bepergian. Anda dan Sam-san, dua-duanya laki-laki, di hotel kecil.', sceneEn:'', stem:'お{風呂|ふろ}<br><u class="target">女性</u>　18:00〜20:00<br><u class="target">男性</u>　20:00〜22:00<br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アリさん、お{風呂|ふろ}は、{何時|なんじ}からですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。じゃあ、あとで、{入|はい}りますね。</span></span>', opts:['6{時|じ}から8{時|じ}までです。','6{時|じ}から10{時|じ}までです。','8{時|じ}から10{時|じ}までです。'], a:2, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang tepat untuk bagian kosong.', main:['男性（漢字の意味）','〜から〜まで（9課）'], sub:['お風呂','あとで','何時・何月'], ex:'「8{時|じ}から10{時|じ}までです。」', exId:'✅ 男性（だんせい） = laki-laki → 20:00〜22:00<br>✕ 6時（じ）から8時（じ）まで… → 女性（じょせい） = perempuan<br>✕ 6時（じ）から10時（じ）まで… → 女性（じょせい） + 男性（だんせい）<br>📝 20:00 = 夜（よる）8時（じ）'}
 ]},
 {k:'D', title:'文法', en:'Tata bahasa', min:'7{分|ふん}', items:[
- {id:'D1', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'A dan B tinggal di asrama yang sama. Mereka mengobrol tentang hari Sabtu.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{土曜日|どようび}、{寮|りょう}の{近|ちか}くの{広場|ひろば}（　ア　）、バスケットボールの{試合|しあい}があります。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。{寮|りょう}のみんなで、{試合|しあい}（　イ　）{行|い}きましょう。</span></span>',
-  opts:['ア　に<br>イ　に','ア　で<br>イ　に','ア　で<br>イ　で','ア　に<br>イ　で'], a:1,
-  main:['〜で（イベント）があります（12課）','〜に行きます（12課）','に／で（あります・います・V-ます・行きます）'], sub:['V-ましょう（12課）','試合','広場'],
-  ex:'ア「{広場|ひろば}で、{試合|しあい}があります」　イ「{試合|しあい}に{行|い}きましょう」', exId:'<span style="display:block;font-weight:700;color:var(--ink)">👉 Lihat kata kerjanya dulu</span><span style="display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:0 10px;margin:0 0 4px 8px;font-size:16px;line-height:2.1;color:var(--ink)"><span>acara（試合（しあい））＋あります</span><span>→ <b style="color:var(--accent)">で</b></span><span>行（い）きます</span><span>→ <b style="color:var(--accent)">に</b></span></span><span style="display:block;line-height:2.1">✕ ア に → benda (トイレ) + あります</span><span style="display:block;line-height:2.1">✕ イ で → 〜に行（い）きます</span><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran partikel</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;text-align:center;font-size:13px;line-height:1.5">Bagian yang berwarna = partikel di soal ini.</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><rect x="2" y="2" width="296" height="136" rx="14" fill="var(--accent-soft)" fill-opacity=".5" stroke="var(--accent)" stroke-width="2.5"/><text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">で</text><g style="color:var(--accent)"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="244" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="245.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="248.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M244.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="262" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">に</text></svg><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">で</b><b style="font-size:16px;color:var(--ink)">Bingkai</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Tempat seluruh kejadian berlangsung. Bukan titik tempat benda berada (itu に), tetapi bingkai tempat kegiatan terjadi. Kendaraan atau alat juga bisa menjadi bingkai.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">広場（ひろば）<b style="color:var(--accent)">で</b>試合（しあい）があります</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: pertandingan adalah kejadian. Lapangan adalah bingkai tempat pertandingan terjadi.</span></span><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">に</b><b style="font-size:16px;color:var(--ink)">Titik tujuan</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Sesuatu bergerak, tiba di satu titik, lalu menempel di situ. Setelah tiba, ia tetap menempel di situ. Untuk waktu juga sama: tepat di satu titik waktu.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">試合（しあい）<b style="color:var(--accent)">に</b>行（い）きます</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: pertandingan = tujuan. Kamu pergi, lalu tiba di situ.</span></span></span></details><span style="display:block">📖 Bab 7・12</span>'},
- {id:'D2', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Teman dari luar asrama bertanya tentang dapur di asrama Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{寮|りょう}のキッチンは、どうですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あまり（　ア　）。でも、とても（　イ　）。みんなで、{料理|りょうり}をします。</span></span>',
-  opts:['ア　きれいくないです<br>イ　{広|ひろ}いです','ア　きれいじゃないです<br>イ　{広|ひろ}くないです','ア　きれいくないです<br>イ　{広|ひろ}くないです','ア　きれいじゃないです<br>イ　{広|ひろ}いです'], a:3,
-  main:['〜じゃないです・〜くないです（7課）','あまり〜じゃないです（11課）','きれいです・広いです（7課）'], sub:[],
-  ex:'「あまりきれいじゃないです。でも、とても{広|ひろ}いです」<br>きれいです → きれいじゃないです　／　{広|ひろ}いです → {広|ひろ}くないです', exId:'👉 あまり + negatif・でも → positif<br>✅ ア きれいじゃないです／イ 広（ひろ）いです<br>✕ ア きれいくないです → kata sifat-な<br>✕ イ 広（ひろ）くないです → とても: positif<br>📖 Bab 7・11'},
- {id:'D3', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Di kantor. Anda berbicara dengan Yoshida-san, atasan Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{吉田|よしだ}さん、カッター、4{時|じ}（　ア　）{借|か}りてもいいですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいよ。4{時|じ}（　イ　）、{事務室|じむしつ}に{持|も}って{来|き}て。</span></span>',
-  opts:['ア　まで<br>イ　までに','ア　までに<br>イ　まで','ア　まで<br>イ　まで','ア　までに<br>イ　までに'], a:0,
-  main:['〜から〜まで（9課）','〜までに（10課）'], sub:['貸します・借ります・ありますか（10課）','V-てください・V-て・V-てくれる？（10課）'],
-  ex:'ア「4{時|じ}まで、{借|か}りてもいいですか」　イ「4{時|じ}までに、{持|も}って{来|き}て」', exId:'<span style="display:block;font-weight:700;color:var(--ink)">👉 Lihat kegiatannya</span><span style="display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:0 10px;margin:0 0 4px 8px;font-size:16px;line-height:2.1;color:var(--ink)"><span>terus-menerus（借（か）ります）</span><span>→ <b style="color:var(--accent)">まで</b></span><span>satu kali（持（も）って来（き）て）</span><span>→ <b style="color:var(--accent)">までに</b></span></span><span style="display:block;line-height:2.1">✕ ア までに・イ まで → terbalik</span><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran partikel</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;text-align:center;font-size:13px;line-height:1.5">Bagian yang berwarna = partikel di soal ini.</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g><g style="color:var(--accent)"><path d="M60 108V116H244V108" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><text x="110" y="133" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">まで</text><path d="M244 98V126" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="116" r="5" fill="var(--accent)"/><text x="170" y="101" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">までに</text></svg><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">まで</b><b style="font-size:16px;color:var(--ink)">Sampai titik akhir</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Seluruh jalan dari awal sampai titik akhir. Kegiatannya terus berlangsung sampai titik itu.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">4時（じ）<b style="color:var(--accent)">まで</b>借（か）ります</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: meminjam terus-menerus sampai jam 4.</span></span><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">までに</b><b style="font-size:16px;color:var(--ink)">Batas waktu</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">まで + に. Titik akhir menjadi batas. Kegiatannya terjadi satu kali, di satu titik sebelum batas itu (paling lambat).</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">4時（じ）<b style="color:var(--accent)">までに</b>持（も）って来（き）て</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: membawa satu kali saja, kapan saja sebelum jam 4.</span></span></span></details><span style="display:block">📖 Bab 9・10</span>'},
- {id:'D4', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Teman bertanya apa yang Anda lakukan pada hari libur.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{休|やす}みの{日|ひ}は、{何|なに}をしますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">たいてい、{同|おな}じ{部屋|へや}の{友|とも}だち（　ア　）、{寮|りょう}の{庭|にわ}（　イ　）<span style="white-space:nowrap">バスケットボール</span>をします。</span></span>',
-  opts:['ア　に<br>イ　で','ア　と<br>イ　に','ア　と<br>イ　で','ア　で<br>イ　に'], a:2,
-  main:['（人）と・（場所）でV-ます（11課）','（場所）でV-ます（8課）','に／で（あります・います・V-ます・行きます）'], sub:['いつも・たいてい・ときどき・ぜんぜん（11課）','庭'],
-  ex:'「{友|とも}だちと、{庭|にわ}でバスケットボールをします」', exId:'<span style="display:block;font-weight:700;color:var(--ink)">👉 Lihat kata bendanya</span><span style="display:grid;grid-template-columns:minmax(0,max-content) max-content;gap:0 10px;margin:0 0 4px 8px;font-size:16px;line-height:2.1;color:var(--ink)"><span>orang（友（とも）だち）</span><span>→ <b style="color:var(--accent)">と</b></span><span>tempat kegiatan（庭（にわ））</span><span>→ <b style="color:var(--accent)">で</b></span></span><span style="display:block;line-height:2.1">✕ ア に・で → と (orang)・イ に → で</span><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran partikel</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;text-align:center;font-size:13px;line-height:1.5">Bagian yang berwarna = partikel di soal ini.</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><rect x="2" y="2" width="296" height="136" rx="14" fill="var(--accent-soft)" fill-opacity=".5" stroke="var(--accent)" stroke-width="2.5"/><text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">で</text><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="232" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="233.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="236.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M232.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><circle cx="256" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="257.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="260.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M256.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="244" y="106" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">と</text></svg><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">と</b><b style="font-size:16px;color:var(--ink)">Bersama</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Dua orang (atau hal) bergabung secara setara, lalu melakukan hal yang sama bersama-sama.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">友（とも）だち<b style="color:var(--accent)">と</b>します</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: kamu dan teman bermain bersama-sama.</span></span><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">で</b><b style="font-size:16px;color:var(--ink)">Bingkai</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Tempat seluruh kejadian berlangsung. Bukan titik tempat benda berada (itu に), tetapi bingkai tempat kegiatan terjadi. Kendaraan atau alat juga bisa menjadi bingkai.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">庭（にわ）<b style="color:var(--accent)">で</b>バスケットボールをします</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: halaman adalah bingkai. Di dalamnya ada kegiatan: main basket.</span></span></span></details><span style="display:block">📖 Bab 8・11</span>'},
- {id:'D5', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'A dan B rekan kerja. Saat istirahat, A bercerita tentang rencana hari Minggu.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{日曜日|にちようび}、{寮|りょう}の{友|とも}だちと、{映画|えいが}を（　ア　）。Bさんも、いっしょに{行|い}きませんか。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。（　イ　）。</span></span>',
-  opts:['ア　{見|み}るに{行|い}きます<br>イ　{行|い}きましょう','ア　{見|み}に{行|い}きます<br>イ　{行|い}きましょう','ア　{見|み}に{行|い}きます<br>イ　{来|き}てください','ア　{見|み}るに{行|い}きます<br>イ　{来|き}てください'], a:1,
-  main:['V-に行きます（12課）','V-ましょう（12課）'], sub:['V-ませんか（12課）','V-てください・V-て・V-てくれる？（10課）'],
-  ex:'「{映画|えいが}を{見|み}に{行|い}きます」「いいですね。{行|い}きましょう」<br>{見|み}ます → {見|み}に{行|い}きます', exId:'👉 〜ます → 〜に行（い）きます (tujuan)<br>✅ ア 見（み）に…／イ 行（い）きましょう<br>✕ ア 見（み）るに… → ○ 見（み）に<br>✕ イ 来（き）てください → permintaan<br>📖 Bab 10・12'},
- {id:'D6', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Di kantor. Anda menjelaskan tempat istirahat siang kepada trainee baru.', sceneEn:'',
-  stem:'{会社|かいしゃ}の{外|そと}に、テーブルといすが（　ア　）。{昼休|ひるやす}みは、たいてい、{吉田|よしだ}さんが、そこに（　イ　）。',
-  opts:['ア　います<br>イ　あります','ア　あります<br>イ　あります','ア　います<br>イ　います','ア　あります<br>イ　います'], a:3,
-  main:['〜に〜があります（数も）（7課）','〜は〜にいます（8課）'], sub:['いつも・たいてい・ときどき・ぜんぜん（11課）','外'],
-  ex:'「テーブルといすが、あります」「{吉田|よしだ}さんが、そこにいます」', exId:'👉 benda → あります／orang → います<br>✅ ア あります／イ います<br>✕ ア います → テーブル・いす = benda<br>✕ イ あります → 吉田（よしだ）さん = orang<br>📖 Bab 7・8'}
+ {id:'D8', scene:'Hari pertama Anda di asrama. Pegawai asrama mengantar Anda berkeliling.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{寮|りょう}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ここは、お{風呂|ふろ}です。{夜|よる}11{時|じ}までです。（　　）、{入|はい}ってくださいね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、わかりました。ありがとうございます。</span></span>', opts:['10{時|じ}{半|はん}まで','11{時|じ}から','10{時|じ}{半|はん}までに','11{時|じ}{半|はん}までに'], a:2, main:['〜までに（10課）','〜から〜まで（9課）'], sub:['ここは、〜です（7課）','お風呂','V-てくれる？／V-てください／V-て（10課）'], ex:'「10{時|じ}{半|はん}までに、{入|はい}ってくださいね。」', exId:'<span style="display:block;line-height:2.1">👉 まで = terus sampai ／ までに = paling lambat</span><span style="display:block;line-height:2.1">✅ 10時（じ）半（はん）までに → masuk sebelum jam itu</span><span style="display:block;line-height:2.1">✕ 10時（じ）半（はん）まで → mandi terus sampai jam itu</span><span style="display:block;line-height:2.1">✕ 11時（じ）から → sudah tutup</span><span style="display:block;line-height:2.1">✕ 11時（じ）半（はん）までに → sudah tutup</span><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran partikel</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;text-align:center;font-size:13px;line-height:1.5">Bagian yang berwarna = partikel di soal ini.</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><g opacity=".35"><circle cx="244" cy="62" r="9" fill="none" stroke="currentColor" stroke-width="2"/></g><g style="color:var(--accent)"><path d="M60 108V116H244V108" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><text x="110" y="133" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">まで</text><path d="M244 98V126" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="116" r="5" fill="var(--accent)"/><text x="170" y="101" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">までに</text></svg><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">まで</b><b style="font-size:16px;color:var(--ink)">Sampai titik akhir</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Seluruh jalan dari awal sampai titik akhir. Kegiatannya terus berlangsung sampai titik itu.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">10時（じ）半（はん）<b style="color:var(--accent)">まで</b>入（はい）ります</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: mandi terus-menerus sampai jam 10.30.</span></span><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">までに</b><b style="font-size:16px;color:var(--ink)">Batas waktu</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">まで + に. Titik akhir menjadi batas. Kegiatannya terjadi satu kali, di satu titik sebelum batas itu (paling lambat).</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">10時（じ）半（はん）<b style="color:var(--accent)">までに</b>入（はい）って</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: masuk satu kali saja, kapan saja sebelum jam 10.30.</span></span></span></details>'},
+ {id:'D9', scene:'Sabtu pagi, di jalan dekat rumah. Kimura-san adalah tetangga Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デウィさん、おはようございます。{今日|きょう}は、{休|やす}みですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デウィ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{会社|かいしゃ}の{友|とも}だち（　ア　）、さくら{公園|こうえん}（　イ　）、ジョギングをします。{木村|きむら}さんは？</span></span><br><span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね！　{私|わたし}は、{掃除|そうじ}と、{洗濯|せんたく}です。</span></span>', opts:['ア　と<br>イ　で','ア　と<br>イ　に','ア　に<br>イ　で','ア　に<br>イ　に'], a:0, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['（人）と・（場所）でV-ます（11課）','（場所）でV-ます（8課）','に／で（あります・います・V-ます・行きます）'], sub:['公園','掃除','洗濯','休み','会社','友だち','いいですね（7・11課）'], ex:'「{会社|かいしゃ}の{友|とも}だちと、さくら{公園|こうえん}で、ジョギングをします。」', exId:'<span style="display:block;line-height:2.1">👉 orang + と = bersama ／ tempat kegiatan + で</span><span style="display:block;line-height:2.1">✅ ア　友（とも）だちと・イ　公園（こうえん）で</span><span style="display:block;line-height:2.1">✕ ア　に → bukan untuk "bersama"</span><span style="display:block;line-height:2.1">✕ イ　に → untuk います・行（い）きます</span><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran partikel</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;text-align:center;font-size:13px;line-height:1.5">Bagian yang berwarna = partikel di soal ini.</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><rect x="2" y="2" width="296" height="136" rx="14" fill="var(--accent-soft)" fill-opacity=".5" stroke="var(--accent)" stroke-width="2.5"/><text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">で</text><g opacity=".35"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="232" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="233.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="236.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M232.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><circle cx="256" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="257.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="260.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M256.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="244" y="106" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">と</text></svg><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">と</b><b style="font-size:16px;color:var(--ink)">Bersama</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Dua orang (atau hal) bergabung secara setara, lalu melakukan hal yang sama bersama-sama.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">友（とも）だち<b style="color:var(--accent)">と</b>します</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: kamu dan teman kantor jogging bersama-sama.</span></span><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">で</b><b style="font-size:16px;color:var(--ink)">Bingkai</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Tempat seluruh kejadian berlangsung. Bukan titik tempat benda berada (itu に), tetapi bingkai tempat kegiatan terjadi. Kendaraan atau alat juga bisa menjadi bingkai.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">公園（こうえん）<b style="color:var(--accent)">で</b>ジョギングをします</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: taman adalah bingkai. Di dalamnya ada kegiatan: jogging.</span></span></span></details>'},
+ {id:'D10', scene:'Pagi ini hujan. Di pintu masuk asrama, lalu di kantor asrama.', sceneEn:'', stem:'ニン：{傘|かさ}が、ないです……。デシさんは？<br>あなた<span style="font-size:.72em">（デシ）</span>：{私|わたし}も、ないです。あ、{事務室|じむしつ}に、{寮|りょう}の{傘|かさ}がありますよ。いっしょに、（　ア　）ましょう。<br><br>（{事務室|じむしつ}で）<br>あなた<span style="font-size:.72em">（デシ）</span>：すみません。{傘|かさ}を、（　イ　）ください。<br>{寮|りょう}の{人|ひと}：はい、どうぞ。', opts:['ア　{借|か}り<br>イ　{借|か}りて','ア　{貸|か}し<br>イ　{借|か}りて','ア　{借|か}り<br>イ　{貸|か}して','ア　{貸|か}し<br>イ　{貸|か}して'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['貸します・借ります・ありますか（10課）'], sub:['傘','事務室','寮','ありません・ないです（7課）','〜に〜があります（数も）（7課）','V-ましょう（12課）','V-てくれる？／V-てください／V-て（10課）'], ex:'「いっしょに、{借|か}りましょう。」<br>「{傘|かさ}を、{貸|か}してください。」', exId:'👉 Anda yang akan memakai payung itu<br>✅ ア　借（か）り = meminjam<br>✅ イ　貸（か）して = minta dipinjami<br>✕ ア　貸（か）し → Anda tidak punya payung<br>✕ イ　借（か）りて → dia tidak meminjam'},
+ {id:'D7', scene:'Istirahat siang, di kantor. Hari Minggu, Anda ikut pertandingan bulu tangkis.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デシさん、{日曜日|にちようび}の{試合|しあい}は、どこ（　ア　）ありますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">さくら{体育館|たいいくかん}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">さくら{体育館|たいいくかん}は、どこ（　イ　）ありますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">プールの{近|ちか}くです。</span></span><br><span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。{行|い}きますね！</span></span>', opts:['ア　に<br>イ　に','ア　で<br>イ　に','ア　に<br>イ　で','ア　で<br>イ　で'], a:1, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['〜で（イベント）があります（12課）','〜に〜があります（数も）（7課）','に／で（あります・います・V-ます・行きます）'], sub:['試合','プール','近く','日曜日','行きます・来ます（9課）'], ex:'「{試合|しあい}は、どこでありますか？」<br>「さくら{体育館|たいいくかん}は、どこにありますか？」', exId:'<span style="display:block;line-height:2.1">👉 acara + で ／ gedung, benda + に</span><span style="display:block;line-height:2.1">✅ ア　で → 試合（しあい） = acara</span><span style="display:block;line-height:2.1">✅ イ　に → 体育館（たいいくかん） = gedung</span><span style="display:block;line-height:2.1">✕ ア　に → untuk gedung, benda</span><span style="display:block;line-height:2.1">✕ イ　で → untuk acara</span><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran partikel</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;text-align:center;font-size:13px;line-height:1.5">Bagian yang berwarna = partikel di soal ini.</span><svg viewBox="0 0 300 140" aria-hidden="true" style="display:block;width:100%;max-width:320px;height:auto;margin:4px auto 0;color:var(--ink);overflow:visible"><rect x="2" y="2" width="296" height="136" rx="14" fill="var(--accent-soft)" fill-opacity=".5" stroke="var(--accent)" stroke-width="2.5"/><text x="20" y="27" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">で</text><g style="color:var(--accent)"><path d="M194 84L272 84L284 72L206 72Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></g><circle cx="244" cy="62" r="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><circle cx="245.0" cy="59.5" r="1.3" fill="var(--accent)"/><circle cx="248.8" cy="59.5" r="1.3" fill="var(--accent)"/><path d="M244.0 64.5q2.8 2.8 6.0 0" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round"/><text x="262" y="44" text-anchor="middle" font-size="19" font-weight="700" fill="var(--accent)" style="font-family:inherit">に</text></svg><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">で</b><b style="font-size:16px;color:var(--ink)">Bingkai</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Tempat seluruh kejadian berlangsung. Bukan titik tempat benda berada (itu に), tetapi bingkai tempat kegiatan terjadi. Kendaraan atau alat juga bisa menjadi bingkai.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">体育館（たいいくかん）<b style="color:var(--accent)">で</b>試合（しあい）があります</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: pertandingan adalah kejadian. Gedung olahraga adalah bingkai tempat pertandingan terjadi.</span></span><span style="display:block;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)"><span style="display:flex;align-items:baseline;gap:10px"><b style="font-size:26px;line-height:1.2;color:var(--accent)">に</b><b style="font-size:16px;color:var(--ink)">Titik tempat</b></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Sesuatu bergerak, tiba di satu titik, lalu menempel di situ. Setelah tiba, ia tetap menempel di situ. Untuk waktu juga sama: tepat di satu titik waktu.</span><span style="display:block;font-size:17px;line-height:2.1;margin-top:2px;color:var(--ink)"><span style="display:block">プールの近（ちか）く<b style="color:var(--accent)">に</b>あります</span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">→ <b>Di sini</b>: gedung olahraga adalah tempat (benda). Ada di dekat kolam renang.</span></span></span></details>'},
+ {id:'D12', type:'input', scene:'Pagi, di ruang ganti pabrik. Tanaka-san menelepon.', sceneEn:'', stem:'{田中|たなか}：もしもし、アリさん。チャンさんは、そこにいますか？<br>あなた<span style="font-size:.72em">（アリ）</span>：いえ、チャンさんは、（　　　）。たぶん、{倉庫|そうこ}です。<br>{田中|たなか}：わかりました。じゃあ、{倉庫|そうこ}に{電話|でんわ}しますね。<br>〔います〕', accept:['いません','いないです','いませんよ','いないですよ','いませんね','いないですね','ここにいません','ここにいないです','ここにはいません','ここにはいないです'], answers:['いません','いないです'], ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.', main:['いません・いないです（8課）'], sub:['〜は〜にいます（8課）','ここ・そこ・あそこ（8課）','たぶん（8課）','倉庫','もしもし・電話してください（10課）','電話'], ex:'「いません」「いないです」<br>「チャンさんは、いません。」', exId:'👉 orang: います → いません<br>✅ いません = tidak ada (orang)<br>✕ ありません → untuk benda<br>✕ いるません・いじゃないです'},
+ {id:'D13', type:'input', scene:'Di kantor. Hari Minggu, Anda dan Chan-san pergi ke pertandingan sepak bola.', sceneEn:'', stem:'チャン：{日曜日|にちようび}の{試合|しあい}は、8{時|じ}からです。7{時|じ}に、アリさんの{寮|りょう}に{行|い}きますね。ちょっと、{早|はや}いですか？<br>あなた<span style="font-size:.72em">（アリ）</span>：いえ、（　　　）。だいじょうぶです。いつも、6{時|じ}に{起|お}きます。<br>チャン：わかりました。じゃあ、7{時|じ}に。<br>〔{早|はや}い〕', accept:['早くないです','はやくないです','早くありません','はやくありません','早くないですよ','はやくないですよ','早くありませんよ','はやくありませんよ','ぜんぜん早くないです','ぜんぜんはやくないです','あまり早くないです','あまりはやくないです'], answers:['{早|はや}くないです','{早|はや}くありません'], ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.', main:['〜じゃないです・〜くないです（7課）'], sub:['早い・遅い（9課）','試合','〜から〜まで（9課）','〜時に・〜ごろ（9課）','いつも・たいてい・ときどき・ぜんぜん（11課）','起きます・寝ます（9課）','だいじょうぶです','寮','日曜日'], ex:'「{早|はや}くないです」「{早|はや}くありません」<br>「いえ、{早|はや}くないです。」', exId:'👉 …い → …くないです<br>✅ 早（はや）い → 早（はや）くないです<br>✅ 早（はや）くありません = 早（はや）くないです (lebih sopan)<br>✕ 早（はや）いじゃないです・早（はや）いくないです'},
+ {id:'D11', type:'input', scene:'Di kantor.', sceneEn:'', stem:'あなた：{中村|なかむら}さん、いっしょに、インドネシアの{映画|えいが}を（　　　）{行|い}きませんか？　{土曜日|どようび}に、さくらホールでありますよ。<br>{中村|なかむら}：へー、いいですね。{行|い}きましょう！<br>〔{見|み}ます〕', accept:['見に','みに','観に'], answers:['{見|み}に'], ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.', main:['V-に行きます（12課）','V-ませんか（12課）'], sub:['映画','〜で（イベント）があります（12課）','V-ましょう（12課）','いいですね（7・11課）','土曜日'], ex:'「{見|み}に」<br>「{映画|えいが}を{見|み}に{行|い}きませんか？」', exId:'👉 …ます → …に行（い）きます = pergi untuk …<br>✅ 見（み）ます → 見（み）に行（い）きませんか？<br>✕ 見（み）ますに・見（み）るに<br>✕ 見（み）て → 見（み）に'},
+ {id:'D14', type:'input', scene:'Di kantor. Anda baru kembali dari ruang rapat.', sceneEn:'', stem:'{田中|たなか}：リナさん、{会議室|かいぎしつ}は、どうですか？　きれいですか？<br>あなた<span style="font-size:.72em">（リナ）</span>：すみません。あまり、（　　　）。すぐに、{掃除|そうじ}をします。<br>{田中|たなか}：お{願|ねが}いします。お{客|きゃく}さんは、2{時|じ}に{来|き}ます。<br>〔きれい（な）〕', accept:['きれいじゃないです','きれいじゃありません','きれいではないです','きれいではありません','綺麗じゃないです','綺麗じゃありません','綺麗ではないです','綺麗ではありません','きれいじゃないですね','きれいじゃないですよ'], answers:['きれいじゃないです','きれいじゃありません'], ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.', main:['あまり〜じゃないです（11課）','〜じゃないです・〜くないです（7課）'], sub:['きれいです・広いです（7課）','会議室','どう？・どうですか？（7課）','掃除','お客さん','〜時に・〜ごろ（9課）','すぐに'], ex:'「きれいじゃないです」「きれいじゃありません」<br>「あまり、きれいじゃないです。」', exId:'👉 あまり + bentuk negatif<br>✅ きれい（な） → きれいじゃないです<br>✅ きれいじゃありません (lebih sopan)<br>✕ きれいくないです → きれい（な）, bukan …い<br>📝 あまり… = tidak begitu…'},
+ {id:'D15', type:'input', scene:'Istirahat siang, di kantor.', sceneEn:'', stem:'{中村|なかむら}：デシさん、{寮|りょう}に、キッチンがありますか？<br>あなた<span style="font-size:.72em">（デシ）</span>：はい、あります。でも、{私|わたし}は、ぜんぜん（　　　）。いつも、{食堂|しょくどう}で{食|た}べます。<br>{中村|なかむら}：へー。{食堂|しょくどう}のご{飯|はん}は、どうですか？<br>あなた<span style="font-size:.72em">（デシ）</span>：とても、おいしいです！<br>〔{使|つか}います〕', accept:['使いません','つかいません','使わないです','つかわないです','使いませんね','つかいませんね','使いませんよ','つかいませんよ','使ってません','つかってません','使っていません','つかっていません'], answers:['{使|つか}いません','{使|つか}わないです'], ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.', main:['いつも・たいてい・ときどき・ぜんぜん（11課）','使います（7課）'], sub:['キッチン','食堂','寮','ご飯','どう？・どうですか？（7課）','〜に〜があります（数も）（7課）'], ex:'「{使|つか}いません」<br>「{私|わたし}は、ぜんぜん{使|つか}いません。」', exId:'👉 ぜんぜん + …ません = sama sekali tidak<br>✅ 使（つか）います → 使（つか）いません<br>✕ 使（つか）います → ぜんぜん + bentuk negatif<br>✕ 使（つか）いじゃないです・使（つか）うません'}
 ]},
 {k:'E', title:'会話', en:'Percakapan', min:'8{分|ぷん}', items:[
- {id:'E1', scene:'Hari pertama Anda bekerja di pabrik. Yoshida-san, atasan Anda, mengantar Anda berkeliling di lantai 2, lalu membuka pintu sebuah ruangan.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。{明日|あした}から、ここで{着替|きが}えます。</span></span>',
-  opts:['ここは、{倉庫|そうこ}です。','ここは、{会議室|かいぎしつ}です。','ここは、{更衣室|こういしつ}です。','ここは、{事務室|じむしつ}です。'], a:2,
-  main:['ここは、〜です（7課）'], sub:['（場所）でV-ます（8課）','更衣室','倉庫'],
-  ex:'「ここは、{更衣室|こういしつ}です」「ここで{着替|きが}えます」', exId:'👉 ここで着替（きが）えます → ruang ganti<br>✅ ここは、更衣室（こういしつ）です。<br>✕ 倉庫（そうこ） = gudang・会議室（かいぎしつ） = ruang rapat<br>✕ 事務室（じむしつ） = kantor<br>📝 着替（きが）えます = berganti pakaian<br>📖 Bab 7・8'},
- {id:'E2', scene:'Sepulang kerja, Anda janji bermain tenis dengan teman di taman. Teman sudah di taman dan menelepon Anda. Anda masih di kantor.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし。{何時|なんじ}に、{公園|こうえん}に{来|き}ますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
-  opts:['7{時|じ}ごろ{来|き}てください。','7{時|じ}ごろ{来|き}ます。','7{時|じ}に{来|き}てください。','7{時|じ}ごろ{行|い}きます。'], a:3,
-  main:['〜時に・〜ごろ（9課）','行きます・来ます（9課）'], sub:[],
-  ex:'「7{時|じ}ごろ{行|い}きます」', exId:'👉 teman di taman → Anda いきます<br>✅ 7時（じ）ごろ行（い）きます。<br>✕ 7時（じ）ごろ来（き）ます。 → ○ いきます<br>✕ …来（き）てください。 (2つ) → menyuruh teman<br>📖 Bab 9'},
- {id:'E3', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Saat istirahat di kantor, Anda mengobrol dengan Alfi, rekan kerja Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">アルフィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アニメです。{休|やす}みの{日|ひ}は、たいてい、{寮|りょう}の{部屋|へや}でアニメを{見|み}ます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">アルフィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">スポーツのアニメが{好|す}きです。</span></span>',
-  opts:['ア　{趣味|しゅみ}は、{何|なん}ですか。<br>イ　どんなアニメが{好|す}きですか。','ア　アニメは、{好|す}きですか。<br>イ　どんなアニメが{好|す}きですか。','ア　{趣味|しゅみ}は、{何|なん}ですか。<br>イ　どこでアニメを{見|み}ますか。','ア　アニメは、{好|す}きですか。<br>イ　どこでアニメを{見|み}ますか。'], a:0,
-  main:['〜は、何ですか（11課）','どんな〜（11課）'], sub:['いつも・たいてい・ときどき・ぜんぜん（11課）','趣味'],
-  ex:'「{趣味|しゅみ}は、{何|なん}ですか」「どんなアニメが{好|す}きですか」', exId:'✅ ア 趣味（しゅみ）は…？ → アニメです<br>✅ イ どんなアニメが… → スポーツの…<br>✕ ア アニメは好（す）き… → はい／いいえ<br>✕ イ どこで… → sudah tahu<br>📝 趣味（しゅみ） = hobi<br>📖 Bab 11'},
- {id:'E4', scene:'Di dapur asrama. Anda berdiri di depan meja. Rice cooker ada di atas meja itu. Teman Anda baru masuk dan berdiri di pintu dapur.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{炊飯器|すいはんき}は、どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
-  opts:['そこにありますよ。テーブルの{上|うえ}です。','ここにありますよ。テーブルの{上|うえ}です。','あそこにありますよ。テーブルの{上|うえ}です。','ここにありますよ。テーブルの{下|した}です。'], a:1, short:false,
-  main:['ここ・そこ・あそこ（8課）','〜の上・下・中・横（8課）'], sub:['炊飯器'],
-  ex:'「ここにありますよ。テーブルの{上|うえ}です」', exId:'👉 rice cooker dekat Anda → ここ<br>✅ ここにありますよ。…上（うえ）です。<br>✕ そこに… → dekat teman<br>✕ あそこに… → jauh dari keduanya<br>✕ ここに…テーブルの下（した）です。 → di atas meja<br>📖 Bab 8'},
- {id:'E5', scene:'Di kantor. Yoshida-san berbicara kepada Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">えんぴつは、{会議室|かいぎしつ}の{机|つくえ}の、{引|ひ}き{出|だ}しの{中|なか}にあります。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
-  opts:['{机|つくえ}の{上|うえ}ですね。','{机|つくえ}の{下|した}ですね。','{机|つくえ}の{引|ひ}き{出|だ}しの{中|なか}ですね。','{机|つくえ}の{横|よこ}ですね。'], a:2,
-  main:['〜ですね（確認）（10課）'], sub:['〜の上・下・中・横（8課）','引き出し'],
-  ex:'「{机|つくえ}の{引|ひ}き{出|だ}しの{中|なか}ですね」', exId:'👉 Nですね → memastikan yang didengar<br>✅ 机（つくえ）の引（ひ）き出（だ）しの中（なか）ですね。<br>✕ …上（うえ）・下（した）・横（よこ）ですね → bukan laci<br>📝 引（ひ）き出（だ）し = laci<br>📖 Bab 8・10'},
- {id:'E6', scene:'Hari Jumat di kantor. Alfi, rekan kerja Anda, berbicara kepada Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">アルフィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。{何時|なんじ}に{行|い}きますか。</span></span>', short:false,
-  opts:['{日曜日|にちようび}、{寮|りょう}の{掃除|そうじ}を{手伝|てつだ}ってくれる？','{日曜日|にちようび}は、テニスをしに{行|い}きますか。','{日曜日|にちようび}のテニスの{試合|しあい}は、{何時|なんじ}からですか。','{日曜日|にちようび}、いっしょにテニスをしに{行|い}きませんか。'], a:3,
-  main:['V-ませんか（12課）','V-てください・V-て・V-てくれる？（10課）'], sub:['V-に行きます（12課）'],
-  ex:'「いっしょにテニスをしに{行|い}きませんか」「いいですね」', exId:'👉 いいですね → menjawab ajakan<br>✅ …しに行（い）きませんか。 → ajakan<br>✕ …手伝（てつだ）って… → permintaan<br>✕ …しに行（い）きますか → pertanyaan biasa<br>✕ …何時（なんじ）から… → jawabannya jam<br>📝 いっしょに = bersama-sama<br>📖 Bab 10・12'},
- {id:'E7', scene:'Di asrama. Di luar hujan, tetapi Anda tidak punya payung. Anda bertanya kepada teman sekamar.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{傘|かさ}、ありますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。じゃあ、{隣|となり}の{部屋|へや}の{友|とも}だちに<span style="white-space:nowrap">{借|か}ります。</span></span></span>', short:false,
-  opts:['すみません。ないです。<br>{隣|となり}の{部屋|へや}の{友|とも}だちは、<br>ありますよ。','はい、ありますよ。どうぞ。','はい。<br>{傘|かさ}は、{玄関|げんかん}にありますよ。','すみません。{隣|となり}の{部屋|へや}の{友|とも}だちは、{今|いま}、いないです。'], a:0,
-  main:['ありません・ないです（7課）','貸します・借ります・ありますか（10課）'], sub:['いません・いないです（8課）','傘','隣'],
-  ex:'「すみません。ないです」「{隣|となり}の{部屋|へや}の{友|とも}だちに{借|か}ります」', exId:'👉 lalu: 隣（となり）の…に借（か）ります<br>✅ すみません。ないです。…<br>✕ はい、…・はい。… → ada payung<br>✕ …いないです → tidak bisa pinjam<br>📝 隣（となり） = sebelah<br>📝 借（か）ります = meminjam<br>📖 Bab 7・10'},
- {id:'E8', scene:'Di kantor. Yoshida-san, atasan Anda, berbicara kepada Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}、ちょっと{事務室|じむしつ}に<span style="white-space:nowrap">{来|き}てくれる？</span>　{何時|なんじ}がいい？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。じゃあ、2{時|じ}に{来|き}てください。</span></span>',
-  opts:['2{時|じ}は、ちょっと……。','2{時|じ}ですね。','2{時|じ}がいいです。','2{時|じ}に{来|き}てください。'], a:2,
-  main:['〜がいいです（9課）'], sub:['V-てください・V-て・V-てくれる？（10課）','〜ですね（確認）（10課）'],
-  ex:'「{何時|なんじ}がいい？」「2{時|じ}がいいです」', exId:'👉 何時（なんじ）がいい？ → 〜がいいです<br>✅ 2時（じ）がいいです。<br>✕ 2時（じ）は、ちょっと…… → lalu: 2時（じ）に来（き）て<br>✕ 2時（じ）ですね → memastikan<br>✕ …来（き）てください → menyuruh atasan<br>📖 Bab 9・10'},
- {id:'E9', scene:'Di kantor. Anda sedang di ruang kantor. Telepon berbunyi. Yoshida-san menelepon dari lantai 3. Alfi adalah rekan kerja Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし、{吉田|よしだ}です。<span style="white-space:nowrap">アルフィさん</span>は、そこにいますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。じゃあ、{会議室|かいぎしつ}に{電話|でんわ}します。</span></span>', short:false,
-  opts:['すみません。<br>{今|いま}、ここにいません。<br>たぶん、{食堂|しょくどう}です。','すみません。<br>{今|いま}、ここにいません。<br>たぶん、{会議室|かいぎしつ}です。','はい、ここにいます。','アルフィさんは、{今日|きょう}、{休|やす}みです。'], a:1,
-  main:['〜は〜にいます（8課）','いません・いないです（8課）'], sub:['ここ・そこ・あそこ（8課）'],
-  ex:'「{今|いま}、ここにいません。たぶん、{会議室|かいぎしつ}です」', exId:'👉 lalu: telepon ke 会議室（かいぎしつ）<br>✅ …たぶん、会議室（かいぎしつ）です。<br>✕ …食堂（しょくどう）です → tidak cocok<br>✕ はい、ここにいます → tidak perlu telepon<br>✕ …休（やす）みです → tidak cocok<br>📝 たぶん = mungkin<br>📖 Bab 8'},
- {id:'E10', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Anda mengajak teman pergi berbelanja hari Sabtu.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{土曜日|どようび}、いっしょに{買|か}い{物|もの}に<span style="white-space:nowrap">{行|い}きませんか。</span></span></span><br><span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{土曜日|どようび}は、{仕事|しごと}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）じゃあ、{来週|らいしゅう}の{土曜日|どようび}は、どうですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{来週|らいしゅう}の{土曜日|どようび}は、<span style="white-space:nowrap">だいじょうぶです。</span></span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）</span></span>',
-  opts:['ア　{楽|たの}しみですね。<br>イ　{残念|ざんねん}です。','ア　{残念|ざんねん}です。<br>イ　まだわかりません。','ア　まだわかりません。<br>イ　{楽|たの}しみですね。','ア　{残念|ざんねん}です。<br>イ　{楽|たの}しみですね。'], a:3,
-  main:['残念です・楽しみですね（12課）'], sub:['V-ませんか（12課）','〜に行きます（12課）','〜がいいです（9課）'],
-  ex:'「{残念|ざんねん}です」「{楽|たの}しみですね」', exId:'✅ ア 残念（ざんねん）です (sayang sekali)／イ 楽（たの）しみですね (tidak sabar ya)<br>✕ ア 楽（たの）しみ…・まだ… → teman tidak bisa<br>✕ イ 残念（ざんねん）です・まだ… → teman bisa: だいじょうぶ<br>📖 Bab 9・12'},
- {id:'E11', scene:'Saat istirahat di kantor, Yoshida-san bertanya kepada Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{料理|りょうり}は、{好|す}きですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。{私|わたし}も、{料理|りょうり}は、ぜんぜんしません。たいてい、{会社|かいしゃ}の{食堂|しょくどう}で{食|た}べます。</span></span>',
-  opts:['はい、{大好|だいす}きです。','はい、よくします。','いいえ、あまり<br>{好|す}きじゃないです。','はい。インドネシア{料理|りょうり}が{好|す}きです。'], a:2,
-  main:['あまり〜じゃないです（11課）'], sub:['いつも・たいてい・ときどき・ぜんぜん（11課）'],
-  ex:'「あまり{好|す}きじゃないです」', exId:'👉 lalu: 私（わたし）も、…ぜんぜんしません<br>✅ いいえ、あまり好（す）きじゃないです。<br>✕ はい、…（3つ） → ≠ 私（わたし）も…しません<br>📝 ぜんぜん = (tidak) sama sekali<br>📖 Bab 11'},
- {id:'E12', scene:'Di kamar asrama. Teman sekamar mencari charger HP-nya. Anda ikut mencari.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{充電器|じゅうでんき}は、どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう！</span></span>',
-  opts:['すみません。<br>{充電器|じゅうでんき}は、ないです。','{充電器|じゅうでんき}、ありますか。','あ、ありました。<br>ベッドの{下|した}です。','ベッドの{下|した}に、ありますか。'], a:2,
-  main:['ありました（8課）'], sub:['〜の上・下・中・横（8課）','充電器'],
-  ex:'「あ、ありました。ベッドの{下|した}です」', exId:'👉 lalu: ありがとう！ → sudah ketemu<br>✅ あ、ありました。…<br>✕ …ないです → ≠ ありがとう<br>✕ …ありますか (2つ) → pertanyaan<br>📝 ありました = ketemu!<br>📖 Bab 8'},
- {id:'E13', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Hari Sabtu, Anda sedang memasak di dapur asrama. HP Anda berbunyi: Yoshida-san, atasan Anda, menelepon.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{吉田|よしだ}です。{今|いま}、だいじょうぶですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{今|いま}、ちょっと……。（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{吉田|よしだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。じゃあ、あとで{電話|でんわ}します。</span></span>',
-  opts:['ア　もしもし。<br>イ　あとで、<br>　　{電話|でんわ}してください。','ア　もしもし。<br>イ　あとで、<br>　　{電話|でんわ}します。','ア　はい、どうぞ。<br>イ　あとで、<br>　　{電話|でんわ}してください。','ア　はい、どうぞ。<br>イ　すぐに、<br>　　{電話|でんわ}してください。'], a:0,
-  main:['もしもし・電話してください（10課）'], sub:['V-てください・V-て・V-てくれる？（10課）'],
-  ex:'「もしもし」「あとで、{電話|でんわ}してください」', exId:'✅ ア もしもし (halo)／イ あとで (nanti)、電話（でんわ）してください<br>✕ ア はい、どうぞ → saat memberi sesuatu<br>✕ イ あとで、電話（でんわ）します → yang menelepon: 吉田（よしだ）さん<br>✕ イ すぐに、… → Anda sedang sibuk<br>📖 Bab 10'},
- {id:'E14', scene:'Teman Anda bekerja di perusahaan lain. Anda bertanya tentang kantin di perusahaannya.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{会社|かいしゃ}の{食堂|しょくどう}、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ちょっとせまいよ。でも、きれい。</span></span>',
-  opts:['いつ？','どこ？','{何時|なんじ}？','どう？'], a:3,
-  main:['どう？（7課）'], sub:[],
-  ex:'「{会社|かいしゃ}の{食堂|しょくどう}、どう？」<br>💡 「どう？」／「どうですか」', exId:'👉 ちょっとせまい…きれい → kesan<br>✅ どう？<br>✕ いつ？・何時（なんじ）？ → waktu<br>✕ どこ？ → jawabannya tempat<br>💡 どう？ (teman) → どうですか (atasan)<br>📝 せまい = sempit / きれい = bersih, rapi<br>📖 Bab 7'}
+ {id:'E21', scene:'Ken-san, teman Anda, menelepon.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今晩|こんばん}、サッカーの{試合|しあい}があるね。アリさんの{部屋|へや}に、テレビ、ある？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、うちに{来|き}て！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、ありがとうございます！</span></span>', opts:['いえ、いないです。','はい、いますよ。','いえ、ないです。','はい、ありますよ。'], a:2, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.', main:['ありません・ないです（7課）'], sub:['テレビ','部屋','試合','今晩','いません・いないです（8課）','サッカー・バレーボール・バドミントン','V-てくれる？／V-てください／V-て（10課）'], ex:'「テレビ、ある？」「いえ、ないです。」', exId:'👉 benda: あります → ないです<br>✅ いえ、ないです。 = tidak ada (benda)<br>✕ いえ、いないです。 → tidak ada (orang)<br>✕ はい、いますよ。 → ada (orang)<br>✕ はい、ありますよ。 → tidak perlu ke rumah Ken-san'},
+ {id:'E17', scene:'Sore. Kimura-san, tetangga Anda, menelepon. Malam ini Anda akan ke rumahnya.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし、デウィさん。{今|いま}、どこですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デウィ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。まだ、{会社|かいしゃ}です。{今|いま}から、{着替|きが}えます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">だいじょうぶですよ。うちに、{何時|なんじ}ごろ{来|き}ますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デウィ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">7{時|じ}ごろ、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。じゃあ、あとで。</span></span>', opts:['{行|い}きます。','{来|き}ます。','{行|い}きませんか？','{来|き}ませんか？'], a:0, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.', main:['行きます・来ます（9課）'], sub:['〜時に・〜ごろ（9課）','V-ませんか（12課）','もしもし・電話してください（10課）','会社','着替えます','だいじょうぶです','あとで','何時・何月'], ex:'「うちに、{何時|なんじ}ごろ{来|き}ますか？」「7{時|じ}ごろ、{行|い}きます。」', exId:'👉 dari Anda ke tempat dia = 行（い）きます<br>✅ 行（い）きます。 = saya datang (ke sana)<br>✕ 来（き）ます。 → ke tempat Anda sendiri<br>✕ 行（い）きませんか？ = mengajak dia pergi<br>✕ 来（き）ませんか？ = mengajak dia datang'},
+ {id:'E22', scene:'Di Taman Sakura. Chan-san ikut pertandingan hari ini. Ia terlihat jauh dari Anda berdua.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アリさん、チャンさんは、どこですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）トイレの{近|ちか}くです。</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、わかりました！　ありがとうございます。</span></span>', opts:['そこにいますよ。','ここにありますよ。','ここにいますよ。','あそこにいますよ。'], a:3, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.', main:['ここ・そこ・あそこ（8課）','〜は〜にいます（8課）'], sub:['トイレ','近く','〜に〜があります（数も）（7課）'], ex:'「あそこにいますよ。トイレの{近|ちか}くです。」', exId:'👉 jauh dari Anda berdua = あそこ<br>✅ あそこにいますよ。 = dia di sana<br>✕ ここにいますよ。 → dekat Anda<br>✕ そこにいますよ。 → dekat Sam-san<br>✕ ここにありますよ。 → untuk benda'},
+ {id:'E18', scene:'Di kantor. Pukul 3 ada rapat.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、{会議室|かいぎしつ}に、いすを{並|なら}べてくれる？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。いすは、いくつですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">8つ、お{願|ねが}い。あと、お{茶|ちゃ}も、お{願|ねが}い。あ、はじめに、{窓|まど}を{閉|し}めてくれる？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、わかりました。</span></span>', opts:['いすを{並|なら}べます。','{窓|まど}を{閉|し}めます。','お{茶|ちゃ}を{持|も}って{行|い}きます。','いすを{片付|かたづ}けます。'], a:1, ask:'あなたは、{会議室|かいぎしつ}に{来|き}ました。{今|いま}から、{何|なに}をしますか。', askId:'Anda sudah di ruang rapat. Apa yang Anda lakukan sekarang?', main:['V-てくれる？／V-てください／V-て（10課）','閉めて／並べて／片付けて（10課）'], sub:['会議室','机・いす','窓','お茶','はじめに'], ex:'「はじめに、{窓|まど}を{閉|し}めてくれる？」', exId:'👉 はじめに = pertama-tama<br>✅ 窓（まど）を… = menutup jendela<br>✕ いすを並（なら）べます。 → sesudah itu<br>✕ お茶（ちゃ）を… → sesudah itu<br>✕ …片付（かたづ）けます。 = membereskan'},
+ {id:'E15', scene:'Di kantin kantor. Sato-san duduk di sebelah Anda. Garam ada di dekatnya.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{佐藤|さとう}さん、すみません。{塩|しお}、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。{佐藤|さとう}さん、{土曜日|どようび}は、{仕事|しごと}ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、{休|やす}みです。{妻|つま}と、プールに{行|い}きます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デシさんは？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}は、{寮|りょう}で、ゆっくりします。</span></span>', opts:['ア　いいですね！<br>イ　いいですか？','ア　いいですね！<br>イ　いいですね！','ア　いいですか？<br>イ　いいですか？','ア　いいですか？<br>イ　いいですね！'], a:3, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['いいですか？（10課）','いいですね（7・11課）'], sub:['塩','仕事','休み','プール','家族','寮','ゆっくりします','土曜日'], ex:'「{塩|しお}、いいですか？」「ええ、どうぞ。」<br>「わあ、いいですね！」', exId:'👉 か？ = meminta izin ／ ね！ = ikut senang<br>✅ ア　いいですか？ = boleh saya pakai?<br>✅ イ　いいですね！ = asyik, ya!<br>✕ ア　いいですね！ → belum meminta izin<br>✕ イ　いいですか？ → tidak ada yang diminta'},
+ {id:'E25', scene:'Di kelas bahasa Jepang. Anda mengobrol dengan Hoa-san, istri Chan-san.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ホア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デシさんの{家|いえ}は、この{近|ちか}くですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ホア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へー、{寮|りょう}ですか。{寮|りょう}は、どうですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{部屋|へや}は、ちょっとせまいです。（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ホア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、いいですね。</span></span>', opts:['ア　{会社|かいしゃ}の{寮|りょう}に{住|す}んでいます。<br>イ　でも、あまりきれいじゃないです。','ア　{会社|かいしゃ}の{寮|りょう}に{住|す}んでいます。<br>イ　でも、とてもきれいです。','ア　{会社|かいしゃ}の{寮|りょう}で{住|す}んでいます。<br>イ　でも、あまりきれいじゃないです。','ア　{会社|かいしゃ}の{寮|りょう}で{住|す}んでいます。<br>イ　でも、とてもきれいです。'], a:1, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['〜に住んでいます（4・7課）','きれいです・広いです（7課）'], sub:['寮','部屋','近く','どう？・どうですか？（7課）','あまり〜じゃないです（11課）','会社','に／で（あります・います・V-ます・行きます）'], ex:'「{会社|かいしゃ}の{寮|りょう}に{住|す}んでいます。」<br>「ちょっとせまいです。でも、とてもきれいです。」', exId:'✅ ア　…住（す）んでいます。 = tinggal di…<br>✅ イ　でも、とても… = tetapi sangat…<br>✕ ア　…寮（りょう）で… → tempat tinggal + に<br>✕ イ　…あまり… → tidak cocok dengan いいですね<br>📝 せまい = sempit'},
+ {id:'E16', scene:'Di kelas bahasa Jepang.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{来週|らいしゅう}の{日曜日|にちようび}は、みんなで、{海|うみ}に{行|い}きます。{朝|あさ}6{時|じ}に、{教室|きょうしつ}に{来|き}てください。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">6{時|じ}ですか。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですね。でも、{朝|あさ}の{海|うみ}は、とても{静|しず}かですよ。{昼|ひる}は、みんなで、バレーボールをしましょう！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、（　イ　）</span></span>', opts:['ア　{早|はや}いですね。<br>イ　{楽|たの}しみですね！','ア　{遅|おそ}いですね。<br>イ　{楽|たの}しみですね！','ア　{早|はや}いですね。<br>イ　{残念|ざんねん}です。','ア　{遅|おそ}いですね。<br>イ　{残念|ざんねん}です。'], a:0, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['残念です・楽しみですね（12課）','早い・遅い（9課）'], sub:['〜に行きます（12課）','V-ましょう（12課）','静か（な）','海','朝・昼','明日・あさって・来週（12課）','サッカー・バレーボール・バドミントン','日曜日','V-てくれる？／V-てください／V-て（10課）'], ex:'「6{時|じ}ですか。{早|はや}いですね。」<br>「わあ、{楽|たの}しみですね！」', exId:'👉 ア: jam 6 pagi ／ イ: hal yang menyenangkan<br>✅ ア　早（はや）いですね。 = pagi sekali, ya<br>✅ イ　楽（たの）しみですね！ = tidak sabar<br>✕ ア　遅（おそ）いですね。 = malam sekali<br>✕ イ　残念（ざんねん）です。 = sayang sekali'},
+ {id:'E19', scene:'Di pintu masuk asrama.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{寮|りょう}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、{今週|こんしゅう}、{会社|かいしゃ}の{人|ひと}が、{寮|りょう}の{部屋|へや}を{見|み}に{来|き}ます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{寮|りょう}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{水曜日|すいようび}です。{朝|あさ}10{時|じ}から12{時|じ}までです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）わかりました。</span></span>', opts:['ア　どこですか？<br>イ　{水曜日|すいようび}の{午前|ごぜん}ですね。','ア　どこですか？<br>イ　{水曜日|すいようび}の{午後|ごご}ですね。','ア　いつですか？<br>イ　{水曜日|すいようび}の{午前|ごぜん}ですね。','ア　いつですか？<br>イ　{水曜日|すいようび}の{午後|ごご}ですね。'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['いつですか？（12課）','〜ですね（確認）（10課）'], sub:['〜から〜まで（9課）','午前・午後','今週','部屋','寮','会社','V-に行きます（12課）'], ex:'「いつですか？」「{水曜日|すいようび}です。」<br>「{水曜日|すいようび}の{午前|ごぜん}ですね。わかりました。」', exId:'👉 mengulang isinya + …ですね = memastikan<br>✅ ア　いつですか？ → jawabannya hari<br>✅ イ　…午前（ごぜん）ですね。 → jam 10〜12<br>✕ ア　どこですか？ → jawabannya tempat<br>✕ イ　…午後（ごご）ですね。 → jam 12〜24'},
+ {id:'E20', scene:'Di rumah Ken-san, teman Anda. Ada banyak buku.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ケンさん、{本|ほん}が、{好|す}きですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{大好|だいす}き！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へー。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">サッカーの{本|ほん}！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}も、サッカーが、{大好|だいす}きです！　この{本|ほん}、（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいよ。どうぞ。</span></span>', opts:['ア　どこで{本|ほん}を{読|よ}みますか？<br>イ　ありますか？','ア　どんな{本|ほん}を{読|よ}みますか？<br>イ　{借|か}りてもいいですか？','ア　どこで{本|ほん}を{読|よ}みますか？<br>イ　{借|か}りてもいいですか？','ア　どんな{本|ほん}を{読|よ}みますか？<br>イ　ありますか？'], a:1, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['どんな〜（11課）','借りてもいいですか（10課）'], sub:['本','大好き（な）','サッカー・バレーボール・バドミントン','（場所）でV-ます（8課）','貸します・借ります・ありますか（10課）'], ex:'「どんな{本|ほん}を{読|よ}みますか？」「サッカーの{本|ほん}！」<br>「この{本|ほん}、{借|か}りてもいいですか？」「いいよ。」', exId:'👉 jawabannya: サッカーの本（ほん） ／ いいよ = boleh<br>✅ ア　どんな… = seperti apa, jenis apa<br>✅ イ　借（か）りても… = boleh pinjam?<br>✕ ア　どこで… → jawabannya tempat<br>✕ イ　ありますか？ → bukunya ada di situ'},
+ {id:'E23', scene:'Di asrama.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ウランさん、いっしょに、{買|か}い{物|もの}に{行|い}きませんか？　{明日|あした}は、どうですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（ウラン）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{明日|あした}は、（　ア　）{残業|ざんぎょう}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、いつがいいですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（ウラン）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{木曜日|もくようび}（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。じゃあ、{木曜日|もくようび}の{夜|よる}に{行|い}きましょう。</span></span>', opts:['ア　ちょっと……。<br>イ　は、だめです。','ア　だいじょうぶです。<br>イ　がいいです。','ア　ちょっと……。<br>イ　がいいです。','ア　だいじょうぶです。<br>イ　は、だめです。'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['ちょっと……（9・12課）','〜がいいです（9課）'], sub:['V-ませんか（12課）','買い物','遅刻・早退・残業（9課）','明日・あさって・来週（12課）','だいじょうぶです','だめです（9課）','V-ましょう（12課）','いつですか？（12課）','どう？・どうですか？（7課）'], ex:'「{明日|あした}は、ちょっと……。{残業|ざんぎょう}です。」<br>「{木曜日|もくようび}がいいです。」', exId:'👉 menolak dengan halus: …は、ちょっと……。<br>✅ ア　ちょっと……。 → tidak bisa<br>✅ イ　…がいいです。 → memilih hari<br>✕ ア　だいじょうぶです。 → bisa<br>✕ イ　…は、だめです。 = …tidak bisa'},
+ {id:'E24', scene:'Di kantor lantai 2. Nakamura-san menelepon dari ruang rapat.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">もしもし、デシさん。{私|わたし}の{机|つくえ}に、ノートがありますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{机|つくえ}の{上|うえ}には、ないですね……。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">えーと……。（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。{会議室|かいぎしつ}に{持|も}って{来|き}てくれる？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、わかりました。</span></span>', opts:['ア　{机|つくえ}の{上|うえ}は？<br>イ　あ、ありました！','ア　{引|ひ}き{出|だ}しの{中|なか}は？<br>イ　あ、ありました！','ア　{引|ひ}き{出|だ}しの{中|なか}は？<br>イ　ここにも、ないです……。','ア　{机|つくえ}の{上|うえ}は？<br>イ　ここにも、ないです……。'], a:1, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['〜の上・下・中・横（8課）','ありました（8課）'], sub:['引き出し','机・いす','ノート','会議室','ありません・ないです（7課）','もしもし・電話してください（10課）','V-てくれる？／V-てください／V-て（10課）'], ex:'「{引|ひ}き{出|だ}しの{中|なか}は？」<br>「あ、ありました！」', exId:'✅ ア　引（ひ）き出（だ）しの中（なか） = di laci<br>✅ イ　ありました！ = ketemu!<br>✕ ア　机（つくえ）の上（うえ） → sudah dilihat<br>✕ イ　…ないです……。 = tidak ada'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'10{分|ぷん}', items:[
- {id:'F1', passage:'home', stem:'フィトリさんの{部屋|へや}は、{広|ひろ}いですか。', short:false,
-  opts:['はい、{広|ひろ}いです。とてもきれいです。','いいえ、ちょっとせまいです。でも、とてもきれいです。','いいえ、ちょっとせまいです。あまりきれいじゃないです。','はい、とても{広|ひろ}いです。でも、ちょっと{古|ふる}いです。'], a:1,
-  main:['きれいです・広いです（7課）','〜じゃないです・〜くないです（7課）'], sub:[],
-  ex:'「{部屋|へや}は、ちょっとせまいです。でも、…とてもきれいです」', exId:'✅ いいえ、ちょっとせまいです。でも、…<br>✕ はい、広（ひろ）いです。… → せまい<br>✕ …あまりきれいじゃ… → とてもきれい<br>✕ はい、とても広（ひろ）い… → せまい・新（あたら）しい<br>📝 せまい = sempit / きれい = bersih, rapi<br>📖 Bab 7'},
- {id:'F2', passage:'home', stem:'フィトリさんは、{仕事|しごと}の{日|ひ}の{夜|よる}、たいてい{何|なに}をしますか。', short:false,
-  opts:['{部屋|へや}で、マンガを{読|よ}みます。','{寮|りょう}のキッチンで、{料理|りょうり}をします。','{洗濯|せんたく}と{掃除|そうじ}をします。','{寮|りょう}の{友|とも}だちと、{公園|こうえん}でスポーツをします。'], a:0,
-  main:['いつも・たいてい・ときどき・ぜんぜん（11課）'], sub:['（場所）でV-ます（8課）'],
-  ex:'「…たいてい{部屋|へや}でマンガを{読|よ}みます」<br>「ときどき、{寮|りょう}のキッチンで…」', exId:'👉 そのあと、たいてい部屋（へや）でマンガ<br>✅ 部屋（へや）で、マンガを…<br>✕ 寮（りょう）のキッチンで、… → ときどき<br>✕ 洗濯（せんたく）…・…公園（こうえん）で… → 今日（きょう） (libur)<br>📝 たいてい = biasanya<br>📖 Bab 11'},
- {id:'F3', passage:'home', stem:'フィトリさんは、{夜|よる}、{何時|なんじ}ごろ、お{風呂|ふろ}に{入|はい}りますか。<br>お{風呂|ふろ}は、どこにありますか。', short:false,
-  opts:['5{時|じ}ごろ{入|はい}ります。<br>お{風呂|ふろ}は、1{階|かい}にあります。','9{時|じ}ごろ{入|はい}ります。<br>お{風呂|ふろ}は、2{階|かい}にあります。','6{時|じ}ごろ{入|はい}ります。<br>お{風呂|ふろ}は、1{階|かい}にあります。','9{時|じ}ごろ{入|はい}ります。<br>お{風呂|ふろ}は、1{階|かい}にあります。'], a:3,
-  main:['〜時に・〜ごろ（9課）','〜に〜があります（数も）（7課）'], sub:[],
-  ex:'フィトリさん：「{夜|よる}は、いつも9{時|じ}ごろ、お{風呂|ふろ}に{入|はい}ります」<br>みずき{寮|りょう}：「1F：…キッチン・お{風呂|ふろ}」', exId:'👉 SNS：9時（じ）ごろ・寮（りょう）：1F<br>✅ 9時（じ）ごろ…1階（かい）にあります。<br>✕ 5時（じ）ごろ… → 17:00 = お風呂（ふろ） (kamar mandi) buka<br>✕ 6時（じ）ごろ… → 起（お）きます<br>✕ …2階（かい）… → 2F: tidak ada<br>📖 Bab 7・9'},
- {id:'F4', passage:'home', stem:'みずき{寮|りょう}に、{洗濯機|せんたくき}は、いくつありますか。',
-  opts:['2つあります。','1つあります。','3つあります。','4つあります。'], a:2,
-  main:['〜に〜があります（数も）（7課）'], sub:['洗濯機'],
-  ex:'2F：{洗濯機|せんたくき}（1つ）<br>1F：{洗濯機|せんたくき}（2つ）<br>ぜんぶで、3つです。', exId:'👉 2F：洗濯機（せんたくき） 1・1F：2<br>✅ 3つあります。 (1 + 2)<br>✕ 2つあります。 → 1F saja<br>✕ 1つあります。 → 2F saja<br>✕ 4つあります。 → 3F: tidak ada<br>📝 洗濯機（せんたくき） = mesin cuci<br>📖 Bab 7'},
- {id:'F5', passage:'matsuri', stem:'{夏祭|なつまつ}りは、どこでありますか。', short:false,
-  opts:['みずき{寮|りょう}の{食堂|しょくどう}であります。','あじさい{公園|こうえん}の{広場|ひろば}であります。','あじさい{公園|こうえん}の{駐車場|ちゅうしゃじょう}であります。','みずき{寮|りょう}の{玄関|げんかん}であります。'], a:1,
-  main:['〜で（イベント）があります（12課）'], sub:['夏祭り','広場'],
-  ex:'「{場所|ばしょ}：あじさい{公園|こうえん}の{広場|ひろば}」', exId:'✅ …公園（こうえん）の広場（ひろば）…<br>✕ …食堂（しょくどう）… → tidak tertulis<br>✕ 駐車場（ちゅうしゃじょう）… → tidak ada<br>✕ …玄関（げんかん）… → tempat bertemu<br>📝 公園（こうえん） = taman<br>📝 広場（ひろば） = lapangan<br>📖 Bab 12'},
- {id:'F6', passage:'matsuri', stem:'みんなは、{何曜日|なんようび}に{夏祭|なつまつ}りに{行|い}きますか。',
-  opts:['{日曜日|にちようび}に{行|い}きます。','{土曜日|どようび}と{日曜日|にちようび}に{行|い}きます。','{土曜日|どようび}に{行|い}きます。','{月曜日|げつようび}に{行|い}きます。'], a:2, short:false,
-  main:['〜がいいです（9課）'], sub:['〜に行きます（12課）','V-ましょう（12課）'],
-  ex:'ララス：「{日曜日|にちようび}は、ちょっと……。{土曜日|どようび}は、5{時|じ}まで{仕事|しごと}です」<br>ユダ：「じゃあ、ララスさんの{仕事|しごと}のあとで{行|い}きましょう」', exId:'✅ 土曜日（どようび）に行（い）きます。<br>✕ 日曜日（にちようび）…・…と日曜日（にちようび）… → ララスさん tidak bisa<br>✕ 月曜日（げつようび）… → tidak ada<br>📝 土曜日（どようび） = hari Sabtu<br>📝 何曜日（なんようび） = hari apa<br>📖 Bab 9・12'},
- {id:'F7', passage:'matsuri', stem:'みんなは、{何時|なんじ}に、{寮|りょう}の{玄関|げんかん}に{行|い}きますか。',
-  opts:['5{時|じ}に{行|い}きます。','6{時|じ}に{行|い}きます。','4{時|じ}に{行|い}きます。','6{時|じ}{半|はん}に{行|い}きます。'], a:3,
-  main:['〜時に・〜ごろ（9課）'], sub:[],
-  ex:'ユダ：「6{時|じ}{半|はん}に、{寮|りょう}の{玄関|げんかん}で！」', exId:'✅ 6時（じ）半（はん）に… (ユダ)<br>✕ 5時（じ）… → ララス：5時（じ）まで仕事（しごと）<br>✕ 6時（じ）… → ララス：6時（じ）から OK<br>✕ 4時（じ）… → 祭（まつ）り 16:00〜<br>📝 玄関（げんかん） = pintu masuk<br>📖 Bab 9'},
- {id:'F8', passage:'matsuri', ask:'Anda juga tinggal di Asrama Mizuki dan membaca pesan-pesan ini. Hari Sabtu Anda lembur sampai jam 9 malam. Hari Minggu Anda juga bekerja. Pilih pesan Anda untuk grup.', askId:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>', short:false,
-  opts:['すみません。<br>{土曜日|どようび}は、ちょっと……。<br>{夜|よる}9{時|じ}まで{残業|ざんぎょう}です。<br>また{今度|こんど}、いっしょに<br>{行|い}きましょう。','いいですね。{私|わたし}も、6{時|じ}{半|はん}に{玄関|げんかん}に{行|い}きます。','{楽|たの}しみですね。{私|わたし}も、{土曜日|どようび}は、だいじょうぶです。','{日曜日|にちようび}は、どうですか。{私|わたし}は、{日曜日|にちようび}がいいです。'], a:0,
-  main:['残念です・楽しみですね（12課）','V-ましょう（12課）'], sub:['〜がいいです（9課）','遅刻・早退・残業（9課）'],
-  ex:'「すみません。{土曜日|どようび}は、ちょっと……。…また{今度|こんど}、いっしょに{行|い}きましょう」', exId:'✅ すみません。…ちょっと……。…<br>✕ いいですね。…・楽（たの）しみですね。… → lembur, tidak bisa ikut<br>✕ 日曜日（にちようび）は… → kerja juga<br>📝 また今度（こんど） = lain kali saja<br>📖 Bab 9・12'}
+ {id:'F9', passage:'shift', scene:'Hoa-san, istri Chan-san, menelepon Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ホア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、{金曜日|きんようび}の12{時|じ}ごろ、うちで、いっしょに、ご{飯|はん}を{食|た}べませんか？　{仕事|しごと}は、{何時|なんじ}からですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）12{時|じ}は、だいじょうぶです。</span></span><br><span style="display:inline-flex"><span style="flex:none">ホア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、じゃあ、12{時|じ}に{来|き}てくださいね。</span></span>', opts:['7{時|じ}からです。','4{時|じ}からです。','11{時|じ}からです。','2{時|じ}からです。'], a:3, main:['〜から〜まで（9課）'], sub:['シフト','仕事','早い・遅い（9課）','V-ませんか（12課）','だいじょうぶです','ご飯'], ex:'{金曜日|きんようび}：エカ　{遅|おそ}（14:00〜23:00）', exId:'👉 Anda, 金（きん） → 遅（おそ） → 14:00<br>✅ 2時（じ）から = 14:00<br>✕ 4時（じ）から → 14:00 bukan jam 4<br>✕ 7時（じ）から → shift 早（はや）<br>✕ 11時（じ）から → 23:00 = selesai'},
+ {id:'F10', passage:'shift', scene:'Mereka bertiga ingin pergi bersama.', sceneEn:'', stem:'3{人|にん}は、いつ、さくら{体育館|たいいくかん}に{行|い}きますか。', opts:['{水曜日|すいようび}の{夜|よる}','{土曜日|どようび}の{午後|ごご}','{金曜日|きんようび}の{夜|よる}','{日曜日|にちようび}の{午前|ごぜん}'], a:1, main:['〜から〜まで（9課）','だめです（9課）'], sub:['シフト','休み','午前・午後','早い・遅い（9課）','土曜日','日曜日','V-ませんか（12課）'], ex:'{土曜日|どようび}：3{人|にん}とも　{休|やす}み／{体育館|たいいくかん} 14:00〜16:00', exId:'✅ 土（ど） → bertiga libur, 14:00〜16:00<br>✕ 水（すい） → Mai-san: 遅（おそ）<br>✕ 金（きん） → tidak ada di chat<br>✕ 日（にち） → Nin-san: だめです = tidak bisa<br>📝 体育館（たいいくかん） = gedung olahraga'},
+ {id:'F11', passage:'shift', scene:'Nakamura-san mengajak Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、{水曜日|すいようび}の{夜|よる}6{時|じ}から、さくらホールで、{音楽|おんがく}のイベントがあります。エカさんも、いっしょに、どう？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、いっしょに{行|い}きましょう！</span></span>', opts:['はい、だいじょうぶです。{仕事|しごと}は、6{時|じ}までです。','すみません。{水曜日|すいようび}は、ちょっと……。','はい、だいじょうぶです。{仕事|しごと}は、4{時|じ}までです。','はい、だいじょうぶです。{水曜日|すいようび}は、{休|やす}みです。'], a:2, main:['〜から〜まで（9課）','〜で（イベント）があります（12課）'], sub:['シフト','仕事','早い・遅い（9課）','休み','ちょっと……（9・12課）','だいじょうぶです','V-ましょう（12課）','どう？・どうですか？（7課）','音楽'], ex:'{水曜日|すいようび}：エカ　{早|はや}（7:00〜16:00）', exId:'👉 Anda, 水（すい） → 早（はや） → 〜16:00<br>✅ …4時（じ）までです。 = 16:00<br>✕ …6時（じ）までです。 → 16:00 bukan jam 6<br>✕ …休（やす）みです。 → Anda bekerja<br>✕ …ちょっと……。 → menolak'},
+ {id:'F14', passage:'doni', scene:'Anda (Doni) memikirkan rencana hari Senin pagi.', sceneEn:'', stem:'{月曜日|げつようび}の{朝|あさ}、{何時|なんじ}ごろ、{食堂|しょくどう}に{行|い}きますか。', opts:['8{時|じ}ごろ','6{時|じ}ごろ','8{時|じ}{半|はん}ごろ','7{時|じ}ごろ'], a:3, main:['〜時に・〜ごろ（9課）','〜から〜まで（9課）'], sub:['食堂','朝・昼','玄関','エアコン','リモコン','ベッド','タオル','机・いす','V-てくれる？／V-てください／V-て（10課）','何時・何月'], ex:'「8{時|じ}に、1{階|かい}の{玄関|げんかん}に{来|き}てください。」<br>{食堂|しょくどう}　{朝|あさ} 6:30〜8:30', exId:'👉 kantin 6:30〜 ／ jam 8 ke 玄関（げんかん）<br>✅ 7時（じ）ごろ → sudah buka<br>✕ 6時（じ）ごろ → belum buka<br>✕ 8時（じ）ごろ → harus di 玄関（げんかん）<br>✕ 8時（じ）半（はん）ごろ → sudah terlambat<br>📝 1週間（しゅうかん） = 1 minggu'},
+ {id:'F13', passage:'doni', scene:'Senin malam. Anda (Doni) baru kembali ke asrama.', sceneEn:'', stem:'{今|いま}、{夜|よる}の10{時|じ}{半|はん}です。{今|いま}から、{何|なに}をしますか。', opts:['お{風呂|ふろ}に{入|はい}ります。','{事務室|じむしつ}に{行|い}きます。','{洗濯機|せんたくき}を{使|つか}います。','{食堂|しょくどう}で、ご{飯|はん}を{食|た}べます。'], a:2, main:['〜から〜まで（9課）'], sub:['お風呂','事務室','洗濯機','食堂','ご飯','使います（7課）','（場所）でV-ます（8課）'], ex:'{洗濯機|せんたくき}　6:00〜24:00', exId:'👉 夜（よる）の10時（じ）半（はん） = 22:30<br>✅ 洗濯機（せんたくき） → sampai 24:00<br>✕ お風呂（ふろ） → sampai 22:00<br>✕ 食堂（しょくどう） → sampai 20:00<br>✕ 事務室（じむしつ） → sampai 18:00'},
+ {id:'F15', passage:'bbq', scene:'Hari ini Kamis, 10 September. Nin-san sudah memutuskan untuk ikut.', sceneEn:'', stem:'ニンさんは、{何|なに}をしますか。', opts:['{来週|らいしゅう}の{金曜日|きんようび}までに、{事務室|じむしつ}で、{名前|なまえ}を{書|か}きます。','{明日|あした}までに、{事務室|じむしつ}に{電話|でんわ}します。','{明日|あした}までに、{事務室|じむしつ}で、{名前|なまえ}を{書|か}きます。','{来週|らいしゅう}の{金曜日|きんようび}までに、{事務室|じむしつ}に{電話|でんわ}します。'], a:2, main:['〜までに（10課）','明日・あさって・来週（12課）'], sub:['事務室','バーベキュー','電話','名前','場所','広場','駐車場'], ex:'「9{月|がつ}11{日|にち}（{金|きん}）までに、{事務室|じむしつ}で、{名前|なまえ}を{書|か}いてください。」', exId:'👉 hari ini tanggal 10 → 11日（にち） = besok<br>✅ 明日（あした）までに… = paling lambat besok<br>✕ 来週（らいしゅう）の金曜日（きんようび）… → tgl. 18<br>✕ …電話（でんわ）します。 → menulis nama'},
+ {id:'F16', passage:'bbq', scene:'Pagi hari barbeku. Anda (Eka) dan Mai-san juga dihitung.', sceneEn:'', stem:'10{時|じ}{半|はん}に、{寮|りょう}の{玄関|げんかん}に、{何人|なんにん}{来|き}ますか。', opts:['3{人|にん}','6{人|にん}','7{人|にん}','5{人|にん}'], a:3, main:['行きます・来ます（9課）','〜時に・〜ごろ（9課）'], sub:['寮','玄関','友だち','残念です・楽しみですね（12課）'], ex:'エカさん・マイさん・ニンさん・ニンさんの{友|とも}だち{2人|ふたり}', exId:'✅ 5人（にん） = Anda, Mai-san, Nin-san + 2 teman<br>✕ 3人（にん） → Nin-san + 2 teman saja<br>✕ 6人（にん） → Sam-san tidak ikut<br>✕ 7人（にん） → Chan-san langsung ke taman<br>📝 何人（なんにん） = berapa orang'},
+ {id:'F17', passage:'bbq', scene:'Pukul 11, di tempat barbeku. Nakamura-san belum membaca chat ini.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、チャンさんは？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今|いま}、サッカーの{試合|しあい}です。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。じゃあ、あとで、いっしょに{食|た}べましょう。</span></span>', opts:['12{時|じ}ごろ、{行|い}きます。','12{時|じ}ごろ、{来|き}ます。','2{時|じ}ごろ、{行|い}きます。','2{時|じ}ごろ、{来|き}ます。'], a:1, main:['行きます・来ます（9課）','〜時に・〜ごろ（9課）'], sub:['試合','サッカー・バレーボール・バドミントン','あとで','V-ましょう（12課）'], ex:'チャン「12{時|じ}ごろ、{妻|つま}と、{公園|こうえん}に{行|い}きます。」', exId:'👉 Anda di taman → ke sini = 来（き）ます<br>✅ 12時（じ）ごろ、来（き）ます。<br>✕ …行（い）きます。 → ke tempat lain<br>✕ 2時（じ）ごろ… → 14:00 = barbeku selesai'}
 ]}
 ];
 
@@ -648,37 +526,232 @@ const WRITE = {main:[], sub:[]};
  
  
 const LEX = {
-  sanshutsu:['ここは、〜です（7課）','脱いでください・使ってください（7課）','どう？（7課）','〜に〜があります（数も）（7課）','ありません・ないです（7課）','きれいです・広いです（7課）','〜じゃないです・〜くないです（7課）',
-    '（場所）でV-ます（8課）','〜は〜にいます（8課）','いません・いないです（8課）','ありました（8課）','ここ・そこ・あそこ（8課）','〜の上・下・中・横（8課）',
-    '〜時に・〜ごろ（9課）','〜から〜まで（9課）','〜がいいです（9課）','行きます・来ます（9課）','遅刻・早退・残業（9課）',
-    'V-てください・V-て・V-てくれる？（10課）','〜ですね（確認）（10課）','貸します・借ります・ありますか（10課）','〜までに（10課）','お願いのことば（並べて・閉めて・片付けて・置いて など）（10課）','もしもし・電話してください（10課）',
-    '〜は、何ですか（11課）','どんな〜（11課）','あまり〜じゃないです（11課）','いつも・たいてい・ときどき・ぜんぜん（11課）','（人）と・（場所）でV-ます（11課）',
-    '〜で（イベント）があります（12課）','〜に行きます（12課）','V-ませんか（12課）','V-ましょう（12課）','V-に行きます（12課）','残念です・楽しみですね（12課）','明日・あさって・来週（12課）',
-    'に／で（あります・います・V-ます・行きます）',
-    '今（今日・今週）','日（日曜日・日本語）','月（8月・月曜日）','水（水曜日・お水）','本・下（書き方）','何時・4時半（読み）','朝・昼（毎朝・昼休み）','場（広場・駐車場）'],
-  rikai:['更衣室','倉庫','炊飯器','引き出し','傘','隣','充電器','庭','外','趣味','試合','広場','駐車場','夏祭り','洗濯機'],
-  taishogai:['フィトリ・ララス・ユダ・アルフィ・吉田さん（まとめの人）','みずき寮・あじさい公園（まとめの名前）','読解文だけの語（2か月・新しくて・そのあと・作ります・バドミントン・盆踊り・花火・2日だけ）']
+  sanshutsu:['〜に〜があります（数も）（7課）','ありません・ないです（7課）','きれいです・広いです（7課）','〜じゃないです・〜くないです（7課）','（場所）でV-ます（8課）','〜は〜にいます（8課）','いません・いないです（8課）','ありました（8課）','ここ・そこ・あそこ（8課）','〜の上・下・中・横（8課）','〜時に・〜ごろ（9課）','〜から〜まで（9課）','〜がいいです（9課）','行きます・来ます（9課）','〜ですね（確認）（10課）','貸します・借ります・ありますか（10課）','〜までに（10課）','どんな〜（11課）','あまり〜じゃないです（11課）','いつも・たいてい・ときどき・ぜんぜん（11課）','（人）と・（場所）でV-ます（11課）','〜で（イベント）があります（12課）','V-ませんか（12課）','V-に行きます（12課）','残念です・楽しみですね（12課）','明日・あさって・来週（12課）','に／で（あります・います・V-ます・行きます）','たぶん（8課）','夜勤（9課）','説明（9課）','お祈り（9課）','予約（7課）','何日・何曜日（9・12課）','夜・家（読み）','10日・金（読み）','日・月（漢字の意味）','使います（7課）','V-てくれる？／V-てください／V-て（10課）','閉めて／並べて／片付けて（10課）','〜に住んでいます（4・7課）','いいですか？（10課）','いいですね（7・11課）','早い・遅い（9課）','いつですか？（12課）','借りてもいいですか（10課）','ちょっと……（9・12課）'],
+  rikai:['倉庫','引き出し','傘','試合','広場','駐車場','洗濯機','V-ましょう（12課）','ここは、〜です（7課）','脱いでください・使ってください（7課）','遅刻・早退・残業（9課）','もしもし・電話してください（10課）','〜は、何ですか（11課）','〜に行きます（12課）','毎晩（9課）','男性（漢字の意味）','だめです（9課）','どう？・どうですか？（7課）','毎日・毎朝（9課）','今晩','今週','起きます・寝ます（9課）','朝・昼','午前・午後','何時・何月','土曜日','日曜日','仕事','休み','シフト','約束','電話','機械','ボタン（電源・停止）','勉強します','着替えます','ゆっくりします','掃除','洗濯','買い物','散歩','寮','部屋','食堂','キッチン','お風呂','トイレ','玄関','事務室','会議室','会社','公園','近く','プール','海','場所','エアコン','リモコン','テレビ','ベッド','タオル','机・いす','窓','ノート','塩','本','映画','音楽','サッカー・バレーボール・バドミントン','バーベキュー','大好き（な）','静か（な）','だいじょうぶです','はじめに','すぐに','あとで','お客さん','友だち','家族','名前','ご飯','お茶','すし・うどん（食べ物）'],
+  taishogai:['アリ・デウィ・リナ・エカ・ウラン・デシ・ドニ（人名。「あなた」の役）','中村・佐藤・田中・山田・木村・ニン・マイ・サム・チャン・ホア・ケン（人名。各課と同じ人）','さくら公園・さくら体育館・さくらホール・みどり公園・ミドリ・フーズ（各課と同じ所）','問題文だけに使う語（わあ・へー・えーと・じゃあ・うち・お店・みんなで・ジョギング・イベント・教室・女性・まだ・今から）','文章だけの語（1週間・くつ・また今度・もちろん）']
 };
 const WORD_ID = {
-'脱いでください・使ってください（7課）':'tolong lepaskan / silakan pakai','どう？（7課）':'bagaimana? (akrab)','ありました（8課）':'ketemu! (saat menemukan barang)','お願いのことば（並べて・閉めて・片付けて・置いて など）（10課）':'kata-kata permintaan: susun / tutup / bereskan / taruh','もしもし・電話してください（10課）':'halo (telepon) / tolong telepon',
-'ここは、〜です（7課）':'ini adalah ~ (tempat)','〜に〜があります（数も）（7課）':'ada ~ di ~ (juga dengan jumlah)','ありません・ないです（7課）':'tidak ada (benda)','きれいです・広いです（7課）':'kata sifat + です','〜じゃないです・〜くないです（7課）':'kata sifat bentuk negatif',
-'（場所）でV-ます（8課）':'melakukan ~ di (tempat)','〜は〜にいます（8課）':'(orang) ada di ~','いません・いないです（8課）':'tidak ada (orang)','ここ・そこ・あそこ（8課）':'di sini / di situ / di sana','〜の上・下・中・横（8課）':'di atas / bawah / dalam / samping ~',
-'〜時に・〜ごろ（9課）':'pada jam ~ / sekitar jam ~','〜から〜まで（9課）':'dari ~ sampai ~','〜がいいです（9課）':'~ lebih baik (untuk saya)','行きます・来ます（9課）':'pergi / datang','遅刻・早退・残業（9課）':'terlambat / pulang lebih awal / lembur',
-'V-てください・V-て・V-てくれる？（10課）':'tolong ~ (permintaan)','〜ですね（確認）（10課）':'~, ya? (memastikan)','貸します・借ります・ありますか（10課）':'meminjamkan / meminjam / apakah ada ~?','〜までに（10課）':'paling lambat ~',
-'〜は、何ですか（11課）':'~ itu apa?','どんな〜（11課）':'~ seperti apa?','あまり〜じゃないです（11課）':'tidak terlalu ~','いつも・たいてい・ときどき・ぜんぜん（11課）':'selalu / biasanya / kadang-kadang / sama sekali tidak','（人）と・（場所）でV-ます（11課）':'melakukan ~ bersama (orang) di (tempat)',
-'〜で（イベント）があります（12課）':'ada (acara) di ~','〜に行きます（12課）':'pergi ke ~','V-ませんか（12課）':'maukah ~? (mengajak)','V-ましょう（12課）':'ayo ~','V-に行きます（12課）':'pergi untuk ~','残念です・楽しみですね（12課）':'sayang sekali / saya menantikannya','明日・あさって・来週（12課）':'besok / lusa / minggu depan',
-'に／で（あります・います・V-ます・行きます）':'partikel に dan で',
-'今（今日・今週）':'kanji 今: きょう・こん','日（日曜日・日本語）':'kanji 日: にち・に','月（8月・月曜日）':'kanji 月: がつ・げつ','水（水曜日・お水）':'kanji 水: すい・みず','本・下（書き方）':'menulis dengan kanji','何時・4時半（読み）':'cara baca jam','朝・昼（毎朝・昼休み）':'pagi / siang','場（広場・駐車場）':'kanji 場: ば・じょう',
-'更衣室':'ruang ganti','倉庫':'gudang','炊飯器':'rice cooker','引き出し':'laci','傘':'payung','隣':'sebelah','充電器':'charger','庭':'halaman','外':'luar','趣味':'hobi','試合':'pertandingan','広場':'lapangan','駐車場':'tempat parkir','夏祭り':'festival musim panas','洗濯機':'mesin cuci'};
+  '脱いでください・使ってください（7課）':'tolong lepaskan / silakan pakai',
+  'ありました（8課）':'ketemu! (saat menemukan barang)',
+  'もしもし・電話してください（10課）':'halo (telepon) / tolong telepon',
+  'ここは、〜です（7課）':'ini adalah ~ (tempat)',
+  '〜に〜があります（数も）（7課）':'ada ~ di ~ (juga dengan jumlah)',
+  'ありません・ないです（7課）':'tidak ada (benda)',
+  'きれいです・広いです（7課）':'kata sifat + です',
+  '〜じゃないです・〜くないです（7課）':'kata sifat bentuk negatif',
+  '（場所）でV-ます（8課）':'melakukan ~ di (tempat)',
+  '〜は〜にいます（8課）':'(orang) ada di ~',
+  'いません・いないです（8課）':'tidak ada (orang)',
+  'ここ・そこ・あそこ（8課）':'di sini / di situ / di sana',
+  '〜の上・下・中・横（8課）':'di atas / bawah / dalam / samping ~',
+  '〜時に・〜ごろ（9課）':'pada jam ~ / sekitar jam ~',
+  '〜から〜まで（9課）':'dari ~ sampai ~',
+  '〜がいいです（9課）':'~ lebih baik (untuk saya)',
+  '行きます・来ます（9課）':'pergi / datang',
+  '遅刻・早退・残業（9課）':'terlambat / pulang lebih awal / lembur',
+  '〜ですね（確認）（10課）':'~, ya? (memastikan)',
+  '貸します・借ります・ありますか（10課）':'meminjamkan / meminjam / apakah ada ~?',
+  '〜までに（10課）':'paling lambat ~',
+  '〜は、何ですか（11課）':'~ itu apa?',
+  'どんな〜（11課）':'~ seperti apa?',
+  'あまり〜じゃないです（11課）':'tidak terlalu ~',
+  'いつも・たいてい・ときどき・ぜんぜん（11課）':'selalu / biasanya / kadang-kadang / sama sekali tidak',
+  '（人）と・（場所）でV-ます（11課）':'melakukan ~ bersama (orang) di (tempat)',
+  '〜で（イベント）があります（12課）':'ada (acara) di ~',
+  '〜に行きます（12課）':'pergi ke ~',
+  'V-ませんか（12課）':'maukah ~? (mengajak)',
+  'V-ましょう（12課）':'mari ~',
+  'V-に行きます（12課）':'pergi untuk ~',
+  '残念です・楽しみですね（12課）':'sayang sekali / saya menantikannya',
+  '明日・あさって・来週（12課）':'besok / lusa / minggu depan',
+  'に／で（あります・います・V-ます・行きます）':'partikel に dan で',
+  '倉庫':'gudang',
+  '引き出し':'laci',
+  '傘':'payung',
+  '試合':'pertandingan',
+  '広場':'lapangan',
+  '駐車場':'tempat parkir',
+  '洗濯機':'mesin cuci',
+  'たぶん（8課）':'mungkin',
+  '夜勤（9課）':'kerja malam',
+  '説明（9課）':'penjelasan',
+  'お祈り（9課）':'doa, salat',
+  '予約（7課）':'reservasi',
+  '何日・何曜日（9・12課）':'tanggal berapa / hari apa',
+  '夜・家（読み）':'malam / rumah',
+  '10日・金（読み）':'tanggal 10 / Jumat',
+  '日・月（漢字の意味）':'Minggu / Senin',
+  '使います（7課）':'memakai',
+  'V-てくれる？／V-てください／V-て（10課）':'tolong ~',
+  '閉めて／並べて／片付けて（10課）':'tolong tutup / jajarkan / bereskan',
+  '〜に住んでいます（4・7課）':'tinggal di ~',
+  'いいですか？（10課）':'boleh?',
+  'いいですね（7・11課）':'bagus, ya',
+  '早い・遅い（9課）':'pagi, cepat / larut, lambat',
+  'いつですか？（12課）':'kapan?',
+  '借りてもいいですか（10課）':'boleh saya pinjam?',
+  'ちょっと……（9・12課）':'maaf, tidak bisa (halus)',
+  '毎晩（9課）':'setiap malam',
+  '男性（漢字の意味）':'laki-laki',
+  'だめです（9課）':'tidak bisa',
+  'どう？・どうですか？（7課）':'bagaimana?',
+  '毎日・毎朝（9課）':'setiap hari / setiap pagi',
+  '今晩':'malam ini',
+  '今週':'minggu ini',
+  '起きます・寝ます（9課）':'bangun / tidur',
+  '朝・昼':'pagi / siang',
+  '午前・午後':'pagi (sebelum jam 12) / siang (sesudah jam 12)',
+  '何時・何月':'jam berapa / bulan apa',
+  '土曜日':'Sabtu',
+  '日曜日':'Minggu',
+  '仕事':'pekerjaan',
+  '休み':'libur',
+  'シフト':'jadwal shift',
+  '約束':'janji',
+  '電話':'telepon',
+  '機械':'mesin',
+  'ボタン（電源・停止）':'tombol: daya listrik, stop',
+  '勉強します':'belajar',
+  '着替えます':'berganti pakaian',
+  'ゆっくりします':'bersantai',
+  '掃除':'bersih-bersih',
+  '洗濯':'mencuci baju',
+  '買い物':'belanja',
+  '散歩':'jalan-jalan',
+  '寮':'asrama',
+  '部屋':'kamar',
+  '食堂':'kantin',
+  'キッチン':'dapur',
+  'お風呂':'kamar mandi',
+  'トイレ':'toilet',
+  '玄関':'pintu masuk',
+  '事務室':'kantor (ruangan)',
+  '会議室':'ruang rapat',
+  '会社':'perusahaan, kantor',
+  '公園':'taman',
+  '近く':'dekat',
+  'プール':'kolam renang',
+  '海':'laut',
+  '場所':'tempat',
+  'エアコン':'AC',
+  'リモコン':'remote',
+  'テレビ':'televisi',
+  'ベッド':'tempat tidur',
+  'タオル':'handuk',
+  '机・いす':'meja / kursi',
+  '窓':'jendela',
+  'ノート':'buku tulis',
+  '塩':'garam',
+  '本':'buku',
+  '映画':'film',
+  '音楽':'musik',
+  'サッカー・バレーボール・バドミントン':'sepak bola / voli / bulu tangkis',
+  'バーベキュー':'barbeku',
+  '大好き（な）':'sangat suka',
+  '静か（な）':'tenang',
+  'だいじょうぶです':'bisa, tidak apa-apa',
+  'はじめに':'pertama-tama',
+  'すぐに':'segera',
+  'あとで':'nanti',
+  'お客さん':'tamu',
+  '友だち':'teman',
+  '家族':'keluarga',
+  '名前':'nama',
+  'ご飯':'nasi, makanan',
+  'お茶':'teh',
+  'すし・うどん（食べ物）':'sushi, udon'};
 const WORD_READING = {
-  '脱いでください・使ってください（7課）':'ぬいでください・つかってください','お願いのことば（並べて・閉めて・片付けて・置いて など）（10課）':'おねがいのことば（ならべて・しめて・かたづけて・おいて など）','もしもし・電話してください（10課）':'もしもし・でんわしてください',
-  'ここは、〜です（7課）':'ここは、〜です','ありません・ないです（7課）':'ありません・ないです','きれいです・広いです（7課）':'きれいです・ひろいです','（場所）でV-ます（8課）':'（ばしょ）でV-ます','いません・いないです（8課）':'いません・いないです','〜の上・下・中・横（8課）':'〜のうえ・した・なか・よこ',
-  '〜時に・〜ごろ（9課）':'〜じに・〜ごろ','〜がいいです（9課）':'〜がいいです','行きます・来ます（9課）':'いきます・きます','遅刻・早退・残業（9課）':'ちこく・そうたい・ざんぎょう',
-  '〜ですね（確認）（10課）':'〜ですね（かくにん）','貸します・借ります・ありますか（10課）':'かします・かります・ありますか',
-  '〜は、何ですか（11課）':'〜は、なんですか','（人）と・（場所）でV-ます（11課）':'（ひと）と・（ばしょ）でV-ます',
-  '〜で（イベント）があります（12課）':'〜で（イベント）があります','〜に行きます（12課）':'〜にいきます','V-に行きます（12課）':'V-にいきます','残念です・楽しみですね（12課）':'ざんねんです・たのしみですね','明日・あさって・来週（12課）':'あした・あさって・らいしゅう',
-  '今（今日・今週）':'きょう・こんしゅう','日（日曜日・日本語）':'にち・に（にちようび・にほんご）','月（8月・月曜日）':'がつ・げつ（はちがつ・げつようび）','水（水曜日・お水）':'すい・みず（すいようび・おみず）','本・下（書き方）':'ほん・した（かきかた）','何時・4時半（読み）':'なんじ・よじはん（よみ）','朝・昼（毎朝・昼休み）':'あさ・ひる（まいあさ・ひるやすみ）','場（広場・駐車場）':'ば・じょう（ひろば・ちゅうしゃじょう）',
-  '更衣室':'こういしつ','倉庫':'そうこ','炊飯器':'すいはんき','引き出し':'ひきだし','傘':'かさ','隣':'となり','充電器':'じゅうでんき','庭':'にわ','外':'そと','趣味':'しゅみ','試合':'しあい','広場':'ひろば','駐車場':'ちゅうしゃじょう','夏祭り':'なつまつり','洗濯機':'せんたくき'};
+  '脱いでください・使ってください（7課）':'ぬいでください・つかってください',
+  'もしもし・電話してください（10課）':'もしもし・でんわしてください',
+  'ここは、〜です（7課）':'ここは、〜です',
+  'ありません・ないです（7課）':'ありません・ないです',
+  'きれいです・広いです（7課）':'きれいです・ひろいです',
+  '（場所）でV-ます（8課）':'（ばしょ）でV-ます',
+  'いません・いないです（8課）':'いません・いないです',
+  '〜の上・下・中・横（8課）':'〜のうえ・した・なか・よこ',
+  '〜時に・〜ごろ（9課）':'〜じに・〜ごろ',
+  '〜がいいです（9課）':'〜がいいです',
+  '行きます・来ます（9課）':'いきます・きます',
+  '遅刻・早退・残業（9課）':'ちこく・そうたい・ざんぎょう',
+  '〜ですね（確認）（10課）':'〜ですね（かくにん）',
+  '貸します・借ります・ありますか（10課）':'かします・かります・ありますか',
+  '〜は、何ですか（11課）':'〜は、なんですか',
+  '（人）と・（場所）でV-ます（11課）':'（ひと）と・（ばしょ）でV-ます',
+  '〜で（イベント）があります（12課）':'〜で（イベント）があります',
+  '〜に行きます（12課）':'〜にいきます',
+  'V-に行きます（12課）':'V-にいきます',
+  '残念です・楽しみですね（12課）':'ざんねんです・たのしみですね',
+  '明日・あさって・来週（12課）':'あした・あさって・らいしゅう',
+  '倉庫':'そうこ',
+  '引き出し':'ひきだし',
+  '傘':'かさ',
+  '試合':'しあい',
+  '広場':'ひろば',
+  '駐車場':'ちゅうしゃじょう',
+  '洗濯機':'せんたくき',
+  '夜勤（9課）':'やきん',
+  '説明（9課）':'せつめい',
+  'お祈り（9課）':'おいのり',
+  '予約（7課）':'よやく',
+  '何日・何曜日（9・12課）':'なんにち・なんようび',
+  '夜・家（読み）':'よる・いえ',
+  '10日・金（読み）':'とおか・きん',
+  '日・月（漢字の意味）':'にち・げつ',
+  '使います（7課）':'つかいます',
+  '閉めて／並べて／片付けて（10課）':'しめて／ならべて／かたづけて',
+  '〜に住んでいます（4・7課）':'〜にすんでいます',
+  '早い・遅い（9課）':'はやい・おそい',
+  '借りてもいいですか（10課）':'かりてもいいですか',
+  '毎晩（9課）':'まいばん',
+  '男性（漢字の意味）':'だんせい',
+  '毎日・毎朝（9課）':'まいにち・まいあさ',
+  '今晩':'こんばん',
+  '今週':'こんしゅう',
+  '起きます・寝ます（9課）':'おきます・ねます',
+  '朝・昼':'あさ・ひる',
+  '午前・午後':'ごぜん・ごご',
+  '何時・何月':'なんじ・なんがつ',
+  '土曜日':'どようび',
+  '日曜日':'にちようび',
+  '仕事':'しごと',
+  '休み':'やすみ',
+  '約束':'やくそく',
+  '電話':'でんわ',
+  '機械':'きかい',
+  'ボタン（電源・停止）':'でんげん・ていし',
+  '勉強します':'べんきょうします',
+  '着替えます':'きがえます',
+  '掃除':'そうじ',
+  '洗濯':'せんたく',
+  '買い物':'かいもの',
+  '散歩':'さんぽ',
+  '寮':'りょう',
+  '部屋':'へや',
+  '食堂':'しょくどう',
+  'お風呂':'おふろ',
+  '玄関':'げんかん',
+  '事務室':'じむしつ',
+  '会議室':'かいぎしつ',
+  '会社':'かいしゃ',
+  '公園':'こうえん',
+  '近く':'ちかく',
+  '海':'うみ',
+  '場所':'ばしょ',
+  '机・いす':'つくえ・いす',
+  '窓':'まど',
+  '塩':'しお',
+  '本':'ほん',
+  '映画':'えいが',
+  '音楽':'おんがく',
+  '大好き（な）':'だいすき（な）',
+  '静か（な）':'しずか（な）',
+  'お客さん':'おきゃくさん',
+  '友だち':'ともだち',
+  '家族':'かぞく',
+  '名前':'なまえ',
+  'ご飯':'ごはん',
+  'お茶':'おちゃ',
+  'V-ましょう（12課）':'〜ましょう'};
 
 let _all = [];
 SECTIONS.forEach(s => s.items.forEach(it => { it.sec = s.k; _all.push(it); }));
@@ -898,6 +971,24 @@ function passageGroup(){
   while (b < L2.length - 1 && L2[b + 1].passage === key) b++;
   return {pos: S.qi - a + 1, n: b - a + 1, first: L2[a]};
 }
+ 
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const KATA = s => s.replace(/\{[^{}]*\}|(?:げつ|か|すい|もく|きん|ど|にち)ようび|ときどき/g, m => m[0] === '{' ? m : '<span style="white-space:nowrap">' + m + '</span>');    
+const KAMI = ['C9','C11','C13'];    
+const kaiwa = (s, id) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => x.match(KW));
+  if (KAMI.includes(id)) for (let i = 0; i < ls.length; i++) if (ms[i] && /^(🏷|お\{誕生日)/.test(ms[i][1])) { ls[i] = ms[i][1] + ms[i][2]; ms[i] = null; }    
+  if (KAMI.includes(id)) for (let i = 0; i < ls.length; i++) {
+    const kami = j => j < ls.length && !ms[j] && !/^【|<svg/.test(ls[j]);
+    if (!kami(i)) continue;
+    let j = i; while (kami(j)) j++;
+    ls.splice(i, j - i, '<div class="kami">' + ls.slice(i, j).join('<br>') + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n">${ms[i][1].replace(/(?:<span style="font-size:\.72em">)?(（[^（）]*）)(?:<\/span>)?：$/, '：<small>$1</small>')}</span><span class="t">${KATA(ms[i][2])}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
 function qBody(it){
   let h = '';
   if (it.passage){
@@ -914,7 +1005,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, it.id))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -940,7 +1031,7 @@ function viewQuestion(){
   } else if (it.hint && S.hint){
     fb = `<div class="hintbox">Petunjuk: ${it.hint}</div>`;
   }
-  const dir = [s.instr ? s.instr.en : '', it.pic && it.pic.indexOf('color:var(--accent)') > -1 ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && it.pic.indexOf('color:var(--accent)') > -1 ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${s.k}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -964,7 +1055,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${B(kaiwa(it.stem || it.cap || it.scene || '', it.id))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${s.k}</span>${s.title}</div></div>
     <div class="total"><b>${r.c}</b><span>/ ${r.n}</span></div>

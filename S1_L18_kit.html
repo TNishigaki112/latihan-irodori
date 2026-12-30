@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -459,7 +470,7 @@ const PASSAGES = {
     <p class="note" style="margin:0;text-align:left;line-height:2">アディさんが、3{月|がつ}{20日|はつか}にインドネシアに{帰国|きこく}します。みんなで、パーティーをしませんか。</p>
     <dl style="margin:8px 0"><dt>いつ</dt><dd>3{月|がつ}13{日|にち}（{土|ど}）<br>18:00〜20:00</dd>
     <dt>どこ</dt><dd>{寮|りょう}の{食堂|しょくどう}</dd>
-    <dt>お{金|かね}</dt><dd>{1人|ひとり}500{円|えん}</dd></dl>
+    <dt>お{金|かね}</dt><dd>{1人|ひとり}500{円|えん}（リナが{集|あつ}めます）</dd></dl>
     <p class="note" style="margin:0;text-align:left;line-height:2">・{来|く}る{人|ひと}は、3{月|がつ}{10日|とおか}までに、リナに{連絡|れんらく}してください。</p></div>
     <div class="sns" style="margin-top:12px"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">💬</div><div><b>リナ</b></div><span style="margin-left:auto;font-size:15px;font-weight:700">💬 リナさんから</span></div>
@@ -472,8 +483,8 @@ const PASSAGES = {
     <div style="display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)"><span aria-hidden="true" style="flex:none;width:38px;height:38px;border-radius:50%;background:#2f9e44;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px">ア</span><div style="flex:1;min-width:0;font-size:14px;line-height:1.5"><div style="display:flex;justify-content:space-between;gap:6px"><b>アディ</b><span style="color:var(--muted)">3{月|がつ}{14日|じゅうよっか}</span></div><div style="color:var(--muted)">{宛先|あてさき}：{寮|りょう}のみなさん</div></div></div>
     <p style="margin:12px 0 8px">みなさん</p>
     <p style="margin:8px 0">きのうは、ありがとうございました。ニアさんとデウィさんの{料理|りょうり}は、おいしかったです。</p>
-    <p style="margin:8px 0">すてきな{時計|とけい}も、ありがとうございました。インドネシアに{帰|かえ}っても、{毎日|まいにち}{使|つか}います。みんなと{撮|と}った{写真|しゃしん}は、{部屋|へや}に{飾|かざ}ります。{家族|かぞく}にも{見|み}せます。</p>
-    <p style="margin:8px 0">{日本|にほん}に{来|き}て、はじめは{友|とも}だちがいませんでした。さびしかったです。でも、みなさんに{会|あ}って、{毎日|まいにち}が{楽|たの}しくなりました。みなさんのことは{忘|わす}れません。</p>
+    <p style="margin:8px 0">すてきな{時計|とけい}も、ありがとうございました。インドネシアに{帰|かえ}っても、{毎日|まいにち}{使|つか}います。みんなと{撮|と}った{写真|しゃしん}は、{部屋|へや}に{飾|かざ}ります。{日本|にほん}のことを{思|おも}い{出|だ}します。{家族|かぞく}にも{見|み}せます。</p>
+    <p style="margin:8px 0">{日本|にほん}に{来|き}て、はじめは{友|とも}だちがいませんでした。さびしかったです。でも、みなさんに{会|あ}って、{毎日|まいにち}が{楽|たの}しくなりました。{国|くに}に{帰|かえ}るのは、うれしいです。でも、ちょっと{悲|かな}しいです。みなさんのことは{忘|わす}れません。</p>
     <p style="margin:10px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)">アディ</p>
     <div aria-hidden="true" style="display:flex;gap:8px;margin-top:14px;font-size:14px"><span style="flex:1;text-align:center;border:1px solid var(--line-strong);border-radius:20px;padding:6px 0">↩ {返信|へんしん}</span></div></div>`
 
@@ -540,6 +551,12 @@ const SECTIONS = [
   main:['さびしい'], sub:['来月','寮','出る','毎日','いっしょに','ご飯を食べます','楽しい','うるさい','忙しい','～になる'],
   ex:'もう{毎日|まいにち}いっしょにご{飯|はん}を{食|た}べないので、「さびしくなります」です。',
   exId:'👉 teman akan pergi → さびしくなります<br>✅ さびしく = kesepian, kehilangan<br>✕ {楽|たの}しく = senang → teman pergi, tidak senang<br>✕ うるさく = berisik・{忙|いそが}しく = sibuk'},
+ {id:'B20',
+  stem:'<span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">リナさん、{元気|げんき}がないですね。どうしたんですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{国|くに}のおじいさんが、{亡|な}くなったんです。とても（　　）です……。</span></span><br><span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか……。{大変|たいへん}でしたね。いっしょに、お{茶|ちゃ}を{飲|の}みませんか。</span></span>',
+  opts:['{楽|たの}しい','{悲|かな}しい','{恥|は}ずかしい','やさしい'], a:1,
+  main:['悲しい'], sub:['そうですか','とても','楽しい','～んです ①','やさしい','国','恥ずかしい','いっしょに','大変（な）'],
+  ex:'「{悲|かな}しい」です。{国|くに}のおじいさんが、{亡|な}くなりました。',
+  exId:'👉 おじいさんが{亡|な}くなったんです = kakek saya meninggal<br>✅ {悲|かな}しい = sedih<br>✕ {楽|たの}しい = menyenangkan<br>✕ {恥|は}ずかしい = malu<br>✕ やさしい = baik hati'},
  {id:'B5', stem:'<span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今度|こんど}のパーティーに、ニアさんも（　　）か。</span></span><br><span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。{私|わたし}が、ニアさんに{連絡|れんらく}します。</span></span>',
   opts:['{呼|よ}びましょう','{待|ま}ちましょう','{撮|と}りましょう','{手伝|てつだ}いましょう'], a:0,
   main:['呼ぶ'], sub:['今度','パーティー','V-ましょうか？','待つ','撮る','手伝う','いいですね','私','連絡する'],
@@ -550,6 +567,12 @@ const SECTIONS = [
   main:['選ぶ'], sub:['プレゼント','コップ','皿','どっち','いい','V-てください','見せる','払う','持つ'],
   ex:'2つの{中|なか}から1つにするのは、「{選|えら}びます」です。',
   exId:'👉 memilih 1 dari beberapa → {選|えら}ぶ<br>✅ {選|えら}んでください = tolong pilih<br>✕ {見|み}せて = tunjukkan<br>✕ {払|はら}って = bayar<br>✕ {持|も}って = pegang, bawa'},
+ {id:'B21',
+  stem:'<span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">きれいな{写真|しゃしん}ですね。どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}の{町|まち}です。この{写真|しゃしん}を{見|み}ると、いつも、{国|くに}の{家族|かぞく}を（　　）。</span></span><br><span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかります。{私|わたし}も、{家族|かぞく}に{会|あ}いたいです。</span></span>',
+  opts:['{覚|おぼ}えます','{忘|わす}れます','{呼|よ}びます','{思|おも}い{出|だ}します'], a:3,
+  main:['思い出す'], sub:['呼ぶ','写真','いつも','この','どこ','家族','忘れる','私','覚える','きれい（な）','国','わかります'],
+  ex:'「{思|おも}い{出|だ}します」です。{写真|しゃしん}を{見|み}て、{国|くに}の{家族|かぞく}のことを{考|かんが}えます。',
+  exId:'👉 この{写真|しゃしん}を{見|み}ると = setiap melihat foto ini<br>✅ {思|おも}い{出|だ}します = teringat<br>✕ {覚|おぼ}えます = menghafal<br>✕ {忘|わす}れます = lupa<br>✕ {呼|よ}びます = memanggil, mengundang'},
  {id:'B7', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、パーティーで、みんなの{前|まえ}で（　　）をお{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{短|みじか}く{話|はな}しますね。</span></span>',
   opts:['{質問|しつもん}','あいさつ','{相談|そうだん}','おしゃべり'], a:1,
   main:['あいさつ'], sub:['パーティー','みんな','前','～お願いします','短い','話す','質問','相談','おしゃべり'],
@@ -585,7 +608,7 @@ const SECTIONS = [
   main:['メッセージ'], sub:['カード','もう','書く','また','日本','来てください','待つ','名前','質問','電話番号'],
   ex:'「また{日本|にほん}に{来|き}てください。{待|ま}っています」は、アディさんへの「メッセージ」です。',
   exId:'👉 kata-kata untuk Adi-san → メッセージ<br>✅ メッセージ = pesan, ucapan<br>✕ {名前|なまえ} = nama・{電話番号|でんわばんごう} = nomor telepon<br>✕ {質問|しつもん} = pertanyaan'},
- {id:'B13', scene:'Di restoran. Hari ini ulang tahun Anda. Waktu memesan tempat, teman Anda memberi tahu restoran. Anda tidak memesan kue, tetapi pelayan membawa kue ke meja Anda.', sceneEn:'',
+ {id:'B13', scene:'Di restoran, hari ulang tahun Anda. Pelayan membawa kue yang tidak Anda pesan.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「このケーキは、お{店|みせ}からのサービスです。」</span></span>',
   opts:['このケーキは、{半額|はんがく}です。','このケーキは、{安|やす}いです。','このケーキは、ただです。','このケーキは、{高|たか}いです。'], a:2, short:false,
   ask:'「　」と、{意味|いみ}がだいたいおなじ{文|ぶん}を{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Di soal ini, pilih kalimat yang artinya hampir sama dengan kalimat di dalam 「　」.',
@@ -597,6 +620,12 @@ const SECTIONS = [
   main:['私たち'], sub:['結婚（する）','いい','これ','プレゼント','工場','みんな','買います','ありがとうございます','私','家族','社長'],
   ex:'{工場|こうじょう}のみんなで{買|か}ったプレゼントですから、「{私|わたし}たち」です。「{私|わたし}たち」は、{私|わたし}と、ほかの{人|ひと}のことです。',
   exId:'👉 みんなで → {私|わたし}たち<br>✅ {私|わたし}たち = kami (saya dan yang lain)<br>✕ {私|わたし}・{私|わたし}の{家族|かぞく} → bukan semua orang di pabrik<br>✕ {社長|しゃちょう} → bukan dari direktur, tetapi dari semua orang di pabrik'},
+ {id:'B19',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{佐藤|さとう}さん、けっこんして、3か{月|げつ}ですね。{新|あたら}しい{生活|せいかつ}は、どうですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{毎日|まいにち}、とても（　　）です。けっこんして、{本当|ほんとう}によかったです。</span></span>',
+  opts:['{大変|たいへん}','さびしい','{幸|しあわ}せ','{残念|ざんねん}'], a:2,
+  main:['幸せ（な）'], sub:['結婚（する）','～か月','新しい','生活','どうですか？','毎日','とても','本当に','よかったです','大変（な）','さびしい','残念です'],
+  ex:'「{幸|しあわ}せ」です。{佐藤|さとう}さんは、「けっこんして、{本当|ほんとう}によかったです」と{言|い}っています。',
+  exId:'👉 {幸|しあわ}せ(な) = bahagia<br>✅ とても{幸|しあわ}せです = sangat bahagia → 「{本当|ほんとう}によかった」<br>✕ {大変|たいへん} = berat, repot<br>✕ さびしい = kesepian・{残念|ざんねん} = sayang, disayangkan → bukan perasaan senang'},
  {id:'B14', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アディさん、{日本|にほん}の{生活|せいかつ}は、どうでしたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{楽|たの}しかったです。みんなで{富士山|ふじさん}に{登|のぼ}ったことが、いちばん（　ア　）に（　イ　）います。</span></span>',
   opts:['ア　{予定|よてい}<br>イ　{残|のこ}って','ア　{思|おも}い{出|で}<br>イ　{入|はい}って','ア　{予定|よてい}<br>イ　{入|はい}って','ア　{思|おも}い{出|で}<br>イ　{残|のこ}って'], a:3, short:false,
   ask:'（　ア　）と（　イ　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Soal tantangan — boleh salah! Pilih kata yang cocok untuk ア dan イ.',
@@ -627,17 +656,17 @@ const SECTIONS = [
   ex:'「お祝い」は「おいわい」です。',
   exId:'✅ お祝い = おいわい (hadiah, ucapan selamat)<br>✕ おれい → お{礼|れい} (terima kasih). {礼|れい} mirip 祝<br>✕ おみまい → お{見舞|みま}い (untuk orang sakit)<br>✕ おねがい → お{願|ねが}い (permintaan)'},
  {id:'C8', stem:'（お{店|みせ}で、カードを{買|か}います）<br>{明日|あした}、{寮|りょう}のリナさんが24{歳|さい}になります。どのカードを{買|か}いますか。',
-  opts:['結婚','誕生日','合格','出産'], a:1,
+  opts:['結婚','誕生日','合格','お見舞い'], a:1,
   ask:'お{店|みせ}の{漢字|かんじ}を{見|み}て、{選|えら}びましょう。', askId:'Lihat kanji di toko. Pilih yang cocok.',
-  main:['誕生日'], sub:['店','カード','買います','明日','寮','～歳','なる','どの','結婚','合格する','出産'],
+  main:['誕生日'], sub:['店','カード','買います','明日','寮','～歳','なる','どの','結婚','合格する','お見舞い'],
   ex:'「誕生日」です。24{歳|さい}になる{日|ひ}は、誕生日です。',
-  exId:'✅ 誕生日 = hari ulang tahun → 24{歳|さい}になります<br>✕ {結婚|けっこん} = menikah<br>✕ {合格|ごうかく} = lulus (ujian)<br>✕ {出産|しゅっさん} = melahirkan bayi'}
+  exId:'✅ {誕生日|たんじょうび} = hari ulang tahun → 24{歳|さい}になります<br>✕ {結婚|けっこん} = menikah<br>✕ {合格|ごうかく} = lulus (ujian)<br>✕ お{見舞|みま}い = menjenguk orang sakit'}
 ]},
 {k:'D', title:'形をつくる', en:'Membuat bentuk kata', min:'9{分|ふん}',
  instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。「Arti」がある{問題|もんだい}は、{同|おな}じ{意味|いみ}になるように{書|か}きましょう。', en:'Lengkapi bagian kosong supaya percakapannya nyambung. Kalau ada 「Arti」, ikuti artinya.'}, items:[
- {id:'D1', scene:'Pagi hari di pabrik.', stem:'（スマホ：ニアさんから）<br>すみません。{熱|ねつ}がありますから、{今日|きょう}は{休|やす}みます。<br>……<br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ニアさんは、まだですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ニアさんは、{今日|きょう}は（　　）。</span></span>',
+ {id:'D1', scene:'Pagi hari di pabrik.', stem:'（スマホ：ニアさんから）<br>すみません。{国|くに}の{家族|かぞく}が、{亡|な}くなりました。{今日|きょう}は、{休|やす}みます。<br>……<br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ニアさんは、まだですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ニアさんは、{今日|きょう}は（　　）。</span></span>',
   opts:['{休|やす}みそうです','{休|やす}まないそうです','{休|やす}むそうです','{休|やす}みますそうです'], a:2,
-  main:['S（普通形）そうです'], sub:['まだ','今日','休む','V-そうです','熱がある','すみません'],
+  main:['S（普通形）そうです'], sub:['まだ','今日','休む','V-そうです','熱がある','すみません','家族','国','亡くなる'],
   ex:'ニアさんのメッセージで{知|し}ったことなので、「{普通形|ふつうけい}＋そうです」です。',
   exId:'👉 info dari orang lain (pesan Nia-san) → bentuk biasa + そうです<br>✅ {休|やす}むそうです = katanya tidak masuk<br>✕ {休|やす}みそうです → kelihatannya (Bab 13)<br>✕ {休|やす}まないそうです → kebalikannya<br>✕ {休|やす}みますそうです → pakai bentuk biasa: {休|やす}む'},
  {id:'D2', stem:'<span style="display:inline-flex"><span style="flex:none">デウィ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{来週|らいしゅう}は、リナさんの{誕生日|たんじょうび}ですね。ニアさんは、リナさん（　　）{何|なに}をあげますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">ニア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">まだ{考|かんが}えています。</span></span>',
@@ -690,23 +719,25 @@ const SECTIONS = [
   main:['楽しみですね'], sub:['明日','休む','家族','行きます','～んです ①','そうですか','大変ですね','おめでとう（ございます）','残念です'],
   ex:'これからある{楽|たの}しいことには、「{楽|たの}しみですね」と{言|い}います。',
   exId:'👉 hal senang yang akan datang → {楽|たの}しみですね<br>✅ {楽|たの}しみですね<br>✕ {大変|たいへん}ですね → hal yang berat<br>✕ おめでとうございます → lulus, menikah・{残念|ざんねん}ですね → hal tidak baik'},
- {id:'E3', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{木村|きむら}さん、{来週|らいしゅう}{結婚|けっこん}するんですね。おめでとうございます。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{木村|きむら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">どうもありがとう。</span></span>',
-  opts:['お{大事|だいじ}に。','お{疲|つか}れさまでした。','お{幸|しあわ}せに。','おじゃましました。'], a:2, ask:'{会話|かいわ}に{合|あ}うことばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.',
-  main:['お幸せに','幸せ（な）'], sub:['来週','結婚（する）','おめでとう（ございます）','（どうも）ありがとう','お大事に','お疲れさま（でした）','おじゃましました'],
-  ex:'{結婚|けっこん}する{人|ひと}には、「お{幸|しあわ}せに」と{言|い}います。',
-  exId:'👉 orang yang menikah → お{幸|しあわ}せに<br>✅ お{幸|しあわ}せに = semoga bahagia<br>✕ お{大事|だいじ}に → orang sakit<br>✕ お{疲|つか}れさまでした → setelah kerja・おじゃましました → pulang dari rumah orang<br>📝 {幸|しあわ}せ（な） = bahagia'},
+ {id:'E3',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">10{日|か}は、{休|やす}みですね。どこかに{行|い}くんですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。どこでするんですか。</span></span>',
+  opts:['{病院|びょういん}に{行|い}くんです。','{1人|ひとり}で、{海|うみ}に{行|い}きます。','{友|とも}だちの{結婚式|けっこんしき}があるんです。','{国|くに}の{家族|かぞく}が、{日本|にほん}に{来|き}ます。'], a:2,
+  ask:'{会話|かいわ}に{合|あ}うことばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.',
+  main:['結婚式'], sub:['～日','休み','どこか','行きます','～んです ①','友だち','ある','いいですね','人','病院','1人で','海','国','家族','日本','来る'],
+  ex:'「{友|とも}だちの{結婚式|けっこんしき}があるんです」です。{田中|たなか}さんは、「どこでするんですか」と{聞|き}いています。',
+  exId:'👉 どこでするんですか = diadakan di mana?<br>✅ {結婚式|けっこんしき} = pesta pernikahan<br>✕ {病院|びょういん}に… → bukan 「いいですね」<br>✕ {1人|ひとり}で…・{家族|かぞく}が… → tidak cocok dengan 「どこでするんですか」'},
  {id:'E4', scene:'Di pabrik. Anda berbicara dengan atasan Anda, Tanaka-san.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、{仕事|しごと}は、{今日|きょう}で{終|お}わりです。{来週|らいしゅう}、{国|くに}に{帰|かえ}ります。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こちらこそ、ありがとう。</span></span>',
   opts:['{長|なが}い{間|あいだ}、お{疲|つか}れさまでした。','いつもお{世話|せわ}になっています。','これからお{世話|せわ}になります。','{本当|ほんとう}にお{世話|せわ}になりました。'], a:3,
   main:['お世話になりました'], sub:['長い','～間','お疲れさま（でした）','本当に','これから','お世話になります','いつも','お世話になっています','こちらこそ','（どうも）ありがとう','仕事','今日','来週','帰る'],
   ex:'{最後|さいご}の{日|ひ}に、それまでのお{礼|れい}を{言|い}うときは、「お{世話|せわ}になりました」です。「いつもお{世話|せわ}になっています」は、ほかの{会社|かいしゃ}の{人|ひと}などに、いつも{言|い}うあいさつです。',
   exId:'👉 hari terakhir → お{世話|せわ}になりました<br>✅ {本当|ほんとう}にお{世話|せわ}になりました<br>✕ {長|なが}い{間|あいだ}、お{疲|つか}れさまでした → kata Tanaka-san kepada Anda (yang pergi)<br>✕ いつもお{世話|せわ}になっています → salam biasa<br>✕ これからお{世話|せわ}になります → saat mulai'},
- {id:'E5', scene:'Di bandara. Adi-san adalah teman Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今日|きょう}、インドネシアに{帰|かえ}ります。みなさん、いろいろありがとうございました。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
-  opts:['アディさん、お{幸|しあわ}せに。','アディさん、お{元気|げんき}で。','また{明日|あした}、{会|あ}いましょう。','アディさん、お{大事|だいじ}に。'], a:1,
-  main:['お元気で'], sub:['みんな','いろいろ（な）','ありがとうございました','お幸せに','お大事に','また','明日','会います','V-ましょう','今日','インドネシア','帰る'],
+ {id:'E5', scene:'Di bandara. Adi-san, teman Anda, pulang ke Indonesia.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">アディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、{行|い}きます。みなさん、いろいろありがとうございました。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
+  opts:['アディさん、おめでとうございます。','アディさん、お{元気|げんき}で。','また{明日|あした}、{会|あ}いましょう。','アディさん、お{大事|だいじ}に。'], a:1,
+  main:['お元気で'], sub:['みんな','いろいろ（な）','ありがとうございました','おめでとう（ございます）','お大事に','また','明日','会います','V-ましょう','行きます'],
   ex:'{長|なが}い{間|あいだ}{会|あ}わない{人|ひと}には、「お{元気|げんき}で」と{言|い}います。',
-  exId:'👉 berpisah lama → お{元気|げんき}で<br>✅ アディさん、お{元気|げんき}で。<br>✕ お{幸|しあわ}せに → orang menikah・お{大事|だいじ}に → orang sakit<br>✕ また{明日|あした}、{会|あ}いましょう。 → besok tidak bertemu'},
+  exId:'👉 berpisah lama → お{元気|げんき}で<br>✅ アディさん、お{元気|げんき}で。<br>✕ おめでとうございます → menikah, lulus・お{大事|だいじ}に → orang sakit<br>✕ また{明日|あした}、{会|あ}いましょう。 → besok tidak bertemu'},
  {id:'E6', stem:'<span style="display:inline-flex"><span style="flex:none">ニア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{明日|あした}、JLPT があるんです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。（　　）</span></span>',
   opts:['がんばってください。','おめでとうございます。','お{元気|げんき}で。','お{疲|つか}れさまでした。'], a:0, ask:'{会話|かいわ}に{合|あ}うことばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.',
   main:['がんばってください'], sub:['明日','JLPT','～んです ①','そうですか','おめでとう（ございます）','お元気で','お疲れさま（でした）'],
@@ -756,17 +787,17 @@ const SECTIONS = [
  {id:'F5', passage:'notice', stem:'みんなで、いくらぐらいの{時計|とけい}をあげますか。',
   opts:['6,500{円|えん}ぐらいです。','5,000{円|えん}ぐらいです。','7,000{円|えん}ぐらいです。','6,000{円|えん}ぐらいです。'], a:0, short:false,
   ask:'{紙|かみ}とリナさんのメッセージを{読|よ}んで、{答|こた}えましょう。', askId:'Soal tantangan — boleh salah! Baca kertas pengumuman dan pesan Rina-san, lalu jawab.',
-  main:[], sub:['みんな','いくら','～ぐらい','時計','あげる','～円'],
+  main:[], sub:['みんな','いくら','～ぐらい','時計','あげる','～円','集める'],
   ex:'{紙|かみ}に「{1人|ひとり}500{円|えん}」、メッセージに「{私|わたし}も{入|い}れて、ぜんぶで13{人|にん}」とあります。500{円|えん}×13{人|にん}で、6,500{円|えん}ぐらいです。',
   exId:'✅ {1人|ひとり}500{円|えん} × 13{人|にん} = 6,500{円|えん}<br>✕ 6,000{円|えん} → 12{人|にん}: Rina-san belum dihitung<br>✕ 5,000{円|えん}ぐらいです。 → 10{人|にん} (awal)<br>✕ 7,000{円|えん} → 14{人|にん}: 13{人|にん} sudah termasuk Rina-san'},
  {id:'F6', passage:'memo', stem:'アディさんは、{日本|にほん}に{来|き}たとき、どうでしたか。',
   opts:['{友|とも}だちがたくさんいました。','{毎日|まいにち}{楽|たの}しかったです。','{料理|りょうり}がおいしかったです。','さびしかったです。'], a:3,
-  main:[], sub:['日本','来る','～とき（に）、～','どう','友だち','たくさん','さびしい','料理','おいしい','毎日','楽しい'],
+  main:[], sub:['日本','来る','～とき（に）、～','どう','友だち','たくさん','さびしい','料理','おいしい','毎日','楽しい','悲しい','うれしい'],
   ex:'「はじめは{友|とも}だちがいませんでした。さびしかったです」とあります。',
   exId:'👉 {日本|にほん}に{来|き}たとき = はじめ<br>✅ はじめは…さびしかったです (kesepian)<br>✕ {友|とも}だちがたくさん → awalnya tidak ada<br>✕ {料理|りょうり} → pesta kemarin<br>✕ {毎日|まいにち}{楽|たの}しかった → setelah bertemu teman'},
  {id:'F7', passage:'memo', stem:'アディさんは、もらった{時計|とけい}を、どうしますか。',
   opts:['{部屋|へや}に{飾|かざ}ります。','{毎日|まいにち}{使|つか}います。','{寮|りょう}に{置|お}いて{帰|かえ}ります。','{家族|かぞく}に{見|み}せます。'], a:1,
-  main:[], sub:['もらう','時計','どう','部屋','飾る','毎日','使います','寮','置く','帰る','家族','見せる'],
+  main:[], sub:['もらう','時計','どう','部屋','飾る','毎日','使います','寮','置く','帰る','家族','見せる','思い出す'],
   ex:'「すてきな{時計|とけい}も、ありがとうございました。インドネシアに{帰|かえ}っても、{毎日|まいにち}{使|つか}います」とあります。',
   exId:'✅ Tertulis: {時計|とけい}…{毎日|まいにち}{使|つか}います<br>✕ {部屋|へや}に{飾|かざ}ります。・{家族|かぞく}に{見|み}せます。 → itu foto<br>✕ {寮|りょう}に{置|お}いて{帰|かえ}ります。 → インドネシアに{帰|かえ}っても、{使|つか}います<br>📝 {使|つか}う = memakai'},
 ]},
@@ -789,18 +820,18 @@ const WRITE = {
 const LEX = {
   sanshutsu:['ケーキ','メッセージ','女の子','いなくなる','私たち','S（普通形）そうです','【人】に【物】をあげます','S（普通形）と言っていました','S（普通形）と思います',
     '結婚（する）','生まれる','合格（する）','決める','考える','うれしい','相手','お祝い',
-    'あげる','楽しみですね','おめでとう（ございます）','お幸せに',
+    'あげる','楽しみですね','おめでとう（ございます）',
     '時計','帰国（する）','さびしい','呼ぶ','予約する','思い出','残る','思う','選ぶ',
     'あいさつ','はじめ','友だちができる','大切にする','飾る','～のこと','お元気で','お世話になりました',
     '歌う','踊る','サービス','幸せ（な）','素敵（な）',
     'がんばってください','これまで',
-    '誕生日','結婚','合格する','ハンカチ'],
+    '誕生日','結婚','合格する','ハンカチ','結婚式','悲しい','思い出す'],
   rikai:['出産','ごちそうする','きっと','JLPT','アクセサリー','予算','参加者','それでは','乾杯','元気でいてください','～代',
     '～ますように','家庭','いつまでも',
     'カラオケ','男の子',
     '跳ぶ','叫ぶ','掃除する','塗る','花束','手紙','ゲーム',
     'V-ましょう','本当に','写真','食べます','電話する','皿','おしゃべり','タオル','長い','～間','どうぞ','V1-たり、V2-たり（します）',
-    'V-そうです','V-たいです','V-たことがあります','V-てください','V-てみます','V-ましょうか？','あの','ありがとうございました','ありがとうございます','あります','いい','いいですね','いくら','いす','いちばん','いっしょに','いつ','いつも','います','いろいろ（な）','うるさい','おいしい','おじゃましました','お世話になっています','お世話になります','お兄さん','お大事に','お姉さん','お子さん','お疲れさま（でした）','お菓子','かばん','かわいい','くれる','こちらこそ','この','このあと','これ','これから','ご飯を食べます','します','ずっと','ぜんぜん','そうですか','たくさん','ただ','たぶん','だいじょうぶ（な）','だれ','でも','ときどき','とても','どう','どこ','どっち','なくなる','なる','はじめて','また','まだ','みんな','もう','もらう','わかります','インドネシア','クラス','コップ','タ形','バドミントン','パーティー','プレゼント','レストラン','丁寧体・普通体','上','予定','人','今','今度','今日','仕事','休む','休憩（する）','会います','会社','何','作る','使います','兄','先生','先輩','先週','入る','出る','前','勉強します','半額','友だち','外','夜','大きい','大切（な）','大変ですね','大変（な）','大学','姉','安い','家族','富士山','寮','帰る','店','弟','弟さん','待つ','忘れる','忙しい','手伝う','払う','持つ','捨てる','教える','料理','日曜日','日本','日本語','早い','早退','明日','時間','書く','来る','来月','来週','楽しい','歩く','残念です','毎日','泳ぐ','洗う','父','犬','生活','登る','白い','相談','短い','神社','私','紙','終わる','練習','置く','習う','聞く','自分で','花','行きます','見せる','覚える','言う','試合','話す','読みます','買います','質問','走る','連絡する','遅れる','遅刻','部屋','銀行','開ける','電話します','青い','食事','高い','（どうぞ）よろしくお願いします','（どうも）ありがとう','～お願いします','～ぐらい','～とき（に）、～','～にします','～になる','～んです ①','～円','～日','～月','～枚','トイレ','手','財布','傘',
+    'V-そうです','V-たいです','V-たことがあります','V-てください','V-てみます','V-ましょうか？','あの','ありがとうございました','ありがとうございます','あります','いい','いいですね','いくら','いす','いちばん','いっしょに','いつ','いつも','います','いろいろ（な）','うるさい','おいしい','お世話になっています','お世話になります','お兄さん','お大事に','お姉さん','お子さん','お疲れさま（でした）','お菓子','かばん','かわいい','くれる','こちらこそ','この','このあと','これ','これから','ご飯を食べます','します','ずっと','ぜんぜん','そうですか','たくさん','ただ','たぶん','だいじょうぶ（な）','だれ','でも','ときどき','とても','どう','どこ','どっち','なくなる','なる','はじめて','また','まだ','みんな','もう','もらう','わかります','インドネシア','クラス','コップ','タ形','バドミントン','パーティー','プレゼント','レストラン','丁寧体・普通体','上','予定','人','今','今度','今日','仕事','休む','休憩（する）','会います','会社','何','作る','使います','兄','先生','先輩','先週','入る','出る','前','勉強します','半額','友だち','外','夜','大きい','大切（な）','大変ですね','大変（な）','大学','姉','安い','家族','富士山','寮','帰る','店','弟','弟さん','待つ','忘れる','忙しい','手伝う','払う','持つ','捨てる','教える','料理','日曜日','日本','日本語','早い','早退','明日','時間','書く','来る','来月','来週','楽しい','歩く','残念です','毎日','泳ぐ','洗う','父','生活','登る','白い','相談','短い','神社','私','紙','終わる','練習','置く','習う','聞く','自分で','花','行きます','見せる','覚える','言う','試合','話す','読みます','買います','質問','走る','連絡する','遅れる','遅刻','部屋','銀行','開ける','電話します','青い','食事','高い','（どうぞ）よろしくお願いします','（どうも）ありがとう','～お願いします','～ぐらい','～とき（に）、～','～にします','～になる','～んです ①','～円','～日','～月','～枚','トイレ','手','財布','傘',
     'マスク',
     'ティッシュ','手袋',
     '母','説明する','去年','くつ','～階','映画',
@@ -814,13 +845,15 @@ const LEX = {
     'お弁当','駅','新しい','いいえ','ある','社長',
     'ラジオ','壁',
     '会議','飛行機','チケット',
-    '熱がある','すみません'],
+    '熱がある','すみません',
+    '～か月','どうですか？','よかったです','どこか',
+    '休み','病院','海','国','1人で','恥ずかしい','集める','亡くなる'],
   taishogai:['ご結婚（不要。先生 2026-10-14〈2回目〉）',
     'フォトフレーム・ギフトカード・送別会・それなら・デジタルフォトフレーム（不要。先生 2026-10-14〈2回目〉）',
     'とうとう・あたたかい（不要。先生 2026-10-14〈2回目〉）',
     '築く・末永く（不要。先生 2026-10-14〈2回目〉）',
     '活躍・期待する（不要。先生 2026-10-14〈2回目〉）',
-    'デウィ・リナ・アディ・ニア・田中・山田・佐藤・木村（アプリの人名）','北海道・ジャカルタ（アプリの地名）'],
+    'デウィ・リナ・アディ・ニア・田中・山田・佐藤・木村（アプリの人名）','北海道・ジャカルタ（アプリの地名）','お幸せに（求めない語。先生 2026-12-29）'],
   c_only:['誕生日'],
   yomi_ok:[]
 };
@@ -833,11 +866,14 @@ const WORD_ID = {
 'ラジオ':'radio','壁':'dinding',
 '会議':'rapat','飛行機':'pesawat','チケット':'tiket',
 '熱がある':'demam','すみません':'maaf; permisi; terima kasih',
+
+'～か月':'~ bulan','どうですか？':'bagaimana? (menawarkan / menanyakan pendapat)','よかったです':'bagus (lampau dari いい); syukurlah','どこか':'suatu tempat (どこか痛いんですか = ada yang sakit?)',
+'休み':'libur','病院':'rumah sakit, klinik','海':'laut','国':'negara',
 '★プレゼント':'hadiah, kado (Pemula Bab 1)','★撮る':'memotret. Bentuk ます: 撮ります (Bab 2)','★Nはどうですか？':'bagaimana kalau N? (mengusulkan): 6時はどうですか？ (Bab 7)','★ほしい':'ingin punya ~ (Pemula Bab 15)',
 '跳ぶ':'melompat. Bentuk ます: 跳びます','叫ぶ':'berteriak. Bentuk ます: 叫びます','掃除する':'membersihkan. Bentuk ます: 掃除します','塗る':'mengecat, mengoles. Bentuk ます: 塗ります','花束':'buket bunga','手紙':'surat','ゲーム':'game',
 'S（普通形）そうです':'katanya … (info yang didengar dari orang lain): 明日は雨だそうです','【人】に【物】をあげます':'memberi 【barang】 kepada 【orang】: 友だちに本をあげます','S（普通形）と言っていました':'(dia) bilang bahwa …: 田中さんは忙しいと言っていました','S（普通形）と思います':'saya pikir …: この店はおいしいと思います',
 '結婚（する）':'menikah','生まれる':'lahir','合格（する）':'lulus (ujian)','男の子':'anak laki-laki','女の子':'anak perempuan','決める':'memutuskan, menentukan','考える':'memikirkan','うれしい':'senang, gembira','相手':'pasangan (orang yang dinikahi), lawan','お祝い':'hadiah atau ucapan selamat (perayaan)',
-'あげる':'memberi (kepada orang lain)','楽しみですね':'pasti menyenangkan, ya (menantikan hal yang akan datang)','おめでとう（ございます）':'selamat','お幸せに':'semoga bahagia (kepada orang yang menikah)',
+'あげる':'memberi (kepada orang lain)','楽しみですね':'pasti menyenangkan, ya (menantikan hal yang akan datang)','おめでとう（ございます）':'selamat',
 '時計':'jam','帰国（する）':'pulang ke negara asal','さびしい':'sepi, kesepian, merasa kehilangan','呼ぶ':'memanggil, mengundang','予約する':'memesan tempat, reservasi','思い出':'kenangan','残る':'tersisa, tetap ada','思う':'berpikir, merasa','選ぶ':'memilih',
 'あいさつ':'salam, sambutan singkat','はじめ':'awal, mula-mula','友だちができる':'mendapat teman','大切にする':'menjaga baik-baik, menghargai','飾る':'menghias, memajang','～のこと':'tentang ~ (私のこと = tentang saya)','お元気で':'jaga diri baik-baik (saat berpisah lama)','お世話になりました':'terima kasih atas semua bantuan (saat berpisah)',
 '歌う':'menyanyi','踊る':'menari','サービス':'gratis dari toko (pelayanan)','幸せ（な）':'bahagia','素敵（な）':'bagus, indah',
@@ -847,13 +883,21 @@ const WORD_ID = {
 '～ますように':'semoga ~','家庭':'rumah tangga, keluarga','いつまでも':'selamanya',
 '私たち':'kami (saya dan yang lain), kita','ケーキ':'kue tar','カラオケ':'karaoke','メッセージ':'pesan',
 'V-ましょう':'ayo ~','写真':'foto','食べます':'makan. Bentuk kamus: 食べる','電話する':'menelepon','皿':'piring','おしゃべり':'mengobrol (おしゃべりをする)','タオル':'handuk','長い':'panjang, lama','～間':'selama ~ (lamanya): 2年間','どうぞ':'silakan','本当に':'sungguh, benar-benar','V1-たり、V2-たり（します）':'V1, V2, dan lain-lain (memberi contoh kegiatan)',
-'V-そうです':'sepertinya akan ~ (perkiraan): 降る (降ります) → 雨が降りそうです','V-たいです':'ingin melakukan ~','V-たことがあります':'pernah ~','V-てください':'tolong ~, silakan ~ (Pemula)','V-てみます':'mencoba ~ (melakukan sesuatu yang baru): 新しい店に行ってみました','V-ましょうか？':'V-ましょうか？ = Mau saya V? (menawarkan bantuan): 写真を撮りましょうか？','あの':'~ itu (jauh dari keduanya)','ありがとうございました':'terima kasih (atas yang sudah dilakukan)','ありがとうございます':'terima kasih','あります':'ada (benda)','いい':'baik, bagus','いいですね':'bagus, ya','いくら':'berapa (harga)','いす':'kursi','いちばん':'paling','いっしょに':'bersama-sama','いつ':'kapan','いつも':'selalu','います':'ada (untuk orang dan hewan)','いろいろ（な）':'bermacam-macam (いろいろな + kata benda)','うるさい':'berisik','おいしい':'enak','おじゃましました':'permisi, maaf sudah mengganggu (saat pulang dari rumah orang)','お世話になっています':'terima kasih atas bantuannya selama ini','お世話になります':'mohon bantuannya (kepada orang yang akan mengurus Anda)','お兄さん':'kakak laki-laki (orang lain)','お大事に':'Semoga lekas sembuh','お姉さん':'kakak perempuan (orang lain)','お子さん':'anak (orang lain, sopan)','お疲れさま（でした）':'salam di tempat kerja (terima kasih atas kerja kerasnya)','お菓子':'kue, camilan','かばん':'tas','かわいい':'lucu, imut','くれる':'memberi (kepada saya)','こちらこそ':'saya juga (membalas salam atau terima kasih)','この':'ini','このあと':'setelah ini','これ':'ini','これから':'mulai sekarang, sebentar lagi','ご飯を食べます':'makan','します':'melakukan','ずっと':'terus-menerus','ぜんぜん':'sama sekali (tidak)','そうですか':'oh, begitu','たくさん':'banyak','ただ':'gratis','たぶん':'mungkin','だいじょうぶ（な）':'tidak apa-apa; (saat ditawari) tidak usah','だれ':'siapa','でも':'tetapi','ときどき':'kadang-kadang','とても':'sangat','どう':'bagaimana','どこ':'di mana','どっち':'yang mana (dari 2)','なくなる':'habis, hilang','なる':'menjadi','はじめて':'pertama kali','また':'lagi','まだ':'belum; masih','みんな':'semua orang','もう':'sudah','もらう':'menerima, mendapat (dari orang lain)','わかります':'mengerti, tahu','インドネシア':'Indonesia','クラス':'kelas','コップ':'gelas, cangkir','タ形':'bentuk た (タ形): 食べる→食べた, 書く→書いた, 飲む→飲んだ, する→した','バドミントン':'bulu tangkis','パーティー':'pesta','プレゼント':'hadiah','レストラン':'restoran','丁寧体・普通体':'gaya sopan・gaya santai','上':'atas','予定':'rencana','人':'orang','今':'sekarang','今度':'(yang) akan datang, lain kali','今日':'hari ini','仕事':'pekerjaan','休む':'istirahat; tidak masuk (kerja) (Bab 8)','休憩（する）':'istirahat (sebentar)','会います':'bertemu','会社':'perusahaan, kantor','何':'apa','作る':'membuat; menanam (野菜を作る). Bentuk ます: 作ります','使います':'memakai, menggunakan','兄':'kakak laki-laki (saya)','先生':'dokter, guru','先輩':'senior','先週':'minggu lalu','入る':'masuk (公園に入る; 角を右に入る = belok masuk ke jalan)','出る':'keluar (せき／鼻水が出る = batuk / pilek)','前':'depan; (～前) yang lalu: 3年前 = 3 tahun yang lalu','勉強します':'belajar','半額':'setengah harga','友だち':'teman','外':'luar','夜':'malam','大きい':'besar','大切（な）':'penting','大変ですね':'wah, berat ya','大変（な）':'berat, repot','大学':'universitas','姉':'kakak perempuan (saya)','安い':'murah','家族':'keluarga','富士山':'Gunung Fuji','寮':'asrama','帰る':'pulang','店':'toko, restoran','弟':'adik laki-laki (saya)','弟さん':'adik laki-laki (orang lain)','待つ':'menunggu','忘れる':'lupa, ketinggalan','忙しい':'sibuk','手伝う':'membantu','払う':'membayar','持つ':'memegang, membawa','捨てる':'membuang','教える':'mengajar, mengajari, memberi tahu','料理':'masakan, memasak','日曜日':'hari Minggu','日本':'Jepang','日本語':'bahasa Jepang','早い':'cepat; pagi','早退':'pulang lebih awal','明日':'besok','時間':'waktu','書く':'menulis','来る':'datang','来月':'bulan depan','来週':'minggu depan','楽しい':'menyenangkan','歩く':'berjalan kaki','残念です':'sayang sekali','毎日':'setiap hari','泳ぐ':'berenang','洗う':'mencuci','父':'ayah (saya)','犬':'anjing','生活':'kehidupan','登る':'naik, mendaki','白い':'putih','相談':'konsultasi, minta saran','短い':'pendek; singkat (waktu)','神社':'kuil Shinto','私':'saya','紙':'kertas','終わる':'selesai','練習':'latihan','置く':'menaruh, meletakkan','習う':'belajar (dari orang lain), ikut kursus. Bentuk ます: 習います','聞く':'mendengar (音を聞く); bertanya (人に聞く)','自分で':'sendiri (tanpa bantuan orang lain)','花':'bunga','行きます':'pergi','見せる':'memperlihatkan','覚える':'menghafal, mengingat','言う':'berkata, menyebut','試合':'pertandingan','話す':'berbicara','読みます':'membaca','買います':'membeli','質問':'pertanyaan','走る':'berlari','連絡する':'menghubungi, memberi kabar','遅れる':'terlambat','遅刻':'terlambat (datang)','部屋':'kamar','銀行':'bank','開ける':'membuka','電話します':'menelepon','青い':'biru; hijau (buah yang belum matang)','食事':'makan (bersama)','高い':'mahal; tinggi','（どうぞ）よろしくお願いします':'mohon bantuannya','（どうも）ありがとう':'terima kasih','～お願いします':'~, tolong (meminta)','～ぐらい':'kira-kira ~','～とき（に）、～':'saat ~, ketika ~: 時間があるとき、本を読みます','～にします':'pilih ~ (memutuskan)','～になる':'menjadi ~; sudah ~ (lamanya waktu). Contoh: 10年になります. Bentuk ます: ～になります','～んです ①':'menjelaskan alasan atau keadaan: 明日、友だちが来るんです','～円':'~ yen','～日':'tanggal …, … hari','～月':'bulan ~','～枚':'~ lembar','トイレ':'toilet','手':'tangan','財布':'dompet','傘':'payung',
+'V-そうです':'sepertinya akan ~ (perkiraan): 降る (降ります) → 雨が降りそうです','V-たいです':'ingin melakukan ~','V-たことがあります':'pernah ~','V-てください':'tolong ~, silakan ~ (Pemula)','V-てみます':'mencoba ~ (melakukan sesuatu yang baru): 新しい店に行ってみました','V-ましょうか？':'V-ましょうか？ = Mau saya V? (menawarkan bantuan): 写真を撮りましょうか？','あの':'~ itu (jauh dari keduanya)','ありがとうございました':'terima kasih (atas yang sudah dilakukan)','ありがとうございます':'terima kasih','あります':'ada (benda)','いい':'baik, bagus','いいですね':'bagus, ya','いくら':'berapa (harga)','いす':'kursi','いちばん':'paling','いっしょに':'bersama-sama','いつ':'kapan','いつも':'selalu','います':'ada (untuk orang dan hewan)','いろいろ（な）':'bermacam-macam (いろいろな + kata benda)','うるさい':'berisik','おいしい':'enak','お世話になっています':'terima kasih atas bantuannya selama ini','お世話になります':'mohon bantuannya (kepada orang yang akan mengurus Anda)','お兄さん':'kakak laki-laki (orang lain)','お大事に':'Semoga lekas sembuh','お姉さん':'kakak perempuan (orang lain)','お子さん':'anak (orang lain, sopan)','お疲れさま（でした）':'salam di tempat kerja (terima kasih atas kerja kerasnya)','お菓子':'kue, camilan','かばん':'tas','かわいい':'lucu, imut','くれる':'memberi (kepada saya)','こちらこそ':'saya juga (membalas salam atau terima kasih)','この':'ini','このあと':'setelah ini','これ':'ini','これから':'mulai sekarang, sebentar lagi','ご飯を食べます':'makan','します':'melakukan','ずっと':'terus-menerus','ぜんぜん':'sama sekali (tidak)','そうですか':'oh, begitu','たくさん':'banyak','ただ':'gratis','たぶん':'mungkin','だいじょうぶ（な）':'tidak apa-apa; (saat ditawari) tidak usah','だれ':'siapa','でも':'tetapi','ときどき':'kadang-kadang','とても':'sangat','どう':'bagaimana','どこ':'di mana','どっち':'yang mana (dari 2)','なくなる':'habis, hilang','なる':'menjadi','はじめて':'pertama kali','また':'lagi','まだ':'belum; masih','みんな':'semua orang','もう':'sudah','もらう':'menerima, mendapat (dari orang lain)','わかります':'mengerti, tahu','インドネシア':'Indonesia','クラス':'kelas','コップ':'gelas, cangkir','タ形':'bentuk た (タ形): 食べる→食べた, 書く→書いた, 飲む→飲んだ, する→した','バドミントン':'bulu tangkis','パーティー':'pesta','プレゼント':'hadiah','レストラン':'restoran','丁寧体・普通体':'gaya sopan・gaya santai','上':'atas','予定':'rencana','人':'orang','今':'sekarang','今度':'(yang) akan datang, lain kali','今日':'hari ini','仕事':'pekerjaan','休む':'istirahat; tidak masuk (kerja) (Bab 8)','休憩（する）':'istirahat (sebentar)','会います':'bertemu','会社':'perusahaan, kantor','何':'apa','作る':'membuat; menanam (野菜を作る). Bentuk ます: 作ります','使います':'memakai, menggunakan','兄':'kakak laki-laki (saya)','先生':'dokter, guru','先輩':'senior','先週':'minggu lalu','入る':'masuk (公園に入る; 角を右に入る = belok masuk ke jalan)','出る':'keluar (せき／鼻水が出る = batuk / pilek)','前':'depan; (～前) yang lalu: 3年前 = 3 tahun yang lalu','勉強します':'belajar','半額':'setengah harga','友だち':'teman','外':'luar','夜':'malam','大きい':'besar','大切（な）':'penting','大変ですね':'wah, berat ya','大変（な）':'berat, repot','大学':'universitas','姉':'kakak perempuan (saya)','安い':'murah','家族':'keluarga','富士山':'Gunung Fuji','寮':'asrama','帰る':'pulang','店':'toko, restoran','弟':'adik laki-laki (saya)','弟さん':'adik laki-laki (orang lain)','待つ':'menunggu','忘れる':'lupa, ketinggalan','忙しい':'sibuk','手伝う':'membantu','払う':'membayar','持つ':'memegang, membawa','捨てる':'membuang','教える':'mengajar, mengajari, memberi tahu','料理':'masakan, memasak','日曜日':'hari Minggu','日本':'Jepang','日本語':'bahasa Jepang','早い':'cepat; pagi','早退':'pulang lebih awal','明日':'besok','時間':'waktu','書く':'menulis','来る':'datang','来月':'bulan depan','来週':'minggu depan','楽しい':'menyenangkan','歩く':'berjalan kaki','残念です':'sayang sekali','毎日':'setiap hari','泳ぐ':'berenang','洗う':'mencuci','父':'ayah (saya)','生活':'kehidupan','登る':'naik, mendaki','白い':'putih','相談':'konsultasi, minta saran','短い':'pendek; singkat (waktu)','神社':'kuil Shinto','私':'saya','紙':'kertas','終わる':'selesai','練習':'latihan','置く':'menaruh, meletakkan','習う':'belajar (dari orang lain), ikut kursus. Bentuk ます: 習います','聞く':'mendengar (音を聞く); bertanya (人に聞く)','自分で':'sendiri (tanpa bantuan orang lain)','花':'bunga','行きます':'pergi','見せる':'memperlihatkan','覚える':'menghafal, mengingat','言う':'berkata, menyebut','試合':'pertandingan','話す':'berbicara','読みます':'membaca','買います':'membeli','質問':'pertanyaan','走る':'berlari','連絡する':'menghubungi, memberi kabar','遅れる':'terlambat','遅刻':'terlambat (datang)','部屋':'kamar','銀行':'bank','開ける':'membuka','電話します':'menelepon','青い':'biru; hijau (buah yang belum matang)','食事':'makan (bersama)','高い':'mahal; tinggi','（どうぞ）よろしくお願いします':'mohon bantuannya','（どうも）ありがとう':'terima kasih','～お願いします':'~, tolong (meminta)','～ぐらい':'kira-kira ~','～とき（に）、～':'saat ~, ketika ~: 時間があるとき、本を読みます','～にします':'pilih ~ (memutuskan)','～になる':'menjadi ~; sudah ~ (lamanya waktu). Contoh: 10年になります. Bentuk ます: ～になります','～んです ①':'menjelaskan alasan atau keadaan: 明日、友だちが来るんです','～円':'~ yen','～日':'tanggal …, … hari','～月':'bulan ~','～枚':'~ lembar','トイレ':'toilet','手':'tangan','財布':'dompet','傘':'payung',
 'マスク':'masker',
 'ティッシュ':'tisu','手袋':'sarung tangan',
 '母':'ibu (saya)','説明する':'menjelaskan','去年':'tahun lalu','くつ':'sepatu','～階':'lantai ~','映画':'film',
 'あと':'setelah (N のあと); tinggal ~ lagi','あとで':'nanti',
 'どんな':'yang seperti apa','同じ':'sama','工場':'pabrik','やさしい':'baik hati, ramah','デパート':'department store','スマホ':'HP, smartphone','お知らせ':'pengumuman, pemberitahuan','旅行':'perjalanan, jalan-jalan','引っ越し':'pindahan (rumah)','カード':'kartu','～歳':'~ tahun (umur)','どの':'yang mana (どの + kata benda)','きれい（な）':'indah, rapi; bersih','ええ':'ya','奥さん':'istri (orang lain)','～までに':'paling lambat ~','V-ると、～':'kalau ~, (pasti) ~ (hasil dari suatu tindakan): このボタンを押すと、コピーが始まります','お願い':'permintaan, mohon (お願いします)','お見舞い':'hadiah atau kunjungan untuk orang sakit',
-'それは、よかったですね':'syukurlah, bagus ya (untuk yang sudah terjadi)','撮る':'memotret','土曜日':'hari Sabtu','はい':'ya'};
+'それは、よかったですね':'syukurlah, bagus ya (untuk yang sudah terjadi)','撮る':'memotret','土曜日':'hari Sabtu','はい':'ya',
+'結婚式':'pesta pernikahan',
+'1人で':'sendirian',
+'悲しい':'sedih',
+
+'恥ずかしい':'malu',
+'思い出す':'teringat',
+'集める':'mengumpulkan',
+'亡くなる':'meninggal'};
 const WORD_READING = {
   '音楽':'おんがく','甘い':'あまい','来てください':'きてください','名前':'なまえ',
   '住所':'じゅうしょ','電話番号':'でんわばんごう',
@@ -861,20 +905,30 @@ const WORD_READING = {
   '壁':'かべ',
   '会議':'かいぎ','飛行機':'ひこうき',
   '熱がある':'ねつがある',
+  '～か月':'～かげつ',
+  '休み':'やすみ','病院':'びょういん','海':'うみ','国':'くに',
 '★撮る':'とる',
   '跳ぶ':'とぶ','叫ぶ':'さけぶ','掃除する':'そうじする','塗る':'ぬる','花束':'はなたば','手紙':'てがみ',
   '結婚（する）':'けっこん（する）','生まれる':'うまれる','合格（する）':'ごうかく（する）','男の子':'おとこのこ','女の子':'おんなのこ','決める':'きめる','考える':'かんがえる','私たち':'わたしたち',
-  '相手':'あいて','お祝い':'おいわい','楽しみですね':'たのしみですね','お幸せに':'おしあわせに','時計':'とけい','帰国（する）':'きこく（する）','呼ぶ':'よぶ','予約する':'よやくする',
+  '相手':'あいて','お祝い':'おいわい','楽しみですね':'たのしみですね','時計':'とけい','帰国（する）':'きこく（する）','呼ぶ':'よぶ','予約する':'よやくする',
   '思い出':'おもいで','残る':'のこる','思う':'おもう','選ぶ':'えらぶ','友だちができる':'ともだちができる','大切にする':'たいせつにする','飾る':'かざる','お元気で':'おげんきで',
   'お世話になりました':'おせわになりました','歌う':'うたう','踊る':'おどる','幸せ（な）':'しあわせ（な）','素敵（な）':'すてき（な）','誕生日':'たんじょうび','結婚':'けっこん','合格する':'ごうかくする',
   '出産':'しゅっさん','予算':'よさん','参加者':'さんかしゃ','乾杯':'かんぱい','元気でいてください':'げんきでいてください','～代':'～だい','家庭':'かてい','本当に':'ほんとうに','写真':'しゃしん','食べます':'たべます','電話する':'でんわする','皿':'さら','長い':'ながい','～間':'～かん','大変ですね':'たいへんですね','父':'ちち','遅刻':'ちこく',
-  'お世話になっています':'おせわになっています','お世話になります':'おせわになります','お兄さん':'おにいさん','お大事に':'おだいじに','お姉さん':'おねえさん','お子さん':'おこさん','お疲れさま（でした）':'おつかれさま（でした）','お菓子':'おかし','ご飯を食べます':'ごはんをたべます','タ形':'タけい','丁寧体・普通体':'ていねいたい・ふつうたい','上':'うえ','予定':'よてい','人':'ひと','今':'いま','今度':'こんど','今日':'きょう','仕事':'しごと','休む':'やすむ','休憩（する）':'きゅうけい（する）','会います':'あいます','会社':'かいしゃ','何':'なに／なん','作る':'つくる','使います':'つかいます','兄':'あに','先生':'せんせい','先輩':'せんぱい','先週':'せんしゅう','入る':'はいる','出る':'でる','前':'まえ','勉強します':'べんきょうします','半額':'はんがく','友だち':'ともだち','外':'そと','夜':'よる','大きい':'おおきい','大切（な）':'たいせつ（な）','大変（な）':'たいへん（な）','大学':'だいがく','姉':'あね','安い':'やすい','家族':'かぞく','富士山':'ふじさん','寮':'りょう','帰る':'かえる','店':'みせ','弟':'おとうと','弟さん':'おとうとさん','待つ':'まつ','忘れる':'わすれる','忙しい':'いそがしい','手伝う':'てつだう','払う':'はらう','持つ':'もつ','捨てる':'すてる','教える':'おしえる','料理':'りょうり','日曜日':'にちようび','日本':'にほん','日本語':'にほんご','早い':'はやい','早退':'そうたい','明日':'あした','時間':'じかん','書く':'かく','来る':'くる','来月':'らいげつ','来週':'らいしゅう','楽しい':'たのしい','歩く':'あるく','残念です':'ざんねんです','毎日':'まいにち','泳ぐ':'およぐ','洗う':'あらう','犬':'いぬ','生活':'せいかつ','登る':'のぼる','白い':'しろい','相談':'そうだん','短い':'みじかい','神社':'じんじゃ','私':'わたし','紙':'かみ','終わる':'おわる','練習':'れんしゅう','置く':'おく','習う':'ならう','聞く':'きく','自分で':'じぶんで','花':'はな','行きます':'いきます','見せる':'みせる','覚える':'おぼえる','言う':'いう','試合':'しあい','話す':'はなす','読みます':'よみます','買います':'かいます','質問':'しつもん','走る':'はしる','連絡する':'れんらくする','遅れる':'おくれる','部屋':'へや','銀行':'ぎんこう','開ける':'あける','電話します':'でんわします','青い':'あおい','食事':'しょくじ','高い':'たかい','（どうぞ）よろしくお願いします':'（どうぞ）よろしくおねがいします','～お願いします':'～おねがいします','～円':'～えん','～日':'～にち','～月':'～がつ','～枚':'～まい','手':'て','財布':'さいふ','傘':'かさ',
+  'お世話になっています':'おせわになっています','お世話になります':'おせわになります','お兄さん':'おにいさん','お大事に':'おだいじに','お姉さん':'おねえさん','お子さん':'おこさん','お疲れさま（でした）':'おつかれさま（でした）','お菓子':'おかし','ご飯を食べます':'ごはんをたべます','タ形':'タけい','丁寧体・普通体':'ていねいたい・ふつうたい','上':'うえ','予定':'よてい','人':'ひと','今':'いま','今度':'こんど','今日':'きょう','仕事':'しごと','休む':'やすむ','休憩（する）':'きゅうけい（する）','会います':'あいます','会社':'かいしゃ','何':'なに／なん','作る':'つくる','使います':'つかいます','兄':'あに','先生':'せんせい','先輩':'せんぱい','先週':'せんしゅう','入る':'はいる','出る':'でる','前':'まえ','勉強します':'べんきょうします','半額':'はんがく','友だち':'ともだち','外':'そと','夜':'よる','大きい':'おおきい','大切（な）':'たいせつ（な）','大変（な）':'たいへん（な）','大学':'だいがく','姉':'あね','安い':'やすい','家族':'かぞく','富士山':'ふじさん','寮':'りょう','帰る':'かえる','店':'みせ','弟':'おとうと','弟さん':'おとうとさん','待つ':'まつ','忘れる':'わすれる','忙しい':'いそがしい','手伝う':'てつだう','払う':'はらう','持つ':'もつ','捨てる':'すてる','教える':'おしえる','料理':'りょうり','日曜日':'にちようび','日本':'にほん','日本語':'にほんご','早い':'はやい','早退':'そうたい','明日':'あした','時間':'じかん','書く':'かく','来る':'くる','来月':'らいげつ','来週':'らいしゅう','楽しい':'たのしい','歩く':'あるく','残念です':'ざんねんです','毎日':'まいにち','泳ぐ':'およぐ','洗う':'あらう','生活':'せいかつ','登る':'のぼる','白い':'しろい','相談':'そうだん','短い':'みじかい','神社':'じんじゃ','私':'わたし','紙':'かみ','終わる':'おわる','練習':'れんしゅう','置く':'おく','習う':'ならう','聞く':'きく','自分で':'じぶんで','花':'はな','行きます':'いきます','見せる':'みせる','覚える':'おぼえる','言う':'いう','試合':'しあい','話す':'はなす','読みます':'よみます','買います':'かいます','質問':'しつもん','走る':'はしる','連絡する':'れんらくする','遅れる':'おくれる','部屋':'へや','銀行':'ぎんこう','開ける':'あける','電話します':'でんわします','青い':'あおい','食事':'しょくじ','高い':'たかい','（どうぞ）よろしくお願いします':'（どうぞ）よろしくおねがいします','～お願いします':'～おねがいします','～円':'～えん','～日':'～にち','～月':'～がつ','～枚':'～まい','手':'て','財布':'さいふ','傘':'かさ',
 '手袋':'てぶくろ',
   '母':'はは','説明する':'せつめいする','去年':'きょねん','～階':'～かい','映画':'えいが',
   '同じ':'おなじ','工場':'こうじょう','お知らせ':'おしらせ','旅行':'りょこう','引っ越し':'ひっこし','～歳':'～さい','奥さん':'おくさん','お願い':'おねがい','お見舞い':'おみまい',
   '撮る':'とる','土曜日':'どようび',
   '子ども':'こども',
-  '東京':'とうきょう','働く':'はたらく'};
+  '東京':'とうきょう','働く':'はたらく',
+'結婚式':'けっこんしき',
+'1人で':'ひとりで',
+'悲しい':'かなしい',
+
+'恥ずかしい':'はずかしい',
+'思い出す':'おもいだす',
+'集める':'あつめる',
+'亡くなる':'なくなる'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
@@ -1136,6 +1190,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = ['C2','C3','C4'];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1153,7 +1237,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1189,7 +1273,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1210,7 +1294,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

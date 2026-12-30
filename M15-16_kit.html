@@ -382,6 +382,16 @@ a.btn{display:inline-block;text-decoration:none}
 @media (max-width:359px){.pdesk,.pboard,.pwb{padding:8px 4px}}
 .memo .rows{grid-template-columns:auto minmax(0,1fr)}
 .memo .rows>span{min-width:0;overflow-wrap:anywhere}
+ 
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67}
+.kw ruby{white-space:nowrap}
+ 
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -408,157 +418,217 @@ const PIC = {};
  
  
 const PASSAGES = {
-  hikari:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
-    <div class="sns-user"><div class="avatar" aria-hidden="true">🙂</div><div><b>ヌル</b></div><span style="margin-left:auto;font-size:17px;font-weight:700">11{月|がつ}{8日|ようか}</span></div>
-    <p>{今日|きょう}は、{休|やす}みです。アグスさんと、ひかりショッピングモールに{来|き}ています。{寮|りょう}から{自転車|じてんしゃ}で10{分|ぷん}です。</p>
-    <p>3{階|かい}の{帽子|ぼうし}の{店|みせ}は、{今日|きょう}、ぜんぶ2{割引|わりびき}です！ この{帽子|ぼうし}、かわいい！ いつもは2,500{円|えん}です。{安|やす}いですね。ほしいです！</p>
-    <p>わたしは、ドライヤーもほしいです。でも、ドライヤーは、ちょっと{高|たか}いです。{今度|こんど}にします。</p>
-    <p>アグスさんは、{仕事|しごと}のくつがほしいです。あとで、いっしょにくつの{店|みせ}に{行|い}きます。</p>
+  sale:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Poster di pintu mal, bulan Desember.</p>
+  <div class="notice"><h3><span style="font-size:18px">🛍️ みなとショッピングモール</span><br>12{月|がつ}のセール！</h3>
+    <p>12{月|がつ}18{日|にち}（{金|きん}）〜27{日|にち}（{日|にち}）</p>
+    <dl><dt>5{階|かい}　{本|ほん}・{文房具|ぶんぼうぐ}</dt><dd>ペン　100{円|えん}{均一|きんいつ}</dd>
+    <dt>4{階|かい}　{家電|かでん}・{暮|く}らし</dt><dd>ドライヤー　{一割引|いちわりびき}</dd>
+    <dt>3{階|かい}　{紳士服|しんしふく}・くつ</dt><dd>シャツ　{四割引|よんわりびき}</dd>
+    <dt>2{階|かい}　{婦人服|ふじんふく}・くつ</dt><dd>くつ　{二割引|にわりびき}<br>かばん　{半額|はんがく}</dd>
+    <dt>1{階|かい}　{食品|しょくひん}</dt><dd>お{菓子|かし}　50{円引|えんびき}</dd></dl>
+    <p>2{階|かい}〜5{階|かい}　10:00〜21:00<br>1{階|かい}　10:00〜23:00</p></div>`,
+  bento:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Tulisan Mai-san di media sosial tentang kotak bekal bergambar anjing.</p>
+  <div class="sns"><div class="sns-bar"></div><div class="sns-body">
+    <div class="sns-user"><div class="avatar" aria-hidden="true">🍱</div><div><b>マイ</b></div><span style="margin-left:auto;font-size:17px;font-weight:700">12{月|がつ}{20日|はつか}（{日|にち}）</span></div>
+    <p><b>マイ</b>　14:10<br>{今|いま}、さくらデパートにいます。7{階|かい}に、お{弁当箱|べんとうばこ}のお{店|みせ}があります。<br>{犬|いぬ}のお{弁当箱|べんとうばこ}が、とてもかわいいです！　いつもは、3,000{円|えん}です。{今日|きょう}は、{二割引|にわりびき}です。ほしいです！<br>でも、ちょっと{小|ちい}さいです。</p>
+    <p><b>ニン</b>　14:15<br>わあ、かわいい！　{私|わたし}も、お{弁当箱|べんとうばこ}がほしいです。{大|おお}きいお{弁当箱|べんとうばこ}は、ありますか？</p>
+    <p><b>マイ</b>　14:18<br>ありますよ。でも、{高|たか}いです。5,000{円|えん}ですよ。</p>
+  </div></div>`,
+  chat:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Chat Anda (Ali) dengan Sam-san, teman sekamar Anda. Di bawahnya: selebaran supermarket hari ini.</p>
+  <div class="sns"><div class="sns-bar"></div><div class="sns-body">
+    <div class="sns-user"><div class="avatar" aria-hidden="true">🛒</div><div><b>サム</b></div></div>
+    <p><b>サム</b>　18:40<br>アリさん、{今|いま}、みなとスーパーにいます。ほしい{物|もの}は、ありますか？</p>
+    <p><b>アリ</b>　18:42<br>ありがとうございます。{牛肉|ぎゅうにく}を、400グラムお{願|ねが}いします。19{時|じ}から、{安|やす}いですよ。</p>
+    <p><b>サム</b>　18:44<br>わかりました。じゃあ、19{時|じ}まで{待|ま}ちます。{卵|たまご}は、どうしますか？</p>
+    <p><b>アリ</b>　18:45<br>{卵|たまご}は、だいじょうぶです。{冷蔵庫|れいぞうこ}に、たくさんあります。</p>
+    <p><b>サム</b>　18:46<br>わかりました。お{菓子|かし}は？</p>
+    <p><b>アリ</b>　18:47<br>あ、お{菓子|かし}は、ほしいです！　{2人|ふたり}で、2{個|こ}ずつ{食|た}べましょう。</p>
+    <p><b>サム</b>　18:48<br>いいですね！</p>
   </div></div>
-  <div class="notice">
-    <h3 style="font-size:18px">🛍️ ひかりショッピングモール<br>フロアガイド</h3>
-    <dl><dt>6{階|かい}</dt><dd>レストラン</dd>
-    <dt>5{階|かい}</dt><dd>カメラ・ドライヤー・{電池|でんち}・{延長|えんちょう}コード</dd>
-    <dt>4{階|かい}</dt><dd>スポーツ・くつ</dd>
-    <dt>3{階|かい}</dt><dd>かばん・{帽子|ぼうし}・ネクタイ</dd>
-    <dt>2{階|かい}</dt><dd>{服|ふく}・くつ{下|した}</dd>
-    <dt>1{階|かい}</dt><dd>{食品|しょくひん}・{飲|の}み{物|もの}</dd></dl>
-    <p class="note">10:00〜20:00<br>レストラン　11:00〜22:00</p></div>`,
-  wakaba:`<div class="notice">
-    <h3>🛒 わかばスーパー</h3>
-    <dl><dt>パン</dt><dd>1{個|こ}　120{円|えん}</dd>
-    <dt>お{菓子|かし}</dt><dd>1{個|こ}　150{円|えん}</dd>
-    <dt>{卵|たまご}</dt><dd>10{個|こ}　260{円|えん}</dd>
-    <dt>{肉|にく}</dt><dd>100g　250{円|えん}</dd>
-    <dt>{袋|ふくろ}</dt><dd>1{枚|まい}　5{円|えん}</dd></dl>
-    <p class="note">{時間|じかん}　9:00〜22:00</p>
-    <div class="gw"><b>19:00〜</b><br>パン・{肉|にく}　{半額|はんがく}！</div></div>`
+  <div class="notice" style="margin-top:14px"><h3>🛒 みなとスーパー<br>{今日|きょう}のセール！</h3>
+    <dl><dt>{牛肉|ぎゅうにく}</dt><dd>400グラム　1,200{円|えん}<br>19:00から　300{円引|えんびき}！</dd>
+    <dt>{卵|たまご}</dt><dd>10{個|こ}　280{円|えん}</dd>
+    <dt>お{菓子|かし}</dt><dd>50{円|えん}{均一|きんいつ}</dd></dl></div>`
 };
 
  
 const SECTIONS = [
-{k:'B', title:'ことば', en:'Kosakata', min:'3{分|ぷん}',
- instr:{jp:'（　　）に{入|はい}ることばや、{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', en:'Pilih kata yang cocok untuk bagian kosong, atau kalimat yang artinya sama.'}, items:[
- {id:'B1', stem:'<span style="display:inline-flex"><span style="flex:none">A：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このかばん、25,000{円|えん}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、（　　）ですね。それに、ちょっと{変|へん}ですね。</span></span>', opts:['たかい','やすい','すてき','おしゃれ'], a:0,
-  main:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）'], sub:['それに・でも・本当！'],
-  ex:'「わあ、{高|たか}いですね。それに、ちょっと{変|へん}ですね」', exId:'👉 それに + ちょっと変（へん） → hal kurang baik<br>✅ たかい（高い） = mahal<br>✕ やすい（安い） = murah → hal baik<br>✕ すてき・おしゃれ → hal baik<br>📝 わあ = wah!<br>📝 それに = selain itu / 変（へん） = aneh'},
- {id:'B2', ask:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.', askId:'', stem:'「{電池|でんち}と{石|せっ}けん、4{個|こ}ずつお{願|ねが}いします。」', short:false, opts:['{電池|でんち}4{個|こ}と、{石|せっ}けん1{個|こ}、お{願|ねが}いします。','{電池|でんち}2{個|こ}と、{石|せっ}けん2{個|こ}、お{願|ねが}いします。','{電池|でんち}4{個|こ}と、{石|せっ}けん4{個|こ}、お{願|ねが}いします。','{電池|でんち}と{石|せっ}けん、4{個|こ}ぐらいお{願|ねが}いします。'], a:2,
-  main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['電池'],
-  ex:'「{電池|でんち}と{石|せっ}けん、4{個|こ}ずつ」＝「{電池|でんち}4{個|こ}と、{石|せっ}けん4{個|こ}」', exId:'✅ 電池（でんち）4個（こ）・石（せっ）けん4個（こ） (ずつ = masing-masing)<br>✕ …石（せっ）けん1個（こ）… → 石（せっ）けん juga 4<br>✕ 電池（でんち）2個（こ）と… → 4個（こ）ずつ<br>✕ …4個（こ）ぐらい… → ぐらい = kira-kira'},
- {id:'B3', stem:'このお{菓子|かし}は、いつも200{円|えん}です。でも、{今日|きょう}は（　　）です。100{円|えん}です。', opts:['2{割引|わりびき}','{半額|はんがく}','1{割引|わりびき}','3{割引|わりびき}'], a:1,
-  main:['割引・半額'], sub:['お菓子'],
-  ex:'「{今日|きょう}は{半額|はんがく}です」<br>200{円|えん} → 100{円|えん}', exId:'👉 200円（えん） → 100円（えん）<br>✅ 半額（はんがく） = setengah harga<br>✕ 2割引（わりびき） = 20% → 160円（えん）<br>✕ 1割引（わりびき） = 10% → 180円（えん）<br>✕ 3割引（わりびき） = 30% → 140円（えん）'},
- {id:'B4', ask:'Pilih kalimat yang artinya sama dengan kata-kata Anda: 「いいです。」', askId:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{袋|ふくろ}は、どうしますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいです。</span></span>', opts:['いいですね。','だいじょうぶです。','お{願|ねが}いします。','1{枚|まい}、ください。'], a:1,
-  main:['コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）'], sub:['袋'],
-  ex:'「いいです」＝「だいじょうぶです」<br>💡 「いいです」／「いいですね」', exId:'👉 袋（ふくろ）は？ → いいです = tidak usah<br>✅ だいじょうぶです。 = tidak usah<br>✕ いいですね。 → memuji, setuju<br>✕ お願（ねが）いします。・1枚（まい）、ください。 → mau 袋（ふくろ）'}
+{k:'B', title:'ことば', en:'Kosakata', min:'5{分|ふん}',
+ instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。', en:'Pilih kata yang tepat untuk bagian kosong.'}, items:[
+ {id:'B11', scene:'Jam 2 malam di kamar asrama. Anda dan Sam-san sedang bermain game. Sam-san lapar.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">パンは、ありますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、ありません。でも、（　　）にありますよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">え、{今|いま}、{夜|よる}の2{時|じ}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">だいじょうぶです。24{時間|じかん}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます！</span></span>', opts:['デパート','コンビニ','100{円|えん}ショップ','ショッピングモール'], a:1, main:['店のことば（コンビニ・デパート・お店）'], sub:['デパート','100円ショップ','ショッピングモール'], ex:'「コンビニにありますよ。24{時間|じかん}ですよ。」', exId:'👉 24時間（じかん） = buka 24 jam<br>✅ コンビニ = minimarket<br>✕ デパート, 100円（えん）ショップ, ショッピングモール → malam tutup'},
+ {id:'B13', scene:'Hari ini dingin. Di kamar asrama, Sam-san memegang remote AC.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エアコンのリモコンが、だめです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）は、だいじょうぶですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{見|み}ます。……あ、とても{古|ふる}いです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、これ、どうぞ。{新|あたら}しいですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます！</span></span>', opts:['{充電器|じゅうでんき}','テレビ','ペン','{電池|でんち}'], a:3, main:['買い物のことば（電池・しょうゆ・カレンダー・服）'], sub:['電池','充電器','リモコン'], ex:'「{電池|でんち}は、だいじょうぶですか？」', exId:'✅ 電池（でんち） = baterai<br>✕ 充電器（じゅうでんき） = charger<br>✕ テレビ = TV<br>✕ ペン = pulpen<br>📝 リモコン = remote'},
+ {id:'B14', scene:'Di dapur asrama. Sam-san menunjukkan botol hitam. Dia belum bisa membaca kanji.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アリさん、これは、コーヒーですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、（　　）ですよ。すしに{使|つか}います。</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">えー、{残念|ざんねん}！</span></span>', opts:['しょうゆ','{砂糖|さとう}','お{茶|ちゃ}','ソース'], a:0, main:['買い物のことば（電池・しょうゆ・カレンダー・服）'], sub:['しょうゆ','砂糖'], ex:'「しょうゆですよ。すしに{使|つか}います。」', exId:'👉 cairan hitam, untuk sushi<br>✅ しょうゆ = kecap asin<br>✕ 砂糖（さとう） = gula<br>✕ お茶（ちゃ） = teh<br>✕ ソース = saus Jepang untuk gorengan'},
+ {id:'B19', scene:'Akhir Desember, di kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デウィさん、これ、どうぞ。{銀行|ぎんこう}の（　　）です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デウィ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。わあ、1{月|がつ}は、{犬|いぬ}ですね。かわいいですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">2{月|がつ}も、{犬|いぬ}ですよ。</span></span>', opts:['お{菓子|かし}','{本|ほん}','カレンダー','ネクタイ'], a:2, main:['買い物のことば（電池・しょうゆ・カレンダー・服）'], sub:['カレンダー','お菓子','ネクタイ'], ex:'「{銀行|ぎんこう}のカレンダーです。」', exId:'👉 1月（がつ）, 2月（がつ） = nama bulan<br>✅ カレンダー = kalender<br>✕ お菓子（かし） = kue, camilan<br>✕ 本（ほん） = buku<br>✕ ネクタイ = dasi<br>📝 Akhir tahun, bank sering memberi kalender.'},
+ {id:'B12', scene:'Di kantor. Nakamura-san membawa tas baru. Anda juga ingin tas seperti itu.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そのかばん、いいですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。さくら{駅|えき}の{前|まえ}の、（　　）のかばんです。4{階|かい}に、いいかばんが、たくさんありますよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、いいですね！</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">10{階|かい}に、カレーのお{店|みせ}もありますよ。</span></span>', opts:['スーパー','デパート','ドラッグストア','コンビニ'], a:1, main:['店のことば（コンビニ・デパート・お店）'], sub:['スーパー','ドラッグストア','コンビニ','かばん'], ex:'「デパートのかばんです。10{階|かい}に、カレーのお{店|みせ}もありますよ。」', exId:'👉 gedung tinggi: 4階（かい）, 10階（かい）<br>✅ デパート = department store<br>✕ スーパー = supermarket<br>✕ ドラッグストア = toko obat<br>✕ コンビニ = minimarket'},
+ {id:'B15', scene:'Jam istirahat di kantor. Chan-san melihat selebaran みなとスーパー.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{今日|きょう}、みなとスーパーは、やすいですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">チャン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{卵|たまご}（　　）、{牛乳|ぎゅうにゅう}（　　）、とてもやすいですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、{今晩|こんばん}、{行|い}きます！</span></span>', opts:['ずつ','で','とか','を'], a:2, ask:'2つの（　　）に、{同|おな}じことばが{入|はい}ります。', askId:'Kedua bagian kosong diisi kata yang sama.', main:['〜とか'], sub:['スーパー','卵','牛乳'], ex:'「{卵|たまご}とか、{牛乳|ぎゅうにゅう}とか、とてもやすいですよ。」', exId:'👉 memberi contoh: A とか、B とか<br>✅ 卵（たまご）とか、牛乳（ぎゅうにゅう）とか = misalnya telur dan susu<br>✕ ずつ → dipakai dengan jumlah<br>✕ で, を → bukan untuk memberi contoh'},
+ {id:'B17', scene:'Bulan Desember, pagi hari di asrama. Sam-san memberi Anda segelas susu.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{牛乳|ぎゅうにゅう}、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。……え？　この{牛乳|ぎゅうにゅう}、ちょっと（　　）ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">え？　……あ、11{月|がつ}の{牛乳|ぎゅうにゅう}です。すみません！</span></span>', opts:['{変|へん}','{新|あたら}しい','{高|たか}い','おしゃれ'], a:0, main:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）'], sub:['牛乳'], ex:'「この{牛乳|ぎゅうにゅう}、ちょっと{変|へん}ですよ。」', exId:'👉 sekarang Desember, tetapi susunya dari November<br>✅ 変（へん） = aneh<br>✕ 新（あたら）しい = baru<br>✕ 高（たか）い → Sam-san tidak bicara harga<br>✕ おしゃれ → untuk baju, tas, toko'},
+ {id:'B21', scene:'Di toko taiyaki (kue berbentuk ikan).', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いらっしゃいませ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。たい{焼|や}きを、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　ア　）ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">5{個|こ}です。（　イ　）ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">900{円|えん}になります。</span></span>', opts:['ア　いくら<br>イ　いくつ','ア　いくら<br>イ　いくら','ア　いくつ<br>イ　いくつ','ア　いくつ<br>イ　いくら'], a:3, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:[], ex:'ア「いくつですか？」　イ「いくらですか？」', exId:'👉 ア jawabannya 5個（こ） ／ イ jawabannya 900円（えん）<br>✅ ア いくつ = berapa buah<br>✅ イ いくら = berapa harganya<br>✕ ア いくら, イ いくつ → terbalik<br>💡 Bahasa Indonesia: dua-duanya "berapa".'},
+ {id:'B23', scene:'Di toko baju. Mantel ini tidak ada label harganya. Anda bertanya kepada pegawai.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。いちまんはっせんさんびゃくえんです。</span></span>', opts:['8,300{円|えん}','18,300{円|えん}','8,600{円|えん}','18,600{円|えん}'], a:1, ask:'いくらですか。', askId:'Berapa harganya?', main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:[], ex:'いちまん　はっせん　さんびゃくえん：18,300{円|えん}', exId:'👉 いちまん + はっせん + さんびゃく<br>✅ 18,300円（えん）<br>✕ 8,300円（えん） → tanpa いちまん<br>✕ 18,600円（えん） → ろっぴゃく<br>✕ 8,600円（えん） → はっせんろっぴゃく'},
+ {id:'B16', scene:'Anda dan Nakamura-san di mal. Nakamura-san menunjuk sepasang kaus kaki.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{見|み}てください、このくつ{下|した}。すしですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、（　ア　）ですね！　でも、ちょっと（　イ　）ですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">えっ、2,000{円|えん}？　{本当|ほんとう}ですね。</span></span>', opts:['ア　おいしい<br>イ　{高|たか}い','ア　おもしろい<br>イ　やすい','ア　おもしろい<br>イ　{高|たか}い','ア　おいしい<br>イ　やすい'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','それに・でも・本当！'], sub:['おもしろい','くつ下'], ex:'「わあ、おもしろいですね！　でも、ちょっと{高|たか}いですね。」', exId:'👉 ア kaus kaki bergambar sushi ／ イ 2.000 yen<br>✅ ア おもしろい = lucu, menarik<br>✅ イ 高（たか）い = mahal<br>✕ ア おいしい → kaus kaki tidak dimakan<br>✕ イ やすい = murah<br>📝 くつ下（した） = kaus kaki'}
 ]},
-{k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'6{分|ぷん}', items:[
- {id:'C1', type:'yomi', stem:'<u class="target">出口</u>は、<u class="target">一階</u>です。', opts:['でぐち／いっかい','でぐち／いちかい','いりぐち／いっかい','でくち／いっかい'], a:0,
-  main:['入口・出口','〜階（フロアガイド）'], sub:['数の漢字（一〜十）'],
-  ex:'「出口（でぐち）」「一階（いっかい）」', exId:'✅ 出口 = でぐち・一階 = いっかい<br>✕ でぐち／いちかい → ○ いっかい<br>✕ いりぐち／いっかい → いりぐち = 入口 (pintu masuk)<br>✕ でくち／いっかい → ○ ぐ (dengan titik dua)'},
- {id:'C2', type:'yomi', stem:'お{菓子|かし}を<u class="target">六個</u>と、タオルを<u class="target">四枚</u>、お{願|ねが}いします。', opts:['ろくこ／よんまい','ろっこ／よんまい','ろっこ／しまい','ろくこ／しまい'], a:1,
-  main:['数の漢字（一〜十）'], sub:['お菓子'],
-  ex:'「六個（ろっこ）」「四枚（よんまい）」', exId:'✅ 六個 = ろっこ・四枚 = よんまい<br>✕ ろくこ／よんまい → ○ ろっこ<br>✕ ろっこ／しまい → ○ よんまい<br>✕ ろくこ／しまい → ○ ろっこ／よんまい'},
- {id:'C3', type:'yomi', stem:'この{店|みせ}は、<u class="target">四月</u>から、{夜|よる}<u class="target">九時</u>までです。', opts:['よんがつ／くじ','しがつ／きゅうじ','しがつ／くじ','よんがつ／きゅうじ'], a:2,
-  main:['数の漢字（一〜十）'], sub:[],
-  ex:'「四月（しがつ）」「九時（くじ）」', exId:'✅ 四月 = しがつ・九時 = くじ<br>✕ よんがつ／くじ → ○ しがつ<br>✕ しがつ／きゅうじ → ○ くじ<br>✕ よんがつ／きゅうじ → ○ しがつ／くじ'},
- {id:'C4', type:'yomi', stem:'{入口|いりぐち}は、<u class="target">押して</u>ください。{出口|でぐち}は、<u class="target">引いて</u>ください。', opts:['おして／ひいて','ひいて／おして','おして／ひきて','おいて／ひいて'], a:0,
-  main:['押す・引く・開・閉（はり紙）'], sub:['入口・出口'],
-  ex:'「押して（おして）」「引いて（ひいて）」', exId:'✅ 押して = おして・引いて = ひいて<br>✕ ひいて／おして → terbalik<br>✕ おして／ひきて → ○ ひいて (ひきます → ひいて)<br>✕ おいて／ひいて → おいて = 置いて (menaruh)'},
- {id:'C5', stem:'わかばスーパーは、{夜|よる}7{時|じ}から、{肉|にく}が{半額|はんがく}です。7{時|じ}からは、とても（　　）ですね。', opts:['高い','低い','大きい','安い'], a:3,
-  main:['漢字のことば（意味と用法）'], sub:['割引・半額','店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','スーパー'],
-  ex:'「とても安いですね」<br>安い ↔ {高|たか}い', exId:'👉 半額（はんがく） → harga murah<br>✅ 安い = murah<br>✕ 高（たか）い = mahal<br>✕ 低（ひく）い = rendah (bukan untuk harga)<br>✕ 大（おお）きい = besar'},
- {id:'C6', stem:'あなたは、エレベーターの{中|なか}にいます。{会社|かいしゃ}の{人|ひと}も、このエレベーターに{乗|の}ります。あなたは、どうしますか。', opts:['「閉」を{押|お}します。','「開」を{引|ひ}きます。','「閉」を{引|ひ}きます。','「開」を{押|お}します。'], a:3,
-  main:['押す・引く・開・閉（はり紙）'], sub:['エレベーター'],
-  ex:'「「開」を{押|お}します」<br>開（{開|ひら}く）／閉（{閉|と}じる）', exId:'👉 会社（かいしゃ）の人（ひと）も乗（の）ります → pintu jangan tertutup<br>✅ 「開」を押（お）します。 (開 = buka)<br>✕ 「閉」を押（お）します。 → 閉 = tutup<br>✕ 「開」を引（ひ）きます。・「閉」を引（ひ）きます。 → tombol: 押（お）します'},
- {id:'C8', stem:'（メッセージで）<br><u>やすい</u>くつ{下|した}は、<u>にかい</u>です。', opts:['安い／<br>二階','室い／<br>二会','安い／<br>二会','室い／<br>二階'], a:0, ask:'<u>　　</u>のことばを{漢字|かんじ}でかくと、どれですか。', askId:'Pilih kanji untuk kata yang bergaris bawah.', main:['〜階（フロアガイド）'], sub:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','数の漢字（一〜十）','くつ下'], ex:'「やすい」は「{安|やす}い」、「にかい」は「{二階|にかい}」です。「{室|しつ}」は「{事務室|じむしつ}」の{漢字|かんじ}で、{形|かたち}がにています。「{会|かい}」は「{会社|かいしゃ}」の「かい」で、{読|よ}みが{同|おな}じです。', exId:'👉 やすい = 安い (murah) ・ にかい = 二階 (lantai 2)<br>✅ 安い／二階<br>✕ 室い／二階 → 室（しつ） (事務室（じむしつ）), bentuknya mirip 安（やす）<br>✕ 安い／二会 → 会（かい） (会社（かいしゃ）), bacaannya juga かい<br>✕ 室い／二会 → 室（しつ）・会（かい）: dua-duanya salah'}
+{k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'4{分|ぷん}', items:[
+ {id:'C14', type:'yomi', scene:'Di lantai 1 sebuah gedung, ada kertas ini di dinding.', sceneEn:'', stem:'<u class="target">入口</u>は、<u class="target">二階</u>です。', opts:['いりぐち／にかい','でぐち／にかい','いりぐち／ごかい','でぐち／ごかい'], a:0, main:['入口・出口','数の漢字（一〜十）'], sub:['〜階（フロアガイド）'], ex:'「{入口|いりぐち}は、{二階|にかい}です。」', exId:'✅ いりぐち = pintu masuk ／ にかい = lantai 2<br>✕ でぐち = pintu keluar<br>✕ ごかい = lantai 5'},
+ {id:'C11', scene:'Anda dan Nakamura-san sudah membayar di supermarket. Di dalam ada empat tulisan ini.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ぜんぶ、ありますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、あります。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、{外|そと}に{行|い}きましょう。</span></span>', opts:['入口','非常口','化粧室','出口'], a:3, ask:'どこに{行|い}きますか。', askId:'Kalian pergi ke mana?', main:['入口・出口'], sub:['非常口','化粧室'], ex:'「{外|そと}に{行|い}きましょう。」→ {出口|でぐち}', exId:'👉 外（そと） = luar<br>✅ 出口（でぐち） = pintu keluar<br>✕ 入口（いりぐち） = pintu masuk<br>✕ 非常口（ひじょうぐち） = pintu darurat<br>✕ 化粧室（けしょうしつ） = toilet'},
+ {id:'C18', scene:'Anda membaca ulasan baju di toko online.', sceneEn:'', stem:'★★★★☆<br>この{服|ふく}、1,000{円|えん}です。とても（　　）です。でも、ちょっと{大|おお}きいです。', opts:['高い','安い','早い','広い'], a:1, main:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）'], sub:['服'], ex:'「この{服|ふく}、1,000{円|えん}です。とても{安|やす}いです。」', exId:'✅ 安（やす）い = murah<br>✕ 高（たか）い = mahal<br>✕ 早（はや）い = pagi, awal<br>✕ 広（ひろ）い = luas'},
+ {id:'C12', scene:'Di depan toko. Pintunya tidak terbuka. Sam-san belum bisa membaca kanji.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">え？　このドア、だめですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">サムさん、ここを{見|み}てください。「<u class="target">引</u>」ですよ。（　　）ください。</span></span><br><span style="display:inline-flex"><span style="flex:none">サム：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、わかりました。ありがとうございます。</span></span>', opts:['おして','まって','ひいて','とまって'], a:2, main:['押す・引く・開・閉（はり紙）'], sub:[], ex:'「『{引|ひ}く』ですよ。{引|ひ}いてください。」', exId:'✅ 引（ひ）いて = tarik<br>✕ おして = dorong<br>✕ まって = tunggu<br>✕ とまって = berhenti'},
+ {id:'C16', scene:'Di depan rumah makan. Anda hanya punya 400 yen. Ini papan menu tulisan tangan.', sceneEn:'', stem:'🍜 メニュー', opts:['カレー　六百円','てんぷら　八百円','さしみ　五百円','うどん　三百円'], a:3, ask:'{何|なに}を{食|た}べますか。', askId:'Anda makan apa?', main:['数の漢字（一〜十）'], sub:['うどん・カレー'], ex:'うどん　{三百円|さんびゃくえん}', exId:'👉 cari yang 400 yen atau kurang<br>✅ 三百円（さんびゃくえん） = 300 yen<br>✕ 五百円（ごひゃくえん） = 500 yen<br>✕ 六百円（ろっぴゃくえん） = 600 yen<br>✕ 八百円（はっぴゃくえん） = 800 yen'},
+ {id:'C15', type:'yomi', scene:'Di pintu sebuah rumah makan kecil ada kertas tulisan tangan.', sceneEn:'', stem:'<u class="target">四月</u>から、{夜|よる}は<u class="target">九時</u>までです。', opts:['しちがつ／くじ','しがつ／しちじ','しがつ／くじ','しちがつ／しちじ'], a:2, main:['数の漢字（一〜十）'], sub:[], ex:'「{四月|しがつ}から、{夜|よる}は{九時|くじ}までです。」', exId:'✅ しがつ（四月） = April ／ くじ（九時） = jam 9<br>✕ しちがつ（七月） = Juli<br>✕ しちじ（七時） = jam 7<br>📝 四階（よんかい）, tetapi 四月（しがつ）'},
+ {id:'C17', scene:'Jam 7 malam di みなとスーパー. Anda mendengar pengumuman ini, lalu mencari stikernya.', sceneEn:'', stem:'🔊「いまから、おべんとうが、さんわりびきです。」', opts:['半額','三割引','30円引','300円引'], a:1, ask:'どのシールですか。', askId:'Stiker yang mana?', main:['割引・半額'], sub:['〜円均一・〜円引・〜％引','お弁当'], ex:'さんわりびき：{三割引|さんわりびき}', exId:'✅ 三割引（さんわりびき） = potongan 30%<br>✕ 半額（はんがく） → bunyinya はんがく<br>✕ 30円引（えんびき） = potongan 30 yen<br>✕ 300円引（えんびき） = potongan 300 yen'},
+ {id:'C13', scene:'Di kereta yang berhenti. Pintunya terbuka, Anda kedinginan. Di pintu ada dua tombol.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">🚃 ドアのボタン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere"><u class="target">開</u>　<u class="target">閉</u></span></span>', opts:['「閉」を押します。','「開」を押します。','「閉」を引きます。','「開」を引きます。'], a:0, ask:'あなたは、どうしますか。', askId:'Apa yang Anda lakukan?', main:['押す・引く・開・閉（はり紙）'], sub:[], ex:'「『{閉|と}じる』を{押|お}します。」', exId:'👉 押（お）します = menekan (tombol)<br>✅ 閉 = tutup: 閉（と）じる<br>✕ 開 = buka: 開（ひら）く<br>✕ 引（ひ）きます = menarik<br>📝 Ada kereta yang pintunya dibuka-tutup dengan tombol.'}
 ]},
-{k:'D', title:'文法', en:'Tata bahasa', min:'5{分|ふん}', items:[
- {id:'D1', scene:'Di mal. Anda bertanya kepada pegawai.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{延長|えんちょう}コード（　ア　）ほしいんですが、（　イ　）ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">5{階|かい}です。エレベーターは、あちらです。</span></span>', opts:['ア　を<br>イ　{何階|なんがい}','ア　が<br>イ　いくら','ア　が<br>イ　{何階|なんがい}','ア　を<br>イ　いくら'], a:2,
-  main:['Nがほしいんですが（どこで買えますか・何階ですか）'], sub:['〜階（フロアガイド）','延長コード','エレベーター'],
-  ex:'「{延長|えんちょう}コードがほしいんですが、{何階|なんがい}ですか」', exId:'👉 ア：ほしい → が ／ イ：5階（かい）です → lantai<br>✅ ア　が／イ　何階（なんがい）<br>✕ ア　を → ほしい: が, bukan を<br>✕ イ　いくら → harga ≠ 5階（かい）<br>📝 5階（かい） = lantai 5'},
- {id:'D2', scene:'Anda berbelanja pakaian di mal bersama teman. Teman melihat sebuah rok.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{見|み}て。このスカート、（　ア　）！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{本当|ほんとう}！（　イ　）スカートですね。</span></span>', opts:['ア　すてきな<br>イ　おしゃれな','ア　すてき<br>イ　おしゃれ','ア　すてきな<br>イ　おしゃれ','ア　すてき<br>イ　おしゃれな'], a:3,
-  main:['〜ですね／〜！（感想）'], sub:['それに・でも・本当！','店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）'],
-  ex:'「このスカート、すてき！」「おしゃれなスカートですね」', exId:'✅ ア　すてき (seruan)／イ　おしゃれな (+ スカート)<br>✕ ア　すてきな… → ア: seruan: tanpa な<br>✕ …イ　おしゃれ → イ: + スカート → な<br>✕ ア　すてきな／イ　おしゃれ → ア・イ ✕'},
- {id:'D3', scene:'Di toko payung. Anda sedang memegang sebuah payung. Pegawai toko berbicara kepada Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">その{傘|かさ}、かわいいですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）{傘|かさ}ですか。いくらですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）は、1,800{円|えん}です。</span></span>', opts:['ア　この<br>イ　それ','ア　その<br>イ　それ','ア　この<br>イ　これ','ア　これ<br>イ　それ'], a:0,
-  main:['これ・それ・あれ／この・その・あの'], sub:[],
-  ex:'「この{傘|かさ}ですか」「それは、1,800{円|えん}です」', exId:'👉 傘（かさ） di tangan Anda (dekat Anda)<br>✅ ア　この／イ　それ<br>✕ ア　その／イ　それ → ア: dekat Anda: この<br>✕ ア　この／イ　これ → イ: bagi pegawai, dekat Anda: それ<br>✕ ア　これ／イ　それ → これ + kata benda ✕'},
- {id:'D4', type:'input', scene:'Anda dan teman melihat-lihat sepatu di toko.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{友|とも}だち：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このくつ、3,000{円|えん}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。あまり（　　　　）ですね。それに、かっこいいですね。</span></span>', accept:['高くない','たかくない','高くないです','たかくないです'], ask:'（　）に{入|はい}ることばを{考|かんが}えて、{書|か}きましょう。', askId:'Pikirkan sendiri kata yang cocok untuk bagian kosong, lalu tulis.', hint:'「3,000{円|えん}」「あまり」「それに」に{気|き}をつけましょう。',
-  main:['〜ですね／〜！（感想）'], sub:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','それに・でも・本当！'],
-  ex:'「あまり{高|たか}くないですね」<br>{高|たか}いです → あまり{高|たか}くないです', exId:'👉 あまり + negatif ／ それに + かっこいい (baik)<br>✅ 高（たか）くない(です)<br>✕ 安（やす）くない → kurang baik ≠ それに、かっこいい<br>✕ 高（たか）いじゃない → ○ 高（たか）くない'},
- {id:'D5', scene:'Di kamar asrama.', sceneEn:'', stem:'お{菓子|かし}が6{個|こ}あります。{3人|さんにん}で、（　　）{食|た}べましょう。', opts:['3{個|こ}ずつ','2{個|こ}ずつ','6{個|こ}ずつ'], a:1,
-  main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['お菓子'],
-  ex:'「{3人|さんにん}で、2{個|こ}ずつ{食|た}べましょう」<br>2{個|こ}×{3人|さんにん}＝6{個|こ}', exId:'👉 6個（こ） ÷ 3人（にん） = 2<br>✅ 2個（こ）ずつ<br>✕ 3個（こ）ずつ → perlu 9個（こ）<br>✕ 6個（こ）ずつ → perlu 18個（こ）<br>📝 ずつ = masing-masing ~'},
- {id:'D6', type:'input', scene:'Di toko tas. Anda menanyakan harga sebuah tas kepada pegawai.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。そのバッグ、いくらですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　　）ですか。3,500{円|えん}です。</span></span>', accept:['これ','このバッグ','こちら','こちらのバッグ'], answers:['これ','このバッグ'], ask:'（　）に{入|はい}ることばを{考|かんが}えて、{書|か}きましょう。{答|こた}えは、1つではありません。', askId:'Pikirkan sendiri kata yang cocok untuk bagian kosong, lalu tulis. Jawabannya bisa lebih dari satu.', hint:'バッグは、だれの{近|ちか}くにありますか。',
-  main:['これ・それ・あれ／この・その・あの'], sub:[],
-  ex:'「これですか」「このバッグですか」<br>あなた：その ↔ {店|みせ}の{人|ひと}：これ／この', exId:'👉 そのバッグ → dekat pegawai<br>✅ これ・このバッグ<br>✕ それ → bagi pegawai: dekat Anda<br>✕ この → + kata benda (このバッグ)<br>📝 こちら (sopan) juga benar'}
+{k:'D', title:'文法', en:'Tata bahasa', min:'4{分|ぷん}', items:[
+ {id:'D1', scene:'Di meja informasi mal, lantai 1.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{延長|えんちょう}コード（　ア　）ほしいんですが、（　イ　）ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">よんかいでございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エレベーターは、どこにありますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あちらです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。</span></span>', opts:['ア　を<br>イ　{何階|なんがい}','ア　が<br>イ　いくら','ア　が<br>イ　{何階|なんがい}','ア　を<br>イ　いくら'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['Nがほしいんですが（どこで買えますか・何階ですか）'], sub:['〜階（フロアガイド）','延長コード','エレベーター'], ex:'「{延長|えんちょう}コードがほしいんですが、{何階|なんがい}ですか？」', exId:'👉 (benda) + が + ほしいんですが<br>✅ ア が ／ イ 何階（なんがい） (lantai)<br>✕ ア を → ほしい tidak memakai を<br>✕ イ いくら → jawabannya harga<br>📝 延長（えんちょう）コード = kabel ekstensi'},
+ {id:'D13', scene:'Jam istirahat di kantor. Anda berasal dari Surabaya.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デシさん、{来週|らいしゅう}、スラバヤに{行|い}きます。バティックのシャツがほしいです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。{大|おお}きいモール（　ア　）{買|か}えますよ。でも、{小|ちい}さいお{店|みせ}（　イ　）いいですよ。{安|やす}いです。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。ありがとうございます！</span></span>', opts:['ア　で<br>イ　が','ア　に<br>イ　が','ア　で<br>イ　を','ア　に<br>イ　を'], a:0, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['Nがほしいんですが（どこで買えますか・何階ですか）'], sub:['お店','シャツ'], ex:'「{大|おお}きいモールで{買|か}えますよ。でも、{小|ちい}さいお{店|みせ}がいいですよ。」', exId:'👉 …で買（か）えます ／ …がいいですよ<br>✅ ア で = di ~<br>✅ イ が → …がいい = lebih baik ~<br>✕ ア に → に dipakai dengan あります<br>✕ イ を → いい tidak memakai を<br>📝 バティック = batik'},
+ {id:'D14', scene:'Di toko daging. Anda perlu 300 gram daging sapi untuk kari.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　　）、ください。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{少々|しょうしょう}お{待|ま}ちください。……お{会計|かいけい}、1,200{円|えん}になります。</span></span>', opts:['300グラムを{牛肉|ぎゅうにく}','{牛肉|ぎゅうにく}を300グラム','300グラムが{牛肉|ぎゅうにく}','{牛肉|ぎゅうにく}が300グラム'], a:1, main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['肉・牛肉'], ex:'「{牛肉|ぎゅうにく}を300グラム、ください。」', exId:'👉 (barang)を(jumlah)、ください<br>✅ 牛肉（ぎゅうにく）を300グラム<br>✕ …が… → ください memakai を (ほしい memakai が)<br>✕ 300グラムを… → urutannya terbalik<br>💡 牛肉（ぎゅうにく） = daging sapi'},
+ {id:'D12', scene:'Jam istirahat di kantor. Nakamura-san membawa kue.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">みなさん、お{菓子|かし}がありますよ。12{個|こ}です。4{人|にん}ですね。じゃあ、（　　）、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、ありがとうございます。いただきます。</span></span>', opts:['ずつ3{個|こ}','4{個|こ}ずつ','ずつ4{個|こ}','3{個|こ}ずつ'], a:3, main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['お菓子'], ex:'「3{個|こ}ずつ、どうぞ。」', exId:'👉 (jumlah) + ずつ = masing-masing ~<br>✅ 3個（こ）ずつ → 12 ÷ 4 orang<br>✕ 4個（こ）ずつ → perlu 16 buah<br>✕ ずつ3個（こ）, ずつ4個（こ） → ずつ harus sesudah jumlah<br>💡 "masing-masing 3" → 3個（こ）ずつ'},
+ {id:'D2', scene:'Di depan stasiun. Ken-san datang memakai jaket baru.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{見|み}て。{新|あたら}しいジャケット！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、（　ア　）！　（　イ　）ジャケットですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう！</span></span>', opts:['ア　おしゃれな<br>イ　すてきな','ア　おしゃれ<br>イ　すてきな','ア　おしゃれ<br>イ　すてき','ア　おしゃれな<br>イ　すてき'], a:1, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['〜ですね／〜！（感想）'], sub:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','ジャケット'], ex:'「わあ、おしゃれ！　すてきなジャケットですね。」', exId:'👉 di akhir kalimat: tanpa な ／ sebelum kata benda: + な<br>✅ ア おしゃれ！ = modis!<br>✅ イ すてきなジャケット = jaket yang bagus<br>✕ ア おしゃれな！ ／ イ すてきジャケット'},
+ {id:'D3', scene:'Di toko payung. Anda mengambil satu payung. Penjual agak jauh dari Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">その{傘|かさ}、{安|やす}いですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">えっ、（　ア　）{傘|かさ}ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　イ　）は、{今日|きょう}、{半額|はんがく}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、いいですね！</span></span>', opts:['ア　この<br>イ　それ','ア　その<br>イ　それ','ア　この<br>イ　これ','ア　その<br>イ　これ'], a:0, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['これ・それ・あれ／この・その・あの'], sub:['傘','割引・半額'], ex:'「この{傘|かさ}ですか？」「それは、{今日|きょう}、{半額|はんがく}です。」', exId:'👉 payungnya ada di tangan Anda<br>✅ ア この傘（かさ） = payung ini (dekat saya)<br>✅ イ それ = itu (dekat lawan bicara)<br>✕ ア その → kalau dekat penjual<br>✕ イ これ → kalau dekat penjual'},
+ {id:'D11', scene:'Di toko topi. Topinya di rak tinggi, jauh dari Anda dan dari penjual.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　ア　）{帽子|ぼうし}、{見|み}せてください。いくらですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　イ　）は、3,500{円|えん}です。{少々|しょうしょう}お{待|ま}ちください。</span></span>', opts:['ア　あれ<br>イ　あれ','ア　あの<br>イ　あの','ア　あれ<br>イ　あの','ア　あの<br>イ　あれ'], a:3, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['これ・それ・あれ／この・その・あの'], sub:['帽子'], ex:'「あの{帽子|ぼうし}、{見|み}せてください。」「あれは、3,500{円|えん}です。」', exId:'👉 あの + kata benda ／ あれ = tanpa kata benda<br>✅ ア あの帽子（ぼうし） = topi itu (jauh)<br>✅ イ あれは… = yang itu (jauh)<br>✕ ア あれ帽子（ぼうし） ／ イ あのは…<br>📝 見（み）せてください = tolong perlihatkan'}
 ]},
 {k:'E', title:'会話', en:'Percakapan', min:'6{分|ぷん}', items:[
- {id:'E1', scene:'Di toko elektronik. Anda berbicara dengan pegawai.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ドライヤーですね。こちらは、どうですか。2,980{円|えん}です。{安|やす}いですよ。</span></span>', opts:['{安|やす}いドライヤーは、{何階|なんがい}ですか。','このドライヤー、いくらですか。','{安|やす}いドライヤーがほしいんですが……。','かっこいいドライヤーがほしいんですが……。'], a:2,
-  main:['Nがほしいんですが（どこで買えますか・何階ですか）'], sub:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','これ・それ・あれ／この・その・あの','ドライヤー'],
-  ex:'「{安|やす}いドライヤーがほしいんですが……」', exId:'👉 安（やす）いですよ → yang dicari: murah<br>✅ 安（やす）いドライヤーがほしい…<br>✕ …何階（なんがい）ですか。 → lantai<br>✕ このドライヤー、いくら… → belum memilih barang<br>✕ かっこいい… → ≠ 安（やす）いですよ<br>📝 ほしい = ingin'},
- {id:'E2', scene:'Istirahat siang di tempat kerja. Baterai remote AC di kamar asrama Anda habis. Anda bertanya kepada rekan kerja.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{電池|でんち}がほしいんですが、どこで{買|か}えますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{会社|かいしゃ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{駅|えき}の{前|まえ}のスーパーにありますよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{会社|かいしゃ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">4{個|こ}で300{円|えん}ぐらいです。</span></span>', opts:['そうですか。{何階|なんがい}ですか。','そうですか。この{電池|でんち}、いくらですか。','そうですか。スーパーは、{何時|なんじ}までですか。','そうですか。いくらぐらいですか。'], a:3,
-  main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['Nがほしいんですが（どこで買えますか・何階ですか）','これ・それ・あれ／この・その・あの','電池','スーパー'],
-  ex:'「そうですか。いくらぐらいですか」', exId:'👉 4個（こ）で300円（えん）ぐらい → harga<br>✅ そうですか。いくらぐらいですか。<br>✕ …何階（なんがい）ですか。 → lantai<br>✕ …この電池（でんち）、いくら… → 電池（でんち） tidak di sini<br>✕ …何時（なんじ）までですか。 → jam tutup'},
- {id:'E3', scene:'Di toko pakaian. Anda bertanya kepada pegawai.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。あのジャケット、いくらですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あれですか。4,800{円|えん}です。{今日|きょう}は、{半額|はんがく}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>', opts:['{高|たか}いですね。あのジャケット、ください。','{安|やす}いですね。このジャケット、ください。','{安|やす}いですね。あのジャケット、ください。','{高|たか}いですね。このジャケット、ください。'], a:2,
-  main:['これ・それ・あれ／この・その・あの'], sub:['割引・半額','店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','ジャケット'],
-  ex:'「{安|やす}いですね。あのジャケット、ください」', exId:'👉 あれ → jauh ／ 半額（はんがく） → murah<br>✅ 安（やす）いですね。あの…<br>✕ 高（たか）いですね。あの… → murah<br>✕ 安（やす）いですね。この… → jauh: あの<br>✕ 高（たか）いですね。この… → dua-duanya ✕<br>📝 半額（はんがく） = setengah harga'},
- {id:'E4', scene:'Di kasir konbini. Anda membeli bento.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こちら、{温|あたた}めますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）{夜|よる}、{寮|りょう}で{食|た}べます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{袋|ふくろ}は、どうしますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）かばんがありません。</span></span>', opts:['ア　はい、お{願|ねが}いします。<br>イ　だいじょうぶです。','ア　だいじょうぶです。<br>イ　お{願|ねが}いします。','ア　はい、お{願|ねが}いします。<br>イ　お{願|ねが}いします。','ア　だいじょうぶです。<br>イ　だいじょうぶです。'], a:1,
-  main:['コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）'], sub:['袋'],
-  ex:'ア「だいじょうぶです」　イ「お{願|ねが}いします」', exId:'✅ ア　だいじょうぶ／イ　お願（ねが）い…<br>✕ ア　はい…／イ　だいじょうぶ… → terbalik<br>✕ ア・イ はい、… → ア: nanti malam<br>✕ ア・イ だいじょうぶ… → イ: かばんがありません<br>📝 温（あたた）めます = menghangatkan<br>📝 袋（ふくろ） = kantong belanja'},
- {id:'E5', scene:'Di toko kue. Anda berbicara dengan pegawai.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。このお{菓子|かし}とそのお{菓子|かし}、いくらですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">それは1{個|こ}150{円|えん}、これは1{個|こ}200{円|えん}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。ぜんぶで700{円|えん}です。</span></span>', opts:['1{個|こ}ずつ、お{願|ねが}いします。','2{個|こ}、お{願|ねが}いします。','2{個|こ}ずつ、お{願|ねが}いします。','3{個|こ}ずつ、お{願|ねが}いします。'], a:2,
-  main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['これ・それ・あれ／この・その・あの','お菓子'],
-  ex:'「2{個|こ}ずつ、お{願|ねが}いします」<br>150{円|えん}×2＋200{円|えん}×2＝700{円|えん}', exId:'👉 150×2 + 200×2 = 700<br>✅ 2個（こ）ずつ、お願（ねが）いします。<br>✕ 1個（こ）ずつ… → 350円（えん）<br>✕ 3個（こ）ずつ… → 1,050円（えん）<br>✕ 2個（こ）、お願（ねが）い… → yang mana? (tidak jelas)<br>📝 ずつ = masing-masing ~'},
- {id:'E6', scene:'Di kasir konbini.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">880{円|えん}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。こちらにタッチしてください。……ありがとうございました。</span></span>', opts:['スマホでお{願|ねが}いします。','スマホをお{願|ねが}いします。','スマホは、だいじょうぶです。','スマホがほしいんですが……。'], a:0,
-  main:['コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）'], sub:[],
-  ex:'「スマホでお{願|ねが}いします」', exId:'👉 こちらにタッチ (tempelkan) → bayar dengan HP<br>✅ スマホでお願（ねが）いします。<br>✕ スマホをお願（ねが）い… → minta HP<br>✕ スマホは、だいじょうぶです。 → menolak HP<br>✕ スマホがほしいんですが……。 → mencari HP'}
+ {id:'E1', scene:'Di toko elektronik.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{安|やす}いドライヤーですね。こちらは、どうですか？　2,980{円|えん}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、いいですね。</span></span>', opts:['{安|やす}いドライヤーは、{何階|なんがい}ですか？','このドライヤー、いくらですか？','{安|やす}いドライヤーは、だいじょうぶです。','{安|やす}いドライヤーがほしいんですが……。'], a:3, main:['Nがほしいんですが（どこで買えますか・何階ですか）'], sub:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','ドライヤー'], ex:'「すみません。{安|やす}いドライヤーがほしいんですが……。」', exId:'👉 penjual lalu memperlihatkan barang<br>✅ …ほしいんですが…… = saya mencari ~<br>✕ …何階（なんがい）ですか？ → lantai<br>✕ この…、いくらですか？ → harga<br>✕ …だいじょうぶです。 → tidak diperlihatkan'},
+ {id:'E6', scene:'Di kasir toko elektronik.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{会計|かいけい}、9,800{円|えん}になります。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。では、カードを、ここに{入|い}れてください。</span></span>', opts:['カードは、いくらですか？','カードでお{願|ねが}いします。','カードは、だいじょうぶです。','カードがほしいんですが……。'], a:1, main:['コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）'], sub:['カード'], ex:'「カードでお{願|ねが}いします。」', exId:'👉 …で = dengan ~ (cara membayar)<br>✅ カードで… = bayar dengan kartu<br>✕ …いくらですか？ → jawabannya harga<br>✕ …だいじょうぶです。 → tidak jadi pakai kartu<br>✕ …ほしいんですが…… = saya mencari kartu'},
+ {id:'E14', scene:'Anda dan Nakamura-san di toko baju.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このTシャツ、ちょっと{高|たか}いですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですね。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、{本当|ほんとう}ですね。Sサイズですね。</span></span>', opts:['でも、ちょっと{大|おお}きいですね。','でも、ちょっと{小|ちい}さいですね。','それに、ちょっと{小|ちい}さいですね。','それに、ちょっと{大|おお}きいですね。'], a:2, main:['それに・でも・本当！','〜ですね／〜！（感想）'], sub:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）'], ex:'「そうですね。それに、ちょっと{小|ちい}さいですね。」', exId:'👉 mahal + kekecilan: dua-duanya kurang bagus → それに<br>✅ それに、…小（ちい）さいですね。 = lagi pula kecil<br>✕ でも → kalau yang satu bagus, yang satu tidak<br>✕ …大（おお）きいですね。 → ukurannya S'},
+ {id:'E15', scene:'Di kasir toko roti. Rotinya sudah di kasir. Anda mengambil satu kue di sebelah kasir.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。このお{菓子|かし}、いくらですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">150{円|えん}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。パンとお{菓子|かし}で、650{円|えん}になります。</span></span>', opts:['これも、お{願|ねが}いします。','あれも、お{願|ねが}いします。','これは、いいです。','あれは、いいです。'], a:0, main:['買うとき・買わないとき（〜、ください・これもお願いします・いいです）'], sub:['お菓子','これ・それ・あれ／この・その・あの'], ex:'「じゃあ、これも、お{願|ねが}いします。」', exId:'👉 roti + kue = 650円（えん）<br>✅ これも… = yang ini juga<br>✕ あれ… → kuenya di tangan Anda, bukan jauh<br>✕ …は、いいです。 → totalnya bukan 650円（えん）'},
+ {id:'E16', scene:'Di toko buku. Kalendernya di dinding, jauh dari Anda dan dari penjual.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。あのカレンダー、かわいいですね。いくらですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">1,600{円|えん}です。でも、{今日|きょう}は、{半額|はんがく}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、{安|やす}いですね。じゃあ、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。{少々|しょうしょう}お{待|ま}ちください。</span></span>', opts:['これ、ください。','あれ、ください。','これ、どうぞ。','あれ、どうぞ。'], a:1, main:['買うとき・買わないとき（〜、ください・これもお願いします・いいです）','これ・それ・あれ／この・その・あの'], sub:['割引・半額','カレンダー'], ex:'「わあ、{安|やす}いですね。じゃあ、あれ、ください。」', exId:'👉 jauh dari dua-duanya → あれ<br>✅ あれ、ください。 = minta yang itu (jauh)<br>✕ これ → dekat saya<br>✕ どうぞ → untuk memberi, bukan meminta'},
+ {id:'E13', scene:'Di toko elektronik. Anda memegang sebuah kamera.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。このカメラ、いくらですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">それは、48,000{円|えん}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">えっ、48,000{円|えん}ですか。ちょっと{高|たか}いですね……。（　　）すみません。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえいえ。ありがとうございます。</span></span>', opts:['じゃあ、お{願|ねが}いします。','いいですね。','じゃあ、いいです。','もういちど、お{願|ねが}いします。'], a:2, main:['買うとき・買わないとき（〜、ください・これもお願いします・いいです）'], sub:['カメラ'], ex:'「ちょっと{高|たか}いですね……。じゃあ、いいです。すみません。」', exId:'👉 terlalu mahal → tidak jadi<br>✅ じゃあ、いいです。 = tidak usah<br>✕ じゃあ、お願（ねが）いします。 → jadi membeli<br>✕ いいですね。 = bagus, ya<br>✕ もういちど… = tolong ulangi'},
+ {id:'E12', scene:'Di kasir toko kue, giliran Anda. Anda dan tiga teman mau makan kue di asrama.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{次|つぎ}の{方|かた}、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。フォークは、いくつ、おつけしますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">かしこまりました。</span></span>', opts:['ア　ありがとうございました。<br>イ　4つ、お{願|ねが}いします。','ア　お{願|ねが}いします。<br>イ　4つ、おつけします。','ア　ありがとうございました。<br>イ　4つ、おつけします。','ア　お{願|ねが}いします。<br>イ　4つ、お{願|ねが}いします。'], a:3, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）'], sub:['フォーク'], ex:'「お{願|ねが}いします。」「4つ、お{願|ねが}いします。」', exId:'👉 pembeli memakai お願（ねが）いします<br>✅ ア お次（つぎ）の方（かた） = berikutnya<br>✅ イ フォーク = garpu<br>✕ ア ありがとうございました。 → di akhir<br>✕ イ …おつけします。 → kata petugas'},
+ {id:'E11', scene:'Di kantor. Sato-san memakai casing HP baru.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{佐藤|さとう}さん、そのスマホケース、かっこいいですね。{私|わたし}も、ほしいです。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。{駅|えき}の{前|まえ}のショッピングモールの4{階|かい}にありますよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">2,000{円|えん}ですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。ありがとうございます。</span></span>', opts:['ア　どこで{買|か}えますか？<br>イ　いくらぐらいですか？','ア　いつ{買|か}えますか？<br>イ　いくらぐらいですか？','ア　どこで{買|か}えますか？<br>イ　{何時|なんじ}までですか？','ア　いつ{買|か}えますか？<br>イ　{何時|なんじ}までですか？'], a:0, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['Nがほしいんですが（どこで買えますか・何階ですか）','数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['スマホケース','ショッピングモール'], ex:'ア「どこで{買|か}えますか？」　イ「いくらぐらいですか？」', exId:'👉 jawaban Sato-san: tempat ／ harga<br>✅ ア どこで…？ = di mana?<br>✅ イ いくらぐらい…？ = kira-kira berapa?<br>✕ ア いつ…？ = kapan?<br>✕ イ 何時（なんじ）まで…？ → jawabannya jam'},
+ {id:'E4', scene:'Malam hari, sesudah bekerja, di kasir minimarket. Anda membeli bento.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こちら、{温|あたた}めますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）{寮|りょう}で{温|あたた}めます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{袋|ふくろ}は、どうしますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{袋|ふくろ}は、5{円|えん}になります。</span></span>', opts:['ア　はい、お{願|ねが}いします。<br>イ　だいじょうぶです。','ア　だいじょうぶです。<br>イ　お{願|ねが}いします。','ア　はい、お{願|ねが}いします。<br>イ　お{願|ねが}いします。','ア　だいじょうぶです。<br>イ　だいじょうぶです。'], a:1, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）'], sub:['袋','お弁当'], ex:'ア「だいじょうぶです。{寮|りょう}で{温|あたた}めます。」　イ「お{願|ねが}いします。」', exId:'👉 温（あたた）めます = memanaskan<br>✅ ア だいじょうぶです。 = tidak usah<br>✅ イ お願（ねが）いします。 = ya, minta<br>✕ ア はい、… → dipanaskan sekarang<br>✕ イ だいじょうぶです。 → tanpa kantong<br>📝 袋（ふくろ） = kantong'}
 ]},
-{k:'F', title:'読む', en:'Membaca', min:'10{分|ぷん}', items:[
- {id:'F1', passage:'hikari', stem:'この{帽子|ぼうし}は、{今日|きょう}、いくらですか。', opts:['2,500{円|えん}','2,000{円|えん}','500{円|えん}','1,250{円|えん}'], a:1,
-  main:['割引・半額'], sub:['数と値段（いくら・何個・〜個・〜g・〜ずつ）','帽子','ショッピングモール'],
-  ex:'「3{階|かい}の{帽子|ぼうし}の{店|みせ}は、{今日|きょう}、ぜんぶ2{割引|わりびき}です」「いつもは2,500{円|えん}です」<br>2,500{円|えん}の2{割|わり}は500{円|えん} → 2,000{円|えん}', exId:'👉 帽子（ぼうし）：2割引（わりびき） (diskon 20%)・いつもは2,500円（えん）<br>✅ 2,500 − 500 = 2,000円（えん）<br>✕ 2,500円（えん） → harga biasa<br>✕ 500円（えん） → besar diskon<br>✕ 1,250円（えん） → 半額（はんがく）<br>📝 いつも = biasanya'},
- {id:'F2', passage:'hikari', stem:'ヌルさんは、{何|なに}がほしいですか。', short:false, opts:['{帽子|ぼうし}と{仕事|しごと}のくつがほしいです。','ドライヤーと{仕事|しごと}のくつがほしいです。','くつ{下|した}とドライヤーがほしいです。','{帽子|ぼうし}とドライヤーがほしいです。'], a:3,
-  main:['Nがほしいんですが（どこで買えますか・何階ですか）'], sub:['帽子','ドライヤー'],
-  ex:'「この{帽子|ぼうし}、かわいい！……ほしいです！」「わたしは、ドライヤーもほしいです」', exId:'👉 ヌル：帽子（ぼうし）・ドライヤーもほしい<br>✅ 帽子（ぼうし）とドライヤー…<br>✕ 帽子（ぼうし）と…くつ・ドライヤーと…くつ → くつ: アグス<br>✕ くつ下（した）と… → tidak tertulis<br>📝 帽子（ぼうし） = topi / ほしい = ingin'},
- {id:'F3', passage:'hikari', stem:'ヌルさんとアグスさんは、あとで、{何階|なんがい}に{行|い}きますか。', opts:['4{階|かい}です。','3{階|かい}です。','5{階|かい}です。','2{階|かい}です。'], a:0,
-  main:['〜階（フロアガイド）'], sub:['Nがほしいんですが（どこで買えますか・何階ですか）','ショッピングモール'],
-  ex:'「アグスさんは、{仕事|しごと}のくつがほしいです。あとで、いっしょにくつの{店|みせ}に{行|い}きます」<br>フロアガイド：4{階|かい}　スポーツ・くつ', exId:'👉 アグス：仕事（しごと）のくつ → くつの店（みせ）<br>✅ 4階（かい）です。 (スポーツ・くつ)<br>✕ 3階（かい）…・5階（かい）…・2階（かい）… → bukan くつ<br>📝 あとで = nanti / くつ = sepatu'},
- {id:'F4', passage:'hikari', ask:'Anda menulis komentar di SNS Nur. Pilih komentar yang cocok untuk bagian kosong.', askId:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>', short:false, opts:['かわいいドライヤーですね！それに、{安|やす}いですね。','かわいい{帽子|ぼうし}ですね！でも、ちょっと{高|たか}いですね。','かわいい{帽子|ぼうし}ですね！それに、{安|やす}いですね。','かっこいいくつですね！それに、{安|やす}いですね。'], a:2,
-  main:['〜ですね／〜！（感想）','それに・でも・本当！'], sub:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','帽子'],
-  ex:'「かわいい{帽子|ぼうし}ですね！それに、{安|やす}いですね」', exId:'✅ かわいい帽子（ぼうし）…それに、安（やす）い (murah)…<br>✕ …ドライヤー… → ちょっと高（たか）い<br>✕ …でも、ちょっと高（たか）い… → 安（やす）いですね<br>✕ かっこいいくつ… → アグスさん, nanti<br>📝 かわいい = imut, manis'},
- {id:'F5', passage:'hikari', stem:'{電池|でんち}とくつ{下|した}がほしいです。ひかりショッピングモールの{何階|なんがい}と{何階|なんがい}に{行|い}きますか。', opts:['5{階|かい}と4{階|かい}です。','4{階|かい}と2{階|かい}です。','5{階|かい}と3{階|かい}です。','5{階|かい}と2{階|かい}です。'], a:3,
-  main:['〜階（フロアガイド）'], sub:['Nがほしいんですが（どこで買えますか・何階ですか）','電池','くつ下'],
-  ex:'フロアガイド：5{階|かい}　{電池|でんち}／2{階|かい}　くつ{下|した}', exId:'👉 電池（でんち） (baterai) 5階（かい）・くつ下（した） (kaus kaki) 2階（かい）<br>✅ 5階（かい）と2階（かい）です。<br>✕ 5階（かい）と4階（かい）・4階（かい）と2階（かい） → 4階（かい）: くつ<br>✕ 5階（かい）と3階（かい） → 3階（かい）: 帽子（ぼうし）など'},
- {id:'F6', passage:'wakaba', stem:'{今|いま}、{午後|ごご}3{時|じ}です。お{菓子|かし}とパン、3{個|こ}ずつください。ぜんぶでいくらですか。', opts:['270{円|えん}','810{円|えん}','630{円|えん}','450{円|えん}'], a:1,
-  main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['割引・半額','お菓子','スーパー'],
-  ex:'お{菓子|かし}：150{円|えん}×3＝450{円|えん}<br>パン：120{円|えん}×3＝360{円|えん}<br>ぜんぶで810{円|えん}', exId:'👉 午後（ごご） (siang/sore) 3時（じ） → belum 半額（はんがく）<br>✅ 150×3 + 120×3 = 810円（えん）<br>✕ 270円（えん） → 1個（こ）ずつ<br>✕ 630円（えん） → パン 半額（はんがく）<br>✕ 450円（えん） → お菓子（かし）だけ<br>📝 ずつ = masing-masing ~'},
- {id:'F7', passage:'wakaba', stem:'{今|いま}、{夜|よる}8{時|じ}です。{肉|にく}300gと、パン2{個|こ}、ください。{袋|ふくろ}も1{枚|まい}、お{願|ねが}いします。ぜんぶでいくらですか。', opts:['995{円|えん}','495{円|えん}','500{円|えん}','620{円|えん}'], a:2,
-  main:['割引・半額'], sub:['数と値段（いくら・何個・〜個・〜g・〜ずつ）','袋','スーパー'],
-  ex:'{肉|にく}：250{円|えん}×3＝750{円|えん} → {半額|はんがく}で375{円|えん}<br>パン：120{円|えん}×2＝240{円|えん} → {半額|はんがく}で120{円|えん}<br>{袋|ふくろ}：5{円|えん}<br>ぜんぶで500{円|えん}', exId:'👉 20:00 → パン・肉（にく） (daging): 半額（はんがく） (setengah)<br>✅ 375 + 120 + 5 = 500円（えん）<br>✕ 995円（えん） → tanpa 半額（はんがく）<br>✕ 495円（えん） → tanpa 袋（ふくろ）<br>✕ 620円（えん） → パン 240<br>📝 袋（ふくろ） = kantong belanja'}
+{k:'F', title:'読む', en:'Membaca', min:'7{分|ふん}', items:[
+ {id:'F11', passage:'sale', scene:'Anda mau membeli kemeja untuk ayah Anda.', sceneEn:'', stem:'シャツは、{何|なん}％{引|びき}ですか。', opts:['20％{引|びき}','40％{引|びき}','10％{引|びき}','50％{引|びき}'], a:1, main:['割引・半額'], sub:['シャツ','〜階（フロアガイド）','紳士服','婦人服','家電・暮らし','本・文房具','食品'], ex:'3{階|かい}：シャツ　{四割引|よんわりびき}', exId:'👉 一割（いちわり） = 10％<br>✅ 四割引（よんわりびき） = 40％引（びき）<br>✕ 20％引（びき）, 10％引（びき）, 50％引（びき） → bukan kemeja<br>📝 紳士服（しんしふく） = baju pria'},
+ {id:'F12', passage:'sale', scene:'Di mal ini ada tas yang harga biasanya 6.000 yen. Anda datang tanggal 20 Desember.', sceneEn:'', stem:'6,000{円|えん}のかばんは、{今|いま}、いくらですか。', opts:['5,400{円|えん}','3,600{円|えん}','3,000{円|えん}','4,800{円|えん}'], a:2, main:['割引・半額'], sub:['かばん','〜円均一・〜円引・〜％引'], ex:'かばん　{半額|はんがく}：6,000{円|えん} → 3,000{円|えん}', exId:'👉 lihat baris かばん (2階（かい）)<br>✅ 半額（はんがく） = setengah harga → 3,000円（えん）<br>✕ 5,400円（えん）, 3,600円（えん）, 4,800円（えん） → potongan untuk barang lain'},
+ {id:'F13', passage:'bento', scene:'Anda melihat tulisan Mai-san ini.', sceneEn:'', stem:'{犬|いぬ}のお{弁当箱|べんとうばこ}は、{今日|きょう}、いくらですか。', opts:['2,400{円|えん}','3,000{円|えん}','1,500{円|えん}','2,980{円|えん}'], a:0, main:['割引・半額'], sub:['お弁当箱'], ex:'「いつもは、3,000{円|えん}です。{今日|きょう}は、{二割引|にわりびき}です。」', exId:'👉 二割引（にわりびき） = potongan 20%<br>✅ 3.000 − 600 = 2.400 yen<br>✕ 3,000円（えん） → harga biasa<br>✕ 1,500円（えん） → itu 半額（はんがく）<br>✕ 2,980円（えん） → itu potongan 20 yen<br>📝 お弁当箱（べんとうばこ） = kotak bekal'},
+ {id:'F14', passage:'bento', scene:'Bagaimana kotak bekal bergambar anjing itu menurut Mai-san?', sceneEn:'', stem:'{犬|いぬ}のお{弁当箱|べんとうばこ}は、どうですか。', opts:['かわいいです。それに、{大|おお}きいです。','{大|おお}きいです。でも、{高|たか}いです。','かわいいです。でも、{高|たか}いです。','かわいいです。でも、{小|ちい}さいです。'], a:3, main:['それに・でも・本当！','〜ですね／〜！（感想）'], sub:['店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','お弁当箱'], ex:'「とてもかわいいです！」「でも、ちょっと{小|ちい}さいです。」', exId:'👉 baca juga bagian sesudah でも<br>✅ かわいいです。でも、小（ちい）さいです。 = lucu, tetapi kecil<br>✕ 大（おお）きい, 高（たか）い → itu kotak yang 5.000 yen'},
+ {id:'F17', passage:'chat', scene:'Sam-san mau membelikan barang untuk Anda (Ali).', sceneEn:'', stem:'アリさんは、{何|なに}がほしいですか。', opts:['{牛肉|ぎゅうにく}と{卵|たまご}','{牛肉|ぎゅうにく}とお{菓子|かし}','{卵|たまご}とお{菓子|かし}','{牛肉|ぎゅうにく}と{卵|たまご}とお{菓子|かし}'], a:1, main:['Nがほしいんですが（どこで買えますか・何階ですか）','コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）'], sub:['肉・牛肉','卵','お菓子','冷蔵庫'], ex:'「{卵|たまご}は、だいじょうぶです。{冷蔵庫|れいぞうこ}に、たくさんあります。」', exId:'👉 だいじょうぶです = tidak usah<br>✅ 牛肉（ぎゅうにく） → お願（ねが）いします ／ お菓子（かし） → ほしいです<br>✕ 卵（たまご） → di kulkas masih banyak<br>📝 冷蔵庫（れいぞうこ） = kulkas'},
+ {id:'F16', passage:'chat', scene:'Sam-san membeli daging sapi pesanan Anda (Ali), sesuai isi chat ini.', sceneEn:'', stem:'{牛肉|ぎゅうにく}は、いくらですか。', opts:['1,200{円|えん}','300{円|えん}','840{円|えん}','900{円|えん}'], a:3, main:['割引・半額','数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['肉・牛肉','〜円均一・〜円引・〜％引'], ex:'「19:00から、300{円引|えんびき}！」：1,200{円|えん} → 900{円|えん}', exId:'👉 Sam-san menunggu sampai jam 7 malam<br>✅ 300円引（えんびき） = potongan 300 yen → 900円（えん）<br>✕ 1,200円（えん） → sebelum jam 7<br>✕ 300円（えん） → itu potongannya<br>✕ 840円（えん） → itu 三割引（さんわりびき）'},
+ {id:'F18', passage:'chat', scene:'Sam-san juga mengambil camilan untuk dirinya dan Anda (Ali).', sceneEn:'', stem:'お{菓子|かし}は、ぜんぶで、{何個|なんこ}ですか。', opts:['2{個|こ}','10{個|こ}','4{個|こ}','8{個|こ}'], a:2, main:['数と値段（いくら・何個・〜個・〜g・〜ずつ）'], sub:['お菓子'], ex:'「{2人|ふたり}で、2{個|こ}ずつ」：2{個|こ}×2＝4{個|こ}', exId:'👉 2個（こ）ずつ = masing-masing 2 buah<br>✅ 2 buah × 2 orang = 4 buah<br>✕ 2個（こ） → hanya untuk 1 orang<br>✕ 10個（こ） → itu telur (卵（たまご）)<br>✕ 8個（こ） → untuk 4 orang'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];
 
 const WRITE = {
-  main:['〜ですね／〜！（感想）','〜階（フロアガイド）'], sub:['それに・でも・本当！','数と値段（いくら・何個・〜個・〜g・〜ずつ）','これ・それ・あれ／この・その・あの'],
-  jp:'{寮|りょう}の{友|とも}だちのSNSです。「{新|あたら}しいかばんがほしいんですが、どこで{買|か}えますか？」<br>コメントを{書|か}きましょう。',
-  en:'Ini tulisan teman asrama Anda di media sosial: "Saya ingin tas baru. Di mana saya bisa membelinya?" Tulislah komentar untuknya.',
-  sub:'{店|みせ}の{名前|なまえ}と{場所|ばしょ}を{書|か}きましょう。{何階|なんがい}ですか。いくらですか。どうですか。「〜ですね」「それに」も{使|つか}いましょう。', subId:'Tulis nama toko dan tempatnya. Di lantai berapa? Berapa harganya? Bagaimana barangnya? Pakai juga 〜ですね dan それに.',
-  checks:['{店|みせ}の{名前|なまえ}と{場所|ばしょ}（れい：{駅|えき}の{前|まえ}の、ひかりショッピングモール）','{何階|なんがい}（れい：かばんの{店|みせ}は、3{階|かい}です）','いくら（れい：3,000{円|えん}です）','どうですか（れい：かわいいですね）','「それに」'],
-  model:'{駅|えき}の{前|まえ}の、ひかりショッピングモールがいいですよ。かばんの{店|みせ}は、3{階|かい}です。<br>このかばん、かわいいですね。3,000{円|えん}です。{安|やす}いですね。それに、{大|おお}きいですよ。<br>{今度|こんど}、いっしょに{行|い}きませんか。'
+  main:['Nがほしいんですが（どこで買えますか・何階ですか）','〜階（フロアガイド）'], sub:['それに・でも・本当！','数と値段（いくら・何個・〜個・〜g・〜ずつ）','割引・半額','お店'],
+  jp:'アウンさんに、いいプレゼントとお{店|みせ}を{書|か}きましょう。',
+  en:'Aung-san, teman Anda di kelas bahasa Jepang, sedang mencari hadiah untuk adik perempuannya. Balas pesannya, supaya dia tahu barang apa yang bagus dan harus pergi ke mana. Barang, toko, dan harganya boleh Anda karang sendiri.',
+  sub:'💬 アウン：「1{月|がつ}{10日|とおか}は、{妹|いもうと}の{誕生日|たんじょうび}です。{妹|いもうと}は、アニメが{大好|だいす}きです。プレゼントは、{何|なに}がいいですか？　3,000{円|えん}ぐらいの{物|もの}がいいです。どこで{買|か}えますか？」', subId:'💬 Aung-san: "Tanggal 10 Januari adik perempuan saya ulang tahun. Dia suka sekali anime. Hadiahnya sebaiknya apa? Saya cari yang kira-kira 3.000 yen. Bisa dibeli di mana?"',
+  checks:['barangnya: 「〜がいいですよ」','toko dan lantainya: 「〜の〜{階|かい}で{買|か}えますよ」','seperti apa: 「〜いです」 / 「〜です」, ditambah 「それに」','harganya: 「〜{円|えん}です」','gaya sopan (です・ます)'],
+  model:'アウンさん、こんにちは。<br>アニメのTシャツがいいですよ。さくらデパートの5{階|かい}で{買|か}えますよ。<br>とてもかわいいです。それに、{今|いま}、{半額|はんがく}です。いつもは5,000{円|えん}です。でも、{今|いま}は2,500{円|えん}ですよ。<br>{日曜日|にちようび}、いっしょにお{店|みせ}に{行|い}きませんか？'
 };
 
  
  
 const LEX = {
-  sanshutsu:['Nがほしいんですが（どこで買えますか・何階ですか）','〜ですね／〜！（感想）','これ・それ・あれ／この・その・あの','数と値段（いくら・何個・〜個・〜g・〜ずつ）','コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）','店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','それに・でも・本当！','割引・半額','〜階（フロアガイド）','入口・出口','押す・引く・開・閉（はり紙）','数の漢字（一〜十）','漢字のことば（意味と用法）'],
-  rikai:['ショッピングモール','スーパー','エレベーター','ドライヤー','延長コード','電池','帽子','くつ下','ジャケット','お菓子','袋'],
-  taishogai:['ヌル・アグス（まとめの人）','ひかりショッピングモール・わかばスーパー（まとめの店）','読解文だけの語（来ています・今度にします・レストラン・スポーツ）']
+  sanshutsu:['Nがほしいんですが（どこで買えますか・何階ですか）','〜ですね／〜！（感想）','これ・それ・あれ／この・その・あの','数と値段（いくら・何個・〜個・〜g・〜ずつ）','コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）','店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）','それに・でも・本当！','割引・半額','〜階（フロアガイド）','入口・出口','押す・引く・開・閉（はり紙）','数の漢字（一〜十）','店のことば（コンビニ・デパート・お店）','買い物のことば（電池・しょうゆ・カレンダー・服）','買うとき・買わないとき（〜、ください・これもお願いします・いいです）','〜とか'],
+  rikai:['ショッピングモール','スーパー','エレベーター','ドライヤー','延長コード','電池','帽子','くつ下','お菓子','袋','ネクタイ','コンビニ','デパート','お店','100円ショップ','ドラッグストア','しょうゆ','カレンダー','服','紳士服','婦人服','家電・暮らし','本・文房具','食品','かばん','シャツ','傘','カメラ','お弁当','お弁当箱','スマホケース','ジャケット','おもしろい','フォーク','充電器','リモコン','砂糖','牛乳','卵','肉・牛肉','カード','化粧室','非常口','〜円均一・〜円引・〜％引','うどん・カレー','冷蔵庫'],
+  taishogai:['アリ・デウィ・リナ・エカ・サリ・ウラン・デシ・プトリ・ドニ・シティ・ダニ（人名。「あなた」の役と、話す相手）','サム・ケン・チャン・中村・田中・佐藤・マイ・ニン・アウン（人名。各課と同じ人）','みなと駅・さくら駅・みなとスーパー・みなとショッピングモール・さくらデパート（作った名前。各課と同じ店）','問題文だけに使う語（わあ・えー・えっ・へえ・残念・コーヒー・すし・ソース・たい焼き・バティック・モール・24時間・Tシャツ・ペン）','文章だけの語（いつも・今日・たくさん・セール）']
 };
 const WORD_ID = {
-'Nがほしいんですが（どこで買えますか・何階ですか）':'saya ingin/mencari ~ (di mana bisa beli? / lantai berapa?)','〜ですね／〜！（感想）':'kesan: bagus ya / keren! (kata sifat + ですね / ！)','これ・それ・あれ／この・その・あの':'ini / itu / itu (jauh) — dan + kata benda','数と値段（いくら・何個・〜個・〜g・〜ずつ）':'harga dan jumlah: berapa harganya, berapa buah, masing-masing','コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）':'di kasir konbini: dipanaskan? / kantong? / tidak usah / bayar dengan ~','店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）':'lucu, keren, bagus sekali, modis, aneh, mahal, murah','それに・でも・本当！':'selain itu / tetapi / benar!','割引・半額':'diskon ~0% / setengah harga','〜階（フロアガイド）':'lantai ~ (panduan lantai)','入口・出口':'pintu masuk / pintu keluar','押す・引く・開・閉（はり紙）':'dorong / tarik / buka / tutup (tulisan di pintu dan lift)','数の漢字（一〜十）':'angka kanji 1–10','漢字のことば（意味と用法）':'arti dan pemakaian kata kanji','ショッピングモール':'mal','スーパー':'supermarket','エレベーター':'lift','ドライヤー':'pengering rambut','延長コード':'kabel ekstensi','電池':'baterai','帽子':'topi','くつ下':'kaus kaki','ネクタイ':'dasi','ジャケット':'jaket','お菓子':'kue, camilan','袋':'kantong'};
+  'Nがほしいんですが（どこで買えますか・何階ですか）':'saya ingin/mencari ~ (di mana bisa beli? / lantai berapa?)',
+  '〜ですね／〜！（感想）':'kesan: bagus ya / keren! (kata sifat + ですね / ！)',
+  'これ・それ・あれ／この・その・あの':'ini / itu / itu (jauh) — dan + kata benda',
+  '数と値段（いくら・何個・〜個・〜g・〜ずつ）':'harga dan jumlah: berapa harganya, berapa buah, masing-masing',
+  'コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）':'di kasir konbini: dipanaskan? / kantong? / tidak usah / bayar dengan ~',
+  '店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）':'lucu, keren, bagus sekali, modis, aneh, mahal, murah',
+  'それに・でも・本当！':'selain itu / tetapi / benar!',
+  '割引・半額':'diskon ~0% / setengah harga',
+  '〜階（フロアガイド）':'lantai ~ (panduan lantai)',
+  '入口・出口':'pintu masuk / pintu keluar',
+  '押す・引く・開・閉（はり紙）':'dorong / tarik / buka / tutup (tulisan di pintu dan lift)',
+  '数の漢字（一〜十）':'angka kanji 1–10',
+  'ショッピングモール':'mal',
+  'スーパー':'supermarket',
+  'エレベーター':'lift',
+  'ドライヤー':'pengering rambut',
+  '延長コード':'kabel ekstensi',
+  '電池':'baterai',
+  '帽子':'topi',
+  'くつ下':'kaus kaki',
+  'ネクタイ':'dasi',
+  'ジャケット':'jaket',
+  'お菓子':'kue, camilan',
+  '袋':'kantong',
+  '店のことば（コンビニ・デパート・お店）':'jenis toko: minimarket, department store, toko',
+  '買い物のことば（電池・しょうゆ・カレンダー・服）':'barang belanjaan: baterai, kecap asin, kalender, baju',
+  '買うとき・買わないとき（〜、ください・これもお願いします・いいです）':'saat membeli / tidak jadi membeli: minta ~, yang ini juga, tidak usah',
+  '〜とか':'~ misalnya',
+  'コンビニ':'minimarket',
+  'デパート':'department store',
+  'お店':'toko',
+  '100円ショップ':'toko serba 100 yen',
+  'ドラッグストア':'toko obat dan kebutuhan harian',
+  'しょうゆ':'kecap asin',
+  'カレンダー':'kalender',
+  '服':'baju',
+  '紳士服':'baju pria',
+  '婦人服':'baju wanita',
+  '家電・暮らし':'alat listrik / keperluan rumah',
+  '本・文房具':'buku / alat tulis',
+  '食品':'makanan',
+  'かばん':'tas',
+  'シャツ':'kemeja',
+  '傘':'payung',
+  'カメラ':'kamera',
+  'お弁当':'nasi kotak (bento)',
+  'お弁当箱':'kotak bekal',
+  'スマホケース':'casing HP',
+  'おもしろい':'menarik, lucu',
+  'フォーク':'garpu',
+  '充電器':'charger',
+  'リモコン':'remote',
+  '砂糖':'gula',
+  '牛乳':'susu',
+  '卵':'telur',
+  '肉・牛肉':'daging / daging sapi',
+  'カード':'kartu',
+  '化粧室':'toilet (di toko atau mal)',
+  '非常口':'pintu darurat',
+  '〜円均一・〜円引・〜％引':'semua ~ yen / potongan ~ yen / potongan ~%',
+  'うどん・カレー':'udon / kari',
+  '冷蔵庫':'kulkas'};
 const WORD_READING = {
-  'Nがほしいんですが（どこで買えますか・何階ですか）':'〜がほしいんですが（どこでかえますか・なんがいですか）','〜ですね／〜！（感想）':'〜ですね／〜！','これ・それ・あれ／この・その・あの':'これ・それ・あれ／この・その・あの','数と値段（いくら・何個・〜個・〜g・〜ずつ）':'いくら・なんこ・〜こ・〜グラム・〜ずつ','コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）':'あたためますか・ふくろは、どうしますか','店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）':'かわいい・かっこいい・すてき・おしゃれ・へん・たかい・やすい','それに・でも・本当！':'それに・でも・ほんとう','割引・半額':'わりびき・はんがく','〜階（フロアガイド）':'〜かい','入口・出口':'いりぐち・でぐち','押す・引く・開・閉（はり紙）':'おす・ひく・ひらく・とじる','数の漢字（一〜十）':'いち・に・さん・よん・ご・ろく・なな・はち・きゅう・じゅう','延長コード':'えんちょうコード','電池':'でんち','帽子':'ぼうし','くつ下':'くつした','お菓子':'おかし','袋':'ふくろ'};
+  'Nがほしいんですが（どこで買えますか・何階ですか）':'〜がほしいんですが（どこでかえますか・なんがいですか）',
+  '〜ですね／〜！（感想）':'〜ですね／〜！',
+  'これ・それ・あれ／この・その・あの':'これ・それ・あれ／この・その・あの',
+  '数と値段（いくら・何個・〜個・〜g・〜ずつ）':'いくら・なんこ・〜こ・〜グラム・〜ずつ',
+  'コンビニで（温めますか・袋は、どうしますか・だいじょうぶです・〜でお願いします）':'あたためますか・ふくろは、どうしますか',
+  '店で使う形容詞（かわいい・かっこいい・すてき・おしゃれ・変・高い・安い）':'かわいい・かっこいい・すてき・おしゃれ・へん・たかい・やすい',
+  'それに・でも・本当！':'それに・でも・ほんとう',
+  '割引・半額':'わりびき・はんがく',
+  '〜階（フロアガイド）':'〜かい',
+  '入口・出口':'いりぐち・でぐち',
+  '押す・引く・開・閉（はり紙）':'おす・ひく・ひらく・とじる',
+  '数の漢字（一〜十）':'いち・に・さん・よん・ご・ろく・なな・はち・きゅう・じゅう',
+  '延長コード':'えんちょうコード',
+  '電池':'でんち',
+  '帽子':'ぼうし',
+  'くつ下':'くつした',
+  'お菓子':'おかし',
+  '袋':'ふくろ',
+  '店のことば（コンビニ・デパート・お店）':'コンビニ・デパート・おみせ',
+  '買い物のことば（電池・しょうゆ・カレンダー・服）':'でんち・しょうゆ・カレンダー・ふく',
+  '買うとき・買わないとき（〜、ください・これもお願いします・いいです）':'〜、ください・これもおねがいします・いいです',
+  'お店':'おみせ',
+  '100円ショップ':'ひゃくえんショップ',
+  '服':'ふく',
+  '紳士服':'しんしふく',
+  '婦人服':'ふじんふく',
+  '家電・暮らし':'かでん・くらし',
+  '本・文房具':'ほん・ぶんぼうぐ',
+  '食品':'しょくひん',
+  '傘':'かさ',
+  'お弁当':'おべんとう',
+  'お弁当箱':'おべんとうばこ',
+  '充電器':'じゅうでんき',
+  '砂糖':'さとう',
+  '牛乳':'ぎゅうにゅう',
+  '卵':'たまご',
+  '肉・牛肉':'にく・ぎゅうにく',
+  '化粧室':'けしょうしつ',
+  '非常口':'ひじょうぐち',
+  '〜円均一・〜円引・〜％引':'〜えんきんいつ・〜えんびき・〜パーセントびき',
+  '冷蔵庫':'れいぞうこ'};
 
 let _all = [];
 SECTIONS.forEach(s => s.items.forEach(it => { it.sec = s.k; _all.push(it); }));
@@ -778,6 +848,24 @@ function passageGroup(){
   while (b < L2.length - 1 && L2[b + 1].passage === key) b++;
   return {pos: S.qi - a + 1, n: b - a + 1, first: L2[a]};
 }
+ 
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const KATA = s => s.replace(/\{[^{}]*\}|(?:げつ|か|すい|もく|きん|ど|にち)ようび|ときどき/g, m => m[0] === '{' ? m : '<span style="white-space:nowrap">' + m + '</span>');    
+const KAMI = ['C14','C15'];    
+const kaiwa = (s, id) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => x.match(KW));
+  if (KAMI.includes(id)) for (let i = 0; i < ls.length; i++) if (ms[i] && /^(🏷|お\{誕生日)/.test(ms[i][1])) { ls[i] = ms[i][1] + ms[i][2]; ms[i] = null; }    
+  if (KAMI.includes(id)) for (let i = 0; i < ls.length; i++) {
+    const kami = j => j < ls.length && !ms[j] && !/^【|<svg/.test(ls[j]);
+    if (!kami(i)) continue;
+    let j = i; while (kami(j)) j++;
+    ls.splice(i, j - i, '<div class="kami">' + ls.slice(i, j).join('<br>') + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n">${ms[i][1].replace(/(?:<span style="font-size:\.72em">)?(（[^（）]*）)(?:<\/span>)?：$/, '：<small>$1</small>')}</span><span class="t">${KATA(ms[i][2])}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
 function qBody(it){
   let h = '';
   if (it.passage){
@@ -794,7 +882,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, it.id))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -820,7 +908,7 @@ function viewQuestion(){
   } else if (it.hint && S.hint){
     fb = `<div class="hintbox">Petunjuk: ${it.hint}</div>`;
   }
-  const dir = [s.instr ? s.instr.en : '', it.pic && it.pic.indexOf('color:var(--accent)') > -1 ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && it.pic.indexOf('color:var(--accent)') > -1 ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${s.k}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -844,7 +932,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${B(kaiwa(it.stem || it.cap || it.scene || '', it.id))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${s.k}</span>${s.title}</div></div>
     <div class="total"><b>${r.c}</b><span>/ ${r.n}</span></div>

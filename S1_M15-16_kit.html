@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -457,7 +468,7 @@ const PASSAGES = {
     <p style="margin:0 0 4px;font-size:15px;font-weight:700">📋 ① あなたの{健康|けんこう}チェック</p>
     <div class="notice"><table style="margin:0 auto;border-spacing:18px 4px;text-align:center">
     <tr><th>チェック</th><th>11月10日</th><th>去年</th></tr>
-    <tr><td>目</td><td>―</td><td>○</td></tr>
+    <tr><td>{身長|しんちょう}</td><td>165cm</td><td>165cm</td></tr><tr><td>{体重|たいじゅう}</td><td>62kg</td><td>65kg</td></tr><tr><td>目</td><td>―</td><td>○</td></tr>
     <tr><td>耳</td><td>△</td><td>△</td></tr>
     <tr><td>{歯|は}</td><td>○</td><td>△</td></tr>
     <tr><td>{胸|むね}</td><td>△</td><td>―</td></tr></table></div>
@@ -517,7 +528,27 @@ const SECTIONS = [
   opts:['{気持|きも}ち','{具合|ぐあい}','{健康|けんこう}','{生活|せいかつ}'], a:2,
   main:['体と健康のことば（腰・耳・増える・うがい・調子が悪い・気をつける・健康）'], sub:['健康','気持ち','具合が悪い','生活','工場','エレベーター','前','紙','階段','使う','V-ましょう'],
   ex:'「{健康|けんこう}」です。「{健康|けんこう}のために」は、からだを{元気|げんき}にするために、です。',
-  exId:'👉 {健康|けんこう}のために = demi kesehatan<br>✕ {気持|きも}ち = perasaan・{具合|ぐあい} = kondisi badan・{生活|せいかつ} = kehidupan → tidak cocok dengan 「{階段|かいだん}を{使|つか}いましょう」<br>📖 Bab 16 ({健康|けんこう})'}
+  exId:'👉 {健康|けんこう}のために = demi kesehatan<br>✕ {気持|きも}ち = perasaan・{具合|ぐあい} = kondisi badan・{生活|せいかつ} = kehidupan → tidak cocok dengan 「{階段|かいだん}を{使|つか}いましょう」<br>📖 Bab 16 ({健康|けんこう})'},
+ {id:'B10',
+  stem:'（朝、会社で）<br><span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">サンティさん、{服|ふく}が（　　）いますね。タオルを使ってください。</span></span><br><span style="display:inline-flex"><span style="flex:none">サンティ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。{寮|りょう}を出たあとで、雨が{降|ふ}ったんです。{傘|かさ}がありませんでした。</span></span>',
+  opts:['{疲|つか}れて','{濡|ぬ}れて','{遅|おく}れて','{慣|な}れて'], a:1,
+  main:['濡れる'], sub:['～んです ②','会社','遅れる','寮','朝','～んです ①','タオル','雨','使う','傘','疲れる','慣れる','ありがとうございます','出る'],
+  ex:'「{濡|ぬ}れて」です。{傘|かさ}がありませんでしたから、{雨|あめ}で{濡|ぬ}れました。',
+  exId:'👉 タオル = handuk　{傘|かさ} = payung<br>✅ {濡|ぬ}れています = basah<br>✕ {疲|つか}れています = capek<br>✕ {遅|おく}れています = terlambat<br>✕ {慣|な}れています = terbiasa<br>📖 Bab 15 ({濡|ぬ}れる)'},
+ {id:'B11',
+  stem:'（駅で）<br><span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、この{階段|かいだん}、すべりますよ。</span></span>',
+  opts:['{階段|かいだん}を、急いで あるきます。','{階段|かいだん}で、{傘|かさ}を使います。','{階段|かいだん}で、休みます。','{階段|かいだん}を、ゆっくり あるきます。'], a:3,
+  ask:'どうしますか。', askId:'Apa yang Anda lakukan?',
+  main:['すべる'], sub:['駅','階段','ゆっくり','なくなる','うつす','かかる','使います','休む','使う','傘','急ぐ','この'],
+  ex:'「すべる」です。{階段|かいだん}がすべりますから、ゆっくり あるきます。',
+  exId:'👉 すべりますよ = awas, licin (bisa terpeleset)<br>✅ ゆっくり あるきます = berjalan pelan-pelan<br>✕ {急|いそ}いで = buru-buru<br>✕ {傘|かさ}を{使|つか}います = memakai payung<br>✕ {休|やす}みます = beristirahat<br>📖 Bab 15 (すべる)'},
+ {id:'B12',
+  stem:'（{薬局|やっきょく}で）<br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。足が痛いんです。</span></span><br><span style="display:inline-flex"><span style="flex:none">{薬局|やっきょく}の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、これがいいですよ。{塗|ぬ}る薬です。1日に2回、使ってください。</span></span>',
+  opts:['{指|ゆび}で、足につけます。','足の上に、{置|お}きます。','この薬で、足を{洗|あら}います。','水といっしょに、飲みます。'], a:0,
+  ask:'この{薬|くすり}を、どうしますか。', askId:'Obat ini diapakan?',
+  main:['塗る'], sub:['洗う','痛い','薬局','足','この','飲む','薬','～日','指','置く','水','いっしょに','～んです ②','すみません','～んです ①','じゃあ','これ','いい','使う'],
+  ex:'「{塗|ぬ}る」です。{痛|いた}い{所|ところ}に、{指|ゆび}で{薬|くすり}をつけます。',
+  exId:'👉 {塗|ぬ}る{薬|くすり} = obat oles<br>✅ {指|ゆび}で、{足|あし}につけます = dioleskan ke kaki dengan jari<br>✕ {置|お}きます = menaruh<br>✕ {洗|あら}います = mencuci<br>✕ {飲|の}みます = minum<br>📖 Bab 15 ({塗|ぬ}る)'}
 ]},
 {k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'5{分|ふん}',
  instr:{jp:'{漢字|かんじ}のことばの{問題|もんだい}です。', en:'Soal tentang kata-kata kanji Bab 15 dan 16.'}, items:[
@@ -532,20 +563,22 @@ const SECTIONS = [
   ex:'「体」は「からだ」です。「{休|やす}み」の「{休|やす}」と、{形|かたち}がにています。',
   exId:'✅ 体 = からだ (badan, tubuh)<br>✕ やすみ → {休|やす}み (bentuk {休|やす} mirip 体)<br>✕ むね = {胸|むね}・あたま = {頭|あたま} → kanji lain<br>📖 Bab 16 (体)'},
  {id:'C4', stem:'タクシーで、はじめて{中野|なかの}クリニックに行きます。タクシーの人に、クリニックのサイトの、どれを見せますか。',
-  opts:['予約','受付時間','住所','休み'], a:2,
-  main:['第15課の漢字（病院・住所・熱・医者）'], sub:['住所','予約','受付時間','休み','タクシー','はじめて','クリニック','行きます','人','サイト','どれ','見せる'],
+  opts:['予約','駐車場','住所','注意'], a:2,
+  main:['第15課の漢字（病院・住所・熱・医者）'], sub:['住所','予約','タクシー','はじめて','クリニック','行きます','人','サイト','どれ','見せる','注意（する）','駐車場'],
   ex:'「住所」です。タクシーの{人|ひと}は、{住所|じゅうしょ}を{見|み}て、クリニックに{行|い}きます。',
-  exId:'✅ 住所 = じゅうしょ (alamat) → sopir taksi perlu alamat<br>✕ {予約|よやく} (reservasi)・{受付時間|うけつけじかん} (jam penerimaan pasien)・{休|やす}み (hari libur) → bukan lokasi klinik<br>📖 Bab 15 (住所)'},
+  exId:'✅ {住所|じゅうしょ} = じゅうしょ (alamat) → sopir taksi perlu alamat<br>✕ {予約|よやく} = reservasi・{駐車場|ちゅうしゃじょう} = tempat parkir<br>✕ {注意|ちゅうい} = hal yang perlu diperhatikan<br>📖 Bab 15 ({住所|じゅうしょ})'},
  {id:'C6', type:'yomi', stem:'<span style="display:inline-flex"><span style="flex:none">{寮|りょう}の{紙|かみ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「<u class="target">熱</u>がある人は、{寮|りょう}の{事務室|じむしつ}に、{連絡|れんらく}してください。」</span></span>',
-  opts:['せき','いたみ','ねつ','はなみず'], a:2,
-  main:['第15課の漢字（病院・住所・熱・医者）'], sub:['熱','熱がある','せき','痛み止め','鼻水','寮','紙','人','事務室','連絡する','V-てください'],
+  opts:['せき','かぜ','ねつ','はなみず'], a:2,
+  main:['第15課の漢字（病院・住所・熱・医者）'], sub:['熱','熱がある','せき','かぜ','鼻水','寮','紙','人','事務室','連絡する','V-てください'],
   ex:'「熱」は「ねつ」です。',
-  exId:'✅ 熱 = ねつ (demam)<br>✕ せき (batuk)・いたみ (rasa sakit)・はなみず = {鼻水|はなみず} (ingus) → bukan cara baca 熱<br>📖 Bab 15 (熱)'},
- {id:'C7', type:'yomi', stem:'<span style="display:inline-flex"><span style="flex:none">{市|し}のスポーツセンターの{紙|かみ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「はじめての人は、この{紙|かみ}に<u class="target">記入</u>して、受付に{出|だ}してください。」</span></span>',
-  opts:['きいり','ぎにゅう','ぎいり','きにゅう'], a:3,
-  main:['第15課の漢字（記入する）'], sub:['記入する','入口','市','スポーツセンター','紙','はじめて','人','この','V1-て、V2','受付','出す','V-てください'],
-  ex:'「記入」は「きにゅう」です。「記入して」は「{書|か}いて」の{意味|いみ}です。',
-  exId:'✅ 記入 = きにゅう (記入する = mengisi formulir)<br>✕ きいり・ぎいり → 入 = にゅう (いり ada di {入口|いりぐち})<br>✕ ぎにゅう・ぎいり → 記 = き (bukan ぎ)<br>📖 Bab 15 (記入する)'},
+  exId:'✅ 熱 = ねつ (demam)<br>✕ せき (batuk)・かぜ (flu)・はなみず = {鼻水|はなみず} (ingus) → bukan cara baca 熱<br>📖 Bab 15 (熱)'},
+ {id:'C7',
+  stem:'（スーパーで買った野菜の{袋|ふくろ}）<br>「よく<u class="target">加熱</u>してください。」',
+  opts:['水で、よく{洗|あら}います。','{冷蔵庫|れいぞうこ}で、よく{冷|ひ}やします。','小さく{切|き}ります。','よく{焼|や}きます。'], a:3,
+  ask:'この{野菜|やさい}を、どうしますか。', askId:'Apa yang harus dilakukan dengan sayur ini?',
+  main:['第16課の漢字（加熱する）'], sub:['加熱（する）','スーパー','買います','よく','V-てください','水','洗う','焼く','冷蔵庫','小さい','切る','冷やす','野菜','袋'],
+  ex:'「よく{焼|や}きます」です。「{加熱|かねつ}する」は、{火|ひ}や{電子|でんし}レンジで、あつくすることです。',
+  exId:'✅ {加熱|かねつ}する = memanaskan sampai matang → よく{焼|や}きます (panggang sampai matang)<br>✕ {水|みず}で、よく{洗|あら}います = mencuci dengan air<br>✕ {冷蔵庫|れいぞうこ}で、よく{冷|ひ}やします = mendinginkan di kulkas<br>✕ {小|ちい}さく{切|き}ります = memotong kecil-kecil<br>📖 Bab 16 ({加熱|かねつ}する)'},
  {id:'C8', type:'yomi', stem:'<span style="display:inline-flex"><span style="flex:none">デディさんからのメール：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「すみません。今日は、<u class="target">医者</u>に行きます。{工場|こうじょう}には、午後から行きます。」</span></span>',
   opts:['はいしゃ','いしゃ','やっきょく','ぎんこう'], a:1,
   main:['第15課の漢字（病院・住所・熱・医者）'], sub:['医者','歯医者','薬局','銀行','メール','すみません','今日','行きます','工場','午後','～から'],
@@ -555,13 +588,34 @@ const SECTIONS = [
   opts:['はたらいて','きいて','あるいて','かいて'], a:2,
   main:['第16課の漢字（体・歩く）'], sub:['歩く','働く','聞く','書く','病院','サイト','駅','～から','～分'],
   ex:'「歩いて」は「あるいて」です。',
-  exId:'✅ 歩いて = あるいて (歩く = berjalan kaki)<br>✕ はたらいて = {働|はたら}いて・きいて = {聞|き}いて・かいて = {書|か}いて → kanji lain<br>📖 Bab 16 (歩く)'}
+  exId:'✅ 歩いて = あるいて (歩く = berjalan kaki)<br>✕ はたらいて = {働|はたら}いて・きいて = {聞|き}いて・かいて = {書|か}いて → kanji lain<br>📖 Bab 16 (歩く)'},
+ {id:'C10',
+  stem:'（{工場|こうじょう}の入口の{紙|かみ}）<br>「{毎朝|まいあさ}、仕事の前に、<u class="target">体温</u>を書いてください。」',
+  opts:['62kg','36.4{度|ど}','8{時|じ}10{分|ぷん}','25{歳|さい}'], a:1,
+  ask:'デディさんは、{何|なに}を{書|か}きますか。', askId:'Apa yang ditulis Dedi-san?',
+  main:['体温'], sub:['工場','仕事','～時','毎朝','前','何','書く','紙','～分','入口'],
+  ex:'「{体温|たいおん}」です。{熱|ねつ}をはかって、{書|か}きます。',
+  exId:'✅ {体温|たいおん}（たいおん） = suhu badan → 36.4{度|ど}<br>✕ 62kg = berat badan<br>✕ 8{時|じ}10{分|ぷん} = jam<br>✕ 25{歳|さい} = umur<br>📖 Bab 15 ({体温|たいおん})'},
+ {id:'C11',
+  stem:'（{中野|なかの}クリニックの入口の{紙|かみ}）<br>「手を<u class="target">消毒</u>してください。」',
+  opts:['薬で、手をきれいにします。','水で、手を{洗|あら}います。','タオルで、手をきれいにします。','お湯で、手を{温|あたた}めます。'], a:0,
+  ask:'どうしますか。', askId:'Apa yang Anda lakukan?',
+  main:['消毒する'], sub:['クリニック','紙','手','薬','水','入口','洗う','お湯','タオル','温める'],
+  ex:'「{消毒|しょうどく}」です。{入口|いりぐち}にある{薬|くすり}を、{手|て}につけます。',
+  exId:'✅ {消毒|しょうどく}（しょうどく） = disinfeksi → bersihkan tangan dengan hand sanitizer<br>✕ {水|みず}で、{洗|あら}います = mencuci dengan air<br>✕ タオルで… = dengan handuk<br>✕ {温|あたた}めます = menghangatkan<br>📖 Bab 16 ({消毒|しょうどく}する)'},
+ {id:'C12',
+  stem:'（{工場|こうじょう}の{紙|かみ}）<br>「かぜの人が、<u class="target">減りました</u>。これからも、手{洗|あら}いをしましょう。」',
+  opts:['前より、少なくなりました。','前より、多くなりました。','前と、同じです。','1人もいません。'], a:0,
+  ask:'かぜの{人|ひと}は、どうなりましたか。', askId:'Bagaimana jumlah orang yang kena flu?',
+  main:['減る'], sub:['洗う','工場','前','多い','少ない','紙','1人','かぜ'],
+  ex:'「{減|へ}りました」は、「{少|すく}なくなりました」と{同|おな}じです。',
+  exId:'👉 かぜの{人|ひと} = orang yang kena flu<br>✅ {減|へ}りました（へりました） = berkurang<br>✕ {多|おお}くなりました = bertambah<br>✕ {同|おな}じです = sama<br>✕ {1人|ひとり}もいません = tidak ada sama sekali<br>📖 Bab 16 ({減|へ}る)'}
 ]},
 {k:'D', title:'文法', en:'Tata bahasa', min:'6{分|ぷん}', items:[
- {id:'D1', type:'input', cue:'Miura: Dedi-san, tangan kananmu kenapa? / Dedi: Kemarin saya jatuh dari sepeda.', stem:'<span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デディさん、{右手|みぎて}、どうしましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">デディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">きのう、{自転車|じてんしゃ}で（　　　）んです。</span></span>',
+ {id:'D1', type:'input', cue:'Miura-san: Dedi-san, tangan kananmu kenapa? / Dedi-san: Kemarin jalannya basah, dan saya jatuh dari sepeda.', stem:'<span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デディさん、{右手|みぎて}、どうしましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">デディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">きのう、道が{濡|ぬ}れていて、{自転車|じてんしゃ}で（　　　）んです。</span></span>',
   accept:['転んだ','ころんだ'], answers:['{転|ころ}んだ'],
   ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.',
-  main:['～んです ②'], sub:['転ぶ','タ形','右手','どうしましたか？','昨日','自転車'],
+  main:['～んです ②'], sub:['転ぶ','タ形','右手','どうしましたか？','昨日','自転車','濡れる','道'],
   ex:'「{転|ころ}んだ」です。{転|ころ}ぶ → {転|ころ}んだ（タ{形|けい}）＋んです。',
   exId:'👉 V (bentuk biasa) + んです = menjelaskan keadaan<br>✕ {転|ころ}びましたんです → ○ {転|ころ}んだんです<br>✕ {転|ころ}ぶんです → ○ {転|ころ}んだんです (kemarin: bentuk た)<br>📖 Bab 15 (〜んです ②)'},
  {id:'D2', stem:'（{寮|りょう}の前で）<br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今、あそこで、バスを（　　）人は、だれですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">サンティ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{工場|こうじょう}の新しい人ですよ。</span></span>',
@@ -569,7 +623,7 @@ const SECTIONS = [
   main:['V（普通形）＋N ①'], sub:['待つ','V-ています ①','タ形','寮','前','今','あそこ','バス','人','だれ','工場','新しい'],
   ex:'「{待|ま}っている」です。{今|いま}、あそこで、バスを{待|ま}っています → {待|ま}っている{人|ひと}。',
   exId:'👉 V (bentuk biasa) + N: {待|ま}っている{人|ひと} = orang yang sedang menunggu (sekarang)<br>✕ {待|ま}った → sudah selesai menunggu<br>✕ {待|ま}つ → 「{今|いま}、あそこで」 = sedang terjadi → {待|ま}っている<br>📖 Bab 15 (V bentuk biasa + N)'},
- {id:'D5', type:'input', cue:'Anda: Miura-san, pada musim alergi serbuk sari, apa yang Anda lakukan? / Miura: Waktu pulang dari luar, saya mencuci muka, berkumur, dan lain-lain.', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{三浦|みうら}さん、{花粉症|かふんしょう}の季節は、何をしていますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{外|そと}から帰ったとき、顔を（　　　）、うがいをしたりしています。</span></span>',
+ {id:'D5', type:'input', cue:'Anda: Miura-san, pada musim alergi serbuk sari, apa yang Anda lakukan? / Miura-san: Waktu pulang dari luar, saya mencuci muka, berkumur, dan lain-lain.', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{三浦|みうら}さん、{花粉症|かふんしょう}の季節は、何をしていますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{外|そと}から帰ったとき、顔を（　　　）、うがいをしたりしています。</span></span>',
   accept:['洗ったり','あらったり'], answers:['{洗|あら}ったり'],
   ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.', hint:'Pakai bentuk 〜たり、〜たり.',
   main:['V1-たり、V2-たり（します）'], sub:['洗う','タ形','あなた','花粉症','季節','何','外','～から','帰る','～とき（に）、～','顔','うがい','V-ています ②'],
@@ -599,8 +653,8 @@ const SECTIONS = [
   opts:['持って行かなければなりませんか。','持って行くといいですよ。','持って行ったことがありますか。','持って行かないでください。'], a:1,
   main:['V-るといいです（よ）'], sub:['今','飲む','V-ています ②','V（普通形）＋N ①','薬','持って行く','V-なければなりません','V-たことがあります','V-ないでください','明日','はじめて','クリニック','行きます','（どうも）ありがとう','かばん','入れる'],
   ex:'「{持|も}って{行|い}くといいですよ」です。サンティさんに、アドバイスをしています。',
-  exId:'👉 V-るといいですよ = memberi saran (Santi: 「あ、そうですね」)<br>✕ 〜なければなりませんか・〜たことがありますか → bertanya, bukan saran<br>✕ {持|も}って{行|い}かないでください → kebalikannya<br>📖 Bab 16 (V-るといいです)'},
- {id:'E3', scene:'Di pabrik. Santi-san, teman Anda, tidak masuk kerja 3 hari karena sakit. Hari ini dia masuk lagi.', sceneEn:'',
+  exId:'👉 V-るといいですよ = memberi saran (Santi-san: 「あ、そうですね」)<br>✕ 〜なければなりませんか・〜たことがありますか → bertanya, bukan saran<br>✕ {持|も}って{行|い}かないでください → kebalikannya<br>📖 Bab 16 (V-るといいです)'},
+ {id:'E3', scene:'Santi-san, teman Anda, sakit 3 hari. Hari ini ia masuk kerja lagi.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">サンティさん、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">サンティ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おかげさまで、もう元気です。</span></span>',
   opts:['どこが痛いんですか。','{具合|ぐあい}が、悪そうですね。','体の{調子|ちょうし}は、どうですか。','仕事が、忙しそうですね。'], a:2,
   main:['体と健康のことば（腰・耳・増える・うがい・調子が悪い・気をつける・健康）'], sub:['調子が悪い','体','どう','どこ','痛い','～んです ②','具合が悪い','ナA-／イA- そうです','仕事','忙しい','おかげさまで','もう','元気（な）'],
@@ -619,11 +673,11 @@ const SECTIONS = [
   ex:'「{食|た}べないようにしているんです」です。{健康|けんこう}のために、{甘|あま}い{物|もの}を{食|た}べません。',
   exId:'👉 V-ないようにしている = berusaha tidak V<br>✕ でも、{今|いま}、お{腹|なか}がいっぱいなんです・〜あまり{好|す}きじゃないんです → bukan 「{健康|けんこう}のため」<br>✕ 〜よく{食|た}べるようにしているんです → bukan menolak<br>📖 Bab 16 (V-ないようにしています)'},
  {id:'E6', scene:'Di pabrik. Miura-san, senior Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">元気がないですね。どうしたんですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。じゃあ、今日は、早く帰って、休んでください。</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{疲|つか}れていますね。どうしたんですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{三浦|みうら}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。じゃあ、今日は、早く帰って、休んでください。</span></span>',
   opts:['ゆうべ、あまり寝ていないんです。','ゆうべは、とてもよく寝たんです。','おかげさまで、もう元気なんです。','{三浦|みうら}さんも、早く休むといいですよ。'], a:0,
-  main:['～んです ②'], sub:['～んです ①','元気（な）','ない','どう','ゆうべ','あまり','寝る','V-ています ②','とても','よく','おかげさまで','もう','早く','休む','V-るといいです（よ）','そうですか','じゃあ','今日','帰る','V1-て、V2','V-てください'],
-  ex:'「ゆうべ、あまり{寝|ね}ていないんです」です。どうして{元気|げんき}がないか、「〜んです」で{話|はな}しています。',
-  exId:'👉 〜んです = menjelaskan keadaan: ゆうべ、あまり{寝|ね}ていない<br>✕ ゆうべは、とてもよく{寝|ね}たんです・〜もう{元気|げんき}なんです → bukan alasan 「{元気|げんき}がない」<br>✕ 〜{休|やす}むといいですよ → memberi saran<br>📖 Bab 15 (〜んです ②)'}
+  main:['～んです ②'], sub:['～んです ①','元気（な）','ない','どう','ゆうべ','あまり','寝る','V-ています ②','とても','よく','おかげさまで','もう','早く','休む','V-るといいです（よ）','そうですか','じゃあ','今日','帰る','V1-て、V2','V-てください','疲れる'],
+  ex:'「ゆうべ、あまり{寝|ね}ていないんです」です。どうして{疲|つか}れているか、「〜んです」で{話|はな}しています。',
+  exId:'👉 〜んです = menjelaskan keadaan: ゆうべ、あまり{寝|ね}ていない<br>✕ ゆうべは、とてもよく{寝|ね}たんです・〜もう{元気|げんき}なんです → bukan alasan 「{疲|つか}れている」<br>✕ 〜{休|やす}むといいですよ → memberi saran<br>📖 Bab 15 (〜んです ②)'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}',
  instr:{jp:'{読|よ}んで、{質問|しつもん}に{答|こた}えましょう。', en:'Bacalah, lalu jawab pertanyaannya.'}, items:[
@@ -654,7 +708,7 @@ const SECTIONS = [
   exId:'👉 ② ― = tidak diperiksa → 12{月|がつ}{4日|よっか}、{会議室|かいぎしつ}<br>✅ ① 11{月|がつ}{10日|とおか}：{目|め} ―<br>✕ {胸|むね}のチェックをします → sudah diperiksa<br>✕ {耳|みみ}のチェックをします・{歯|は}のチェックをします → bukan ―<br>📖 Bab 15 ({目|め})'},
  {id:'F6', passage:'kenko', stem:'あなたは、何のことで、病院に行きますか。',
   opts:['{耳|みみ}と{胸|むね}のことです。','{胸|むね}のことです。','{歯|は}のことです。','{耳|みみ}のことです。'], a:3,
-  main:[], sub:['あなた','何','こと','病院','行きます','耳','胸','歯'],
+  main:[], sub:['あなた','何','こと','病院','行きます','耳','胸','歯','身長','体重'],
   ex:'②に「でも、{体|からだ}の{同|おな}じところが、{去年|きょねん}も △ の{人|ひと}は、{病院|びょういん}に{行|い}ってください」と{書|か}いてあります。①で、11{月|がつ}{10日|とおか}も{去年|きょねん}も △ は、{耳|みみ}です。{胸|むね}は、{去年|きょねん}は ― です。{歯|は}は、11{月|がつ}{10日|とおか}は ○ です。',
   exId:'👉 ② 「{体|からだ}の{同|おな}じところが、{去年|きょねん}も △ の{人|ひと}は〜」<br>✅ ① {耳|みみ}：11{月|がつ}{10日|とおか} △・{去年|きょねん} △<br>✕ {胸|むね}のことです・{耳|みみ}と{胸|むね}〜 → {胸|むね}：{去年|きょねん} ―<br>✕ {歯|は}のことです → {歯|は}：11{月|がつ}{10日|とおか} ○<br>📖 Bab 16 ({耳|みみ}・{胸|むね})'}
 ]},
@@ -677,14 +731,14 @@ const WRITE = {
 };
 
 const LEX = {
-  sanshutsu:['～んです ②','V-ないでください','V（普通形）＋N ①','V-る前に、～','V-たあと、～','～とき（に）、～','V-るといいです（よ）','V-すぎます','V1-たり、V2-たり（します）','V-るようにしています','V-ないように しています','体の具合と病院のことば（ぶつける・運転する・つらい・守る・薬局・お大事に）','体と健康のことば（腰・耳・増える・うがい・調子が悪い・気をつける・健康）','第15課の漢字（病院・住所・熱・医者）','第16課の漢字（体・歩く）','第15課の漢字（記入する）'],
+  sanshutsu:['～んです ②','V-ないでください','V（普通形）＋N ①','V-る前に、～','V-たあと、～','～とき（に）、～','V-るといいです（よ）','V-すぎます','V1-たり、V2-たり（します）','V-るようにしています','V-ないように しています','体の具合と病院のことば（ぶつける・運転する・つらい・守る・薬局・お大事に）','体と健康のことば（腰・耳・増える・うがい・調子が悪い・気をつける・健康）','第15課の漢字（病院・住所・熱・医者）','第16課の漢字（体・歩く）','第16課の漢字（加熱する）','濡れる','すべる','塗る','体温','消毒する','減る'],
   rikai:[
     'ぶつける','洗う','触る','見せる','痛い','だいじょうぶ（な）','はい','ちょっと','頭','腰',
     '歯','鼻','目','クリニック','医者','どこ','大きい','箱','たくさん','持つ',
     'Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','Nに／ナA-に／イA-く なります','運転する','貸す','買います','駅','～まで','私','会社','車',
     '後ろ','乗ります','V-てください','耳','口','工場','中','音','とても','仕事',
     'Nのとき、～','これ','入れる','守る','～までに','来る／来ます','伝える','みなさん','遅れる','V-てもいいですか？',
-    '覚える','明日','会議','～時','～から','時間','つらい','大変（な）','楽しい','好き（な）','受付時間','画面','右手',
+    '覚える','明日','会議','～時','～から','時間','つらい','大変（な）','楽しい','好き（な）','画面','右手',
     'V-ることができます','毎朝','起きる','増える','前','今','多い','少ない','イA-かったです','最近',
     '寮','食堂','野菜','料理','薬局','うがい','郵便局','くしゃみ','のど','S1から、S2',
     '昨日','行きます','それから','健康','毎日','します','V-ています ②','病院','バス','次',
@@ -692,9 +746,9 @@ const LEX = {
     '休み','何','スマホ','書く','スープ','いい','住所','注意（する）','SNS','送る',
     'V-てもらえませんか？','熱','熱がある','こと','転ぶ','タ形','すみません','階段','足','今日',
     '早く','帰る','ええ','どうぞ','待つ','V-ています ①','あそこ','人','だれ','先輩',
-    '受付','この','紙','V1-て、V2','持って来る','熱が高い','日本','食べます','りんご','よく',
-    '花粉症','季節','外','顔','飲む','冷たい','もの','お腹','使います','ナイ形',
-    '右','手','指','あまり','わかりました','開ける','部屋','窓','走る','まだ',
+    'この','紙','V1-て、V2','持って来る','熱が高い','日本','食べます','りんご','よく',
+    '花粉症','季節','外','顔','飲む','もの','お腹','使います','ナイ形',
+    '右','手','指','あまり','開ける','部屋','窓','走る','まだ',
     '少し','今週','自転車','お大事に','それはいけませんね','それは、よかったですね','お疲れさま（でした）','薬','V-て来ます','ここ',
     '置く','ありがとうございます','では','保険証','持って行く','V-たことがあります','はじめて','（どうも）ありがとう','かばん','調子が悪い',
     'どう','具合が悪い','ナA-／イA- そうです','忙しい','おかげさまで','もう','元気（な）','気をつける','試す','V-てみます',
@@ -705,13 +759,14 @@ const LEX = {
     'どれ','水泳','Nで、～ ＜原因・理由＞','肩','毎週','来月','旅行','インドネシア','何か','あります',
     'いいですね','水','店','昼','暑い','辛い','行って来る','どうされましたか？','夜','そこ','大変ですね','家',
     '無料','悪い','魚','友だち',
-    '記入する','入口','黒い','ペン','出す',
+    '入口','黒い','ペン',
     '雨','なる','歩く','週','川','コース','V-たいです','午後','どの','町','どうして','いっしょに','1人','V-なければなりません','道','～日','一度','話す','もらう','事務室','チェックする','会議室','胸',
     '～月',
     '古い','わかる',
-    'V-ましょう','始まる','終わる','ない','銀行','かぜ','S1。それで、S2','先週','生活','エレベーター','使う','ポスター','たばこ','電話番号','タクシー','サイト','せき','痛み止め','鼻水','市','スポーツセンター','歯医者','家族','ある','止まる','ゆっくり','どうしましたか？','新しい','ジュース','だめ（な）','マスク','飲み物','傘',
+    'V-ましょう','始まる','終わる','ない','銀行','かぜ','S1。それで、S2','先週','生活','エレベーター','使う','ポスター','たばこ','電話番号','タクシー','サイト','せき','鼻水','歯医者','家族','ある','止まる','ゆっくり','どうしましたか？','新しい','ジュース','だめ（な）','マスク','飲み物','傘',
     'なくなる','聞く','お弁当',
-    '難しい','きびしい','出る','気持ち','予約','メール','コーヒー','ゆうべ','寝る','じゃあ','出かける'],
+    '難しい','きびしい','出る','気持ち','予約','メール','コーヒー','ゆうべ','寝る','じゃあ','出かける','加熱（する）',
+    'スーパー','焼く','冷蔵庫','小さい','切る','疲れる','慣れる','うつす','かかる','駐車場','冷やす','温める','袋','急ぐ','身長','体重'],
   taishogai:['宮本・三浦・サンティ・デディ（まとめの人）','さつき寮・さつき工場・さつき病院・さつき市・さつき駅・中野クリニック（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
@@ -732,7 +787,7 @@ const WORD_ID = {
   '体と健康のことば（腰・耳・増える・うがい・調子が悪い・気をつける・健康）':'kata tentang badan dan kesehatan: pinggang (腰), telinga (耳), bertambah (増える), berkumur (うがい), kondisinya tidak baik (調子が悪い), berhati-hati/menjaga (気をつける), kesehatan (健康)',
   '第15課の漢字（病院・住所・熱・医者）':'kanji Bab 15: rumah sakit (病院), alamat (住所), demam (熱), dokter (医者)',
   '第16課の漢字（体・歩く）':'kanji Bab 16: badan (体), berjalan kaki (歩く)',
-  '第15課の漢字（記入する）':'kanji Bab 15: mengisi formulir (記入する)',
+  '第16課の漢字（加熱する）':'kanji Bab 16: memanaskan (加熱する)',
   'ぶつける':'membentur, terbentur',
   '洗う':'mencuci',
   '触る':'menyentuh. Bentuk ます: 触ります',
@@ -792,7 +847,6 @@ const WORD_ID = {
   'つらい':'berat, menyiksa (rasanya)',
   '大変（な）':'berat, melelahkan',
   '楽しい':'menyenangkan',
-  '受付時間':'jam penerimaan (pasien/tamu)',
   '画面':'layar',
   '右手':'tangan kanan',
   '好き（な）':'suka',
@@ -866,7 +920,6 @@ const WORD_ID = {
   '人':'orang',
   'だれ':'siapa',
   '先輩':'senior (orang yang lebih dulu masuk tempat kerja atau sekolah)',
-  '受付':'resepsionis, meja penerimaan tamu',
   'この':'ini',
   '紙':'kertas',
   'V1-て、V2':'melakukan V1, lalu V2 (urutan): 駅に行って、友だちに会います',
@@ -881,7 +934,6 @@ const WORD_ID = {
   '外':'luar',
   '顔':'wajah',
   '飲む':'minum',
-  '冷たい':'dingin (benda, air, minuman)',
   'もの':'barang, benda (おいしいもの = makanan yang enak)',
   'お腹':'perut',
   '使います':'memakai, menggunakan',
@@ -890,7 +942,6 @@ const WORD_ID = {
   '手':'tangan',
   '指':'jari',
   'あまり':'tidak begitu, tidak terlalu (dengan bentuk negatif): あまり高くないです',
-  'わかりました':'baik, saya mengerti',
   '開ける':'membuka',
   '部屋':'kamar',
   '窓':'jendela',
@@ -989,23 +1040,40 @@ const WORD_ID = {
   '大変ですね':'wah, berat ya',
   '家':'rumah',
 '無料':'gratis','悪い':'buruk, jelek','魚':'ikan','友だち':'teman',
-  '記入する':'mengisi (formulir)',
   '入口':'pintu masuk',
   '黒い':'hitam',
   'ペン':'pena, pulpen',
-  '出す':'menyerahkan (kertas, formulir)',
 '雨':'hujan','なる':'menjadi','歩く':'berjalan kaki','週':'minggu (週に1回 = seminggu sekali)','川':'sungai','コース':'kursus','V-たいです':'ingin melakukan ~','午後':'siang sampai malam (sesudah jam 12), p.m.','どの':'yang mana (どの + kata benda)','町':'kota','どうして':'kenapa','いっしょに':'bersama-sama','1人':'1 orang (dibaca ひとり)','V-なければなりません':'harus V: 毎日、日本語を勉強しなければなりません','道':'jalan','～日':'tanggal …, … hari','一度':'sekali','話す':'berbicara','もらう':'menerima, mendapat (dari orang lain)','事務室':'ruang kantor','チェックする':'mengecek, memeriksa','会議室':'ruang rapat','胸':'dada',
 '～月':'bulan ~',
 '古い':'tua, lama (benda)','わかる':'mengerti',
-'V-ましょう':'ayo ~','始まる':'(sesuatu) mulai: 仕事が始まります','終わる':'selesai','ない':'tidak ada (bentuk negatif dari ある)','銀行':'bank','かぜ':'flu, pilek (かぜをひく = kena flu)','S1。それで、S2':'S1. Jadi/karena itu, S2 (S1 = alasan): 財布を忘れました。それで、家に帰ります','先週':'minggu lalu','生活':'kehidupan','エレベーター':'lift','使う':'memakai','ポスター':'poster','たばこ':'rokok','電話番号':'nomor telepon','タクシー':'taksi','サイト':'situs (internet)','せき':'batuk','痛み止め':'obat pereda nyeri','鼻水':'ingus, hidung berair','市':'kota','スポーツセンター':'pusat olahraga','歯医者':'dokter gigi (tempatnya)','家族':'keluarga','ある':'ada (benda, kejadian)','止まる':'berhenti','ゆっくり':'pelan-pelan, dengan santai','どうしましたか？':'Ada keluhan apa? (dokter bertanya kepada pasien)','新しい':'baru','ジュース':'jus','だめ（な）':'tidak bisa, tidak boleh','マスク':'masker','飲み物':'minuman','傘':'payung',
+'V-ましょう':'ayo ~','始まる':'(sesuatu) mulai: 仕事が始まります','終わる':'selesai','ない':'tidak ada (bentuk negatif dari ある)','銀行':'bank','かぜ':'flu, pilek (かぜをひく = kena flu)','S1。それで、S2':'S1. Jadi/karena itu, S2 (S1 = alasan): 財布を忘れました。それで、家に帰ります','先週':'minggu lalu','生活':'kehidupan','エレベーター':'lift','使う':'memakai','ポスター':'poster','たばこ':'rokok','電話番号':'nomor telepon','タクシー':'taksi','サイト':'situs (internet)','せき':'batuk','鼻水':'ingus, hidung berair','歯医者':'dokter gigi (tempatnya)','家族':'keluarga','ある':'ada (benda, kejadian)','止まる':'berhenti','ゆっくり':'pelan-pelan, dengan santai','どうしましたか？':'Ada keluhan apa? (dokter bertanya kepada pasien)','新しい':'baru','ジュース':'jus','だめ（な）':'tidak bisa, tidak boleh','マスク':'masker','飲み物':'minuman','傘':'payung',
 'なくなる':'habis, hilang','聞く':'mendengar (音を聞く); bertanya (人に聞く)','お弁当':'bekal makanan (bento)',
-'難しい':'sulit','きびしい':'tegas, ketat','出る':'keluar (せき／鼻水が出る = batuk / pilek)','気持ち':'perasaan','予約':'reservasi (klinik, restoran)','メール':'email','コーヒー':'kopi','ゆうべ':'tadi malam','寝る':'tidur','じゃあ':'kalau begitu','出かける':'keluar rumah, pergi keluar. Bentuk ます: 出かけます'};
+'難しい':'sulit','きびしい':'tegas, ketat','出る':'keluar (せき／鼻水が出る = batuk / pilek)','気持ち':'perasaan','予約':'reservasi (klinik, restoran)','メール':'email','コーヒー':'kopi','ゆうべ':'tadi malam','寝る':'tidur','じゃあ':'kalau begitu','出かける':'keluar rumah, pergi keluar. Bentuk ます: 出かけます',
+'加熱（する）':'memanaskan (makanan) sampai matang',
+'スーパー':'supermarket','焼く':'memanggang, membakar; menggoreng (telur)','冷蔵庫':'kulkas','小さい':'kecil','切る':'memotong. Bentuk ます: 切ります',
+'濡れる':'basah',
+'疲れる':'capek',
+'慣れる':'terbiasa',
+'すべる':'terpeleset',
+'うつす':'menularkan',
+'かかる':'memakan (waktu, biaya)',
+'塗る':'mengoleskan',
+'体温':'suhu badan',
+'消毒する':'mendisinfeksi',
+'減る':'berkurang',
+'駐車場':'tempat parkir',
+'冷やす':'mendinginkan',
+'温める':'menghangatkan',
+'袋':'bungkus, kantong',
+'急ぐ':'buru-buru, bergegas',
+'身長':'tinggi badan',
+'体重':'berat badan'};
 const WORD_READING = {
   '体の具合と病院のことば（ぶつける・運転する・つらい・守る・薬局・お大事に）':'からだのぐあいとびょういんのことば（ぶつける・うんてんする・つらい・まもる・やっきょく・おだいじに）',
   '体と健康のことば（腰・耳・増える・うがい・調子が悪い・気をつける・健康）':'からだとけんこうのことば（こし・みみ・ふえる・うがい・ちょうしがわるい・きをつける・けんこう）',
   '第15課の漢字（病院・住所・熱・医者）':'だい15かのかんじ（びょういん・じゅうしょ・ねつ・いしゃ）',
   '第16課の漢字（体・歩く）':'だい16かのかんじ（からだ・あるく）',
-  '第15課の漢字（記入する）':'だい15かのかんじ（きにゅうする）',
+  '第16課の漢字（加熱する）':'だい16かのかんじ（かねつする）',
   '洗う':'あらう',
   '触る':'さわる',
   '見せる':'みせる',
@@ -1046,7 +1114,6 @@ const WORD_READING = {
   '時間':'じかん',
   '大変（な）':'たいへん（な）',
   '楽しい':'たのしい',
-  '受付時間':'うけつけじかん',
   '画面':'がめん',
   '右手':'みぎて',
   '好き（な）':'すき（な）',
@@ -1096,7 +1163,6 @@ const WORD_READING = {
   '待つ':'まつ',
   '人':'ひと',
   '先輩':'せんぱい',
-  '受付':'うけつけ',
   '紙':'かみ',
   '持って来る':'もってくる',
   '熱が高い':'ねつがたかい',
@@ -1107,7 +1173,6 @@ const WORD_READING = {
   '外':'そと',
   '顔':'かお',
   '飲む':'のむ',
-  '冷たい':'つめたい',
   'お腹':'おなか',
   '使います':'つかいます',
   'ナイ形':'ナイけい',
@@ -1174,16 +1239,30 @@ const WORD_READING = {
   '大変ですね':'たいへんですね',
   '家':'いえ',
   '無料':'むりょう','悪い':'わるい','魚':'さかな','友だち':'ともだち',
-  '記入する':'きにゅうする',
   '入口':'いりぐち',
   '黒い':'くろい',
-  '出す':'だす',
   '雨':'あめ','歩く':'あるく','週':'しゅう','川':'かわ','午後':'ごご','町':'まち','1人':'ひとり','道':'みち','～日':'～にち','一度':'いちど','話す':'はなす','事務室':'じむしつ','会議室':'かいぎしつ','胸':'むね',
   '～月':'～がつ',
   '古い':'ふるい',
-  '始まる':'はじまる','終わる':'おわる','銀行':'ぎんこう','先週':'せんしゅう','生活':'せいかつ','使う':'つかう','電話番号':'でんわばんごう','痛み止め':'いたみどめ','鼻水':'はなみず','市':'し','歯医者':'はいしゃ','家族':'かぞく','止まる':'とまる','新しい':'あたらしい','飲み物':'のみもの','傘':'かさ',
+  '始まる':'はじまる','終わる':'おわる','銀行':'ぎんこう','先週':'せんしゅう','生活':'せいかつ','使う':'つかう','電話番号':'でんわばんごう','鼻水':'はなみず','歯医者':'はいしゃ','家族':'かぞく','止まる':'とまる','新しい':'あたらしい','飲み物':'のみもの','傘':'かさ',
   '聞く':'きく','お弁当':'おべんとう',
-  '難しい':'むずかしい','出る':'でる','気持ち':'きもち','予約':'よやく','寝る':'ねる','出かける':'でかける'};
+  '難しい':'むずかしい','出る':'でる','気持ち':'きもち','予約':'よやく','寝る':'ねる','出かける':'でかける',
+'加熱（する）':'かねつ（する）',
+  '焼く':'やく','冷蔵庫':'れいぞうこ','小さい':'ちいさい','切る':'きる',
+'濡れる':'ぬれる',
+'疲れる':'つかれる',
+'慣れる':'なれる',
+'塗る':'ぬる',
+'体温':'たいおん',
+'消毒する':'しょうどくする',
+'減る':'へる',
+'駐車場':'ちゅうしゃじょう',
+'冷やす':'ひやす',
+'温める':'あたためる',
+'袋':'ふくろ',
+'急ぐ':'いそぐ',
+'身長':'しんちょう',
+'体重':'たいじゅう'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
@@ -1445,6 +1524,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = ['B9','C3','C6','C7','C10','C11','C12'];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1462,7 +1571,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1498,7 +1607,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1519,7 +1628,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

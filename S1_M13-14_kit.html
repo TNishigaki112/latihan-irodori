@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -437,7 +448,10 @@ const META = { file:'S1_M13-14_kit.html', key:'irodori-s1-m13-14-kit-v1', d:'S1_
                no:'13・14', title:'まとめ',
                topic:{jp:'{仕事|しごと}の{連絡|れんらく}', id:'Komunikasi di tempat kerja'} };
 
-const PIC = {};
+const PIC = {
+
+  shuurichu:`<div class="pic card"><img src="data:image/webp;base64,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" alt="寮の洗濯機の紙の絵" width="600" height="450"></div>`
+};
 
 const PASSAGES = {
 
@@ -567,7 +581,34 @@ const SECTIONS = [
   opts:['りょう','りゆう','りゅう','りよう'], a:1,
   main:['第14課の漢字（用事・理由・連絡先）'], sub:['理由','スマホ','早退する','紙','書く','V-てください'],
   ex:'「理由」は「りゆう」です。',
-  exId:'✅ 理由 = りゆう (alasan)<br>✕ りょう → {寮|りょう} (asrama)<br>✕ りゅう → bukan ゅ kecil, tetapi ゆ<br>✕ りよう → bukan よ, tetapi ゆ<br>📖 Bab 14 (理由)'}
+  exId:'✅ 理由 = りゆう (alasan)<br>✕ りょう → {寮|りょう} (asrama)<br>✕ りゅう → bukan ゅ kecil, tetapi ゆ<br>✕ りよう → bukan よ, tetapi ゆ<br>📖 Bab 14 (理由)'},
+ {id:'C8',
+  stem:'（{会議室|かいぎしつ}のドアの{紙|かみ}）<br>木曜日 10:00　<u class="target">面接</u>　{小野|おの}・{堀|ほり}',
+  opts:['新しい人に、仕事を教えます。','お{客|きゃく}さんに、{機械|きかい}の説明をします。','2人で、来週の仕事の{話|はなし}をします。','働きたい人と、会って話します。'], a:3,
+  ask:'{木曜日|もくようび}の10{時|じ}に、{小野|おの}さんと{堀|ほり}さんは、{何|なに}をしますか。', askId:'Apa yang dilakukan Ono-san dan Hori-san pada hari Kamis jam 10?',
+  main:['面接'], sub:['会議室','話す','新しい','教える','紙','～時','何','働く','機械','木曜日','来週','仕事','お客さん','説明する'],
+  ex:'「{面接|めんせつ}」です。{工場|こうじょう}で{働|はたら}きたい{人|ひと}と{会|あ}って、{話|はなし}を{聞|き}きます。',
+  exId:'✅ {面接|めんせつ}（めんせつ） = wawancara kerja<br>✕ {教|おし}えます = mengajari<br>✕ {説明|せつめい}をします = menjelaskan<br>✕ {来週|らいしゅう}の{仕事|しごと}の{話|はなし} = membicarakan pekerjaan minggu depan<br>📖 Bab 13 ({面接|めんせつ})'},
+ {id:'C9',
+  stem:'（{工場|こうじょう}の{紙|かみ}）<br>「今日、4時から、<u class="target">現場</u>の{掃除|そうじ}をします。」',
+  opts:['{食事|しょくじ}の{場所|ばしょ}','{着替|きが}えの{場所|ばしょ}','{休憩|きゅうけい}の{場所|ばしょ}','{仕事|しごと}の{場所|ばしょ}'], a:3,
+  ask:'どこを、{掃除|そうじ}しますか。', askId:'Tempat mana yang dibersihkan?',
+  main:['現場'], sub:['工場','仕事','休憩（する）','紙','どこ','食事','着替えます','掃除','今日','～時'],
+  ex:'「{現場|げんば}」は、{仕事|しごと}の{場所|ばしょ}です。{事務室|じむしつ}や{食堂|しょくどう}ではありません。',
+  exId:'✅ {現場|げんば}（げんば） = lokasi kerja<br>✕ {食事|しょくじ}の{場所|ばしょ} = tempat makan<br>✕ {着替|きが}えの{場所|ばしょ} = tempat ganti baju<br>✕ {休憩|きゅうけい}の{場所|ばしょ} = tempat istirahat<br>📝 {掃除|そうじ}をします = bersih-bersih<br>📖 Bab 13 ({現場|げんば})'},
+ {id:'C10', pic:PIC.shuurichu, scene:'Kertas ini ada di mesin cuci asrama.',
+  opts:['{直|なお}しています。','使っています。','{掃除|そうじ}しています。','{準備|じゅんび}しています。'], a:0,
+  ask:'{今|いま}、この{洗濯機|せんたくき}を、どうしていますか。', askId:'Sekarang mesin cuci ini sedang diapakan?',
+  main:['修理する'], sub:['寮','今','掃除','紙','この','どうして','洗濯機','使う','直す'],
+  ex:'「{修理|しゅうり}する」は、「{直|なお}す」と{同|おな}じです。{今|いま}は、この{洗濯機|せんたくき}を{使|つか}うことができません。',
+  exId:'✅ {修理中|しゅうりちゅう} = sedang diperbaiki<br>✕ {使|つか}っています = sedang dipakai<br>✕ {掃除|そうじ}しています = sedang dibersihkan<br>✕ {準備|じゅんび}しています = sedang disiapkan<br>📖 Bab 13 ({修理|しゅうり}する)'},
+ {id:'C11',
+  stem:'（食堂の{紙|かみ}）<br>「土曜日のパーティーは、1人1,000円です。お金は、{堀|ほり}が<u class="target">集めます</u>。」',
+  opts:['{堀|ほり}さんに、1,000円を{借|か}ります。','店の人に、1,000円を{払|はら}います。','{堀|ほり}さんに、1,000円を{渡|わた}します。','銀行に、1,000円を{入|い}れます。'], a:2,
+  ask:'あなたも、パーティーに{行|い}きます。どうしますか。', askId:'Anda juga ikut pesta. Apa yang Anda lakukan?',
+  main:['集める'], sub:['借ります','1人','パーティー','入れる','土曜日','紙','食堂','行きます','～円','お金','渡す'],
+  ex:'「お{金|かね}を{集|あつ}めます」です。みんなが、{堀|ほり}さんに、お{金|かね}を{渡|わた}します。',
+  exId:'✅ {集|あつ}めます（あつめます） = mengumpulkan (uang)<br>✕ {借|か}ります = meminjam<br>✕ {店|みせ}の{人|ひと}に{払|はら}います = membayar ke orang toko<br>✕ {銀行|ぎんこう}に{入|い}れます = menyetor ke bank<br>📖 Bab 13 ({集|あつ}める)'}
 ]},
 {k:'D', title:'文法', en:'Tata bahasa', min:'6{分|ぷん}', items:[
  {id:'D2', stem:'（{寮|りょう}で、夜）<br><span style="display:inline-flex"><span style="flex:none">ユディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">元気がないですね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ。今日は、{工場|こうじょう}の仕事が（　　）、とても{疲|つか}れました。</span></span>',
@@ -575,26 +616,26 @@ const SECTIONS = [
   main:['Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞'], sub:['大変（な）','テ形','寮','夜','元気（な）','ええ','今日','工場','仕事','とても','疲れる','簡単（な）'],
   ex:'「{大変|たいへん}で」です。{仕事|しごと}が{大変|たいへん}でしたから、とても{疲|つか}れました。「{大変|たいへん}（な）」「{簡単|かんたん}（な）」は、「〜くて」ではなくて、「〜で」です。',
   exId:'👉 〜で・〜くて・〜て、〜 = karena 〜<br>✅ {仕事|しごと}が{大変|たいへん}で、{疲|つか}れました<br>✕ {大変|たいへん}くて・{簡単|かんたん}くて → kata sifat な: 〜で<br>✕ {簡単|かんたん}で = karena mudah → bukan alasan untuk lelah<br>📖 Bab 14 (〜で・〜くて・〜て alasan)'},
- {id:'D3', stem:'<span style="display:inline-flex"><span style="flex:none">ユディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日の{会議|かいぎ}は、3階ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ。2階の{会議室|かいぎしつ}は、今日、{社長|しゃちょう}が使います。（　　）、3階になりました。</span></span>',
+ {id:'D3', stem:'<span style="display:inline-flex"><span style="flex:none">ユディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日の{会議|かいぎ}は、3階ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ええ。2階の{会議室|かいぎしつ}は、今日、{面接|めんせつ}で使います。（　　）、3階になりました。</span></span>',
   opts:['でも','それに','では','それで'], a:3,
-  main:['S1。それで、S2'], sub:['でも','それに','では','今日','会議','～階','ええ','会議室','社長','使います','Nに／ナA-に／イA-く なります'],
-  ex:'「それで」です。{社長|しゃちょう}が2{階|かい}を{使|つか}います。ですから、{会議|かいぎ}は3{階|がい}です。',
-  exId:'👉 S1 (sebab)。それで、S2 (akibat)<br>✅ {社長|しゃちょう}が{使|つか}います (sebab) → 3{階|がい} (akibat)<br>✕ でも (tetapi)・それに (lagi pula)<br>✕ では = kalau begitu (setelah mendengar sesuatu)<br>📖 Bab 14 (それで)'},
- {id:'D4', type:'input', cue:'Hori: Selamat pagi. Kertas itu apa? / Anda: Ini kertas penjelasan tentang pabrik. Sebentar lagi, saya akan mengantar orang baru berkeliling pabrik.', stem:'<span style="display:inline-flex"><span style="flex:none">{堀|ほり}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはようございます。その{紙|かみ}は、何ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{工場|こうじょう}の説明の{紙|かみ}です。このあと、新しい人に、{工場|こうじょう}を（　　　）んです。</span></span>',
-  accept:['案内する','あんないする','見せる','みせる'], answers:['{案内|あんない}する'],
+  main:['S1。それで、S2'], sub:['でも','それに','では','今日','会議','～階','ええ','会議室','使います','Nに／ナA-に／イA-く なります','面接'],
+  ex:'「それで」です。{面接|めんせつ}で、2{階|かい}の{会議室|かいぎしつ}を{使|つか}います。ですから、{会議|かいぎ}は3{階|がい}です。',
+  exId:'👉 S1 (sebab)。それで、S2 (akibat)<br>✅ {面接|めんせつ}で{使|つか}います (sebab) → 3{階|がい} (akibat)<br>✕ でも (tetapi)・それに (lagi pula)<br>✕ では = kalau begitu (setelah mendengar sesuatu)<br>📖 Bab 14 (それで)'},
+ {id:'D4', type:'input', cue:'Hori-san: Selamat pagi. Kertas itu apa? / Anda: Ini kertas penjelasan tentang pabrik. Sebentar lagi, saya akan menunjukkan pabrik kepada orang baru.', stem:'<span style="display:inline-flex"><span style="flex:none">{堀|ほり}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはようございます。その{紙|かみ}は、何ですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{工場|こうじょう}の説明の{紙|かみ}です。このあと、新しい人に、{工場|こうじょう}を（　　　）んです。</span></span>',
+  accept:['見せる','みせる','案内する','あんないする'], answers:['{見|み}せる'],
   ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.',
   main:['～んです ①'], sub:['案内する','見せる','おはよう（ございます）','その','紙','何','工場','説明する','このあと','新しい','人'],
-  ex:'「{案内|あんない}する」です。{辞書形|じしょけい}「{案内|あんない}する」＋「んです」です。どうして{紙|かみ}を{持|も}っていますか。それを{説明|せつめい}しています。「{見|み}せる」もいいです。',
-  exId:'👉 V (bentuk kamus) + んです = menjelaskan alasan<br>✅ {案内|あんない}するんです<br>✕ {案内|あんない}しますんです → tanpa ます<br>✕ {案内|あんない}したんです → belum (このあと)<br>📖 Bab 14 (〜んです ①)'},
- {id:'D5', type:'input', cue:'Anda: Sabtu malam, saya makan dengan teman di kota. Saya pulang sekitar jam 11. / Yudi: Di asrama ini, kita harus sudah pulang paling lambat jam 10 malam.', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">土曜日の夜、町で、友だちとご{飯|はん}を食べます。11時ごろ帰ります。</span></span><br><span style="display:inline-flex"><span style="flex:none">ユディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この{寮|りょう}は、夜10時までに、（　　　）なりませんよ。</span></span>',
+  ex:'「{見|み}せる」です。{辞書形|じしょけい}「{見|み}せる」＋「んです」です。どうして{紙|かみ}を{持|も}っていますか。それを{説明|せつめい}しています。「{案内|あんない}する」もいいです。',
+  exId:'👉 V (bentuk kamus) + んです = menjelaskan alasan<br>✅ {見|み}せるんです (= {案内|あんない}するんです)<br>✕ {見|み}せますんです → tanpa ます<br>✕ {見|み}せたんです → belum (このあと)<br>📖 Bab 14 (〜んです ①)'},
+ {id:'D5', type:'input', cue:'Anda: Sabtu malam, saya makan dengan teman di kota. Saya pulang sekitar jam 11. / Yudi-san: Di asrama ini, kita harus sudah pulang paling lambat jam 10 malam.', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">土曜日の夜、町で、友だちとご{飯|はん}を食べます。11時ごろ帰ります。</span></span><br><span style="display:inline-flex"><span style="flex:none">ユディ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この{寮|りょう}は、夜10時までに、（　　　）なりませんよ。</span></span>',
   accept:['帰らなければ','かえらなければ','戻らなければ','もどらなければ','帰って来なければ','帰ってこなければ','かえってこなければ','戻って来なければ','戻ってこなければ','もどってこなければ'], answers:['{帰|かえ}らなければ'],
   ask:'（　）に{入|はい}ることばを{書|か}きましょう。', askId:'Tulis kata untuk bagian kosong.',
   main:['V-なければなりません'], sub:['帰る','戻る','土曜日','夜','町','友だち','ご飯','食べます','～時','～ごろ','この','寮','～までに','ナイ形'],
   ex:'「{帰|かえ}らなければ」です。{帰|かえ}る → {帰|かえ}らない → {帰|かえ}らなければなりません。',
   exId:'👉 {帰|かえ}る → {帰|かえ}らない → {帰|かえ}らなければなりません (harus pulang)<br>✕ {帰|かえ}りなければ → ○ {帰|かえ}らなければ<br>✕ {帰|かえ}らないければ → ○ {帰|かえ}らなければ<br>📖 Bab 14 (V-なければなりません)'},
- {id:'D6', stem:'<span style="display:inline-flex"><span style="flex:none">{小野|おの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あとで、{事務室|じむしつ}に来てください。来週の{会議|かいぎ}のことを話します。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。今の仕事が、もうすぐ（　　）から、そのあとで行きます。</span></span>',
+ {id:'D6', stem:'<span style="display:inline-flex"><span style="flex:none">{小野|おの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あとで、{事務室|じむしつ}に来てください。来週の{会議|かいぎ}のことを話します。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{現場|げんば}の仕事が、もうすぐ（　　）から、そのあとで行きます。</span></span>',
   opts:['終わらないんです','終わりそうです','終わっています'], a:1,
-  main:['V-そうです','仕事のことば（頼む・とりあえず・できるだけ・動く・やり方・準備する・取って来る・音がする・戻す・終わる）'], sub:['終わる','ナイ形','～んです ①','V-ています ①','あとで','事務室','来る／来ます','V-てください','来週','会議','こと','話す','はい','今','仕事','もうすぐ','S1から、S2','その','Nのあと（で）、～','行きます'],
+  main:['V-そうです','仕事のことば（頼む・とりあえず・できるだけ・動く・やり方・準備する・取って来る・音がする・戻す・終わる）'], sub:['終わる','ナイ形','～んです ①','V-ています ①','あとで','事務室','来る／来ます','V-てください','来週','会議','こと','話す','はい','仕事','もうすぐ','S1から、S2','その','Nのあと（で）、～','行きます','現場'],
   ex:'「{終|お}わりそうです」です。{仕事|しごと}は、まだ{終|お}わっていません。でも、もうすぐ{終|お}わります。「{終|お}わらないんです」は、{仕事|しごと}が{終|お}わりません。「{終|お}わっています」は、もう{終|お}わりました。どちらも「もうすぐ」と{合|あ}いません。',
   exId:'👉 {終|お}わる → {終|お}わり + そうです = sepertinya sebentar lagi selesai<br>✕ {終|お}わらないんです → tidak selesai<br>✕ {終|お}わっています → sudah selesai<br>→ tidak cocok dengan もうすぐ (sebentar lagi)<br>📖 Bab 13 (V-そうです・{終|お}わる)'}
 ]},
@@ -618,16 +659,16 @@ const SECTIONS = [
   ex:'「はい。{休|やす}みを{取|と}りました」です。「{来|こ}ないんですか」→「はい」は、{来|き}ません、の{意味|いみ}です。',
   exId:'👉 {来|こ}ないんですか → はい = tidak datang<br>✕ いいえ。{休|やす}みを{取|と}りました → いいえ = datang<br>✕ はい／いいえ。あしたも{仕事|しごと}です → tidak cocok dengan {何|なに}か{用事|ようじ}ですか<br>📖 Bab 13 (はい／いいえ) & 14 ({休|やす}みを{取|と}る)'},
  {id:'E4', scene:'Di kantor. Ono-san, atasan Anda, melihat dokumen yang Anda tulis.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{小野|おの}さん、休みの{書類|しょるい}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">{小野|おの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この{書類|しょるい}、名前がありませんよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{小野|おの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、お願いします。</span></span>',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{小野|おの}さん、休みの{書類|しょるい}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">{小野|おの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この{書類|しょるい}、ミスがありますよ。名前がありません。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{小野|おの}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、お願いします。</span></span>',
   opts:['ごめん。すぐ書くね。','{申|もう}し{訳|わけ}ありません。もう書きました。','{申|もう}し{訳|わけ}ありません。すぐ書きます。','ごめん。もう書いたよ。'], a:2,
-  main:['休みと連絡のことば（具合が悪い・伝える・遅刻する・遅くなる・財布・休みを取る・申し訳ありません・普通・戻る）'], sub:['申し訳ありません','ごめん','丁寧体・普通体','すぐ','もう','書く','タ形','この','書類','名前','あります','はい','～お願いします','休み'],
+  main:['休みと連絡のことば（具合が悪い・伝える・遅刻する・遅くなる・財布・休みを取る・申し訳ありません・普通・戻る）'], sub:['申し訳ありません','ごめん','丁寧体・普通体','すぐ','もう','書く','タ形','この','書類','名前','あります','はい','～お願いします','休み','ミス'],
   ex:'「{申|もう}し{訳|わけ}ありません。すぐ{書|か}きます」です。',
   exId:'👉 {申|もう}し{訳|わけ}ありません = mohon maaf (sopan, kepada atasan)<br>✕ ごめん。すぐ{書|か}くね・ごめん。もう{書|か}いたよ → gaya santai. Kepada atasan, pakai gaya sopan<br>✕ 〜もう{書|か}きました → namanya belum ada<br>📖 Bab 14 ({申|もう}し{訳|わけ}ありません)'},
- {id:'E5', scene:'Istirahat siang, di ruang istirahat pabrik. Anda bicara dengan Hori-san, senior Anda.', sceneEn:'',
-  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{堀|ほり}さん、すみません。今日は、お{弁当|べんとう}を持って来ました。この{冷蔵庫|れいぞうこ}、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{堀|ほり}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですよ。みんなの{冷蔵庫|れいぞうこ}ですから。</span></span>',
+ {id:'E5', scene:'Pagi, di ruang istirahat pabrik. Anda bicara dengan Hori-san, senior Anda.', sceneEn:'',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{堀|ほり}さん、すみません。今日は、お{弁当|べんとう}を持って来ました。この{冷蔵庫|れいぞうこ}、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{堀|ほり}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">別にかまいませんよ。みんなの{冷蔵庫|れいぞうこ}ですから。</span></span>',
   opts:['使わなければなりませんよ。','使ってもいいですよ。','使ってもいいですか。','使わなければなりませんか。'], a:2,
-  main:['V-てもいいですか？'], sub:['V-なければなりません','すみません','今日','お弁当','持って来る','この','冷蔵庫','使う','いい','みんな','S1から、S2'],
-  ex:'「{使|つか}ってもいいですか」です。{会社|かいしゃ}の{冷蔵庫|れいぞうこ}を{使|つか}いたいですから、{堀|ほり}さんに{聞|き}きます。{堀|ほり}さんの「いいですよ」は、「{使|つか}ってもいいです」の{意味|いみ}です。',
+  main:['V-てもいいですか？'], sub:['V-なければなりません','すみません','今日','お弁当','持って来る','この','冷蔵庫','使う','いい','みんな','S1から、S2','別にかまいません'],
+  ex:'「{使|つか}ってもいいですか」です。{会社|かいしゃ}の{冷蔵庫|れいぞうこ}を{使|つか}いたいですから、{堀|ほり}さんに{聞|き}きます。{堀|ほり}さんの「{別|べつ}にかまいませんよ」は、「{使|つか}ってもいいです」の{意味|いみ}です。',
   exId:'👉 V-てもいいですか = minta izin<br>✕ {使|つか}ってもいいですよ → memberi izin<br>✕ {使|つか}わなければなりませんか・〜ませんよ → kewajiban<br>📖 Bab 14 (V-てもいいですか)'}
 ]},
 {k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}',
@@ -677,7 +718,7 @@ const WRITE = {
 };
 
 const LEX = {
-  sanshutsu:['～んですが…','V-そうです','V-たいとき、～','V-ると、～','はい、【否定文】／いいえ、【肯定文】','Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','S1。それで、S2','V-てもいいですか？','V-てもいいでしょうか？','V-なければなりません','～んです ①','仕事のことば（頼む・とりあえず・できるだけ・動く・やり方・準備する・取って来る・音がする・戻す・終わる）','休みと連絡のことば（具合が悪い・伝える・遅刻する・遅くなる・財布・休みを取る・申し訳ありません・普通・戻る）','第13課の漢字（電気・数字・机）','第14課の漢字（用事・理由・連絡先）'],
+  sanshutsu:['～んですが…','V-そうです','V-たいとき、～','V-ると、～','はい、【否定文】／いいえ、【肯定文】','Nで、～／ナA-で、～／イA-くて、～／V-て、～ ＜原因・理由＞','S1。それで、S2','V-てもいいですか？','V-てもいいでしょうか？','V-なければなりません','～んです ①','仕事のことば（頼む・とりあえず・できるだけ・動く・やり方・準備する・取って来る・音がする・戻す・終わる）','休みと連絡のことば（具合が悪い・伝える・遅刻する・遅くなる・財布・休みを取る・申し訳ありません・普通・戻る）','第13課の漢字（電気・数字・机）','第14課の漢字（用事・理由・連絡先）','面接','現場','修理する','集める'],
   rikai:[
     '頼む','借ります','習う','見せる','会議室','いす','1人','並べる','大変（な）','ナA-だけど、～','だいじょうぶ（な）',
     'もうすぐ','来る／来ます','とりあえず','いつも','あとで','もう','雨','私','傘','あります',
@@ -693,7 +734,7 @@ const LEX = {
     '電池','電車','入口','横','ボタン','エアコン','数字','スマホ','～つ','入れる',
     '用事','カレンダー','土曜日','午前','机','～枚','材料','学校','書く','いる',
     '理由','連絡先','早退','紙','こと','乗ります','前','～時','半','着く',
-    '疲れる','でも','それに','～階','ええ','社長','使います','Nに／ナA-に／イA-く なります','案内する','おはよう（ございます）',
+    '疲れる','でも','それに','～階','ええ','使います','Nに／ナA-に／イA-く なります','案内する','おはよう（ございます）',
     'その','何','説明する','戻る','この','夜','～までに','ナイ形','なくなる','トイレットペーパー',
     'あと','V-たいです','テ形','部屋','いい','窓','開ける','開く','すみません','ちょっと',
     '見ます','V-てみます','持って行く','古い','捨てる','どうぞ','休みを取る','いえ／いいえ','何か','申し訳ありません',
@@ -711,7 +752,7 @@ const LEX = {
     'V-ませんか？','テーブル','言う','サイト','箱','ごみ','木曜日','出す','少ない','元気（な）','このあと','町','友だち','お弁当','持って来る','冷蔵庫','みんな','便利（な）','～日','いいえ',
     '貸す','水','食事','お金','たくさん','高い','くつ','読みます',
     '日曜日',
-    'Nができます','簡単（な）'],
+    'Nができます','簡単（な）','直す','渡す','お客さん','ミス','別にかまいません'],
   taishogai:['小野・堀・ユディ・桑原・イマム・クスマ・ロスニ（まとめの人）','すずらん寮・すずらん工場・みなみスポーツセンター（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
@@ -878,7 +919,6 @@ const WORD_ID = {
   'それに':'selain itu',
   '～階':'lantai ~',
   'ええ':'ya',
-  '社長':'direktur (pemimpin perusahaan)',
   '使います':'memakai, menggunakan',
   'Nに／ナA-に／イA-く なります':'menjadi ~ (perubahan): N + に + なります (夜になります), kata sifat な + に + なります (静かになります), kata sifat い: 〜い → 〜くなります (高くなります)',
   '案内する':'memandu, mengantar',
@@ -965,7 +1005,16 @@ const WORD_ID = {
 'V-ませんか？':'bagaimana kalau ~? (mengajak)','テーブル':'meja','言う':'berkata, menyebut','サイト':'situs (internet)','箱':'kotak','ごみ':'sampah','木曜日':'hari Kamis','出す':'menyerahkan (dokumen); mengeluarkan (Bab 13)','少ない':'sedikit','元気（な）':'sehat, bersemangat','このあと':'setelah ini','町':'kota','友だち':'teman','お弁当':'bekal makanan (bento)','持って来る':'membawa (ke sini)','冷蔵庫':'kulkas','みんな':'semua orang','便利（な）':'praktis (mudah ke mana-mana)','～日':'tanggal (23日)','いいえ':'tidak; bukan',
 '貸す':'meminjamkan','水':'air','食事':'makan (bersama)','お金':'uang','たくさん':'banyak','高い':'mahal; tinggi','くつ':'sepatu','読みます':'membaca',
 '日曜日':'hari Minggu',
-'Nができます':'bisa N','簡単（な）':'mudah'};
+'Nができます':'bisa N','簡単（な）':'mudah',
+'面接':'wawancara',
+'現場':'lokasi kerja',
+'修理する':'memperbaiki (mesin)',
+'直す':'memperbaiki',
+'集める':'mengumpulkan',
+'渡す':'menyerahkan (barang)',
+'お客さん':'tamu, pelanggan',
+'ミス':'kesalahan',
+'別にかまいません':'tidak apa-apa'};
 const WORD_READING = {
   '仕事のことば（頼む・とりあえず・できるだけ・動く・やり方・準備する・取って来る・音がする・戻す・終わる）':'しごとのことば（たのむ・とりあえず・できるだけ・うごく・やりかた・じゅんびする・とってくる・おとがする・もどす・おわる）',
   '休みと連絡のことば（具合が悪い・伝える・遅刻する・遅くなる・財布・休みを取る・申し訳ありません・普通・戻る）':'やすみとれんらくのことば（ぐあいがわるい・つたえる・ちこくする・おそくなる・さいふ・やすみをとる・もうしわけありません・ふつう・もどる）',
@@ -1070,7 +1119,6 @@ const WORD_READING = {
   '着く':'つく',
   '疲れる':'つかれる',
   '～階':'～かい',
-  '社長':'しゃちょう',
   '使います':'つかいます',
   '案内する':'あんないする',
   '何':'なに／なん',
@@ -1128,7 +1176,15 @@ const WORD_READING = {
   '言う':'いう','箱':'はこ','木曜日':'もくようび','出す':'だす','少ない':'すくない','元気（な）':'げんき（な）','町':'まち','友だち':'ともだち','お弁当':'おべんとう','持って来る':'もってくる','冷蔵庫':'れいぞうこ','便利（な）':'べんり（な）','～日':'～にち',
   '貸す':'かす','水':'みず','食事':'しょくじ','お金':'おかね','高い':'たかい','読みます':'よみます',
   '日曜日':'にちようび',
-  '簡単（な）':'かんたん（な）'};
+  '簡単（な）':'かんたん（な）',
+'面接':'めんせつ',
+'現場':'げんば',
+'修理する':'しゅうりする',
+'直す':'なおす',
+'集める':'あつめる',
+'渡す':'わたす',
+'お客さん':'おきゃくさん',
+'別にかまいません':'べつにかまいません'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
@@ -1390,6 +1446,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = ['B4','C3','C4','C6','C8','C9','C11'];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1407,7 +1493,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1443,7 +1529,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1464,7 +1550,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

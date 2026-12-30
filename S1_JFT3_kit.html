@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -718,7 +729,7 @@ const SECTIONS = [
   main:['ここでいいです'], sub:['ここでいいです','ここ','住む','V-ています ②','どこ','来る／来ます','V-てください','寮','この','道','つぎ','角','あの','コンビニ','買い物','S1から、S2'],
   ex:'「ここでいいです」です。{車|くるま}を{降|お}りたい{所|ところ}を{言|い}います。',
   exId:'👉 ここでいいです = sampai sini saja<br>✕ ここに{住|す}んでいます → asramanya di sudut berikutnya<br>✕ ここはどこですか → menanyakan tempat<br>✕ ここに{来|き}てください → memanggil orang<br>📝 {角|かど} = sudut (jalan)<br>📖 Bab 6 (ここでいいです)'},
- {id:'D13', lv:'A1', cat:'表現', scene:'Di hotel, pukul 5 sore. Jam kerja Anda sudah selesai. Sakai-san, senior Anda, masih bekerja di ruangan yang sama.',
+ {id:'D13', lv:'A1', cat:'表現', scene:'Jam 5 sore, di hotel. Anda mau pulang. Sakai-san, senior Anda, masih bekerja.',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）。</span></span><br><span style="display:inline-flex"><span style="flex:none">{酒井|さかい}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、お{疲|つか}れさまでした。また明日。</span></span>',
   opts:['お{元気|げんき}で','おはようございます','お{先|さき}に{失礼|しつれい}します','おやすみなさい'], a:2,
   main:['お先に失礼します'], sub:['お先に失礼します','お元気で','おはようございます','おやすみなさい','お疲れさま（でした）','明日'],
@@ -730,7 +741,7 @@ const SECTIONS = [
   main:['V-ましょうか？'], sub:['V-ましょうか？','持つ','V-てください','V-ませんか？','V-たいです','この','箱','全部','新しい','寮','持って行く','たくさん','小さい','ありがとうございます','お願いします'],
   ex:'「{持|も}ちましょうか」です。{自分|じぶん}がすることを、{相手|あいて}に{言|い}って、{手|て}つだいます。',
   exId:'👉 V-ましょうか = menawarkan bantuan<br>✕ {持|も}ってください → meminta Santi-san<br>✕ {持|も}ちませんか → mengajak<br>✕ {持|も}ちたいですか → menanyakan keinginan<br>📝 {箱|はこ} = kotak<br>📖 Bab 10 (V-ましょうか？)'},
- {id:'D15', lv:'A1', cat:'表現', scene:'Pekerjaan sudah selesai. Di luar tiba-tiba hujan. Anda berbicara kepada Tanaka-san, rekan kerja Anda.',
+ {id:'D15', lv:'A1', cat:'表現', scene:'Sesudah bekerja. Di luar hujan. Tanaka-san adalah rekan kerja Anda.',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、すみません。{傘|かさ}を（　　）ください。明日、{返|かえ}します。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですよ。どうぞ。</span></span>',
   opts:['{貸|か}して','{借|か}りて','{返|かえ}して','{買|か}って'], a:0,
   main:['～、貸してください'], sub:['～、貸してください','傘','貸す','借りる','返す','買う','V-てください','すみません','明日','いいですよ'],
@@ -764,7 +775,7 @@ const SECTIONS = [
   opts:['料理の教室です。','ヨガの教室です。','ギターの教室です。','日本語の教室です。'], a:3, short:false,
   main:['V-ることができます'], sub:['V-ることができます','参加する','月曜日','金曜日','朝','午後','～時','働く','教室','どれ','日本語','料理','ヨガ','ギター'],
   ex:'チトラさんは、{月曜日|げつようび}から{金曜日|きんようび}まで、4{時|じ}まで{働|はたら}いています。{水曜日|すいようび}の{夜|よる}の{日本語|にほんご}の{教室|きょうしつ}だけ、{行|い}くことができます。',
-  exId:'✅ {日本語|にほんご}の{教室|きょうしつ}です：{水曜日|すいようび} 18:00 → sesudah kerja<br>✕ {料理|りょうり}・ヨガ・ギターの{教室|きょうしつ}です → jam kerja Citra (Senin–Jumat, 7:00–16:00)<br>📝 {働|はたら}く = bekerja<br>📖 Bab 5 (V-ることができます)'},
+  exId:'✅ {日本語|にほんご}の{教室|きょうしつ}です：{水曜日|すいようび} 18:00 → sesudah kerja<br>✕ {料理|りょうり}・ヨガ・ギターの{教室|きょうしつ}です → jam kerja Citra-san (Senin–Jumat, 7:00–16:00)<br>📝 {働|はたら}く = bekerja<br>📖 Bab 5 (V-ることができます)'},
  {id:'F5', lv:'A2.1', cat:'内容理解', passage:'budi', stem:'ブディさんは、今、{健康|けんこう}のために、何をしていますか。',
   opts:['{毎朝|まいあさ}、{公園|こうえん}を{散歩|さんぽ}したり、{野菜|やさい}を{食|た}べたりしています。','{野菜|やさい}をたくさん{食|た}べたり、{夜|よる}{早|はや}く{寝|ね}たりしています。','{家|いえ}でゆっくり{休|やす}んだり、{散歩|さんぽ}したりしています。','お{風呂|ふろ}にゆっくり{入|はい}ったり、{夜|よる}{早|はや}く{寝|ね}たりしています。'], a:1, short:false,
   main:['V1-たり、V2-たり（します）'], sub:['V1-たり、V2-たり（します）','今','健康','何','毎朝','公園','散歩','野菜','食べる','たくさん','夜','早く','寝る','家','ゆっくり','休む','お風呂に入る'],
@@ -1755,6 +1766,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = [];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1772,7 +1813,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1808,7 +1849,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1829,7 +1870,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

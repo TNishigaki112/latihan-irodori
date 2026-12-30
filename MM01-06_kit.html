@@ -382,6 +382,16 @@ a.btn{display:inline-block;text-decoration:none}
 @media (max-width:359px){.pdesk,.pboard,.pwb{padding:8px 4px}}
 .memo .rows{grid-template-columns:auto minmax(0,1fr)}
 .memo .rows>span{min-width:0;overflow-wrap:anywhere}
+ 
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67}
+.kw ruby{white-space:nowrap}
+ 
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -408,167 +418,83 @@ const PIC = {};
  
  
 const PASSAGES = {
-  group:`<div class="sns"><div class="sns-bar"></div><div class="sns-body">
-    <p style="margin:0 0 8px"><b>{会社|かいしゃ}の{実習生|じっしゅうせい}</b>（グループ）</p>
-    <div class="sns-user"><div class="avatar" aria-hidden="true">🙂</div><div><b>{藤井|ふじい}</b></div><span style="margin-left:auto;font-size:17px;font-weight:700">10{月|がつ}{5日|いつか}</span></div>
-    <p>みなさん、こんにちは。{今日|きょう}から、{新|あたら}しい{実習生|じっしゅうせい}のアニサさんが{来|き}ます。よろしくお{願|ねが}いします。</p>
-    <div class="sns-user" style="margin-top:12px"><div class="avatar" aria-hidden="true">😊</div><div><b>アニサ</b></div></div>
-    <p>はじめまして。アニサです。<span style="white-space:nowrap">インドネシア</span>のパダンから{来|き}ました。{今|いま}は、{東京|とうきょう}の{寮|りょう}に{住|す}んでいます。{家族|かぞく}は、パダンに{住|す}んでいます。{父|ちち}と{母|はは}と{弟|おとうと}です。{日本|にほん}の{食|た}べ{物|もの}が{好|す}きです。すしが{大好|だいす}きです。でも、{肉|にく}は、ちょっと……。どうぞ、よろしくお{願|ねが}いします。</p>
-    <div class="sns-user" style="margin-top:12px"><div class="avatar" aria-hidden="true">😀</div><div><b>バユ</b></div></div>
-    <p>アニサさん、はじめまして。バユです。{私|わたし}も、<span style="white-space:nowrap">インドネシア</span>から{来|き}ました。ジャカルタ{出身|しゅっしん}です。{家族|かぞく}は、{今|いま}、バンドンに{住|す}んでいます。{明日|あした}のお{昼|ひる}、いっしょに、ひなた{食堂|しょくどう}に{行|い}きませんか。</p>
-    <div class="sns-user" style="margin-top:12px"><div class="avatar" aria-hidden="true">🙂</div><div><b>{藤井|ふじい}</b></div></div>
-    <p>いいですね。{私|わたし}も{行|い}きます！</p>
-  </div></div>`,
-  talk:`<div class="memo"><h3>ひなた{食堂|しょくどう}で（10{月|がつ}{6日|むいか}）</h3>
-    <div class="rows">
-    <b>{店員|てんいん}</b><span>いらっしゃいませ。<br>{何|なに}にしますか。</span>
-    <b>バユ</b><span>{私|わたし}は、Aセット。<br>{焼|や}き{鳥|とり}が{好|す}きです。</span>
-    <b>{藤井|ふじい}</b><span>{私|わたし}も、Aセット、<br>お{願|ねが}いします。</span>
-    <b>アニサ</b><span>{私|わたし}は、{肉|にく}は、ちょっと……。</span>
-    <b>{藤井|ふじい}</b><span>じゃあ、{魚|さかな}のセットは、<br>どうですか。</span>
-    <b>アニサ</b><span>はい。{魚|さかな}のセットにします。</span>
-    <b>{店員|てんいん}</b><span>ドリンクは？</span>
-    <b>アニサ</b><span>お{茶|ちゃ}、お{願|ねが}いします。</span>
-    <b>{藤井|ふじい}</b><span>{私|わたし}も、お{茶|ちゃ}。</span>
-    <b>バユ</b><span>ジュース、ありますか。</span>
-    <b>{店員|てんいん}</b><span>すみません。ドリンクは、<br>コーヒーとお{茶|ちゃ}です。</span>
-    <b>バユ</b><span>じゃあ、コーヒー、<br>お{願|ねが}いします。</span>
-    </div></div>`,
-  menu:`<div class="notice">
-    <h3>ひなた{食堂|しょくどう}<br>ランチ</h3>
-    <dl><dt>Aセット</dt><dd>{焼|や}き{鳥|とり}・ご{飯|はん}・スープ</dd>
-    <dt>Bセット</dt><dd>{魚|さかな}・ご{飯|はん}・スープ</dd>
-    <dt>Cセット</dt><dd>{卵|たまご}・パン・サラダ</dd></dl>
-    <div class="gw">セットに、ドリンク<br>（コーヒー・お{茶|ちゃ}）が{付|つ}きます。</div></div>`
+  kami:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Kertas perkenalan di kelas bahasa Jepang. Yang menulis: Hoa-san, teman sekelas Anda (Doni).</p>
+  <div class="memo">
+    <h3>{日本語|にほんご}{教室|きょうしつ}　{自己紹介|じこしょうかい}</h3>
+    <p style="margin:0 0 10px;text-align:center">ここに、{書|か}いてください。</p>
+    <p style="margin:0 0 8px"><b>① お{名前|なまえ}は？</b><br>ホアです。</p>
+    <p style="margin:0 0 8px"><b>② お{国|くに}は？</b><br>ベトナムです。</p>
+    <p style="margin:0 0 8px"><b>③ どこに{住|す}んでいますか？</b><br>{夫|おっと}と、さくら{市|し}に{住|す}んでいます。</p>
+    <p style="margin:0 0 8px"><b>④ {何歳|なんさい}ですか？</b><br>10{月|がつ}20{日|か}です。</p>
+    <p style="margin:0 0 8px"><b>⑤ ご{家族|かぞく}は？</b><br>{夫|おっと}と、{父|ちち}と、{母|はは}です。それから、{兄|あに}です。{父|ちち}と{母|はは}は、ベトナムに{住|す}んでいます。{兄|あに}は、{京都|きょうと}に{住|す}んでいます。</p>
+    <p style="margin:0 0 8px"><b>⑥ {朝|あさ}ご{飯|はん}は、いつも、{何|なに}を{食|た}べますか？</b><br>パンと{果物|くだもの}を{食|た}べます。</p>
+    <p style="margin:0 0 8px"><b>⑦ {何|なに}が{好|す}きですか？</b><br>{果物|くだもの}が{好|す}きです。{魚|さかな}も、{好|す}きです。{肉|にく}は、あまり{好|す}きじゃないです。</p>
+    <p style="margin:0 0 8px"><b>⑧ {英語|えいご}、わかりますか？</b><br>いえ、わかりません。{日本語|にほんご}は、{少|すこ}しできます。</p></div>`,
+  chat:`<p class="en" style="max-width:460px;margin:0 auto 10px;line-height:1.7">Grup chat kantor, tanggal 20 Oktober. Malam ini semua lembur. Anda (Desi) akan membeli hamburger untuk semua orang.</p>
+  <div class="sns"><div class="sns-bar"></div><div class="sns-body">
+    <p style="text-align:center">10{月|がつ}20{日|か}</p>
+    <p><b>{佐藤|さとう}　17:20</b><br>お{疲|つか}れさまです。{今日|きょう}は、{会社|かいしゃ}で、ハンバーガーを{食|た}べます。みなさん、{何|なに}にしますか？<br>{私|わたし}は、チーズバーガーと、コーラにします。</p>
+    <p><b>{田中|たなか}　17:22</b><br>チーズバーガー、ください。あと、ポテトも、お{願|ねが}いします！</p>
+    <p><b>{中村|なかむら}　17:23</b><br>{私|わたし}は、フィッシュバーガーにします。ドリンクは、けっこうです。</p>
+    <p><b>ニン　17:24</b><br>{私|わたし}も、フィッシュバーガーにします。あと、コーヒー、お{願|ねが}いします。ホットで！</p>
+    <p><b>チャン　17:25</b><br>すみません。{今日|きょう}は、{妻|つま}の{誕生日|たんじょうび}です。お{先|さき}に{失礼|しつれい}します。</p>
+    <p><b>デシ　17:26</b><br>チャンさん、おめでとうございます！<br>{私|わたし}も、フィッシュバーガーにします。</p>
+    <p><b>{佐藤|さとう}　17:28</b><br>ごめん！　ドリンクは、お{茶|ちゃ}にします。<br>デシさん、どうもありがとう！</p>
+    <p><b>デシ　17:29</b><br>いいえ！</p>
+  </div></div>`
 };
-PASSAGES.intro = PASSAGES.group;                     
-PASSAGES.lunch = PASSAGES.talk + PASSAGES.menu;      
 
  
  
 const SECTIONS = [
-{k:'B', title:'ことば', en:'Kosakata', min:'3{分|ぷん}',
- instr:{jp:'（　　）に{入|はい}ることばや、{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', en:'Pilih kata yang cocok untuk bagian kosong, atau kalimat yang artinya sama.'}, items:[
- {id:'B1', ask:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.', askId:'', scene:'Di restoran. Anda memesan kepada pelayan.', sceneEn:'', stem:'「Aセット、お{願|ねが}いします。<br>あと、アイスクリーム、<br>お{願|ねが}いします。」', short:false,
-  opts:['Aセットのアイスクリーム、<br>お{願|ねが}いします。','Aセットにします。<br>アイスクリームは、<br>ちょっと……。','Aセットと、アイスクリーム、<br>お{願|ねが}いします。','Aセット、お{願|ねが}いします。<br>アイスクリーム、ありますか？'], a:2,
-  main:['あと（6課）','N1とN2（4課）','N、お願いします・N、ください（6課）'], sub:['セット'],
-  ex:'「Aセット、お{願|ねが}いします。あと、アイスクリーム、お{願|ねが}いします」<br>＝「Aセットと、アイスクリーム、お{願|ねが}いします」', exId:'✅ Aセットと、アイスクリーム… (あと = dan juga)<br>✕ Aセットの… → の: es krim set A<br>✕ …ちょっと……。 → menolak es krim<br>✕ …ありますか？ → hanya bertanya<br>📖 Bab 6・4'},
- {id:'B2', ask:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.', askId:'', scene:'Saat istirahat di kantor, Fujii-san dan Bayu mengobrol.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「{私|わたし}は、{焼|や}き{鳥|とり}が{好|す}きです。」</span></span><br><span style="display:inline-flex"><span style="flex:none">バユ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「{私|わたし}もです。」</span></span>', short:false,
-  opts:['{藤井|ふじい}さんとバユさんは、<br>{焼|や}き{鳥|とり}が{好|す}きです。','{藤井|ふじい}さんは、バユさんの<br>{焼|や}き{鳥|とり}が{好|す}きです。','{藤井|ふじい}さんは、{焼|や}き{鳥|とり}が<br>{好|す}きです。バユさんは、<br>{好|す}きじゃないです。','{藤井|ふじい}さんとバユさんは、<br>{焼|や}き{鳥|とり}が{好|す}きじゃないです。'], a:0,
-  main:['Nも（3課）','Nが好きです・Nは好きじゃないです（5課）'], sub:['N1とN2（4課）','N1のN2（4課）'],
-  ex:'「{私|わたし}は、{焼|や}き{鳥|とり}が{好|す}きです」「{私|わたし}もです」<br>＝「{藤井|ふじい}さんとバユさんは、{焼|や}き{鳥|とり}が{好|す}きです」', exId:'✅ 藤井（ふじい）さんとバユさん… (Bayu: saya juga)<br>✕ …バユさんの… → の: milik Bayu<br>✕ …バユさんは、好（す）きじゃない… → Bayu juga suka<br>✕ …好（す）きじゃないです。 → Fujii suka<br>📖 Bab 3・5'},
- {id:'B3', ask:'Pilih kalimat yang artinya sama dengan kalimat di dalam 「　」.', askId:'', scene:'Fujii-san menunjukkan foto anak-anaknya di HP kepada Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、かわいいですね。「{子|こ}どもは、いくつですか？」</span></span>', short:false,
-  opts:['{子|こ}どもは、だれですか？','{子|こ}どもは、{何|なに}が{好|す}きですか？','{子|こ}どもは、<br>どこに{住|す}んでいますか？','{子|こ}どもは、{何歳|なんさい}ですか？'], a:3,
-  main:['疑問のことば（だれ・何・いくつ・何歳）（4課）'], sub:[],
-  ex:'「{子|こ}どもは、いくつですか？」＝「{子|こ}どもは、{何歳|なんさい}ですか？」<br>（コーヒー、いくつですか？ → 3つ）', exId:'👉 orang + いくつ = umur berapa<br>✅ 子（こ）どもは、何歳（なんさい）ですか？<br>✕ …だれですか？ → siapa<br>✕ …何（なに）が好（す）きですか？ → suka apa<br>✕ …どこに住（す）んで… → di mana<br>📖 Bab 4・6'}
+{k:'B', title:'ことば', en:'Kosakata', min:'5{分|ふん}',
+ instr:{jp:'（　　）に{入|はい}ることばを{選|えら}びましょう。', en:'Pilih kata yang tepat untuk bagian kosong.'}, items:[
+ {id:'B4', scene:'Siang, di kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">11{月|がつ}10{日|か}は、{会社|かいしゃ}のパーティーです。エカさんも、（　　）か？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい！</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{食|た}べ{物|もの}は、カレーと、サラダですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、いいですね。</span></span>', opts:['あります','{来|き}ます','{住|す}んでいます','{紹介|しょうかい}します'], a:1, main:['来ます（3課）'], sub:['N（は）ありますか？（6課）','〜に住んでいます（4課）','紹介します（4課）','パーティー','会社','食べ物','カレー・サラダ・すし・うどん・卵・果物（食べ物）'], ex:'「エカさんも、{来|き}ますか？」', exId:'👉 mengajak Anda ke pesta kantor<br>✅ 来（き）ます = datang<br>✕ あります = ada (benda)<br>✕ 住（す）んでいます = tinggal<br>✕ 紹介（しょうかい）します → bukan untuk mengajak'},
+ {id:'B5', scene:'Di toko roti isi. Menurut Anda, mayones di roti Anda masih kurang.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。マヨネーズ、（　　）、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。……どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。</span></span>', opts:['いつも','ゆっくり','もう{少|すこ}し'], a:2, main:['もう少し・少し（2課）'], sub:['マヨネーズ','聞き返す（もう少し、ゆっくり言ってください）（2課）','よく・いつも（5課）','N、お願いします・N、ください（6課）'], ex:'「マヨネーズ、もう{少|すこ}し、お{願|ねが}いします。」', exId:'👉 mayones kurang → minta tambah<br>✅ もう少（すこ）し = sedikit lagi<br>✕ いつも = selalu<br>✕ ゆっくり = pelan-pelan'},
+ {id:'B9', scene:'Malam, di asrama. Anda menelepon restoran kare. Makanannya akan diantar ke asrama.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、カレー　ひまわりです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。カレーのセット、2つ、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。（　　）は？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">さくら{市|し}{中町|なかまち}1-6、さくら{寮|りょう}の203です。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。お{名前|なまえ}と、お{電話番号|でんわばんごう}は？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アリです。080-0136-2845です。</span></span>', opts:['ご{住所|じゅうしょ}','ご{出身|しゅっしん}','お{誕生日|たんじょうび}','ご{家族|かぞく}'], a:0, main:['住所・電話番号・誕生日・出身（3課）'], sub:['家族のことば（夫・妻・父・母・兄・姉）（4課）','セット','カレー・サラダ・すし・うどん・卵・果物（食べ物）','N、【数】お願いします（6課）','Nは？（3課）','名前'], ex:'「ご{住所|じゅうしょ}は？」<br>「さくら{市|し}{中町|なかまち}1-6、さくら{寮|りょう}の203です。」', exId:'👉 jawabannya: kota, nomor, nama asrama<br>✅ ご住所（じゅうしょ） = alamat<br>✕ ご出身（しゅっしん） = daerah asal<br>✕ お誕生日（たんじょうび） = tanggal lahir<br>✕ ご家族（かぞく） = keluarga<br>📝 寮（りょう） = asrama'},
+ {id:'B6', scene:'Di restoran. Anda dan Sato-san memesan makanan.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">カレーと、サラダ、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わたしも、（　　）で、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。カレー2つと、サラダ2つですね。</span></span>', opts:['ホット','コーヒー','{同|おな}じ','にほんご'], a:2, main:['同じ（3課）'], sub:['Nも（3課）','ホット（飲み物の注文）','コーヒー・お茶・コーラ・ジュース（飲み物）','日本語・英語（ことば）','N、お願いします・N、ください（6課）','カレー・サラダ・すし・うどん・卵・果物（食べ物）'], ex:'「わたしも、{同|おな}じで、お{願|ねが}いします。」', exId:'👉 pesanan dua orang: kare 2, salad 2<br>✅ 同（おな）じ = sama<br>✕ ホット = panas (untuk minuman)<br>✕ コーヒー = kopi → tidak ada kopi<br>✕ にほんご = bahasa Jepang'},
+ {id:'B10', scene:'Pagi, di kantor. Di meja Nakamura-san ada foto anak kecil.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{中村|なかむら}さん、これ、だれですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">うちのこどもです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、かわいいですね。お{名前|なまえ}は、（　　）ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">リクです。</span></span>', opts:['だれ','どこ','{何歳|なんさい}','{何|なん}'], a:3, main:['疑問のことば（だれ・何・いくつ・何歳）（4課）'], sub:['名前','子ども','かわいいですね（4課）'], ex:'「お{名前|なまえ}は、{何|なん}ですか？」', exId:'👉 nama → 何（なん）, orang → だれ<br>✅ お名前（なまえ）は、何（なん）ですか？<br>✕ だれ → これ、だれですか？<br>✕ どこ = di mana<br>✕ 何歳（なんさい） = umur berapa<br>💡 "Namanya siapa?" → 何（なん）ですか？'},
+ {id:'B7', scene:'Di pesta pertukaran internasional. Seorang perempuan membagikan minuman.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こんにちは。にほんご、できますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、（　ア　）できます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">コーヒー、だいじょうぶですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。コーヒーは、（　イ　）のみません。お{茶|ちゃ}、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、どうぞ。</span></span>', opts:['ア　あまり<br>イ　よく','ア　{少|すこ}し<br>イ　あまり','ア　あまり<br>イ　あまり','ア　{少|すこ}し<br>イ　よく'], a:1, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['もう少し・少し（2課）','あまりV-ません（5課）'], sub:['〜、できますか？／〜、わかりますか？（2課）','日本語・英語（ことば）','コーヒー・お茶・コーラ・ジュース（飲み物）','どうぞ（1課）'], ex:'「はい、{少|すこ}しできます。」<br>「コーヒーは、あまりのみません。」', exId:'👉 あまり + …ません. Dengan …ます: 少（すこ）し・よく<br>✅ ア　少（すこ）し = sedikit<br>✅ イ　あまり = jarang, tidak begitu<br>✕ ア　あまり → できます bukan …ません<br>✕ イ　よく = sering → よくのみます'},
+ {id:'B8', scene:'Di pesta kantor. Anda membagikan minuman. Seorang ibu datang bersama anaknya.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。ジュース、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。ジュースは、（　ア　）ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">2つ、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、どうぞ。……こんにちは。お{名前|なまえ}は？</span></span><br><span style="display:inline-flex"><span style="flex:none">こども：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ユウ！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ユウくん、（　イ　）？</span></span><br><span style="display:inline-flex"><span style="flex:none">こども：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">5{歳|さい}！</span></span>', opts:['ア　いくつ<br>イ　いくつ','ア　いくつ<br>イ　だれ','ア　{何|なん}<br>イ　いくつ','ア　{何|なん}<br>イ　だれ'], a:0, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['疑問のことば（だれ・何・いくつ・何歳）（4課）','N、【数】お願いします（6課）'], sub:['コーヒー・お茶・コーラ・ジュース（飲み物）','名前','子ども'], ex:'「ジュースは、いくつですか？」「2つ、お{願|ねが}いします。」<br>「ユウくん、いくつ？」「5{歳|さい}！」', exId:'👉 jawabannya: 2つ ／ 5歳（さい）<br>✅ いくつ = berapa buah ／ berapa umurnya<br>✕ ア　何（なん） → jawabannya nama barang<br>✕ イ　だれ → jawabannya nama orang<br>📝 いくつ？ = 何歳（なんさい）？ (umur)'}
 ]},
-{k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'4{分|ぷん}', items:[
- {id:'C1', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'<u class="target">父</u>は、<u class="target">魚</u>が{好|す}きです。<br>{肉|にく}は、あまり{食|た}べません。',
-  opts:['はは／さかな','ちち／さかな','ちち／さがな','はは／さがな'], a:1,
-  main:['父・魚（読み）'], sub:[],
-  ex:'「父（ちち）」「魚（さかな）」<br>（{母|はは}・{肉|にく}）', exId:'✅ 父 = ちち・魚 = さかな<br>✕ はは／さかな → はは = 母 (ibu)<br>✕ ちち／さがな → ○ か (tanpa titik dua)<br>✕ はは／さがな → ○ ちち／さかな<br>📖 Bab 4・6'},
- {id:'C2', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'<u class="target">日本</u>のお<u class="target">水</u>は、おいしいです。',
-  opts:['にぼん／みず','にほん／みつ','にぼん／みつ','にほん／みず'], a:3,
-  main:['日本・水（読み）'], sub:[],
-  ex:'「日本（にほん）」「お水（おみず）」', exId:'✅ 日本 = にほん・水 = みず<br>✕ にぼん／みず → ○ ほ (tanpa titik dua)<br>✕ にほん／みつ → ○ ず (dengan titik dua)<br>✕ にぼん／みつ → ○ にほん／みず<br>📖 Bab 4・5'},
- {id:'C3', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', stem:'{藤井|ふじい}さんの<u class="target">子ども</u>は、いつも、{牛乳|ぎゅうにゅう}を<u class="target">飲みます</u>。',
-  opts:['こども／のみます','しども／のみます','こども／よみます','しども／よみます'], a:0,
-  main:['子ども・飲みます（読み）'], sub:[],
-  ex:'「子ども（こども）」「飲みます（のみます）」<br>（{読|よ}みます）', exId:'✅ 子ども = こども・飲みます = のみます<br>✕ しども／… → ○ こども<br>✕ …／よみます → よみます = 読（よ）みます (membaca)<br>📖 Bab 4・5'},
- {id:'C4', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', stem:'アニサさんの（　ア　）は、<br>インドネシアです。<br>（　イ　）が{好|す}きです。<br>{肉|にく}は、ちょっと……。', short:false,
-  opts:['ア　名前<br>イ　魚','ア　国<br>イ　肉','ア　国<br>イ　魚','ア　名前<br>イ　肉'], a:2,
-  main:['国・魚（意味）'], sub:['Nはちょっと…（5課）'],
-  ex:'「アニサさんの{国|くに}は、インドネシアです」「{魚|さかな}が{好|す}きです」', exId:'✅ ア　国／イ　魚<br>✕ ア　名前（なまえ）… → ア: インドネシア = negara<br>✕ …イ　肉（にく） → イ: kurang suka daging<br>✕ ア　名前（なまえ）／イ　肉（にく） → ア・イ ✕<br>📖 Bab 3・6'},
- {id:'C5', type:'yomi', ask:'Pilih tulisan katakana untuk kata yang bergaris bawah.', askId:'', stem:'{朝|あさ}ご{飯|はん}は、いつも、<br><u class="target">すーぷ</u>と<u class="target">ぱん</u>です。',
-  opts:['スーブ／パン','スープ／パン','スープ／パソ','スプ／パン'], a:1,
-  main:['カタカナ（スープ・パン）'], sub:[],
-  ex:'「スープ」「パン」<br>（プ／ブ　ン／ソ　ー）', exId:'✅ スープ／パン<br>✕ スーブ／パン → ○ プ (lingkaran kecil)<br>✕ スープ／パソ → ○ ン (mirip ソ)<br>✕ スプ／パン → ○ スー (bunyi panjang: ー)<br>📖 Bab 1・5'}
+{k:'C', title:'漢字のことば', en:'Kata-kata kanji', min:'3{分|ぷん}', items:[
+ {id:'C6', type:'yomi', scene:'Di kelas bahasa Jepang. Anda membacakan kertas perkenalan seorang teman.', sceneEn:'', stem:'ドニです。<br><u class="target">私は、肉が</u>{好|す}きです。', opts:['わたしは、にくが','ちちは、にくが','わたしは、やさいが','ちちは、やさいが'], a:0, ask:'{読|よ}み{方|かた}を{選|えら}びましょう。', askId:'Pilih cara membaca yang bergaris bawah.', main:['私・肉（読み）'], sub:['Nが好きです・Nは好きじゃないです（5課）','家族のことば（夫・妻・父・母・兄・姉）（4課）','野菜','友だち'], ex:'「{私|わたし}は、{肉|にく}が{好|す}きです。」', exId:'✅ 私（わたし） = saya・肉（にく） = daging<br>✕ ちちは、にくが → 父（ちち） = ayah<br>✕ わたしは、やさいが → 野菜（やさい） = sayur<br>✕ ちちは、やさいが → dua-duanya salah'},
+ {id:'C7', type:'yomi', scene:'Grup chat kantor. Sato-san mau membeli sushi untuk Chan-san dan istrinya.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{佐藤|さとう}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">チャンさん、ホアさんは、すし、{好|す}きですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">チャン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{妻|つま}は、<u class="target">日本の魚</u>が{好|す}きです！</span></span>', opts:['くにのたまご','にほんのたまご','くにのさかな','にほんのさかな'], a:3, ask:'{読|よ}み{方|かた}を{選|えら}びましょう。', askId:'Pilih cara membaca yang bergaris bawah.', main:['日本・魚（読み）'], sub:['N1のN2（4課）','国','カレー・サラダ・すし・うどん・卵・果物（食べ物）','家族のことば（夫・妻・父・母・兄・姉）（4課）','Nが好きです・Nは好きじゃないです（5課）'], ex:'「{妻|つま}は、{日本|にほん}の{魚|さかな}が{好|す}きです！」', exId:'✅ 日本（にほん） = Jepang・魚（さかな） = ikan<br>✕ くにのさかな → 国（くに） = negara<br>✕ にほんのたまご → 卵（たまご） = telur<br>✕ くにのたまご → dua-duanya salah'},
+ {id:'C11', type:'yomi', scene:'Anda bekerja di restoran. Anda membacakan catatan pesanan kepada rekan kerja.', sceneEn:'', stem:'📝 メモ<br><u class="target">水、3つ</u><br><br>あなた：（　　）、お{願|ねが}いします。', opts:['おちゃ、みっつ','みず、みっつ','おちゃ、むっつ','みず、むっつ'], a:1, ask:'{読|よ}み{方|かた}を{選|えら}びましょう。', askId:'Pilih cara membaca yang bergaris bawah.', main:['水・3つ（読み）','N、【数】お願いします（6課）'], sub:['コーヒー・お茶・コーラ・ジュース（飲み物）'], ex:'「{水|みず}、3つ（みっつ）、お{願|ねが}いします。」', exId:'✅ 水（みず） = air minum・3つ = みっつ<br>✕ おちゃ、みっつ → お茶（ちゃ） = teh<br>✕ みず、むっつ → むっつ = 6つ<br>✕ おちゃ、むっつ → dua-duanya salah'},
+ {id:'C10', scene:'Nakamura-san menyiapkan pesta kantor. Anda membalas chatnya.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アリさん、お{酒|さけ}は、だいじょうぶですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（アリ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。お{酒|さけ}は、（　　）ません。ジュース、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、ジュースですね！</span></span>', opts:['食べ','住み','飲み','来'], a:2, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang tepat untuk bagian kosong.', main:['飲みません（漢字の意味）','V-ません・V-ないです（5課）'], sub:['お酒','コーヒー・お茶・コーラ・ジュース（飲み物）','〜に住んでいます（4課）','来ます（3課）','N、お願いします・N、ください（6課）'], ex:'「お{酒|さけ}は、{飲|の}みません。」', exId:'👉 お酒（さけ） = minuman beralkohol<br>✅ 飲（の）みません = tidak minum<br>✕ 食（た）べ = makan<br>✕ 住（す）み = tinggal<br>✕ 来（き） = datang'}
 ]},
 {k:'D', title:'文法', en:'Tata bahasa', min:'5{分|ふん}', items:[
- {id:'D1', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Di kantor. Fujii-san melihat gelas Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">これ、お{茶|ちゃ}ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、お{茶|ちゃ}（　ア　）。コーヒーです。{私|わたし}は、お{茶|ちゃ}は、あまり（　イ　）。</span></span>', short:false,
-  opts:['ア　じゃないです<br>イ　{飲|の}みません','ア　ないです<br>イ　{飲|の}みません','ア　じゃないです<br>イ　{飲|の}みます','ア　ないです<br>イ　{飲|の}みます'], a:0,
-  main:['Nじゃないです（3課）','あまりV-ません（5課）','V-ません・V-ないです（5課）'], sub:['Sか？（3課）'],
-  ex:'「お{茶|ちゃ}じゃないです」「あまり{飲|の}みません」<br>お{茶|ちゃ}です → お{茶|ちゃ}じゃないです　／　{飲|の}みます → {飲|の}みません', exId:'✅ ア　じゃないです／イ　飲（の）みません<br>✕ ア　ないです… → kata benda: じゃない<br>✕ …イ　飲（の）みます → あまり + 〜ません<br>✕ ア　ないです／イ　飲（の）みます → ア・イ ✕<br>📝 あまり = jarang, tidak begitu<br>📖 Bab 3・5'},
- {id:'D2', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', scene:'Hari Minggu, Anda bertemu Fujii-san dan dua anaknya di kafe. Anda memesan jus untuk 4 orang.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{子|こ}どもは、<u class="target">4歳</u>と6{歳|さい}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。ジュース、<u class="target">4つ</u>、お{願|ねが}いします。</span></span>',
-  opts:['よっさい／よっつ','よんさい／よっつ','よんさい／よんつ','よっさい／よんつ'], a:1,
-  main:['数の読み（〜歳・〜つ・〜月〜日・部屋の番号）'], sub:['N、【数】お願いします（6課）','ジュース'],
-  ex:'「4歳（よんさい）」「4つ（よっつ）」<br>6{歳|さい}（ろくさい）・6つ（むっつ）', exId:'✅ よんさい・よっつ<br>✕ よっさい… → ○ よんさい (umur)<br>✕ …よんつ → ○ よっつ (〜つ)<br>✕ よっさい／よんつ → ○ よんさい／よっつ<br>📖 Bab 4・6'},
- {id:'D3', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Anisa bercerita tentang ayah dan ibunya di Indonesia.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">アニサ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{父|ちち}（　ア　）{母|はは}は、いつも、{魚|さかな}（　イ　）{食|た}べます。</span></span>',
-  opts:['ア　の<br>イ　を','ア　と<br>イ　が','ア　と<br>イ　を','ア　の<br>イ　が'], a:2,
-  main:['N1とN2（4課）','NをV-ます（5課）'], sub:['N1のN2（4課）'],
-  ex:'「{父|ちち}と{母|はは}は、いつも、{魚|さかな}を{食|た}べます」<br>（{魚|さかな}が{好|す}きです）', exId:'✅ ア　と (ayah dan ibu)／イ　を<br>✕ ア　の… → 父（ちち）の母（はは） = ibu dari ayah<br>✕ …イ　が → が: 〜が好（す）きです<br>✕ ア　の／イ　が → ア・イ ✕<br>📖 Bab 4・5'},
- {id:'D4', type:'yomi', ask:'Pilih cara membaca kata yang bergaris bawah.', askId:'', scene:'Di asrama. Harada-san, pengurus asrama, menulis data Anisa, penghuni baru.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{原田|はらだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">アニサさん、{誕生日|たんじょうび}は？</span></span><br><span style="display:inline-flex"><span style="flex:none">アニサ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere"><u class="target">9月8日</u>です。</span></span><br><span style="display:inline-flex"><span style="flex:none">{原田|はらだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。{部屋|へや}は、<u class="target">809</u>です。</span></span>',
-  opts:['きゅうがつようか／<br>はちゼロきゅう','くがつはちにち／<br>はちゼロきゅう','くがつようか／<br>はちゼロきゅう','くがつようか／<br>はちゼロく'], a:2,
-  main:['数の読み（〜歳・〜つ・〜月〜日・部屋の番号）'], sub:['誕生日','部屋'],
-  ex:'「9月8日（くがつようか）」「809（はちゼロきゅう）」', exId:'✅ くがつようか・はちゼロきゅう<br>✕ きゅうがつ… → ○ くがつ (bulan)<br>✕ くがつはちにち… → ○ ようか (tanggal)<br>✕ …はちゼロく → nomor kamar: きゅう<br>📖 Bab 3・2'},
- {id:'D5', ask:'Pilih kata yang cocok untuk ア dan イ.', askId:'', scene:'Di kelas bahasa Jepang. Anda berbicara dengan Tida, teman sekelas dari Myanmar.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">これは、インドネシア（　ア　）お{茶|ちゃ}です。{私|わたし}は、いつも{飲|の}みます。ティダさん（　イ　）、{飲|の}みますか？</span></span>',
-  opts:['ア　と<br>イ　も','ア　の<br>イ　を','ア　と<br>イ　を','ア　の<br>イ　も'], a:3,
-  main:['N1のN2（4課）','Nも（3課）'], sub:['V-ますか？・V-る？（5課）'],
-  ex:'「インドネシアのお{茶|ちゃ}です」「ティダさんも、{飲|の}みますか？」', exId:'✅ ア　の (teh dari Indonesia)／イ　も<br>✕ ア　と… → と = dan<br>✕ …イ　を → を: untuk benda<br>✕ ア　と／イ　を → ア・イ ✕<br>📖 Bab 4・3'}
+ {id:'D6', scene:'Pagi, di depan kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、おはようございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはようございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、エカさん、これ、{落|お}としましたよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ！　{私|わたし}（　　）スマホ！　すみません、ありがとうございます。</span></span>', opts:['は','の','が','と'], a:1, main:['N1のN2（4課）'], sub:['スマホ','あいさつ（おはようございます など）（1課）'], ex:'「{私|わたし}のスマホ！」', exId:'👉 pemilik + の + benda<br>✅ 私（わたし）のスマホ = HP saya<br>✕ は・が → tidak menunjukkan pemiliknya<br>✕ と = dan<br>📝 落（お）としましたよ = ini jatuh, lho'},
+ {id:'D7', scene:'Bulan September, di kantor. Chan-san menunjukkan foto di HP.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">チャン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">これ、{弟|おとうと}です。ハノイ（　ア　）{住|す}んでいます。10{月|がつ}{1日|ついたち}、{日本|にほん}（　イ　）{来|き}ます！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、いいですね。</span></span>', opts:['ア　で<br>イ　に','ア　に<br>イ　から','ア　に<br>イ　に','ア　で<br>イ　から'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['〜に住んでいます（4課）','来ます（3課）'], sub:['〜から来ました・どちらからですか（3課）','弟','日本・魚（読み）'], ex:'「ハノイに{住|す}んでいます。10{月|がつ}{1日|ついたち}、{日本|にほん}に{来|き}ます！」', exId:'👉 …に住（す）んでいます ／ …に来（き）ます<br>✅ ア　に・イ　に<br>✕ ア　で → bukan dengan 住（す）んでいます<br>✕ イ　から = dari<br>📝 弟（おとうと） = adik laki-laki'},
+ {id:'D11', scene:'Pagi, di kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デウィさん、いつも、{朝|あさ}ご{飯|はん}は、{何|なに}（　ア　）{食|た}べますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デウィ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ご{飯|はん}と、{卵|たまご}です。{私|わたし}は、{卵|たまご}（　イ　）{好|す}きです！</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へー、{私|わたし}も、{好|す}きです！</span></span>', opts:['ア　が<br>イ　を','ア　を<br>イ　を','ア　が<br>イ　が','ア　を<br>イ　が'], a:3, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih kata yang cocok untuk ア dan イ.', main:['NをV-ます（5課）','Nが好きです・Nは好きじゃないです（5課）'], sub:['よく・いつも（5課）','朝ご飯','ご飯','カレー・サラダ・すし・うどん・卵・果物（食べ物）','Nも（3課）','N1とN2（4課）'], ex:'「{何|なに}を{食|た}べますか？」<br>「{卵|たまご}が{好|す}きです！」', exId:'👉 …を食（た）べます ／ …が好（す）きです<br>✅ ア　を・イ　が<br>✕ ア　が → が + 好（す）きです<br>✕ イ　を → を + 食（た）べます<br>💡 "suka" = …が好（す）きです'},
+ {id:'D12', scene:'Istirahat siang di kantor. Nin-san melihat foto di HP Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、{海|うみ}ですね。いいお{天気|てんき}ですね。この{男|おとこ}の{人|ひと}は、だれですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）です。ジャカルタに{住|す}んでいます。</span></span><br><span style="display:inline-flex"><span style="flex:none">ニン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へー、いいですね。</span></span>', opts:['{姉|あね}の{夫|おっと}','{兄|あに}の{妻|つま}','{夫|おっと}の{姉|あね}','{父|ちち}の{妹|いもうと}'], a:0, main:['N1のN2（4課）','家族のことば（夫・妻・父・母・兄・姉）（4課）'], sub:['お天気','疑問のことば（だれ・何・いくつ・何歳）（4課）','〜に住んでいます（4課）','海'], ex:'「{姉|あね}の{夫|おっと}です。」', exId:'👉 AのB → orangnya B<br>✅ 姉（あね）の夫（おっと） = suami kakak<br>✕ 夫（おっと）の姉（あね） = kakak suami<br>✕ 兄（あに）の妻（つま） = istri kakak<br>✕ 父（ちち）の妹（いもうと） = adik ayah<br>📝 男（おとこ）の人（ひと） = laki-laki'},
+ {id:'D9', type:'input', scene:'Di rumah Ken-san, teman Anda. Ada sushi di meja.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ドニさん、すし、{食|た}べる？　わさびは、だいじょうぶ？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（ドニ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。わさびは、{好|す}き（　　　）。</span></span><br><span style="display:inline-flex"><span style="flex:none">ケン：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、これ、どうぞ。{卵|たまご}！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（ドニ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう！</span></span>', accept:['じゃないです','じゃありません','ではないです','ではありません','じゃないんです','じゃない','ではない','じゃないよ','好きじゃないです','すきじゃないです','好きじゃありません','すきじゃありません','好きじゃない','すきじゃない'], answers:['じゃないです','じゃありません'], ask:'（　）に{入|はい}ることばを{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata untuk bagian kosong. Boleh ditulis dengan hiragana.', main:['Nが好きです・Nは好きじゃないです（5課）'], sub:['わさび','カレー・サラダ・すし・うどん・卵・果物（食べ物）','どうぞ（1課）','V-ますか？・V-る？（5課）'], ex:'「じゃないです」「じゃありません」<br>「わさびは、{好|す}きじゃないです。」', exId:'👉 すみません → menolak わさび<br>✅ 好（す）きです → 好（す）きじゃないです<br>✅ じゃありません = じゃないです (lebih sopan)<br>✕ 好（す）きくないです・好（す）きないです<br>📝 だいじょうぶ？ = tidak apa-apa?'},
+ {id:'D10', type:'input', scene:'Di kantor. Nakamura-san memesan nasi kotak. Mai-san adalah teman sekamar Anda.', sceneEn:'', stem:'{中村|なかむら}：エカさん、マイさんは、{魚|さかな}、{好|す}きですか？<br>あなた<span style="font-size:.72em">（エカ）</span>：いえ、{魚|さかな}は、あまり（　　　）。{肉|にく}は、よく{食|た}べますよ。<br>{中村|なかむら}：そうですか。じゃあ、{肉|にく}のお{弁当|べんとう}にします。<br>〔{食|た}べます〕', accept:['食べません','たべません','食べないです','たべないです','食べないんです','たべないんです','食べませんよ','たべませんよ','食べないですよ','たべないですよ'], answers:['{食|た}べません','{食|た}べないです'], ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.', main:['あまりV-ません（5課）','V-ません・V-ないです（5課）'], sub:['魚・肉','お弁当','Nにします（6課）','よく・いつも（5課）'], ex:'「{食|た}べません」「{食|た}べないです」<br>「{魚|さかな}は、あまり{食|た}べません。」', exId:'👉 あまり + …ません. よく + …ます<br>✅ 食（た）べます → 食（た）べません<br>✅ 食（た）べないです = 食（た）べません (lisan)<br>✕ あまり食（た）べます<br>📝 お弁当（べんとう） = nasi kotak'},
+ {id:'D8', scene:'Di rumah Kimura-san. Di meja ada gorengan. Isinya tidak kelihatan.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{木村|きむら}さん、これは、{肉|にく}ですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、これは、（　　）。{魚|さかな}です。どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いただきます。……</span></span><br><span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">どうですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おいしいです！</span></span>', opts:['{肉|にく}です','{肉|にく}は、ありません','{肉|にく}は、{好|す}きじゃないです','{肉|にく}じゃないです'], a:3, main:['Nじゃないです（3課）'], sub:['N（は）ありますか？（6課）','Nが好きです・Nは好きじゃないです（5課）','魚・肉','Sか？（3課）','どうですか？・おいしいです（6課）'], ex:'「いえ、これは、{肉|にく}じゃないです。{魚|さかな}です。」', exId:'👉 Aじゃないです = bukan A<br>✅ 肉（にく）じゃないです = bukan daging<br>✕ 肉（にく）です → いえ = bukan<br>✕ 肉（にく）は、ありません = tidak ada<br>✕ 肉（にく）は、好（す）きじゃないです = tidak suka'}
 ]},
 {k:'E', title:'会話', en:'Percakapan', min:'8{分|ぷん}', items:[
- {id:'E1', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Pukul 8 pagi di kantor. Anda bertemu Fujii-san, senior Anda di perusahaan.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、おはよう。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">これ、インドネシアのあめです。（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとう。いただきます。</span></span>',
-  opts:['ア　おはよう。<br>イ　どうぞ。','ア　こんにちは。<br>イ　どうぞ。','ア　おはようございます。<br>イ　いただきます。','ア　おはようございます。<br>イ　どうぞ。'], a:3,
-  main:['あいさつ（おはようございます など）（1課）','どうぞ（1課）'], sub:['あめ'],
-  ex:'「おはようございます」「これ、インドネシアのあめです。どうぞ」<br>💡 「おはようございます」／「おはよう」', exId:'👉 ア：jam 8 pagi・senior ／ イ：memberi<br>✅ ア　おはようございます。／イ　どうぞ。<br>✕ ア　おはよう。… → untuk teman<br>✕ ア　こんにちは。… → siang hari<br>✕ …イ　いただきます。 → sebelum makan (Fujii)<br>📖 Bab 1・5'},
- {id:'E2', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Di kelas bahasa Jepang. Anda lupa membawa penghapus. Anda bertanya kepada Tida yang duduk di sebelah Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ティダさん、すみません。{消|け}しゴム、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ティダ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）</span></span>',
-  opts:['ア　ありますか？<br>イ　ありがとうございます。','ア　わかりますか？<br>イ　ありがとうございます。','ア　ありますか？<br>イ　いただきます。','ア　ありますか？<br>イ　どうぞ。'], a:0,
-  main:['N（は）ありますか？（6課）','Sか？（3課）'], sub:['消しゴム'],
-  ex:'「{消|け}しゴム、ありますか？」「ありがとうございます」', exId:'👉 ア：ティダ：はい、どうぞ ／ イ：menerima<br>✅ ア　ありますか？／イ　ありがとうございます。<br>✕ ア　わかりますか？… → bukan meminjam<br>✕ …イ　いただきます。 → sebelum makan<br>✕ …イ　どうぞ。 → saat memberi<br>📖 Bab 6・2'},
- {id:'E3', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Di kafe. Anda, Bayu, dan Fujii-san memesan minuman. Pelayan menaruh minumannya di meja. Bayu membagikannya.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">バユ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{茶|ちゃ}は、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">バユ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{私|わたし}です。</span></span>',
-  opts:['ア　{何|なん}ですか？<br>イ　ジュースは？','ア　だれですか？<br>イ　ジュースは？','ア　いくつですか？<br>イ　ジュースは？','ア　だれですか？<br>イ　ジュース、{好|す}きですか？'], a:1,
-  main:['疑問のことば（だれ・何・いくつ・何歳）（4課）','Nは？（3課）'], sub:['Nです・N1はN2です（3課）','ジュース'],
-  ex:'「お{茶|ちゃ}は、だれですか？」「{私|わたし}です」「ジュースは？」「{私|わたし}です」', exId:'👉 ア・イ：私（わたし）です → orang<br>✅ ア　だれですか？／イ　ジュースは？<br>✕ ア　何（なん）ですか？… → apa<br>✕ ア　いくつですか？… → berapa<br>✕ …イ　ジュース、好（す）きですか？ → はい／いいえ<br>📖 Bab 4・3'},
- {id:'E4', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Di pabrik. Anda membawa kotak yang berat. Kotak itu jatuh ke kaki Fujii-san, senior Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、（　イ　）</span></span>',
-  opts:['ア　{痛|いた}い！<br>イ　ごめん。<br>　　だいじょうぶですか？','ア　すごい！<br>イ　すみません。<br>　　だいじょうぶですか？','ア　{痛|いた}い！<br>イ　すみません。<br>　　だいじょうぶですか？','ア　{痛|いた}い！<br>イ　ありがとうございます。<br>　　だいじょうぶですか？'], a:2,
-  main:['痛い！（1課）','すごい！・だいじょうぶですか？（5課）','ごめん・すみません（あやまる）（1課）'], sub:[],
-  ex:'「{痛|いた}い！」「すみません。だいじょうぶですか？」<br>💡 「すみません」／「ごめん」', exId:'👉 ア：kotak jatuh ke kaki ／ イ：senior<br>✅ ア　痛（いた）い！／イ　すみません。…<br>✕ …イ　ごめん。… → untuk teman<br>✕ ア　すごい！… → hebat!<br>✕ …イ　ありがとう… → terima kasih<br>📝 痛（いた）い！ = aduh! sakit!<br>📖 Bab 1・5'},
- {id:'E5', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Makan malam di rumah Fujii-san. Anda sudah kenyang.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">スープ、もう{少|すこ}し、{飲|の}みますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）スープ、おいしいです。</span></span><br><span style="display:inline-flex"><span style="flex:none">{藤井|ふじい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。あ、マヨネーズは？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、すみません。（　イ　）</span></span>',
-  opts:['ア　いえ、けっこうです。<br>イ　マヨネーズは、<br>　　ちょっと……。','ア　スープは、ちょっと……。<br>イ　マヨネーズは、<br>　　ちょっと……。','ア　はい、お{願|ねが}いします。<br>イ　マヨネーズは、<br>　　ちょっと……。','ア　いえ、けっこうです。<br>イ　マヨネーズじゃないです。'], a:0,
-  main:['いえ、けっこうです・はい、お願いします（5課）','Nはちょっと…（5課）'], sub:['Nじゃないです（3課）','V-ますか？・V-る？（5課）','マヨネーズ'],
-  ex:'「いえ、けっこうです」「マヨネーズは、ちょっと……」', exId:'✅ ア　いえ、けっこうです／イ　…ちょっと……<br>✕ ア　スープは… → ≠ おいしいです<br>✕ ア　はい… → sudah kenyang<br>✕ …じゃないです → bukan mayones<br>📝 いえ、けっこうです = tidak, terima kasih<br>📖 Bab 5・3'},
- {id:'E6', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Di restoran hamburger. Anda sudah memesan. Pelayan bertanya sesuatu, tetapi bicaranya sangat cepat. Anda mendengar suaranya, tetapi tidak mengerti. Lalu pelayan bertanya lagi pelan-pelan: apakah Anda makan di sini.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">…………。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">B：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">…………。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、（　イ　）</span></span>',
-  opts:['ア　もう{少|すこ}し、ゆっくり<br>　　{言|い}ってください。<br>イ　はい、ここです。','ア　もう{少|すこ}し、ゆっくり<br>　　{言|い}ってください。<br>イ　はい、どうぞ。','ア　もう{少|すこ}し、<br>　　{言|い}ってください。<br>イ　はい、ここで。','ア　もう{少|すこ}し、ゆっくり<br>　　{言|い}ってください。<br>イ　はい、ここで。'], a:3,
-  main:['聞き返す（もう少し、ゆっくり言ってください）（2課）','ここで（6課）'], sub:[],
-  ex:'「すみません。もう{少|すこ}し、ゆっくり{言|い}ってください」「はい、ここで」', exId:'✅ ア　…ゆっくり…／イ　はい、ここで。<br>✕ ア　もう少（すこ）し、言（い）って… → tanpa ゆっくり<br>✕ …はい、ここです。 → tempatnya di sini<br>✕ …はい、どうぞ。 → saat memberi<br>📝 ここで = (makan) di sini<br>📖 Bab 2・6'},
- {id:'E7', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Di kelas bahasa Jepang. Anda mengobrol dengan Tida, teman baru dari Myanmar.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ティダさん、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ティダ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、できます。インドネシア{語|ご}も、{少|すこ}しできます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">え、（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">ティダ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。</span></span>',
-  opts:['ア　{英語|えいご}、わかりますか？<br>イ　すごい！','ア　{英語|えいご}、できますか？<br>イ　すごい！','ア　{英語|えいご}、{好|す}きですか？<br>イ　すごい！','ア　{英語|えいご}、できますか？<br>イ　だいじょうぶですか？'], a:1,
-  main:['〜、できますか？／〜、わかりますか？（2課）','すごい！・だいじょうぶですか？（5課）'], sub:[],
-  ex:'「{英語|えいご}、できますか？」「はい、できます」「すごい！」', exId:'✅ ア　…できますか？／イ　すごい！ (hebat!)<br>✕ …わかりますか？… → jawabannya わかります<br>✕ …好（す）きですか？… → jawabannya 好（す）きです<br>✕ …だいじょうぶですか？ → bukan kagum<br>📖 Bab 2・5'},
- {id:'E8', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Di kafe, Anda minum bersama Yuni, teman sekamar Anda yang seumur. Anda salah minum jus Yuni.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">ユニ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、{私|わたし}のジュース！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）ジュース、1つ、お{願|ねが}いします。</span></span>',
-  opts:['ア　ごめん。<br>イ　どうぞ。','ア　ありがとう。<br>イ　すみません。','ア　ごめん。<br>イ　すみません。','ア　どうぞ。<br>イ　すみません。'], a:2,
-  main:['ごめん・すみません（あやまる）（1課）','すみません（呼ぶ）（6課）','N、【数】お願いします（6課）'], sub:['N1のN2（4課）','ジュース'],
-  ex:'「あ、ごめん」「すみません。ジュース、1つ、お{願|ねが}いします」<br>💡 「ごめん」／「すみません」', exId:'✅ ア　ごめん (teman)／イ　すみません (pelayan)<br>✕ ア　ありがとう。… → terima kasih<br>✕ ア　どうぞ。…・…イ　どうぞ。 → saat memberi<br>📖 Bab 1・6'},
- {id:'E9', scene:'Pukul 8 malam di asrama. Harada-san, pengurus asrama, lebih tua dari Anda. Dia ramah dan berbicara santai.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{原田|はらだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{茶|ちゃ}、{飲|の}む？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）{私|わたし}は、お{茶|ちゃ}が{好|す}きです。</span></span>',
-  opts:['いえ、けっこうです。','はい、どうぞ。','お{茶|ちゃ}は、ちょっと……。','はい、お{願|ねが}いします。'], a:3,
-  main:['いえ、けっこうです・はい、お願いします（5課）','V-ますか？・V-る？（5課）'], sub:['Nはちょっと…（5課）'],
-  ex:'「お{茶|ちゃ}、{飲|の}む？」「はい、お{願|ねが}いします」<br>💡 「{飲|の}む？」＝「{飲|の}みますか？」', exId:'👉 飲（の）む？ = 飲（の）みますか？ ／ お茶（ちゃ）が好（す）き (suka) → mau<br>✅ はい、お願（ねが）いします。<br>✕ いえ、けっこうです。・お茶（ちゃ）は、ちょっと……。 → menolak<br>✕ はい、どうぞ。 → saat memberi<br>📖 Bab 5'},
- {id:'E10', ask:'Pilih ucapan yang cocok untuk ア dan イ.', askId:'', scene:'Di kafe. Anda dan Rina memilih minuman.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">リナさん、ドリンクは、{何|なに}にしますか？</span></span><br><span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　ア　）お{茶|ちゃ}は、あまり{飲|の}みません。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　イ　）{私|わたし}は、ジュースにします。</span></span>',
-  opts:['ア　お{茶|ちゃ}にします。<br>イ　そうですか。','ア　コーヒーにします。<br>イ　そうですか。','ア　コーヒーにします。<br>イ　{私|わたし}もです。'], a:1,
-  main:['Nにします（6課）','そうですか（3課）'], sub:['あまりV-ません（5課）','Nも（3課）','ドリンク'],
-  ex:'「コーヒーにします」「そうですか。{私|わたし}は、ジュースにします」', exId:'👉 ア：お茶（ちゃ）は、あまり… ／ イ：Anda: jus<br>✅ ア　コーヒーにします。／イ　そうですか。<br>✕ ア　お茶（ちゃ）に… → jarang minum teh<br>✕ …イ　私（わたし）もです。 → Anda: jus<br>📝 にします = pilih ~<br>📖 Bab 6・3'}
+ {id:'E15', scene:'Di restoran hamburger.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いらっしゃいませ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">チーズバーガー、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。ドリンクは？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。チーズバーガー、1つですね。</span></span>', opts:['はい、お{願|ねが}いします。','これ、ください。','いえ、けっこうです。','はい、どうぞ。'], a:2, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.', main:['いえ、けっこうです・はい、お願いします（5課）'], sub:['ドリンク','N、お願いします・N、ください（6課）','チーズバーガー・フィッシュバーガー','いらっしゃいませ・おうかがいします（店の人）','どうぞ（1課）'], ex:'「ドリンクは？」「いえ、けっこうです。」', exId:'👉 pesanannya hanya 1 チーズバーガー<br>✅ いえ、けっこうです。 = tidak, terima kasih<br>✕ はい、お願（ねが）いします。 → ada minuman<br>✕ これ、ください。 → ada minuman<br>✕ はい、どうぞ。 → bukan jawabannya'},
+ {id:'E11', scene:'Di toko roti. Pegawainya berbicara cepat sekali.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こちらでおめしあがりですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">え？　すみません。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こちらでおめしあがりですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、いえ、（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。</span></span>', opts:['ア　もういちど、お{願|ねが}いします。<br>イ　ここで。','ア　わかりました。<br>イ　テイクアウトで。','ア　もういちど、お{願|ねが}いします。<br>イ　テイクアウトで。','ア　わかりました。<br>イ　ここで。'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['もういちど、お願いします（2課）','テイクアウトで（6課）'], sub:['ここで（6課）','わかりました（2課）','お持ち帰り・こちらでおめしあがり（店の人）'], ex:'「え？　すみません。もういちど、お{願|ねが}いします。」<br>「あ、いえ、テイクアウトで。」', exId:'👉 こちらでおめしあがり = makan di sini<br>✅ ア　もういちど… = sekali lagi<br>✅ イ　テイクアウトで。 = dibawa pulang<br>✕ ア　わかりました。 → pegawai mengulang<br>✕ イ　ここで。 → tidak cocok dengan いえ'},
+ {id:'E13', scene:'Di lift. Anda menginjak kaki seorang laki-laki.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{男|おとこ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{痛|いた}い！</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ！　（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{男|おとこ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、だいじょうぶです。</span></span>', opts:['けっこうです。','すみません。','いいえ。','どうぞ。'], a:1, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.', main:['ごめん・すみません（あやまる）（1課）'], sub:['痛い！（1課）','いえ、けっこうです・はい、お願いします（5課）','どうぞ（1課）'], ex:'「{痛|いた}い！」「あ！　すみません。」', exId:'👉 痛（いた）い！ = sakit! → minta maaf<br>✅ すみません。 = maaf<br>✕ けっこうです。 → menolak tawaran<br>✕ いいえ。 → jawaban untuk ありがとう<br>✕ どうぞ。 → bukan untuk minta maaf'},
+ {id:'E12', scene:'Di restoran, bersama Nakamura-san. Ada sepiring tahu goreng di meja.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{中村|なかむら}さん、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">「あつあげ」です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">え？　すみません。もう{少|すこ}し、ゆっくり{言|い}ってください。</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ・つ・あ・げ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あつあげ……？</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうそう。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。いただきます！</span></span>', opts:['これ、いくつですか？','これは、だれのですか？','これ、{好|す}きですか？','これは、{日本語|にほんご}で{何|なん}ですか？'], a:3, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.', main:['これは、日本語で何ですか？（2課）'], sub:['聞き返す（もう少し、ゆっくり言ってください）（2課）','疑問のことば（だれ・何・いくつ・何歳）（4課）','Nが好きです・Nは好きじゃないです（5課）','いただきます（5課）'], ex:'「{中村|なかむら}さん、これは、{日本語|にほんご}で{何|なん}ですか？」<br>「『あつあげ』です。」', exId:'👉 jawabannya nama makanan<br>✅ …何（なん）ですか？ = apa namanya?<br>✕ これ、いくつですか？ → jumlah<br>✕ これは、だれのですか？ → pemilik<br>✕ これ、好（す）きですか？ → はい／いえ<br>📝 厚揚（あつあ）げ = tahu goreng'},
+ {id:'E22', scene:'Di pesta pertukaran internasional. Seorang perempuan berbicara bahasa Vietnam.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ベトナムからですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、{日本人|にほんじん}です。ベトナム{語|ご}、{少|すこ}しできます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わあ、（　　）　インドネシア{語|ご}は？</span></span><br><span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシア{語|ご}は、できません。すみません。</span></span>', opts:['かわいいですね！','すごいですね！','おめでとうございます！','おいしいですね！'], a:1, ask:'（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok.', main:['すごい！・だいじょうぶですか？（5課）'], sub:['〜、できますか？／〜、わかりますか？（2課）','かわいいですね（4課）','どうですか？・おいしいです（6課）','もう少し・少し（2課）','Nは？（3課）'], ex:'「わあ、すごいですね！」', exId:'👉 memuji: bisa bahasa Vietnam<br>✅ すごいですね！ = hebat, ya!<br>✕ かわいいですね！ → anak kecil, benda lucu<br>✕ おめでとうございます！ → selamat<br>✕ おいしいですね！ → makanan, minuman<br>📝 日本人（にほんじん） = orang Jepang'},
+ {id:'E16', scene:'Malam, di festival kota. Anda membantu di kios minuman.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こんばんは。いらっしゃいませ。</span></span><br><span style="display:inline-flex"><span style="flex:none">お{客|きゃく}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ジュース、2つ、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、ジュース、2つですね。……（memberikan jus）はい、（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">お{客|きゃく}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。</span></span>', opts:['ア　どうぞ。<br>イ　お{願|ねが}いします。','ア　お{願|ねが}いします。<br>イ　お{願|ねが}いします。','ア　お{願|ねが}いします。<br>イ　どうぞ。','ア　どうぞ。<br>イ　どうぞ。'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['N、【数】お願いします（6課）','どうぞ（1課）'], sub:['コーヒー・お茶・コーラ・ジュース（飲み物）','いらっしゃいませ・おうかがいします（店の人）','あいさつ（おはようございます など）（1課）'], ex:'「ジュース、2つ、お{願|ねが}いします。」<br>「はい、どうぞ。」', exId:'👉 meminta ／ memberi<br>✅ ア　お願（ねが）いします。 = minta<br>✅ イ　どうぞ。 = silakan<br>✕ ア　どうぞ。 → pembeli yang meminta<br>✕ イ　お願（ねが）いします。 → meminta'},
+ {id:'E14', scene:'Pukul 9 malam di restoran yakitori, bersama orang-orang kantor.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{疲|つか}れさま。じゃあ、また。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、（　イ　）</span></span>', opts:['ア　お{先|さき}に{失礼|しつれい}します。<br>イ　おやすみなさい。','ア　いただきます。<br>イ　おやすみなさい。','ア　お{先|さき}に{失礼|しつれい}します。<br>イ　こんばんは。','ア　いただきます。<br>イ　こんばんは。'], a:0, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['あいさつ（お先に失礼します・おやすみなさい）（1課）'], sub:['いただきます（5課）','あいさつ（おはようございます など）（1課）'], ex:'「すみません。お{先|さき}に{失礼|しつれい}します。」<br>「はい、おやすみなさい。」', exId:'👉 じゃあ、また。 → Anda pulang duluan<br>✅ ア　お先（さき）に失礼（しつれい）します。<br>✅ イ　おやすみなさい。 → berpisah, malam<br>✕ ア　いただきます。 → sebelum makan<br>✕ イ　こんばんは。 → bertemu, malam'},
+ {id:'E19', scene:'Di kantor. Sebentar lagi ada tamu.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">エカさん、{今日|きょう}のお{客|きゃく}さんは、インドネシアの{人|ひと}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へー、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{中村|なかむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{茶|ちゃ}、3つ、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（エカ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、（　イ　）</span></span>', opts:['ア　わかりました。<br>イ　わかりました。','ア　そうですか。<br>イ　そうですか。','ア　わかりました。<br>イ　そうですか。','ア　そうですか。<br>イ　わかりました。'], a:3, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['そうですか（3課）','わかりました（2課）'], sub:['お客さん','今日','N、【数】お願いします（6課）','コーヒー・お茶・コーラ・ジュース（飲み物）'], ex:'「へー、そうですか。」<br>「はい、わかりました。」', exId:'👉 ア: berita ／ イ: permintaan<br>✅ ア　そうですか。 = oh, begitu<br>✅ イ　わかりました。 = baik<br>✕ ア　わかりました。 → belum ada permintaan<br>✕ イ　そうですか。 → bukan jawaban permintaan'},
+ {id:'E18', scene:'Hari pertama Anda di kelas bahasa Jepang. Anda mencari tempat duduk.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、すみません……。ここは、{友|とも}だちが{来|き}ます。こちら、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえいえ。（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">インドネシアから{来|き}ました。</span></span><br><span style="display:inline-flex"><span style="flex:none">{女|おんな}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へー、インドネシア！　いいですね。</span></span>', opts:['ア　はじめまして。<br>イ　どちらからですか？','ア　ここ、いいですか？<br>イ　どこに{住|す}んでいますか？','ア　ここ、いいですか？<br>イ　どちらからですか？','ア　はじめまして。<br>イ　どこに{住|す}んでいますか？'], a:2, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['ここ、いいですか？（6課）','〜から来ました・どちらからですか（3課）'], sub:['はじめまして（3課）','〜に住んでいます（4課）','こちら','友だち','来ます（3課）'], ex:'「すみません。ここ、いいですか？」<br>「どちらからですか？」「インドネシアから{来|き}ました。」', exId:'👉 ア: tempat duduk ／ イ: asal<br>✅ ア　ここ、いいですか？ = boleh di sini?<br>✅ イ　どちらからですか？ = dari mana?<br>✕ ア　はじめまして。 → saat berkenalan<br>✕ イ　どこに住（す）んでいますか？ → tempat tinggal'},
+ {id:'E20', scene:'Di restoran.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。メニュー、よくわかりません。{英語|えいご}のメニュー、（　ア　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">あ、すみません……。メニューは、{日本語|にほんご}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">じゃあ、{英語|えいご}、（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、{少|すこ}し。</span></span>', opts:['ア　ありますか？<br>イ　できますか？','ア　できますか？<br>イ　ありますか？','ア　できますか？<br>イ　できますか？','ア　ありますか？<br>イ　ありますか？'], a:0, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['N（は）ありますか？（6課）','〜、できますか？／〜、わかりますか？（2課）'], sub:['日本語・英語（ことば）','もう少し・少し（2課）','メニュー'], ex:'「{英語|えいご}のメニュー、ありますか？」<br>「{英語|えいご}、できますか？」', exId:'👉 ア: benda ／ イ: kemampuan orang<br>✅ ア　ありますか？ = ada?<br>✅ イ　できますか？ = bisa?<br>✕ ア　できますか？ → menu itu benda<br>✕ イ　ありますか？ → untuk benda<br>📝 よくわかりません = kurang mengerti'},
+ {id:'E17', scene:'Sato-san mengajak Anda makan siang. Mula-mula di kantor, lalu di restoran udon.', sceneEn:'', stem:'{佐藤|さとう}：ウランさん、{日本|にほん}の{食|た}べ{物|もの}は、（　ア　）<br>あなた<span style="font-size:.72em">（ウラン）</span>：うどんが{好|す}きです。<br>{佐藤|さとう}：いいですね。じゃあ、{今日|きょう}は、うどんの{店|みせ}にしますね。<br><br>（うどんの{店|みせ}で）<br>あなた<span style="font-size:.72em">（ウラン）</span>：すみません。メニュー、{見|み}せてください。<br>{佐藤|さとう}：はい、どうぞ。（　イ　）<br>あなた<span style="font-size:.72em">（ウラン）</span>：{天|てん}ぷらうどんにします。', opts:['ア　{何|なに}にしますか？<br>イ　{何|なに}が{好|す}きですか？','ア　{何|なに}が{好|す}きですか？<br>イ　{何|なに}にしますか？','ア　{何|なに}にしますか？<br>イ　{何|なに}にしますか？','ア　{何|なに}が{好|す}きですか？<br>イ　{何|なに}が{好|す}きですか？'], a:1, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['何が好きですか？（5課）・何にしますか？（6課）','Nにします（6課）'], sub:['Nが好きです・Nは好きじゃないです（5課）','食べ物','カレー・サラダ・すし・うどん・卵・果物（食べ物）','メニュー','今日'], ex:'「{日本|にほん}の{食|た}べ{物|もの}は、{何|なに}が{好|す}きですか？」<br>「{何|なに}にしますか？」「{天|てん}ぷらうどんにします。」', exId:'👉 kesukaan: 何（なに）が好（す）きですか？<br>👉 memesan: 何（なに）にしますか？<br>✅ ア　何（なに）が好（す）きですか？<br>✅ イ　何（なに）にしますか？<br>✕ ア　何（なに）にしますか？<br>✕ イ　何（なに）が好（す）きですか？'},
+ {id:'E21', scene:'Hari Minggu, di rumah Kimura-san. Anda datang bersama teman Anda, Rina-san.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{木村|きむら}さん、こんにちは。（　ア　）{友|とも}だちのリナさんです。</span></span><br><span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はじめまして。リナです。よろしくお{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はじめまして。{木村|きむら}です。どうぞ、どうぞ。</span></span><br><span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{木村|きむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">リナさん、お{茶|ちゃ}、（　イ　）</span></span><br><span style="display:inline-flex"><span style="flex:none">リナ：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、お{願|ねが}いします。</span></span>', opts:['ア　お{願|ねが}いします。<br>イ　{飲|の}みますか？','ア　{紹介|しょうかい}します。<br>イ　ありますか？','ア　お{願|ねが}いします。<br>イ　ありますか？','ア　{紹介|しょうかい}します。<br>イ　{飲|の}みますか？'], a:3, ask:'ア・イに{入|はい}ることばを{選|えら}びましょう。', askId:'Pilih ucapan yang cocok untuk ア dan イ.', main:['紹介します（4課）','V-ますか？・V-る？（5課）'], sub:['はじめまして（3課）','いえ、けっこうです・はい、お願いします（5課）','N（は）ありますか？（6課）','友だち','コーヒー・お茶・コーラ・ジュース（飲み物）'], ex:'「{紹介|しょうかい}します。{友|とも}だちのリナさんです。」<br>「お{茶|ちゃ}、{飲|の}みますか？」「はい、お{願|ねが}いします。」', exId:'👉 ア: mengenalkan ／ イ: menawarkan<br>✅ ア　紹介（しょうかい）します。<br>✅ イ　飲（の）みますか？ = mau minum?<br>✕ ア　お願（ねが）いします。 → meminta<br>✕ イ　ありますか？ → pertanyaan dari tamu'}
 ]},
-{k:'F', title:'読む', en:'Membaca', min:'6{分|ぷん}', items:[
- {id:'F1', passage:'intro', stem:'バユさんは、どちらからですか。',
-  opts:['ジャカルタです。','バンドンです。','パダンです。','{東京|とうきょう}です。'], a:0,
-  main:['〜から来ました・どちらからですか（3課）','Nです・N1はN2です（3課）'], sub:['〜に住んでいます（4課）'],
-  ex:'バユ：「ジャカルタ{出身|しゅっしん}です。{家族|かぞく}は、{今|いま}、バンドンに{住|す}んでいます」', exId:'👉 どちらから → asal ／ ジャカルタ出身（しゅっしん）<br>✅ ジャカルタです。<br>✕ バンドン・パダン・東京（とうきょう） → bukan asal Bayu<br>📖 Bab 3・4'},
- {id:'F2', passage:'intro', stem:'アニサさんの{家族|かぞく}は、<br>どこに{住|す}んでいますか。', short:false,
-  opts:['{東京|とうきょう}に{住|す}んでいます。','バンドンに{住|す}んでいます。','パダンに{住|す}んでいます。','パダンと{東京|とうきょう}に{住|す}んでいます。'], a:2,
-  main:['〜に住んでいます（4課）'], sub:['N1のN2（4課）'],
-  ex:'アニサ：「{今|いま}は、{東京|とうきょう}の{寮|りょう}に{住|す}んでいます。{家族|かぞく}は、パダンに{住|す}んでいます」', exId:'👉 家族（かぞく）: パダン<br>✅ パダンに住（す）んでいます (tinggal)。<br>✕ 東京（とうきょう）に… → Anisa sendiri<br>✕ バンドンに… → keluarga Bayu<br>✕ パダンと東京（とうきょう）… → Padang saja<br>📖 Bab 4'},
- {id:'F3', passage:'lunch', stem:'アニサさんは、{何|なに}を{食|た}べますか。', short:false,
-  opts:['{焼|や}き{鳥|とり}と、ご{飯|はん}と、スープを<br>{食|た}べます。','{魚|さかな}と、ご{飯|はん}と、スープを<br>{食|た}べます。','{卵|たまご}と、パンと、サラダを<br>{食|た}べます。','{魚|さかな}と、パンと、サラダを<br>{食|た}べます。'], a:1,
-  main:['Nにします（6課）','NをV-ます（5課）'], sub:['Nはちょっと…（5課）','セット'],
-  ex:'アニサ：「{魚|さかな}のセットにします」<br>Bセット：{魚|さかな}・ご{飯|はん}・スープ', exId:'👉 アニサ：魚（さかな）のセット → Bセット<br>✅ 魚（さかな）と、ご飯（はん）と、スープ…<br>✕ 焼（や）き鳥（とり）と… → Aセット<br>✕ 卵（たまご）と、パンと… → Cセット<br>✕ 魚（さかな）と、パン… → B: ご飯（はん）<br>📝 魚（さかな） = ikan / セット = paket<br>📖 Bab 6・5'},
- {id:'F4', passage:'lunch', stem:'Aセットは、いくつですか。',
-  opts:['1つです。','2つです。','3つです。','4つです。'], a:1,
-  main:['N、【数】お願いします（6課）','Nも（3課）'], sub:['セット'],
-  ex:'バユ：「{私|わたし}は、Aセット」<br>{藤井|ふじい}：「{私|わたし}も、Aセット、お{願|ねが}いします」', exId:'👉 バユ：Aセット・藤井（ふじい）：私（わたし）も<br>✅ 2つです。<br>✕ 1つです。 → Fujii juga<br>✕ 3つです。 → Anisa: set ikan<br>✕ 4つです。 → hanya 3 orang<br>📖 Bab 3・6'},
- {id:'F5', passage:'lunch', stem:'バユさんは、{何|なに}を{飲|の}みますか。', short:false,
-  opts:['ジュースを{飲|の}みます。','お{茶|ちゃ}を{飲|の}みます。','コーヒーを{飲|の}みます。','{水|みず}を{飲|の}みます。'], a:2,
-  main:['N（は）ありますか？（6課）'], sub:['N、お願いします・N、ください（6課）','ドリンク'],
-  ex:'バユ：「ジュース、ありますか」<br>{店員|てんいん}：「すみません。ドリンクは、コーヒーとお{茶|ちゃ}です」<br>バユ：「じゃあ、コーヒー、お{願|ねが}いします」', exId:'👉 ジュース → tidak ada ／ じゃあ、コーヒー<br>✅ コーヒーを飲（の）みます。<br>✕ ジュースを… → tidak ada<br>✕ お茶（ちゃ）を… → Anisa・Fujii<br>✕ 水（みず）を… → tidak tertulis<br>📖 Bab 6'}
+{k:'F', title:'読む', en:'Membaca', min:'8{分|ぷん}', items:[
+ {id:'F6', passage:'kami', scene:'Anda memperkenalkan Hoa-san kepada teman-teman sekelas.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こちらは、ホアさんです。（　　）</span></span>', opts:['ベトナムから{来|き}ました。{京都|きょうと}に{住|す}んでいます。','さくら{市|し}から{来|き}ました。ベトナムに{住|す}んでいます。','ベトナムから{来|き}ました。さくら{市|し}に{住|す}んでいます。','さくら{市|し}から{来|き}ました。{京都|きょうと}に{住|す}んでいます。'], a:2, main:['〜から来ました・どちらからですか（3課）','〜に住んでいます（4課）'], sub:['こちら','国','京都','さくら市'], ex:'② お{国|くに}は？「ベトナムです。」<br>③「{夫|おっと}と、さくら{市|し}に{住|す}んでいます。」', exId:'👉 ② asal ／ ③ tempat tinggal<br>✅ ベトナムから ／ さくら市（し）に<br>✕ 京都（きょうと）に → bukan rumahnya<br>✕ さくら市（し）から → bukan asalnya<br>✕ ベトナムに → asalnya<br>📝 自己（じこ）紹介（しょうかい） = perkenalan'},
+ {id:'F7', passage:'kami', scene:'Anda membaca kertas Hoa-san. Satu jawaban tidak cocok dengan pertanyaannya.', sceneEn:'', stem:'どれですか。', opts:['② お{国|くに}は？','④ {何歳|なんさい}ですか？','⑤ ご{家族|かぞく}は？','⑧ {英語|えいご}、わかりますか？'], a:1, main:['何歳ですか・〜月〜日（3・4課）'], sub:['国','家族のことば（夫・妻・父・母・兄・姉）（4課）','日本語・英語（ことば）','〜、できますか？／〜、わかりますか？（2課）'], ex:'④ {何歳|なんさい}ですか？「10{月|がつ}20{日|か}です。」', exId:'👉 何歳（なんさい）ですか？ → …歳（さい）です<br>✅ ④ 10月（がつ）20日（か） = tanggal<br>✕ ② お国（くに）は？ → ベトナム<br>✕ ⑤ ご家族（かぞく）は？ → 夫（おっと）…<br>✕ ⑧ 英語（えいご）、わかりますか？ → いえ'},
+ {id:'F8', passage:'kami', scene:'Siapa saja keluarga Hoa-san yang tinggal di Jepang?', sceneEn:'', stem:'だれですか。', opts:['{夫|おっと}と、{兄|あに}','{夫|おっと}','{父|ちち}と、{母|はは}と、{兄|あに}','{父|ちち}と、{母|はは}'], a:0, main:['家族のことば（夫・妻・父・母・兄・姉）（4課）','〜に住んでいます（4課）','N1とN2（4課）'], sub:[], ex:'③「{夫|おっと}と、さくら{市|し}に{住|す}んでいます。」<br>⑤「{兄|あに}は、{京都|きょうと}に{住|す}んでいます。」', exId:'👉 gabungkan ③ dan ⑤<br>✅ 夫（おっと） = suami → さくら市（し）<br>✅ 兄（あに） = kakak → 京都（きょうと）<br>✕ 夫（おっと） → kurang satu orang<br>✕ 父（ちち）と、母（はは）… → di Vietnam'},
+ {id:'F9', passage:'kami', scene:'Yamada-sensei memikirkan makanan untuk pesta kelas. Ia bertanya kepada Anda.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{山田|やまだ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ドニさん、ホアさんは、{焼|や}き{鳥|とり}、{好|す}きですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（ドニ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{山田|やまだ}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。じゃあ、すしは？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（ドニ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、だいじょうぶです。</span></span>', opts:['はい。{肉|にく}が{好|す}きです。','いえ。{魚|さかな}は、ちょっと……。','はい。よく{食|た}べます。','いえ。{肉|にく}は、ちょっと……。'], a:3, main:['Nはちょっと…（5課）'], sub:['魚・肉','Nが好きです・Nは好きじゃないです（5課）','Nは？（3課）','すごい！・だいじょうぶですか？（5課）','よく・いつも（5課）','カレー・サラダ・すし・うどん・卵・果物（食べ物）'], ex:'⑦「{肉|にく}は、あまり{好|す}きじゃないです。」', exId:'👉 焼（や）き鳥（とり） = sate ayam (daging)<br>👉 ⑦ daging: kurang suka ／ ikan: suka<br>✅ いえ。肉（にく）は、ちょっと……。<br>✕ はい。肉（にく）が好（す）きです。<br>✕ はい。よく食（た）べます。<br>✕ いえ。魚（さかな）は、ちょっと……。'},
+ {id:'F11', passage:'chat', scene:'Chan-san pulang duluan dan tidak memesan. Mengapa?', sceneEn:'', stem:'チャンさんは？', opts:['Hari ini istrinya sakit.','Hari ini ia sakit.','Hari ini ulang tahun istrinya.','Hari ini ulang tahunnya sendiri.'], a:2, main:['あいさつ（お先に失礼します・おやすみなさい）（1課）','家族のことば（夫・妻・父・母・兄・姉）（4課）'], sub:['住所・電話番号・誕生日・出身（3課）','今日'], ex:'「{今日|きょう}は、{妻|つま}の{誕生日|たんじょうび}です。お{先|さき}に{失礼|しつれい}します。」', exId:'👉 妻（つま） = istri saya<br>👉 誕生日（たんじょうび） = ulang tahun<br>✅ 妻（つま） + 誕生日（たんじょうび）<br>✕ ulang tahunnya sendiri → 妻（つま）の<br>✕ istrinya sakit ／ ia sakit → tidak ditulis'},
+ {id:'F12', passage:'chat', scene:'Anda sudah sampai di restoran hamburger. Anda memesan untuk semua orang.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いらっしゃいませ。おうかがいします。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。セットですか？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いえ、{単品|たんぴん}で。あと、ポテト、1つ、お{願|ねが}いします。</span></span>', opts:['チーズバーガー2つと、フィッシュバーガー2つ','チーズバーガー2つと、フィッシュバーガー3つ','チーズバーガー3つと、フィッシュバーガー2つ','チーズバーガー2つと、フィッシュバーガー1つ'], a:1, main:['N、【数】お願いします（6課）','Nも（3課）'], sub:['Nにします（6課）','チーズバーガー・フィッシュバーガー','セット','ポテト','あと（6課）','いらっしゃいませ・おうかがいします（店の人）'], ex:'チーズバーガー：{佐藤|さとう}さん・{田中|たなか}さん<br>フィッシュバーガー：{中村|なかむら}さん・ニンさん・デシさん', exId:'👉 私（わたし）も = saya juga → tambah 1<br>✅ チーズ 2: Sato-san, Tanaka-san<br>✅ フィッシュ 3: Nakamura-san, Nin-san, Anda<br>✕ フィッシュバーガー2つ・1つ → kurang<br>✕ チーズバーガー3つ → lebih<br>📝 単品（たんぴん） = satuan, bukan paket'},
+ {id:'F13', passage:'chat', scene:'Pegawai restoran bertanya tentang minuman.', sceneEn:'', stem:'<span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ドリンクは？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）、お{願|ねが}いします。コーヒーは、ホットで。</span></span><br><span style="display:inline-flex"><span style="flex:none">{店|みせ}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。サイズは？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた<span style="font-size:.72em">（デシ）</span>：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">Mで、お{願|ねが}いします。</span></span>', opts:['コーラ1つと、コーヒー1つ','お{茶|ちゃ}1つと、コーヒー2つ','コーラ1つと、コーヒー2つ','お{茶|ちゃ}1つと、コーヒー1つ'], a:3, main:['N、【数】お願いします（6課）','Nにします（6課）'], sub:['ドリンク','コーヒー・お茶・コーラ・ジュース（飲み物）','ごめん・すみません（あやまる）（1課）','いえ、けっこうです・はい、お願いします（5課）','サイズ','ホット（飲み物の注文）'], ex:'{佐藤|さとう}さん：コーラ → お{茶|ちゃ}<br>ニンさん：コーヒー　{中村|なかむら}さん：けっこうです', exId:'👉 お茶（ちゃ）にします。 = saya pilih teh<br>✅ お茶（ちゃ）: Sato-san ／ コーヒー: Nin-san<br>✕ コーラ1つ → diganti お茶（ちゃ）<br>✕ コーヒー2つ → Nakamura-san tidak pesan<br>📝 けっこうです = tidak usah'},
+ {id:'F10', passage:'chat', scene:'Anda (Desi) kembali ke kantor dan membagikan makanan. Ini isi satu kantong.', sceneEn:'', stem:'🛍 チーズバーガー・ポテト<br>だれのですか。', opts:['{佐藤|さとう}さん','{中村|なかむら}さん','{田中|たなか}さん','ニンさん'], a:2, main:['あと（6課）','N、お願いします・N、ください（6課）'], sub:['チーズバーガー・フィッシュバーガー','ポテト','疑問のことば（だれ・何・いくつ・何歳）（4課）'], ex:'「（{田中|たなか}）チーズバーガー、ください。あと、ポテトも、お{願|ねが}いします！」', exId:'👉 あと、…も = dan juga …<br>✅ 田中（たなか）さん → 2 macam<br>✕ 佐藤（さとう）さん → tidak pesan ポテト<br>✕ 中村（なかむら）さん ／ ニンさん → フィッシュ'}
 ]}
 ];
 
@@ -578,14 +504,148 @@ const WRITE = {main:[], sub:[]};
  
  
 const LEX = {
-  sanshutsu:['あいさつ（おはようございます など）（1課）','どうぞ（1課）','痛い！（1課）','ごめん・すみません（あやまる）（1課）','聞き返す（もう少し、ゆっくり言ってください）（2課）','〜、できますか？／〜、わかりますか？（2課）','Nです・N1はN2です（3課）','〜から来ました・どちらからですか（3課）','Nは？（3課）','Sか？（3課）','Nも（3課）','Nじゃないです（3課）','そうですか（3課）','N1とN2（4課）','疑問のことば（だれ・何・いくつ・何歳）（4課）','〜に住んでいます（4課）','N1のN2（4課）','Nが好きです・Nは好きじゃないです（5課）','Nはちょっと…（5課）','V-ますか？・V-る？（5課）','NをV-ます（5課）','V-ません・V-ないです（5課）','あまりV-ません（5課）','いえ、けっこうです・はい、お願いします（5課）','すごい！・だいじょうぶですか？（5課）','N、お願いします・N、ください（6課）','Nにします（6課）','N、【数】お願いします（6課）','N（は）ありますか？（6課）','すみません（呼ぶ）（6課）','ここで（6課）','あと（6課）','数の読み（〜歳・〜つ・〜月〜日・部屋の番号）','父・魚（読み）','日本・水（読み）','子ども・飲みます（読み）','国・魚（意味）','カタカナ（スープ・パン）'],
-  rikai:['マヨネーズ','消しゴム','セット','ドリンク','誕生日','部屋','あめ','ジュース'],
-  taishogai:['アニサ・バユ・ティダ・ユニ・藤井さん・原田さん（まとめの人）','ひなた食堂（まとめの名前）','読解文だけの語（実習生・寮・東京・明日・お昼・行きませんか・大好き・今・店員・いらっしゃいませ・付きます）']
+  sanshutsu:['どうぞ（1課）','ごめん・すみません（あやまる）（1課）','〜、できますか？／〜、わかりますか？（2課）','〜から来ました・どちらからですか（3課）','Nも（3課）','Nじゃないです（3課）','そうですか（3課）','N1とN2（4課）','疑問のことば（だれ・何・いくつ・何歳）（4課）','〜に住んでいます（4課）','N1のN2（4課）','Nが好きです・Nは好きじゃないです（5課）','Nはちょっと…（5課）','V-ますか？・V-る？（5課）','NをV-ます（5課）','V-ません・V-ないです（5課）','あまりV-ません（5課）','いえ、けっこうです・はい、お願いします（5課）','すごい！・だいじょうぶですか？（5課）','N、お願いします・N、ください（6課）','Nにします（6課）','N、【数】お願いします（6課）','N（は）ありますか？（6課）','あと（6課）','もう少し・少し（2課）','もういちど、お願いします（2課）','わかりました（2課）','これは、日本語で何ですか？（2課）','来ます（3課）','同じ（3課）','住所・電話番号・誕生日・出身（3課）','何歳ですか・〜月〜日（3・4課）','家族のことば（夫・妻・父・母・兄・姉）（4課）','紹介します（4課）','何が好きですか？（5課）・何にしますか？（6課）','ここ、いいですか？（6課）','テイクアウトで（6課）','あいさつ（お先に失礼します・おやすみなさい）（1課）','私・肉（読み）','日本・魚（読み）','水・3つ（読み）','飲みません（漢字の意味）'],
+  rikai:['マヨネーズ','セット','ドリンク','あいさつ（おはようございます など）（1課）','痛い！（1課）','聞き返す（もう少し、ゆっくり言ってください）（2課）','Nは？（3課）','Sか？（3課）','ここで（6課）','京都','さくら市','かわいいですね（4課）','いただきます（5課）','よく・いつも（5課）','どうですか？・おいしいです（6課）','はじめまして（3課）','パーティー','会社','食べ物','カレー・サラダ・すし・うどん・卵・果物（食べ物）','魚・肉','野菜','ご飯','朝ご飯','お弁当','わさび','お酒','コーヒー・お茶・コーラ・ジュース（飲み物）','日本語・英語（ことば）','名前','国','子ども','弟','友だち','お客さん','こちら','スマホ','海','お天気','今日','メニュー','サイズ','ポテト','ホット（飲み物の注文）','チーズバーガー・フィッシュバーガー','いらっしゃいませ・おうかがいします（店の人）','お持ち帰り・こちらでおめしあがり（店の人）'],
+  taishogai:['アリ・デウィ・リナ・エカ・ウラン・デシ・ドニ・シティ（人名。「あなた」の役）','中村・佐藤・田中・山田・木村・リク・ニン・マイ・チャン・ホア・ケン（人名。各課と同じ人）','さくら寮・カレー　ひまわり（各課と同じ所）','問題文だけに使う語（わあ・へー・え・じゃあ・うち・落としましたよ・あつあげ・日本人・単品・店・天ぷら・ハノイ・ジャカルタ・中町・ユウ・女の人・男の人）','文章だけの語（教室・自己紹介・パン・みなさん・焼き鳥）']
 };
 const WORD_ID = {
-'あいさつ（おはようございます など）（1課）':'salam (selamat pagi, dll.)','どうぞ（1課）':'silakan (saat memberi atau menawarkan)','痛い！（1課）':'aduh, sakit!','ごめん・すみません（あやまる）（1課）':'maaf (akrab / sopan)','聞き返す（もう少し、ゆっくり言ってください）（2課）':'minta diulang: tolong bicara lebih pelan','〜、できますか？／〜、わかりますか？（2課）':'bisa ~? / mengerti ~?','Nです・N1はN2です（3課）':'N adalah ~','〜から来ました・どちらからですか（3課）':'saya datang dari ~ / dari mana?','Nは？（3課）':'kalau N?','Sか？（3課）':'kalimat tanya dengan か','Nも（3課）':'N juga','Nじゃないです（3課）':'bukan N','そうですか（3課）':'oh, begitu','N1とN2（4課）':'N1 dan N2','疑問のことば（だれ・何・いくつ・何歳）（4課）':'kata tanya: siapa / apa / berapa / umur berapa','〜に住んでいます（4課）':'tinggal di ~','N1のN2（4課）':'N2 milik atau dari N1','Nが好きです・Nは好きじゃないです（5課）':'suka N / tidak suka N','Nはちょっと…（5課）':'N agak… (menolak dengan halus)','V-ますか？・V-る？（5課）':'mau ~? (sopan / akrab)','NをV-ます（5課）':'makan / minum N','V-ません・V-ないです（5課）':'tidak ~','あまりV-ません（5課）':'jarang ~ / tidak terlalu ~','いえ、けっこうです・はい、お願いします（5課）':'tidak, terima kasih / ya, mau','すごい！・だいじょうぶですか？（5課）':'hebat! / apakah baik-baik saja?','N、お願いします・N、ください（6課）':'tolong N / minta N','Nにします（6課）':'saya pilih N','N、【数】お願いします（6課）':'tolong N sebanyak ~','N（は）ありますか？（6課）':'apakah ada N?','すみません（呼ぶ）（6課）':'permisi (memanggil pelayan)','ここで（6課）':'di sini (makan di sini)','あと（6課）':'dan juga (menambah pesanan)','数の読み（〜歳・〜つ・〜月〜日・部屋の番号）':'cara membaca angka','父・魚（読み）':'ayah / ikan','日本・水（読み）':'Jepang / air','子ども・飲みます（読み）':'anak / minum','国・魚（意味）':'negara / ikan','カタカナ（スープ・パン）':'menulis katakana','マヨネーズ':'mayones','消しゴム':'penghapus','セット':'set (paket makanan)','ドリンク':'minuman','誕生日':'ulang tahun','部屋':'kamar','あめ':'permen','ジュース':'jus'};
+  'あいさつ（おはようございます など）（1課）':'salam: selamat pagi, dll.',
+  'どうぞ（1課）':'silakan (saat memberi atau menawarkan)',
+  '痛い！（1課）':'sakit!',
+  'ごめん・すみません（あやまる）（1課）':'maaf (akrab / sopan)',
+  '聞き返す（もう少し、ゆっくり言ってください）（2課）':'tolong bicara lebih pelan',
+  '〜、できますか？／〜、わかりますか？（2課）':'bisa ~? / mengerti ~?',
+  '〜から来ました・どちらからですか（3課）':'saya datang dari ~ / dari mana?',
+  'Nは？（3課）':'kalau …?',
+  'Sか？（3課）':'apakah …?',
+  'Nも（3課）':'N juga',
+  'Nじゃないです（3課）':'bukan N',
+  'そうですか（3課）':'oh, begitu',
+  'N1とN2（4課）':'N1 dan N2',
+  '疑問のことば（だれ・何・いくつ・何歳）（4課）':'kata tanya: siapa / apa / berapa / umur berapa',
+  '〜に住んでいます（4課）':'tinggal di ~',
+  'N1のN2（4課）':'N2 milik atau dari N1',
+  'Nが好きです・Nは好きじゃないです（5課）':'suka N / tidak suka N',
+  'Nはちょっと…（5課）':'N agak… (menolak dengan halus)',
+  'V-ますか？・V-る？（5課）':'mau ~? (sopan / akrab)',
+  'NをV-ます（5課）':'makan / minum N',
+  'V-ません・V-ないです（5課）':'tidak ~',
+  'あまりV-ません（5課）':'jarang ~ / tidak terlalu ~',
+  'いえ、けっこうです・はい、お願いします（5課）':'tidak, terima kasih / ya, mau',
+  'すごい！・だいじょうぶですか？（5課）':'hebat! / apakah baik-baik saja?',
+  'N、お願いします・N、ください（6課）':'tolong N / minta N',
+  'Nにします（6課）':'saya pilih N',
+  'N、【数】お願いします（6課）':'tolong N sebanyak ~',
+  'N（は）ありますか？（6課）':'apakah ada N?',
+  'ここで（6課）':'di sini',
+  'あと（6課）':'dan juga (menambah pesanan)',
+  'マヨネーズ':'mayones',
+  'セット':'set (paket makanan)',
+  'ドリンク':'minuman',
+  '京都':'Kyoto',
+  'さくら市':'Kota Sakura',
+  'もう少し・少し（2課）':'sedikit lagi / sedikit',
+  'もういちど、お願いします（2課）':'tolong sekali lagi',
+  'わかりました（2課）':'baik, saya mengerti',
+  'これは、日本語で何ですか？（2課）':'apa ini dalam bahasa Jepang?',
+  '来ます（3課）':'datang',
+  '同じ（3課）':'sama',
+  '住所・電話番号・誕生日・出身（3課）':'alamat / nomor telepon / tanggal lahir / asal',
+  '何歳ですか・〜月〜日（3・4課）':'umur berapa? / tanggal ~ bulan ~',
+  '家族のことば（夫・妻・父・母・兄・姉）（4課）':'kata keluarga: suami, istri, ayah, ibu, kakak laki-laki, kakak perempuan',
+  '紹介します（4課）':'memperkenalkan',
+  'かわいいですね（4課）':'lucu, ya',
+  '何が好きですか？（5課）・何にしますか？（6課）':'suka apa? / mau pesan apa?',
+  'いただきます（5課）':'(ucapan sebelum makan)',
+  'よく・いつも（5課）':'sering / selalu',
+  'ここ、いいですか？（6課）':'boleh duduk di sini?',
+  'どうですか？・おいしいです（6課）':'bagaimana? / enak',
+  'テイクアウトで（6課）':'dibawa pulang',
+  'あいさつ（お先に失礼します・おやすみなさい）（1課）':'salam: saya pulang duluan / selamat tidur',
+  'はじめまして（3課）':'salam kenal',
+  '私・肉（読み）':'saya / daging',
+  '日本・魚（読み）':'Jepang / ikan',
+  '水・3つ（読み）':'air minum / 3 buah',
+  '飲みません（漢字の意味）':'tidak minum',
+  'パーティー':'pesta',
+  '会社':'kantor, perusahaan',
+  '食べ物':'makanan',
+  'カレー・サラダ・すし・うどん・卵・果物（食べ物）':'kare, salad, sushi, udon, telur, buah-buahan',
+  '魚・肉':'ikan / daging',
+  '野菜':'sayur',
+  'ご飯':'nasi',
+  '朝ご飯':'sarapan',
+  'お弁当':'nasi kotak',
+  'わさび':'wasabi',
+  'お酒':'minuman beralkohol',
+  'コーヒー・お茶・コーラ・ジュース（飲み物）':'kopi, teh, cola, jus',
+  '日本語・英語（ことば）':'bahasa Jepang / bahasa Inggris',
+  '名前':'nama',
+  '国':'negara',
+  '子ども':'anak',
+  '弟':'adik laki-laki',
+  '友だち':'teman',
+  'お客さん':'tamu, pembeli',
+  'こちら':'ini (orang) / sini',
+  'スマホ':'HP',
+  '海':'laut',
+  'お天気':'cuaca',
+  '今日':'hari ini',
+  'メニュー':'menu',
+  'サイズ':'ukuran',
+  'ポテト':'kentang goreng',
+  'ホット（飲み物の注文）':'panas',
+  'チーズバーガー・フィッシュバーガー':'burger keju / burger ikan',
+  'いらっしゃいませ・おうかがいします（店の人）':'selamat datang / silakan memesan',
+  'お持ち帰り・こちらでおめしあがり（店の人）':'dibawa pulang / makan di sini'};
 const WORD_READING = {
-  '痛い！（1課）':'いたい！','聞き返す（もう少し、ゆっくり言ってください）（2課）':'ききかえす（もうすこし、ゆっくりいってください）','〜から来ました・どちらからですか（3課）':'〜からきました・どちらからですか','疑問のことば（だれ・何・いくつ・何歳）（4課）':'ぎもんのことば（だれ・なに・いくつ・なんさい）','〜に住んでいます（4課）':'〜にすんでいます','Nが好きです・Nは好きじゃないです（5課）':'Nがすきです・Nはすきじゃないです','いえ、けっこうです・はい、お願いします（5課）':'いえ、けっこうです・はい、おねがいします','N、お願いします・N、ください（6課）':'N、おねがいします・N、ください','N、【数】お願いします（6課）':'N、【かず】おねがいします','すみません（呼ぶ）（6課）':'すみません（よぶ）','数の読み（〜歳・〜つ・〜月〜日・部屋の番号）':'かずのよみ（〜さい・〜つ・〜がつ〜にち・へやのばんごう）','父・魚（読み）':'ちち・さかな（よみ）','日本・水（読み）':'にほん・みず（よみ）','子ども・飲みます（読み）':'こども・のみます（よみ）','国・魚（意味）':'くに・さかな（いみ）','消しゴム':'けしゴム','誕生日':'たんじょうび','部屋':'へや'};
+  '痛い！（1課）':'いたい！',
+  '聞き返す（もう少し、ゆっくり言ってください）（2課）':'もうすこし、ゆっくりいってください',
+  '〜から来ました・どちらからですか（3課）':'〜からきました・どちらからですか',
+  '疑問のことば（だれ・何・いくつ・何歳）（4課）':'ぎもんのことば（だれ・なに・いくつ・なんさい）',
+  '〜に住んでいます（4課）':'〜にすんでいます',
+  'Nが好きです・Nは好きじゃないです（5課）':'Nがすきです・Nはすきじゃないです',
+  'いえ、けっこうです・はい、お願いします（5課）':'いえ、けっこうです・はい、おねがいします',
+  'N、お願いします・N、ください（6課）':'N、おねがいします・N、ください',
+  'N、【数】お願いします（6課）':'N、【かず】おねがいします',
+  '京都':'きょうと',
+  'さくら市':'さくらし',
+  'もう少し・少し（2課）':'もうすこし・すこし',
+  'もういちど、お願いします（2課）':'もういちど、おねがいします',
+  'これは、日本語で何ですか？（2課）':'これは、にほんごでなんですか？',
+  '来ます（3課）':'きます',
+  '同じ（3課）':'おなじ',
+  '住所・電話番号・誕生日・出身（3課）':'じゅうしょ・でんわばんごう・たんじょうび・しゅっしん',
+  '何歳ですか・〜月〜日（3・4課）':'なんさいですか・〜がつ〜にち',
+  '家族のことば（夫・妻・父・母・兄・姉）（4課）':'おっと・つま・ちち・はは・あに・あね',
+  '紹介します（4課）':'しょうかいします',
+  '何が好きですか？（5課）・何にしますか？（6課）':'なにがすきですか？・なににしますか？',
+  'あいさつ（お先に失礼します・おやすみなさい）（1課）':'おさきにしつれいします・おやすみなさい',
+  '私・肉（読み）':'わたし・にく',
+  '日本・魚（読み）':'にほん・さかな',
+  '水・3つ（読み）':'みず・みっつ',
+  '飲みません（漢字の意味）':'のみません',
+  '会社':'かいしゃ',
+  '食べ物':'たべもの',
+  'カレー・サラダ・すし・うどん・卵・果物（食べ物）':'カレー・サラダ・すし・うどん・たまご・くだもの',
+  '魚・肉':'さかな・にく',
+  '野菜':'やさい',
+  'ご飯':'ごはん',
+  '朝ご飯':'あさごはん',
+  'お弁当':'おべんとう',
+  'お酒':'おさけ',
+  'コーヒー・お茶・コーラ・ジュース（飲み物）':'コーヒー・おちゃ・コーラ・ジュース',
+  '日本語・英語（ことば）':'にほんご・えいご',
+  '名前':'なまえ',
+  '国':'くに',
+  '子ども':'こども',
+  '弟':'おとうと',
+  '友だち':'ともだち',
+  'お客さん':'おきゃくさん',
+  '海':'うみ',
+  'お天気':'おてんき',
+  '今日':'きょう',
+  'お持ち帰り・こちらでおめしあがり（店の人）':'おもちかえり・こちらでおめしあがり'};
 
 let _all = [];
 SECTIONS.forEach(s => s.items.forEach(it => { it.sec = s.k; _all.push(it); }));
@@ -805,6 +865,24 @@ function passageGroup(){
   while (b < L2.length - 1 && L2[b + 1].passage === key) b++;
   return {pos: S.qi - a + 1, n: b - a + 1, first: L2[a]};
 }
+ 
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const KATA = s => s.replace(/\{[^{}]*\}|(?:げつ|か|すい|もく|きん|ど|にち)ようび|ときどき/g, m => m[0] === '{' ? m : '<span style="white-space:nowrap">' + m + '</span>');    
+const KAMI = [];    
+const kaiwa = (s, id) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => x.match(KW));
+  if (KAMI.includes(id)) for (let i = 0; i < ls.length; i++) if (ms[i] && /^(🏷|お\{誕生日)/.test(ms[i][1])) { ls[i] = ms[i][1] + ms[i][2]; ms[i] = null; }    
+  if (KAMI.includes(id)) for (let i = 0; i < ls.length; i++) {
+    const kami = j => j < ls.length && !ms[j] && !/^【|<svg/.test(ls[j]);
+    if (!kami(i)) continue;
+    let j = i; while (kami(j)) j++;
+    ls.splice(i, j - i, '<div class="kami">' + ls.slice(i, j).join('<br>') + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n">${ms[i][1].replace(/(?:<span style="font-size:\.72em">)?(（[^（）]*）)(?:<\/span>)?：$/, '：<small>$1</small>')}</span><span class="t">${KATA(ms[i][2])}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
 function qBody(it){
   let h = '';
   if (it.passage){
@@ -821,7 +899,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, it.id))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -847,7 +925,7 @@ function viewQuestion(){
   } else if (it.hint && S.hint){
     fb = `<div class="hintbox">Petunjuk: ${it.hint}</div>`;
   }
-  const dir = [s.instr ? s.instr.en : '', it.pic && it.pic.indexOf('color:var(--accent)') > -1 ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && it.pic.indexOf('color:var(--accent)') > -1 ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${s.k}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -871,7 +949,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${B(kaiwa(it.stem || it.cap || it.scene || '', it.id))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${s.k}</span>${s.title}</div></div>
     <div class="total"><b>${r.c}</b><span>/ ${r.n}</span></div>

@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -498,10 +509,10 @@ const SECTIONS = [
   ex:'「QRコードをみせています」です。',
   exId:'✅ QRコードをみせています = tunjukkan QR<br>✕ しゃしんをとっています → layar ke petugas<br>✕ でんわしています → HP tidak di telinga<br>✕ QRコードをおくっています → tidak ketik<br>📖 Bab 9 ({見|み}せる)'},
  {id:'A6', pic:PIC.mm_isogu, stem:'この人は、何をしていますか。',
-  opts:['ジョギングしています','さんぽしています','いそいでいます','バスにのっています'], a:2,
-  main:['絵のことば：急ぐ（7課）・受付（7課）・おろす（8課）・見せる（9課）・ごみ袋（11課）・焼く（11課）'], sub:['この','急ぐ','ジョギング','散歩','乗ります','バス'],
+  opts:['バスをまっています','さんぽしています','いそいでいます','バスにのっています'], a:2,
+  main:['絵のことば：急ぐ（7課）・受付（7課）・おろす（8課）・見せる（9課）・ごみ袋（11課）・焼く（11課）'], sub:['この','急ぐ','待つ','散歩','乗ります','バス'],
   ex:'「いそいでいます」です。',
-  exId:'✅ いそいでいます = buru-buru (lihat jam)<br>✕ ジョギングしています → baju biasa + tas<br>✕ さんぽしています = jalan santai → dia lari<br>✕ バスにのっています → tidak ada bus<br>📖 Bab 7 ({急|いそ}ぐ)'}
+  exId:'✅ いそいでいます = buru-buru (lihat jam)<br>✕ バスをまっています = menunggu bus → dia lari<br>✕ さんぽしています = jalan santai → dia lari<br>✕ バスにのっています → tidak ada bus<br>📖 Bab 7 ({急|いそ}ぐ)'}
 ]},
 {k:'B', title:'ことば', en:'Kosakata', min:'5{分|ふん}',
  instr:{jp:'（　　）に{入|はい}ることばや、{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', en:'Pilih kata yang cocok untuk bagian kosong, atau kalimat yang artinya sama.'}, items:[
@@ -579,18 +590,18 @@ const SECTIONS = [
   opts:['{紙|かみ}はどうですか','{紙|かみ}のほうがいいです','アプリはどうですか','アプリのほうがいいです'], a:1,
   main:['Nのほうがいいです','決めるときの言い方：はどうですか・でもいいですか（7課）・どっちがいいですか・のほうがいいです・【疑問詞】でもいいです（11課）'], sub:['先生','漢字','練習','紙','スマホ','アプリ','N1とN2（と）、どっちがいいですか？／S。どれがいいですか？','Nはどうですか？','いつも','書く','覚える','S1から、S2'],
   ex:'「{紙|かみ}のほうがいいです」です。{先生|せんせい}は、メリアさんに「どっちがいいですか」と{聞|き}きました。メリアさんは、いつも{書|か}いて{覚|おぼ}えますから、{紙|かみ}を{選|えら}びます。',
-  exId:'👉 どっちがいいですか → Nのほうがいいです<br>✅ いつも{書|か}いて{覚|おぼ}えます (menghafal) → {紙|かみ} (kertas)<br>✕ アプリのほうがいいです → kebalikannya<br>✕ 〜はどうですか → yang ditanya: pilihan Melia<br>📖 Bab 11 (Nのほうがいいです)'},
+  exId:'👉 どっちがいいですか → Nのほうがいいです<br>✅ いつも{書|か}いて{覚|おぼ}えます (menghafal) → {紙|かみ} (kertas)<br>✕ アプリのほうがいいです → kebalikannya<br>✕ 〜はどうですか → yang ditanya: pilihan Melia-san<br>📖 Bab 11 (Nのほうがいいです)'},
  {id:'D5', stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">先週、漢字のアプリを教えましたね。（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。毎日、練習しています。とても便利です。</span></span>',
   opts:['{使|つか}ってみますか。','{使|つか}ってもらえませんか。','{使|つか}ってみましたか。','{使|つか}ってみませんか。'], a:2,
   main:['V-てみます','「て」と「で」の働き：原因・理由の て・で（7課）・手段の で（9課）・て行きます／て来ます（11課）・てみます・くて（12課）'], sub:['先週','漢字','アプリ','教える','使う','V-てもらえませんか？','V-ませんか？','はい','毎日','練習','V-ています ②','とても','便利（な）'],
   ex:'「{使|つか}ってみましたか」です。{先週|せんしゅう}、アプリを{知|し}りました。あなたは、もう{毎日|まいにち}{使|つか}っています。',
   exId:'👉 V-てみます = mencoba ~<br>✅ 「{毎日|まいにち}、{練習|れんしゅう}しています」 → sudah<br>✕ {使|つか}ってみますか・{使|つか}ってみませんか → untuk yang belum memakai<br>✕ {使|つか}ってもらえませんか → tidak cocok<br>📖 Bab 12 (V-てみます)'},
- {id:'D7', type:'input', stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こすもす町の{海|うみ}は、夏、とてもきれいですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。私は、まだ、日本の{海|うみ}で（　　　）ことがありません。</span></span><br>〔{泳|およ}ぎます〕',
-  accept:['泳いだ','およいだ'], answers:['{泳|およ}いだ'],
+ {id:'D7', type:'input', stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">こすもす{町|ちょう}の{海|うみ}は、とてもきれいですよ。{船|ふね}から、見ることができます。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。私は、まだ、日本で、{船|ふね}に（　　　）ことがありません。</span></span><br>〔乗ります〕',
+  accept:['乗った','のった'], answers:['{乗|の}った'],
   ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.',
-  main:['V-たことがあります','時と経験の言い方：もう〜ました・たことがあります・の前に・のあと（で）（8課）・とき（10課）'], sub:['町','海','夏','とても','きれい（な）','そうですか','私','まだ','日本','泳ぐ'],
-  ex:'「{泳|およ}いだ」です。「ことがありません」の{前|まえ}は、タ{形|けい}です。「{泳|およ}ぎます」→「{泳|およ}いだ」。',
-  exId:'👉 〜ことがありません: sebelumnya bentuk た (belum pernah)<br>✕ およいた → ○ およいだ (ぐ → いだ)<br>✕ およぐ → bentuk kamus: bukan pengalaman<br>📖 Bab 8 (V-たことがあります)'},
+  main:['V-たことがあります','時と経験の言い方：もう〜ました・たことがあります・の前に・のあと（で）（8課）・とき（10課）'], sub:['町','海','夏','とても','きれい（な）','そうですか','私','まだ','日本','乗ります','船','V-ることができます','見る'],
+  ex:'「{乗|の}った」です。「ことがありません」の{前|まえ}は、タ{形|けい}です。「{乗|の}ります」→「{乗|の}った」。',
+  exId:'👉 〜ことがありません: sebelumnya bentuk た (belum pernah)<br>✕ のりた → ○ のった (り → った)<br>✕ のる → bentuk kamus: bukan pengalaman<br>📖 Bab 8 (V-たことがあります)'},
  {id:'D8', type:'input', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。土曜日の夜、友だちと、インドネシア料理を作ります。{公民館|こうみんかん}のキッチンを（　　　）んですが…。</span></span><br><span style="display:inline-flex"><span style="flex:none">受付の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですよ。何時から{使|つか}いますか。</span></span><br>〔{借|か}ります〕',
   accept:['借りたい','かりたい'], answers:['{借|か}りたい'],
   ask:'〔　〕のことばを、{文|ぶん}に{合|あ}う{形|かたち}にして{書|か}きましょう。ひらがなでもいいです。', askId:'Tulis kata di dalam 〔　〕 dalam bentuk yang cocok dengan kalimat. Boleh ditulis dengan hiragana.',
@@ -617,44 +628,44 @@ const SECTIONS = [
   exId:'👉 V-ます → V-{方|かた} (cara V)・V-るの<br>✅ おにぎりは、{作|つく}り{方|かた}が{簡単|かんたん}です<br>✕ つくります・つくる → sebelum が: {作|つく}り{方|かた} / {作|つく}るの<br>📖 Bab 9 (V-{方|かた})'}
 ]},
 {k:'E', title:'会話', en:'Percakapan', min:'8{分|ぷん}', items:[
- {id:'E1', scene:'Istirahat siang di pabrik. Anda makan bekal yang Anda buat sendiri. Sakurai-san, senior Anda, melihat bekal Anda.', sceneEn:'',
+ {id:'E1', scene:'Istirahat siang di pabrik. Sakurai-san, senior Anda, melihat bekal Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そのお{弁当|べんとう}には、何が（　　）か。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">魚と卵です。{自分|じぶん}で作りました。</span></span>',
   opts:['{入|い}れています','{入|はい}っています','{入|はい}りました','{入|い}れました'], a:1,
   main:['自動詞／他動詞'], sub:['弁当','何','入る','入れる','魚','卵','自分で','作る'],
   ex:'「{入|はい}っています」です。「{何|なに}が」ですから、「{入|はい}ります」を{使|つか}います。お{弁当|べんとう}の{中|なか}のことは「〜ています」です。',
   exId:'👉 Nが{入|はい}っています / Nを{入|い}れます<br>✅ {何|なに}が + isi bekal<br>✕ {入|い}れています・{入|い}れました → 〜を<br>✕ {入|はい}りました → isi: 〜ています<br>📖 Bab 12 ({自動詞|じどうし}・{他動詞|たどうし})'},
- {id:'E2', scene:'Di pabrik. Besok pagi, ada acara pabrik. Semua karyawan berkumpul di depan stasiun. Sakurai-san, senior Anda, bicara dengan Anda tentang Melia-san, karyawan baru.', sceneEn:'',
+ {id:'E2', scene:'Besok ada acara pabrik. Sakurai-san adalah senior Anda. Melia-san karyawan baru.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">明日の{集合|しゅうごう}の時間、メリアさんに、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ、まだです。今から、{連絡|れんらく}します。</span></span>',
   opts:['前に{連絡|れんらく}したことがありますか。','すぐ{連絡|れんらく}してもらえませんか。','もう{連絡|れんらく}しましたか。','私が{連絡|れんらく}しましょうか。'], a:2,
   main:['もうV-ました','時と経験の言い方：もう〜ました・たことがあります・の前に・のあと（で）（8課）・とき（10課）'], sub:['明日','集合（する）','時間','前に','連絡する','V-たことがあります','すぐ','V-てもらえませんか？','私','V-ましょうか？','いえ／いいえ','まだ','今から'],
   ex:'「もう{連絡|れんらく}しましたか」です。あなたは「いいえ、まだです」と{言|い}いましたから、「もう〜ましたか」です。',
   exId:'👉 もう〜ましたか → いいえ、まだです<br>✕ {前|まえ}に{連絡|れんらく}したことがありますか → {明日|あした}の{集合|しゅうごう}: bukan pengalaman<br>✕ もらえませんか・ましょうか → bukan まだです<br>📖 Bab 8 (もうV-ました)'},
- {id:'E3', scene:'Di supermarket. Anda dan Iqbal-san, teman asrama Anda, membeli minuman untuk pesta di asrama.', sceneEn:'',
+ {id:'E3', scene:'Di supermarket. Anda dan Iqbal-san membeli minuman untuk pesta di asrama.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">イクバル：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">パーティーの飲み物、お茶とジュース、どっちがいいですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）みんな、{両方|りょうほう}飲みますから。</span></span><br><span style="display:inline-flex"><span style="flex:none">イクバル：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">では、安いほうを買いましょう。</span></span>',
   opts:['どっちでもいいですよ。','どっちがいいですか。','お茶のほうがいいですよ。','ジュースのほうがいいですよ。'], a:0,
   main:['【疑問詞】でもいいです','N1とN2（と）、どっちがいいですか？／S。どれがいいですか？','決めるときの言い方：はどうですか・でもいいですか（7課）・どっちがいいですか・のほうがいいです・【疑問詞】でもいいです（11課）'], sub:['パーティー','飲み物','お茶','ジュース','Nのほうがいいです','みんな','両方','飲みます','S1から、S2','安い','買う'],
   ex:'「どっちでもいいですよ」です。みんなは、お{茶|ちゃ}もジュースも{飲|の}みますから、どっちでもいいです。',
   exId:'👉 どっちでもいいです = yang mana saja<br>✅ みんな、{両方|りょうほう} (keduanya) {飲|の}みますから<br>✕ お{茶|ちゃ}のほうがいいですよ・ジュースの〜 → tidak cocok dengan 「{両方|りょうほう}{飲|の}みます」<br>✕ どっちがいいですか → bertanya balik<br>📖 Bab 11 (【kata tanya】でもいいです)'},
- {id:'E4', scene:'Di asrama. Melia-san baru datang ke Jepang bulan lalu. Di dinding ada kertas pengumuman dari asrama.', sceneEn:'',
+ {id:'E4', scene:'Di asrama, di depan kertas pengumuman. Melia-san baru datang ke Jepang bulan lalu.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">メリア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この{紙|かみ}、漢字がたくさんありますね。私は、まだ読むことができません。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">メリア：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{本当|ほんとう}ですか。お{願|ねが}いします。</span></span>',
   opts:['読んでもらえませんか。','読みましょうか。','読みたいんですが…。','読みに行きませんか。'], a:1,
   main:['V-ましょうか？','相手にはたらきかける言い方：てもらえませんか（9課）・ましょうか（10課）・に行きませんか（8課）・たいんですが…（8・10課）'], sub:['紙','漢字','たくさん','私','まだ','読む','V-ることができます','V-てもらえませんか？','V-たいんですが…','V-に行きませんか？','本当','お願いします'],
   ex:'「{読|よ}みましょうか」です。メリアさんは{読|よ}むことができませんから、あなたが{読|よ}みます。メリアさんは「お{願|ねが}いします」と{言|い}いました。',
   exId:'👉 V-ましょうか = menawarkan bantuan<br>✅ Melia-san tidak bisa + 「お{願|ねが}いします」<br>✕ {読|よ}んでもらえませんか → dia tidak bisa<br>✕ {読|よ}みたいんですが…・〜{行|い}きませんか → tidak cocok<br>📖 Bab 10 (V-ましょうか？)'},
- {id:'E5', pic:PIC.mm_nigasou, scene:'Di sebuah restoran halal dekat Stasiun Kosumosu. Pelayan menawarkan masakan baru kepada Anda.', sceneEn:'',
+ {id:'E5', pic:PIC.mm_nigasou, scene:'Di restoran halal. Pelayan menawarkan masakan baru kepada Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">店の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">今日の新しい料理です。少し、食べてみませんか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ありがとうございます。でも、ちょっと（　　）少し、お{願|ねが}いします。</span></span><br><span style="display:inline-flex"><span style="flex:none">店の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい、どうぞ。</span></span>',
   opts:['甘かったですね。','{苦|にが}かったですね。','甘そうですね。','{苦|にが}そうですね。'], a:3,
   ask:'{絵|え}を{見|み}て、（　　）に{入|はい}ることばを{選|えら}びましょう。', askId:'Lihat gambarnya, lalu pilih kata yang cocok untuk bagian kosong.',
   main:['ナA-／イA- そうです','ナA-／イA- そうなN'], sub:['絵','店','人','今日','新しい','料理','少し','食べます','V-てみます','V-ませんか？','ありがとうございます','でも','ちょっと','甘い','苦い','お願いします','はい','どうぞ'],
   ex:'「{苦|にが}そうですね」です。あなたは、まだ{食|た}べていません。{絵|え}の{料理|りょうり}を{見|み}て{言|い}います。{絵|え}の{野菜|やさい}は、{苦|にが}い{野菜|やさい}です。',
   exId:'👉 belum makan, hanya melihat → 〜そうです<br>✅ 「{食|た}べてみませんか」 + pare (gambar)<br>✕ 〜かったですね → sudah makan<br>✕ {甘|あま}そうですね → pare pahit<br>📖 Bab 12 ({苦|にが}そうです)'},
- {id:'E6', scene:'Di loket balai warga (kominkan) Kosumosu. Anda berbicara dengan petugas tentang kelas memasak hari Sabtu minggu depan.', sceneEn:'',
+ {id:'E6', scene:'Di loket kominkan. Anda bertanya tentang kelas memasak.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。来週の土曜日の料理教室を、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">受付の人：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。土曜日の午後2時からですよ。3階の教室に来てください。</span></span>',
   opts:['見ましょうか。','見てみたいんですが…。','見てもらえませんか。','見に行きませんか。'], a:1,
   main:['V-てみたいんですが…','相手にはたらきかける言い方：てもらえませんか（9課）・ましょうか（10課）・に行きませんか（8課）・たいんですが…（8・10課）'], sub:['来週','土曜日','料理','教室','見る','V-ましょうか？','V-てもらえませんか？','V-に行きませんか？','はい','受付','人','午後','～時','～から','～階','来る／来ます','V-てください'],
   ex:'「{見|み}てみたいんですが…」です。{料理|りょうり}{教室|きょうしつ}を、1{回|かい}{見|み}たいです。{受付|うけつけ}の{人|ひと}に、{時間|じかん}と{場所|ばしょ}を{聞|き}きます。',
   exId:'👉 V-てみたいんですが… = ingin mencoba<br>✅ petugas menjawab jam dan tempat<br>✕ {見|み}ましょうか → menawarkan<br>✕ {見|み}てもらえませんか・{見|み}に{行|い}きませんか → tidak cocok untuk bertanya<br>📖 Bab 10 (V-てみたいんですが…)'},
- {id:'E7', scene:'Hari Minggu, di asrama. Anda dan Iqbal-san, teman asrama Anda, akan pergi bersama ke festival musim panas.', sceneEn:'',
+ {id:'E7', scene:'Anda dan Iqbal-san, teman asrama Anda, akan pergi ke festival musim panas.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">イクバル：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{夏祭|なつまつ}りに行きましょう。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。まだ、ご{飯|はん}を食べています。5分ぐらい、（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">イクバル：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">だいじょうぶですよ。まだ時間がありますから。</span></span>',
   opts:['待ちましょうか。','待ってみます。','待ってもらえませんか。','待ちに行きませんか。'], a:2,
   main:['V-てもらえませんか？','相手にはたらきかける言い方：てもらえませんか（9課）・ましょうか（10課）・に行きませんか（8課）・たいんですが…（8・10課）'], sub:['夏祭り','行きます','すみません','まだ','ご飯','食べます','V-ています ①','～分','～ぐらい','待つ','V-ましょうか？','V-てみます','V-に行きませんか？','だいじょうぶ','時間','S1から、S2'],
@@ -666,7 +677,7 @@ const SECTIONS = [
   main:['聞き返し'], sub:['来週','水曜日','～から','やきん','あります','すみません','日本語','何','言う','だれ','難しい','どういう','意味','夜','工場','仕事','～時'],
   ex:'「「やきん」は、どういう{意味|いみ}ですか」です。あなたは「やきん」がわかりません。{桜井|さくらい}さんは、「やきん」の{意味|いみ}を{説明|せつめい}しました。',
   exId:'👉 どういう{意味|いみ}ですか = artinya apa?<br>✅ → {夜|よる}、{仕事|しごと}をすることです<br>✕ {日本語|にほんご}で、{何|なん}と{言|い}いますか → nama benda<br>✕ だれが〜・{難|むずか}しい〜 → bukan arti<br>📝 やきん = shift malam<br>📖 Bab 10 (bertanya ulang arti kata)'},
- {id:'E9', scene:'Saat istirahat di pabrik. Minggu depan, Anda dan Sakurai-san, senior Anda, akan pergi ke museum bersama.', sceneEn:'',
+ {id:'E9', scene:'Minggu depan, Anda akan pergi ke museum dengan Sakurai-san, senior Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">来週の日曜日、何時がいいですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）博物館は、9時半からですから。</span></span><br><span style="display:inline-flex"><span style="flex:none">{桜井|さくらい}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">わかりました。では、9時半に、門の前で会いましょう。</span></span>',
   opts:['9時半はどうですか。','9時と9時半、どっちがいいですか。','9時のほうがいいです。','何時でもいいです。'], a:0,
   main:['Nはどうですか？','決めるときの言い方：はどうですか・でもいいですか（7課）・どっちがいいですか・のほうがいいです・【疑問詞】でもいいです（11課）'], sub:['来週','日曜日','何時','いい','N1とN2（と）、どっちがいいですか？／S。どれがいいですか？','Nのほうがいいです','【疑問詞】でもいいです','～時','～半','博物館','～から','S1から、S2','わかる','では','門','前','会います'],
@@ -769,7 +780,7 @@ const LEX = {
     '～時','～から～まで','近く','店','食べます','漢字','練習',
     'アプリ','覚える','先週','使う','はい','毎日','とても',
     '読む','簡単（な）','町','海','夏','きれい（な）','そうですか','まだ',
-    '日本','泳ぐ','夜','寮','キッチン','借りる','人','いい',
+    '日本','夜','寮','キッチン','借りる','人','いい',
     '何時','～から','ごみ','では','捨てる','来る／来ます','どう',
     'それから','弁当','入る','入れる','魚','卵','自分で',
     '明日','すぐ','お茶','みんな','両方','飲みます','本当','お願いします',
@@ -786,14 +797,15 @@ const LEX = {
     'だし','混ぜる','味','こい','お金','あまり','もう1つ','テーブル','V-たいです','温泉','お弁当','～人','帰る','遅れる','道','カフェ','1人','ごみ箱','水','食べ物','今週','～時間','かかる','下',
     'うすい','朝','夕方','ゆっくり','～ごろ','いちばん','早い','着く','2人','持って来る',
     'おろす','見せる','ごみ袋','焼く','参加する','門',
-    '事務室','更衣室','交番','かばん','段ボール','この','払う','貸す','切る','写真','撮る','メール','ジョギング','散歩','紹介する','クラス','月曜日','食堂','絵','今日','新しい','苦い','どんな','登る',
+    '事務室','更衣室','交番','かばん','段ボール','この','払う','貸す','切る','写真','撮る','メール','散歩','紹介する','クラス','月曜日','食堂','絵','今日','新しい','苦い','どんな','登る',
     '電話します','乗ります','会います','あとで','いつ',
     '買い物',
     '遅い','入口','食事','名前','カタカナ','みなさん','趣味','学生','いつも','コンビニ','コーヒー','広い','ここ','でも','だれ','勉強します','やきん','QRコード',
     '水曜日',
     'ソース',
     '後ろ',
-    '映画','席','チケット'],
+    '映画','席','チケット',
+    '船'],
   taishogai:['桜井・浜田・イクバル・メリア（まとめの人）','こすもす町・こすもす駅・こすもす公園・こすもす山・こすもす博物館・こすもす公民館・こすもす寮・こすもす温泉・ひよこ・卵かけご飯（まとめの名前）','サンバル（E8：インドネシアの料理の名前。Claude 追加の rikai）'],
   c_only:[],
   yomi_ok:[]
@@ -806,7 +818,7 @@ const WORD_ID = {
   'Nで、～ ＜原因・理由＞':'karena N, ~ (sebab): 台風で、会社が休みでした',
   'V-て、～ ＜原因・理由＞':'karena V, ~ (sebab): 雨が降って、電車が遅れました',
   'もうV-ました':'sudah V: お金は、もうおろしました',
-  'V-たことがあります':'pernah V: 新幹線に乗ったことがあります',
+  'V-たことがあります':'pernah V: 富士山に登ったことがあります',
   'V-に行きませんか？':'mau pergi untuk V? (mengajak): 食べに行きませんか？',
   'Nの前に、～':'sebelum N: 食事の前に、お金をおろします',
   'Nのあと（で）、～':'setelah N: 買い物のあとで、カフェに行きます',
@@ -954,7 +966,6 @@ const WORD_ID = {
   'そうですか':'oh, begitu',
   'まだ':'belum; masih',
   '日本':'Jepang',
-  '泳ぐ':'berenang',
   '夜':'malam',
   '寮':'asrama',
   'キッチン':'dapur',
@@ -1032,14 +1043,15 @@ const WORD_ID = {
 '無料':'gratis','友だち':'teman','車':'mobil','送る':'mengirim',
 'だし':'kaldu Jepang (dashi)','混ぜる':'mengaduk, mencampur','味':'rasa','こい':'(rasa) kuat, pekat','お金':'uang','あまり':'jarang, tidak begitu (dengan bentuk negatif)','もう1つ':'satu lagi','テーブル':'meja','V-たいです':'ingin melakukan ~','温泉':'onsen, pemandian air panas','お弁当':'bekal makan dalam kotak (bento)','～人':'(じん) orang [negara]: ミャンマー人 = orang Myanmar; (にん) jumlah orang: 3人','帰る':'pulang. Bentuk ます: 帰ります','遅れる':'terlambat','道':'jalan','カフェ':'kafe','1人':'1 orang (dibaca ひとり)','ごみ箱':'tempat sampah','水':'air','食べ物':'makanan','今週':'minggu ini','～時間':'~ jam (lamanya)','かかる':'(uang/waktu) diperlukan: お金がかかる = perlu bayar','下':'bawah',
 'うすい':'(rasa) ringan, tidak pekat','朝':'pagi','夕方':'sore','ゆっくり':'pelan-pelan','～ごろ':'kira-kira (titik waktu)','いちばん':'paling','早い':'cepat; pagi','着く':'sampai, tiba','2人':'2 orang (dibaca ふたり)','持って来る':'membawa (ke sini)',
-'事務室':'ruang kantor','更衣室':'ruang ganti','交番':'pos polisi kecil','かばん':'tas','段ボール':'kardus','この':'ini','払う':'membayar','貸す':'meminjamkan','切る':'memotong. Bentuk ます: 切ります','写真':'foto','撮る':'memotret. Bentuk ます: 撮ります','メール':'email','ジョギング':'jogging','散歩':'jalan-jalan santai','紹介する':'memperkenalkan','クラス':'kelas','月曜日':'hari Senin','食堂':'kantin, ruang makan','絵':'gambar, lukisan','今日':'hari ini','新しい':'baru','苦い':'pahit','どんな':'yang seperti apa','登る':'naik, mendaki',
+'事務室':'ruang kantor','更衣室':'ruang ganti','交番':'pos polisi kecil','かばん':'tas','段ボール':'kardus','この':'ini','払う':'membayar','貸す':'meminjamkan','切る':'memotong. Bentuk ます: 切ります','写真':'foto','撮る':'memotret. Bentuk ます: 撮ります','メール':'email','散歩':'jalan-jalan santai','紹介する':'memperkenalkan','クラス':'kelas','月曜日':'hari Senin','食堂':'kantin, ruang makan','絵':'gambar, lukisan','今日':'hari ini','新しい':'baru','苦い':'pahit','どんな':'yang seperti apa','登る':'naik, mendaki',
 '電話します':'menelepon','乗ります':'naik (kendaraan)','会います':'bertemu','あとで':'nanti','いつ':'kapan',
 '買い物':'belanja',
 '遅い':'lambat; larut','入口':'pintu masuk','食事':'makan, santapan','名前':'nama','カタカナ':'katakana','みなさん':'semuanya, Anda sekalian','趣味':'hobi','学生':'pelajar, siswa','いつも':'selalu','コンビニ':'minimarket','コーヒー':'kopi','広い':'luas','ここ':'di sini','でも':'tetapi','だれ':'siapa','勉強します':'belajar','やきん':'kerja shift malam','QRコード':'kode QR',
 '水曜日':'hari Rabu',
 'ソース':'saus',
 '後ろ':'belakang',
-'映画':'film','席':'kursi, tempat duduk','チケット':'tiket'};
+'映画':'film','席':'kursi, tempat duduk','チケット':'tiket',
+'船':'kapal'};
 const WORD_READING = {
   '見せる':'みせる', 'ごみ袋':'ごみぶくろ', '焼く':'やく', '参加する':'さんかする', '門':'もん',
   '同じ':'おなじ', '雪':'ゆき', '止まる':'とまる',
@@ -1134,7 +1146,6 @@ const WORD_READING = {
   '海':'うみ',
   '夏':'なつ',
   '日本':'にほん',
-  '泳ぐ':'およぐ',
   '夜':'よる',
   '寮':'りょう',
   '借りる':'かりる',
@@ -1188,7 +1199,8 @@ const WORD_READING = {
   '遅い':'おそい','入口':'いりぐち','食事':'しょくじ','名前':'なまえ','趣味':'しゅみ','学生':'がくせい','広い':'ひろい',
   '水曜日':'すいようび',
   '後ろ':'うしろ',
-  '席':'せき','映画':'えいが'};
+  '席':'せき','映画':'えいが',
+  '船':'ふね'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
@@ -1450,6 +1462,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = ['C2','C11'];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1467,7 +1509,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1503,7 +1545,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1524,7 +1566,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -656,13 +667,13 @@ const SECTIONS = [
   main:['【人】に【物】をあげます'], sub:['【人】に【物】をあげます','あげる','くれる','V-てください','来月','国','帰る','プレゼント','決める','日本','お茶','好き（な）','S1から、S2'],
   ex:'「あげます」です。{私|わたし}が、イクバルさんにお{茶|ちゃ}をあげます。',
   exId:'👉 (saya) 【orang】に【barang】をあげます = memberi kepada 【orang】<br>✕ くれます → orang lain memberi kepada saya<br>✕ あげてください・くれてください → 「V-てください」 = meminta (Anda sedang menceritakan hadiah Anda)<br><details style="display:block;margin:8px 0 4px"><summary style="display:block;list-style:none;cursor:pointer;padding:8px 12px;border:1.5px solid var(--accent);border-radius:10px;background:var(--surface);text-align:center;line-height:1.5;color:var(--accent)"><b style="font-size:15px">💡 Gambaran: あげる・くれる・もらう</b><span style="display:block;font-size:13px">Tekan di sini untuk buka / tutup</span></summary><span style="display:block;margin-top:6px;padding:8px 10px 12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--surface)"><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">Bahasa Indonesia memakai “memberi” untuk semua arah. Bahasa Jepang memakai 3 kata. Kuncinya: <b>barangnya pergi ke mana</b>.</span><span style="display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:8px 0;font-size:15px;line-height:1.5;align-items:center;color:var(--ink)"><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">あげる</b><span style="text-align:left">【A】は【B】<b>に</b>あげる<span style="display:block;font-size:13px">A → B (B bukan saya)</span></span><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">くれる</b><span style="text-align:left">【A】<b>が</b>（{私|わたし}に）くれる<span style="display:block;font-size:13px">A → saya</span></span><b style="padding:6px 4px;border-radius:8px;font-size:17px;background:var(--hl)">もらう</b><span style="text-align:left">【B】は【A】<b>に</b>もらう<span style="display:block;font-size:13px">B menerima dari A (“dapat dari” / “dikasih”)</span></span></span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">・Kalau barangnya datang ke saya → <b>くれる</b>, bukan あげる: ✕ 【A】が{私|わたし}にあげました → ○ 【A】がくれました</span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">・Yang memberi: くれる → <b>が</b>, もらう → <b>に</b>.</span><span style="display:block;font-size:15px;line-height:1.75;color:var(--ink)">・Satu kejadian bisa dikatakan dengan 2 cara: 【A】が（{私|わたし}に）くれました = {私|わたし}は【A】にもらいました.</span></span></details>📖 Bab 18 (あげます)'},
- {id:'D2', lv:'A2.1', cat:'文法', scene:'Di tempat kerja. Anda bertanya kepada Fujiwara-san, senior Anda, di depan mesin fotokopi.',
+ {id:'D2', lv:'A2.1', cat:'文法', scene:'Di depan mesin fotokopi di tempat kerja. Fujiwara-san adalah senior Anda.',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{藤原|ふじわら}さん、すみません。このコピー機で30枚コピー（　　）ときは、どうしますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{藤原|ふじわら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">このボタンで、数字を{入|い}れてください。</span></span>',
   opts:['したい','したいの','するたい','するたいの'], a:0,
   main:['V-たいとき、～'], sub:['V-たいとき、～','する','V-たいです','すみません','この','コピー機','～枚','コピー','どう','ボタン','数字','入れる','V-てください'],
   ex:'「したい」です。「V-たいとき」は、「V-たい」＋「とき」です。',
   exId:'👉 V-たいとき、〜 = kalau ingin V, 〜<br>✅ コピーしたい + とき<br>✕ したいの → tanpa 「の」 sebelum とき<br>✕ するたい… → bentuk たい dari する adalah したい<br>📖 Bab 13 (V-たいとき、〜)'},
- {id:'D3', lv:'A1', cat:'文法', scene:'Di tempat kerja, waktu istirahat. Kitamura-san, rekan kerja Anda, bertanya kepada Anda.',
+ {id:'D3', lv:'A1', cat:'文法', scene:'Waktu istirahat di tempat kerja. Kitamura-san adalah rekan kerja Anda.',
   stem:'<span style="display:inline-flex"><span style="flex:none">{北村|きたむら}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{週末|しゅうまつ}は、何をしていますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">たいてい、{寮|りょう}の友だち（　　）運動します。</span></span>',
   opts:['とジムに','にジムで','にジムに','とジムで'], a:3,
   main:['【人】と【場所】でV-ます'], sub:['【人】と【場所】でV-ます','友だち','ジム','週末','何','V-ています ②','たいてい','寮','運動する'],
@@ -686,13 +697,13 @@ const SECTIONS = [
   main:['S1から、S2'], sub:['S1から、S2','ナA-だけど、～','寒い','イA-いのが苦手です','苦手（な）','好き（な）','冬','いいえ','あまりナA-じゃないです／イA-くないです'],
   ex:'「{苦手|にがて}ですから」です。{冬|ふゆ}が{好|す}きじゃない{理由|りゆう}を{言|い}っています。',
   exId:'👉 S から = karena S (alasan)<br>✕ {苦手|にがて}ですけど → 「けど」 = tetapi (bukan alasan)<br>✕ {好|す}きですから・{好|す}きですけど → tidak cocok dengan 「{好|す}きじゃない」<br>📖 Bab 3 (S1から、S2)'},
- {id:'D7', lv:'A2.1', cat:'文法', scene:'Di tempat kerja, waktu istirahat. Morimoto-san, rekan kerja Anda, memperlihatkan foto masakannya.',
+ {id:'D7', lv:'A2.1', cat:'文法', scene:'Waktu istirahat. Morimoto-san, rekan kerja Anda, memperlihatkan foto masakannya.',
   stem:'<span style="display:inline-flex"><span style="flex:none">{森本|もりもと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">これ、昨日作った料理です。卵と野菜を{混|ま}ぜて、{焼|や}くだけです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）。私も作ってみたいです。</span></span>',
   opts:['{簡単|かんたん}なそうですね','{簡単|かんたん}そうですね','{簡単|かんたん}そうなですね','{簡単|かんたん}なそうなですね'], a:1,
   main:['ナA-／イA- そうです'], sub:['ナA-／イA- そうです','簡単（な）','これ','昨日','作る','V（普通形）＋N ②','料理','卵','野菜','混ぜる','焼く','私','Nも','V-てみます','V-たいです'],
   ex:'「{簡単|かんたん}そうですね」です。{話|はなし}を{聞|き}いて、{簡単|かんたん}だ、と{思|おも}いました。',
   exId:'👉 kata sifat な: 〜 + そうです = kelihatannya ~<br>✕ {簡単|かんたん}なそう… → tanpa 「な」 sebelum そう<br>✕ …そうなですね → sebelum です tidak memakai 「な」<br>📖 Bab 12 (〜そうです)'},
- {id:'D8', lv:'A2.1', cat:'文法', scene:'Siang hari, di tempat kerja. Taniguchi-san, rekan kerja Anda, melihat Anda tidak makan siang.',
+ {id:'D8', lv:'A2.1', cat:'文法', scene:'Waktu makan siang di tempat kerja. Taniguchi-san adalah rekan kerja Anda.',
   stem:'<span style="display:inline-flex"><span style="flex:none">{谷口|たにぐち}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お昼ご{飯|はん}、食べないんですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。昨日の夜から、{歯|は}が（　　）。</span></span>',
   opts:['痛いんですか','痛いなんです','痛いんです','痛いなんですか'], a:2,
   main:['～んです ②'], sub:['～んです ②','痛い','お昼ご飯','食べます','～んです ①','昨日','夜','～から','歯'],
@@ -1754,6 +1765,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = [];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1771,7 +1812,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1807,7 +1848,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1828,7 +1869,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panduan｜いろどり ふくしゅう問題集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#F3F3F6; --surface:#FFFFFF; --hover:#EDEDF2; --ink:#1A1A1F; --muted:#5B5B67; --line:#E6E6EC; --line-strong:#B9B9C6; --focus:#1C6ED6;
+  --logo1:#D6336C; --logo2:#E8590C; --logo3:#A57A00; --logo4:#1C7ED6;
+  --font-body:"Plus Jakarta Sans","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;
+  --font-head:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic","Meiryo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#141414; --hover:#1F1F1F; --ink:#F2F2F2; --muted:#A8A8A8; --line:#2B2B2B; --line-strong:#474747; --focus:#74C0FC;
+    --logo1:#F783AC; --logo2:#FFA94D; --logo3:#FFD43B; --logo4:#74C0FC;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#141414; --hover:#1F1F1F; --ink:#F2F2F2; --muted:#A8A8A8; --line:#2B2B2B; --line-strong:#474747; --focus:#74C0FC;
+  --logo1:#F783AC; --logo2:#FFA94D; --logo3:#FFD43B; --logo4:#74C0FC;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+h1,h2,p,ul,ol{margin:0}
+h1,h2{text-wrap:balance}
+rt{font-size:.5em;font-weight:700}
+main{max-width:720px;margin:0 auto;padding-block:calc(16px + env(safe-area-inset-top,0px)) 40px;padding-left:max(20px, env(safe-area-inset-left, 0px));padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1{margin-top:12px;font-family:var(--font-head);font-size:32px;font-weight:900;line-height:1.4}
+
+.ch{margin-top:28px}
+.ch h2{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:800;line-height:1.35}
+.ch h2 span{flex:none;width:22px;text-align:center;font-family:var(--font-head);font-size:34px;font-weight:900;line-height:1}
+.ch:nth-of-type(1) h2 span{color:var(--logo1)}
+.ch:nth-of-type(2) h2 span{color:var(--logo2)}
+.ch:nth-of-type(3) h2 span{color:var(--logo3)}
+.ch:nth-of-type(4) h2 span{color:var(--logo4)}
+.card{margin-top:10px;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;background:var(--surface);border-radius:18px}
+.tagline{font-family:var(--font-head);font-weight:700;font-size:17px}
+.list{list-style:none;padding:0;display:grid;gap:8px}
+.list li{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;align-items:start}
+.list li::before{content:"?";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--hover);font-weight:700;font-size:14px;line-height:1}
+.steps{counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);background:var(--ink);color:var(--bg)}
+.list b{font-weight:700}
+.line{padding-top:12px;border-top:1px solid var(--line)}
+.nb{white-space:nowrap}
+
+.ex{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.ex li{display:grid;align-content:end}
+.ex b{font-family:var(--font-head);font-size:19px;font-weight:700;line-height:1.7}
+.ex span{font-size:14px;line-height:1.4;color:var(--muted)}
+
+.pagenav{margin-top:28px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);font-weight:700;text-decoration:none}
+.btn:hover{background:var(--hover)}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Panduan</h1>
+
+  <section class="ch">
+    <h2><span>1</span>Kenapa aplikasi ini dibuat?</h2>
+    <div class="card">
+      <p class="tagline" lang="ja">いつでも、どこでも、<ruby>何度<rt>なんど</rt></ruby>でも</p>
+      <p>Supaya Anda bisa mengulang kapan saja, di mana saja, berapa kali pun. Makin sering diulang, makin lama diingat.</p>
+    </div>
+  </section>
+
+  <section class="ch">
+    <h2><span>2</span>Cara belajar</h2>
+    <div class="card">
+      <ol class="list steps">
+        <li><div><b>Soal setiap bab</b></div></li>
+        <li><div><b>まとめ untuk 2 bab</b></div></li>
+        <li><div><b>まとめ untuk 6 bab</b></div></li>
+      </ol>
+      <p>Pertama kali, 70% sudah bagus. Kalau di bawah 70%, ulangi babnya dulu.</p>
+      <p class="line">Soal yang salah muncul lagi di <span class="nb">きょうの10<ruby>問<rt>もん</rt></ruby></span> (Soal hari ini).</p>
+      <p class="line">Catatan Anda hanya ada di HP ini. Kalau ganti HP, pakai "Simpan / pindahkan catatan" di halaman utama.</p>
+    </div>
+  </section>
+
+  <section class="ch">
+    <h2><span>3</span>Kalau salah, cari tahu kenapa</h2>
+    <div class="card">
+      <ul class="list">
+        <li><div>Kenapa saya memilih jawaban itu?</div></li>
+        <li><div>Kenapa jawaban yang benar adalah itu?</div></li>
+      </ul>
+      <p>Baca penjelasan di bawah ○ atau ×, juga kalau jawaban Anda benar.</p>
+    </div>
+  </section>
+
+  <section class="ch">
+    <h2><span>4</span>Akan muncul juga kata yang tidak ada di buku</h2>
+    <div class="card">
+      <p>Kami menambahkan kata yang berguna untuk kerja dan hidup di Jepang, dan untuk ujian <span class="nb">JFT-Basic</span>, walaupun tidak ada di daftar kata buku いろどり.</p>
+      <ul class="ex">
+        <li><b lang="ja"><ruby>給料<rt>きゅうりょう</rt></ruby></b><span>gaji</span></li>
+        <li><b lang="ja"><ruby>夜勤<rt>やきん</rt></ruby></b><span>sif malam</span></li>
+        <li><b lang="ja"><ruby>荷物<rt>にもつ</rt></ruby></b><span>barang bawaan</span></li>
+        <li><b lang="ja">かぜ</b><span>masuk angin, pilek</span></li>
+      </ul>
+      <p class="line"><b>Anda tidak perlu tahu semuanya dari awal.</b> Kalau sudah bisa semua, Anda tidak perlu berlatih di sini. Kata baru diingat sedikit demi sedikit, sambil mengerjakan soal.</p>
+    </div>
+  </section>
+
+  <nav class="pagenav"><a class="btn" href="index.html">⌂ Halaman utama</a></nav>
+</main>
+<script>
+
+try{ localStorage.setItem('latihan-panduan-dibuka', '1'); }catch(e){}
+</script>
+</body>
+</html>

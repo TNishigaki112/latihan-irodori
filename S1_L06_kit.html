@@ -412,6 +412,17 @@ a.btn{display:inline-block;text-decoration:none}
 .pagenav .btn{width:100%;min-width:0;padding-left:8px;padding-right:8px}
 
 @media (max-width:360px){.pagenav .btn{font-size:14px}}
+
+.kw{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:baseline}
+.kw>.n{text-align:right;white-space:nowrap}
+.kw>.n.l{font-size:.78em}
+.kw>.n small{display:block;margin:-.75em 1.5em .15em 0;font-size:.66em;line-height:1.1}
+.kw>.t{min-width:0;word-break:auto-phrase;overflow-wrap:anywhere}
+.kw>.z{grid-column:1/-1}
+.kami{width:fit-content;min-width:7em;max-width:100%;margin:4px auto 8px;padding:4px 12px;font-size:.92em;word-break:auto-phrase;border:1px solid #c9c2ae;border-radius:4px;background:#fffdf5;color:#1a1a1f;box-shadow:0 2px 6px rgba(0,0,0,.18);--ink:#1a1a1f;--muted:#5b5b67;--accent:#b3321f}
+.kw ruby,.kami ruby{white-space:nowrap}
+
+[data-sec="B"] .pic.card img,[data-sec="C"] .pic.card img{width:min(100%,280px)}
 </style>
 </head>
 <body>
@@ -494,10 +505,10 @@ const SECTIONS = [
   ex:'「こうさてん」です。',
   exId:'✅ こうさてん = perempatan → jalan bersilang<br>✕ ロータリー = bundaran → tidak ada lingkaran<br>✕ ちゅうしゃじょう = tempat parkir → mobil berjalan<br>✕ ほどうきょう = jembatan penyeberangan → tidak ada jembatan'},
  {id:'A5', pic:PIC.basutei,
-  opts:['バス','バスてい','タクシーのりば','えき'], a:1,
-  main:['バス停'], sub:['バス','タクシー乗り場','駅'],
+  opts:['バス','バスてい','でんしゃ','えき'], a:1,
+  main:['バス停'], sub:['バス','電車','駅'],
   ex:'「バスてい」です。',
-  exId:'✅ バスてい = halte bus → papan bulat, bangku, orang menunggu<br>✕ バス = bus → busnya belum datang<br>✕ タクシーのりば = tempat naik taksi → tidak ada taksi<br>✕ えき = stasiun → tidak ada rel'},
+  exId:'✅ バスてい = halte bus → papan bulat, bangku, orang menunggu<br>✕ バス = bus → busnya belum datang<br>✕ でんしゃ ({電車|でんしゃ}) = kereta → tidak ada kereta<br>✕ えき = stasiun → tidak ada rel'},
  {id:'A6', pic:PIC.kouban,
   opts:['えき','しょうぼうしょ','こうばん','あんないじょ'], a:2,
   main:['交番'], sub:['駅','消防署','案内所'],
@@ -537,6 +548,13 @@ const SECTIONS = [
   main:['渡る'], sub:['バス停','どこ','町','人','横断歩道','そうすると','右','ある','曲がる','降ります'],
   ex:'「{渡|わた}ります」です。「おうだんほどうを{渡|わた}ります」。',
   exId:'👉 {渡|わた}る = menyeberang (jalan, jembatan)<br>✅ おうだんほどうを{渡|わた}ります = menyeberang di zebra cross<br>✕ {曲|ま}がります → 〜をみぎに{曲|ま}がる (belok)<br>✕ {降|お}ります → untuk kendaraan (バスを{降|お}ります)'},
+ {id:'B16',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。この みちで、えきに{行|い}くことができますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{町|まち}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この みちは、{今|いま}、{通|とお}ることができませんよ。</span></span>',
+  opts:['ほかの えきに{行|い}きます。','この みちを、ゆっくり{行|い}きます。','この みちを、まっすぐ{行|い}きます。','ほかの みちで、えきに{行|い}きます。'], a:3,
+  ask:'どうしますか。', askId:'Apa yang Anda lakukan?',
+  main:['通る'], sub:['まっすぐ','行きます','ゆっくり','今','すみません','ほか'],
+  ex:'「{通|とお}ることができません」ですから、この みちでは{行|い}きません。ほかの みちで{行|い}きます。',
+  exId:'👉 {通|とお}ることができません = tidak bisa dilewati<br>✅ ほかの みち = jalan lain<br>✕ ほかの えき = stasiun lain<br>✕ ゆっくり・まっすぐ{行|い}きます → jalan ini tidak bisa dilewati'},
  {id:'B4', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。{駅|えき}は、どこですか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{町|まち}の{人|ひと}：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">この みちを まっすぐ{行|い}って ください。コンビニが あります。その（　　）を ひだりに まがって ください。</span></span>',
   opts:['{橋|はし}','{中|なか}','{角|かど}','{上|うえ}'], a:2,
   main:['角'], sub:['駅','どこ','町','人','道','まっすぐ','行きます','コンビニ','ある','左','曲がる','橋','中','上'],
@@ -557,6 +575,12 @@ const SECTIONS = [
   main:['すぐ'], sub:['コンビニ','どこ','町','人','駅','前','歩いて','～分','そこ','まっすぐ','ゆっくり','とても'],
   ex:'「すぐ」です。{歩|ある}いて1{分|ぷん}ですから、「すぐそこです」。',
   exId:'👉 すぐそこ = dekat sekali, di situ saja<br>✅ {歩|ある}いて1{分|ぷん} → すぐそこです<br>✕ まっすぐ = lurus → bukan tentang dekat<br>✕ ゆっくり = pelan-pelan<br>✕ とても = sangat → untuk kata sifat'},
+ {id:'B15',
+  stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">デウィさん、{東京|とうきょう}まで、バスで{行|い}きましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">デウィさん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいえ、{新幹線|しんかんせん}で{行|い}きました。（　　）ですから。バスは8{時間|じかん}、{新幹線|しんかんせん}は2{時間半|じかんはん}です。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">へえ、いいですね。</span></span>',
+  opts:['{安|やす}い','{速|はや}い','{広|ひろ}い','{新|あたら}しい'], a:1,
+  main:['速い'], sub:['バス','～時','いえ／いいえ','安い','広い','新しい'],
+  ex:'「{速|はや}い」です。バスは8{時間|じかん}、{新幹線|しんかんせん}は2{時間半|じかんはん}です。',
+  exId:'👉 8{時間|じかん} / 2{時間半|じかんはん} = 8 jam / dua setengah jam<br>✅ {速|はや}い = cepat<br>✕ {安|やす}い = murah<br>✕ {広|ひろ}い = luas<br>✕ {新|あたら}しい = baru'},
  {id:'B13', scene:'Di tempat parkir kantor, setelah kerja. Lawan bicara: senior Anda, Tanaka-san.', stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{疲|つか}れさま。もう（　　）？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{寮|りょう}で、ゆっくりします。</span></span>',
   opts:['{帰|かえ}る','{来|く}る','{寝|ね}る','{起|お}きる'], a:0,
   main:['帰る'], sub:['お疲れさま（でした）','もう','寮','ゆっくりします','来る／来ます','寝ます','起きます'],
@@ -676,7 +700,7 @@ const SECTIONS = [
   main:['N1じゃなくて、N2'], sub:['今','交番','前','います','寮','隣','郵便局','いえ／いいえ','はい','ありがとう'],
   ex:'「いいえ、{交番|こうばん}の{隣|となり}じゃなくて、{郵便局|ゆうびんきょく}の{隣|となり}です」です。',
   exId:'👉 N1じゃなくて、N2 = bukan N1, tetapi N2<br>✅ いいえ、{交番|こうばん}の{隣|となり}じゃなくて、{郵便局|ゆうびんきょく}の{隣|となり}です。<br>✕ はい、〜 → bukan di sebelah {交番|こうばん} (pos polisi)<br>✕ {郵便局|ゆうびんきょく}の{隣|となり}じゃなくて、〜 → terbalik'},
- {id:'E5', scene:'Di tempat parkir kantor. Lawan bicara: senior Anda, Tanaka-san. Ia bicara dengan gaya santai.', sceneEn:'',
+ {id:'E5', scene:'Di tempat parkir kantor. Tanaka-san, senior Anda, berbicara santai kepada Anda.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{田中|たなか}さん、お{疲|つか}れさまでした。</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">お{疲|つか}れさま。{寮|りょう}は、どの{辺|へん}？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span><br><span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">ああ、あそこね。</span></span>',
   opts:['バスで15{分|ふん}ぐらい。','ひかり{高校|こうこう}の{近|ちか}く。','バスで15{分|ふん}ぐらいです。','ひかり{高校|こうこう}の{近|ちか}くです。'], a:3,
   main:['どの辺？'], sub:['寮','バス','～分','～ぐらい','高校','近く','あそこ','丁寧体・普通体','お疲れさま（でした）'],
@@ -688,7 +712,7 @@ const SECTIONS = [
   main:['送る'], sub:['寮','～まで','車','前','会います','私','ある','すみません','ありがとうございます','どうぞ','乗ります'],
   ex:'「{寮|りょう}まで{送|おく}るよ」には、「すみません。ありがとうございます」です。',
   exId:'👉 〜まで{送|おく}る = mengantar sampai 〜<br>✅ すみません。ありがとうございます。 (すみません = terima kasih)<br>✕ {寮|りょう}の{前|まえ}で{会|あ}いましょう → mengajak bertemu<br>✕ {私|わたし}は{車|くるま}がありません → tidak ditanya<br>✕ どうぞ。{乗|の}ってください → kata pemilik mobil'},
- {id:'E11', pic:PIC.chizu_ryou, scene:'Di dalam mobil Tanaka-san, senior Anda. Anda menunjukkan jalan ke asrama. Lihat gambarnya.', sceneEn:'',
+ {id:'E11', pic:PIC.chizu_ryou, scene:'Di mobil Tanaka-san, senior Anda. Anda menunjukkan jalan ke asrama. Lihat gambarnya.', sceneEn:'',
   stem:'<span style="display:inline-flex"><span style="flex:none">{田中|たなか}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{寮|りょう}は、ここから、どう{行|い}く？</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）</span></span>',
   opts:['1つ{目|め}の{信号|しんごう}を、{左|ひだり}に{曲|ま}がってください。','2つ{目|め}の{信号|しんごう}を、{左|ひだり}に{曲|ま}がってください。','2つ{目|め}の{信号|しんごう}を、{右|みぎ}に{曲|ま}がってください。','1つ{目|め}の{信号|しんごう}を、{右|みぎ}に{曲|ま}がってください。'], a:3, short:false,
   main:['右','左'], sub:['寮','ここ','～から','どう','行きます','1つ目','2つ目','信号','曲がる','V-てください／V-て'],
@@ -732,22 +756,23 @@ const SECTIONS = [
   opts:['お{寺|てら}の{隣|となり}です。','{寮|りょう}の{前|まえ}です。','お{寺|てら}の{前|まえ}です。','{寮|りょう}の{隣|となり}です。'], a:2,
   main:[], sub:['今','お寺','います','近く','公園','V-たいです','どこ','ある','隣','寮','前'],
   ex:'「お{寺|てら}の{前|まえ}には{公園|こうえん}、{隣|となり}には{小|ちい}さい{神社|じんじゃ}があります」です。{公園|こうえん}は、お{寺|てら}の{前|まえ}です。',
-  exId:'👉 〜の{前|まえ}には A、{隣|となり}には B<br>✅ Tertulis: お{寺|てら}の{前|まえ}には{公園|こうえん}<br>✕ お{寺|てら}の{隣|となり}です → di sebelah kuil ada {神社|じんじゃ}<br>✕ {寮|りょう}の〜 → {寮|りょう} hanya tempat Dewi berangkat'}
+  exId:'👉 〜の{前|まえ}には A、{隣|となり}には B<br>✅ Tertulis: お{寺|てら}の{前|まえ}には{公園|こうえん}<br>✕ お{寺|てら}の{隣|となり}です → di sebelah kuil ada {神社|じんじゃ}<br>✕ {寮|りょう}の〜 → {寮|りょう} hanya tempat Dewi-san berangkat'}
 ]},
 {k:'G', title:'書く', en:'Menulis', min:'5{分|ふん}', writing:true, items:[]}
 ];
 
 const WRITE = {
   main:['V-て、～'],
-  sub:['土曜日','来る／来ます','教える','家','寮','駅','バス停','前','道','まっすぐ','行きます','橋','渡る','2つ目','信号','角','右','曲がる','郵便局','隣','白い','建物','歩いて','～分','～ぐらい','友だち'],
-  jp:'{土曜日|どようび}に、{友|とも}だちが、あなたの{家|いえ}（{寮|りょう}）に{来|き}ます。{駅|えき}（バス{停|てい}）から{家|いえ}までの{道|みち}を{書|か}いて、{友|とも}だちに{教|おし}えましょう。',
-  en:'Hari Sabtu, teman Anda akan datang ke rumah (asrama) Anda. Tulislah jalan dari stasiun (halte bus) ke rumah Anda, lalu beri tahu teman Anda.',
-  tip:'「〜て、〜てください」「〜つ{目|め}の〜」「〜の{隣|となり}・〜と〜の{間|あいだ}」などを{使|つか}いましょう。', tipId:'Pakailah 〜て、〜てください, 〜つ{目|め}の〜, 〜の{隣|となり}, 〜と〜の{間|あいだ}, dan lain-lain.',
-  checks:['Saya menjelaskan jalan dengan 「〜て、〜てください」',
+  sub:['日本','働く','V-ています ①','土曜日','会社','先輩','家','行きます','駅','～まで','道','スマホ','こんにちは','～時','見ます','前','まっすぐ','2つ目','信号','右','曲がる','郵便局','隣','近く','歩いて','～分','～ぐらい','お願いします'],
+  jp:'あなたは、{日本|にほん}で{働|はたら}いています。{土曜日|どようび}の10{時|じ}に、{会社|かいしゃ}の{先輩|せんぱい}の{田中|たなか}さんの{家|いえ}に{行|い}きます。{駅|えき}から{家|いえ}までの{道|みち}が、よくわかりません。{田中|たなか}さんに、スマホで{書|か}きましょう。',
+  en:'Anda bekerja di Jepang. Hari Sabtu jam 10, Anda akan pergi ke rumah Tanaka-san, senior Anda. Anda sudah melihat jalannya di HP, tetapi belum yakin. Tulislah pesan kepada Tanaka-san untuk memastikan jalan dari stasiun ke rumahnya.<br>Peran Anda: Menurut HP Anda: dari depan stasiun jalan lurus, lalu belok kanan di {信号|しんごう} ke-2. Rumahnya di sebelah {郵便局|ゆうびんきょく}. Tanyakan apakah jalan itu benar. Tanyakan juga berapa menit jalan kaki dari stasiun.',
+  tip:'「〜て、〜」「〜つ{目|め}の〜」「〜の{隣|となり}」「〜ぐらい」などを{使|つか}いましょう。', tipId:'Pakailah 〜て、〜, 〜つ{目|め}の〜, 〜の{隣|となり}, 〜ぐらい, dan lain-lain.',
+  checks:['Saya menulis urutan jalan dengan 「〜て、〜」 (contoh: まっすぐ{行|い}って、〜)',
     'Saya memakai 「{右|みぎ}・{左|ひだり}」 dan 「〜つ{目|め}」',
-    'Saya menulis patokan di dekat rumah ({信号|しんごう}・{角|かど}・ビル, dll.)',
-    'Saya menulis dengan satu gaya saja: gaya sopan ({丁寧体|ていねいたい}) atau gaya santai ({普通体|ふつうたい})'],
-  model:'ひかり{駅|えき}の{前|まえ}の{道|みち}を、まっすぐ{行|い}ってください。{橋|はし}を{渡|わた}って、{右|みぎ}に{曲|ま}がってください。2つ{目|め}の{角|かど}に、{郵便局|ゆうびんきょく}があります。{家|いえ}は、{郵便局|ゆうびんきょく}の{隣|となり}の{白|しろ}い{建物|たてもの}です。{駅|えき}から{歩|ある}いて10{分|ぷん}ぐらいです。'
+    'Saya menanyakan letak rumah dengan 「〜の{隣|となり}」, 「〜の{近|ちか}く」, dll.',
+    'Saya menanyakan lamanya dengan 「{何分|なんぷん}ぐらい」',
+    'Saya menulis dengan gaya sopan ({丁寧体|ていねいたい}: です・ます)'],
+  model:'{田中|たなか}さん、こんにちは。{土曜日|どようび}の10{時|じ}に、{田中|たなか}さんの{家|いえ}に{行|い}きます。スマホで、{道|みち}を{見|み}ました。{駅|えき}の{前|まえ}の{道|みち}をまっすぐ{行|い}って、2つ{目|め}の{信号|しんごう}を{右|みぎ}に{曲|ま}がりますか。{家|いえ}は、{郵便局|ゆうびんきょく}の{隣|となり}ですか。{駅|えき}から{歩|ある}いて{何分|なんぷん}ぐらいですか。よろしくお{願|ねが}いします。'
 };
 
 const LEX = {
@@ -756,27 +781,27 @@ const LEX = {
     '渡る','～つ目','バス停','郵便局','すぐ',
     '交番','病院','黒い','白い','青い','そちら','間','見える',
     '帰る','高校','送る','入る','どの辺？','ここでいいです','どう行ったらいいですか？',
-    '公園','銀行','お寺','神社','近く','車'],
+    '公園','銀行','お寺','神社','近く','車','速い','通る'],
   rikai:['道案内',
     '1つ目','2つ目',
     '市立','曲がったところ','そうすると','お待ちしております','～町','博物館',
-    'コンビニ','ビル','駅','川','バス','学校','います','行きます','起きます','どこ','～分','～ぐらい','ゆっくり','いつも','たくさん',
+    'コンビニ','ビル','駅','川','バス','学校','います','行きます','起きます','どこ','～分','～ぐらい','ゆっくり','いつも',
     '乗ります','降ります','★降ります','貸します','V-てください／V-て','中','上','スーパー','高い','見ます','見せて','歩いて','そこ',
     'いっしょに','後ろ','雪','夏','海','次','日曜日','子ども','遊ぶ','住んでいます','遠い','多い','午後','～時','～まで','日本',
     '会社','古い','いえ／いいえ','店','寮','V-たいです','あそこ','V-ませんか','働く','町','人','レストラン','今','どちら','こちら','あちら',
     'はい','わかります','お疲れさま（でした）','もう','来る／来ます','丁寧体・普通体','会います','すみません','ありがとうございます','どうぞ',
-    '建物','ここ','ありがとうございました','前','隣','私','ショッピングモール','イA-くて、～','よく','何時','朝','午前','夜','何','自転車','大きい','小さい','どうやって','友だち',
-    '踏切','標識','歩道橋','駐車場','トンネル','ダム','階段','ロータリー','タクシー乗り場','消防署','案内所','市役所','図書館','薬局','ホテル',
+    '建物','ここ','ありがとうございました','前','隣','私','ショッピングモール','イA-くて、～','よく','何時','朝','午前','何','自転車','大きい','小さい','どうやって','友だち',
+    '踏切','標識','歩道橋','駐車場','トンネル','ダム','階段','ロータリー','消防署','案内所','市役所','図書館','薬局','ホテル',
     '有名（な）',
     '止まります','ゆっくりします','寝ます','なる','通り','工場','家','旅行','お風呂','お茶','明日','電車','どう','イA-いけど、～','S1から、S2','土曜日','V-ることができます','火曜日','休み',
     '電話','ありがとう','～半','～から',
     '空港','Nで、～','★ずっと',
-    'ちょっと','V-ましょう','ご飯','食べます','昼休み','花','とても','きれい','昼',
+    'V-ましょう','ご飯','食べます','昼休み','花','とても','きれい','昼',
     'Nだけど、～',
-    '教える',
     'V-てください',
     'どんな',
-    'いつ'],
+    'いつ',
+    'V-ています ①','先輩','スマホ','こんにちは','お願いします','安い','広い','新しい','ほか'],
   taishogai:['科学（不要。先生 2026-10-14〈2回目〉）',
     'アジア食材（不要。先生 2026-10-14〈2回目〉）',
     'デウィ・リナ・アディ・ニア・田中（アプリの人名）',
@@ -799,7 +824,7 @@ const WORD_ID = {
 '道案内':'petunjuk jalan','1つ目':'yang pertama','2つ目':'yang kedua','市立':'milik kota (市立病院 = rumah sakit kota)','曲がったところ':'tempat setelah belok',
 'そうすると':'lalu, kemudian (setelah melakukan itu)','お待ちしております':'kami menunggu kedatangan Anda (sopan, dari toko)','～町':'nama daerah (~ちょう)','博物館':'museum',
 'コンビニ':'minimarket','ビル':'gedung','駅':'stasiun','川':'sungai','バス':'bus','学校':'sekolah','います':'ada (orang)','行きます':'pergi','起きます':'bangun (tidur)',
-'どこ':'di mana','～分':'~ menit','～ぐらい':'kira-kira ~','ゆっくり':'pelan-pelan','いつも':'selalu','たくさん':'banyak',
+'どこ':'di mana','～分':'~ menit','～ぐらい':'kira-kira ~','ゆっくり':'pelan-pelan','いつも':'selalu',
 '乗ります':'naik (kendaraan)','降ります':'turun (dari kendaraan)','★降ります':'turun (dari kendaraan) (Pemula Bab 13)','貸します':'meminjamkan','V-てください／V-て':'tolong ~','中':'dalam','上':'atas','スーパー':'supermarket',
 '高い':'tinggi; mahal','見ます':'melihat','見せて':'memperlihatkan (見せてください)','歩いて':'dengan berjalan kaki','そこ':'di situ','いっしょに':'bersama-sama','後ろ':'belakang',
 '雪':'salju','夏':'musim panas','海':'laut','次':'berikutnya','日曜日':'hari Minggu','子ども':'anak','遊ぶ':'bermain','住んでいます':'tinggal',
@@ -808,23 +833,30 @@ const WORD_ID = {
 'レストラン':'restoran','今':'sekarang','どちら':'di mana (sopan)','こちら':'di sini (sopan)','あちら':'di sana (sopan)','はい':'ya','わかります':'mengerti, tahu',
 'お疲れさま（でした）':'salam setelah bekerja','もう':'sudah','来る／来ます':'datang','丁寧体・普通体':'gaya sopan・gaya santai','会います':'bertemu',
 'すみません':'maaf; permisi; terima kasih','ありがとうございます':'terima kasih','どうぞ':'silakan','建物':'bangunan','ここ':'di sini',
-'ありがとうございました':'terima kasih (atas yang sudah dilakukan)','よく':'sering','何時':'jam berapa','朝':'pagi','午前':'pagi (a.m.)','夜':'malam','何':'apa',
+'ありがとうございました':'terima kasih (atas yang sudah dilakukan)','よく':'sering','何時':'jam berapa','朝':'pagi','午前':'pagi (a.m.)','何':'apa',
 '自転車':'sepeda','大きい':'besar','小さい':'kecil','どうやって':'bagaimana (cara pergi)','友だち':'teman',
-'踏切':'perlintasan kereta api','標識':'rambu lalu lintas','歩道橋':'jembatan penyeberangan','駐車場':'tempat parkir','トンネル':'terowongan','ダム':'bendungan','階段':'tangga','ロータリー':'bundaran','タクシー乗り場':'tempat naik taksi','消防署':'kantor pemadam kebakaran','案内所':'pusat informasi','市役所':'kantor wali kota','図書館':'perpustakaan','薬局':'apotek','ホテル':'hotel',
+'踏切':'perlintasan kereta api','標識':'rambu lalu lintas','歩道橋':'jembatan penyeberangan','駐車場':'tempat parkir','トンネル':'terowongan','ダム':'bendungan','階段':'tangga','ロータリー':'bundaran','消防署':'kantor pemadam kebakaran','案内所':'pusat informasi','市役所':'kantor wali kota','図書館':'perpustakaan','薬局':'apotek','ホテル':'hotel',
 '前':'depan','隣':'sebelah','私':'saya','ショッピングモール':'mal','イA-くて、～':'kata sifat い → 〜くて、〜 (dan) (Bab 5)',
 '有名（な）':'terkenal',
 '止まります':'berhenti','ゆっくりします':'bersantai','寝ます':'tidur','なる':'menjadi. Bentuk ます: なります','通り':'jalan (di kota)','工場':'pabrik','家':'rumah','旅行':'perjalanan, jalan-jalan','お風呂':'pemandian, bak untuk berendam','お茶':'teh (Jepang)','明日':'besok','電車':'kereta','どう':'bagaimana','イA-いけど、～':'kata sifat い → 〜いけど、〜 (tetapi): 古いけど、広いです','S1から、S2':'karena S1, (maka) S2: 暑いですから、海に行きます','土曜日':'hari Sabtu','V-ることができます':'V (bentuk kamus) + ことができます = bisa ~ (di tempat itu): ここで写真を撮ることができます','火曜日':'hari Selasa','休み':'libur',
 '電話':'telepon','ありがとう':'terima kasih (gaya santai)','～半':'setengah (jam): 10時半 = jam 10.30','～から':'dari ~ (jam, tempat): 10時から = mulai jam 10',
 '空港':'bandara','Nで、～':'kata benda → 〜で、〜 (dan): 日曜日で、人が多いです','★ずっと':'terus (ずっとまっすぐ = lurus terus) (Bab 3)',
-'ちょっと':'agak, sedikit','V-ましょう':'ayo ~ (bersama)','ご飯':'nasi; makanan','食べます':'makan','昼休み':'istirahat siang','花':'bunga','とても':'sangat','きれい':'bersih, rapi, indah','昼':'siang',
+'V-ましょう':'ayo ~ (bersama)','ご飯':'nasi; makanan','食べます':'makan','昼休み':'istirahat siang','花':'bunga','とても':'sangat','きれい':'bersih, rapi, indah','昼':'siang',
 'Nだけど、～':'kata benda → 〜だけど、〜 (tetapi): 日曜日だけど、仕事です',
-'教える':'mengajar, mengajari. Bentuk ます: 教えます',
+
 'V-てください':'tolong ~ (meminta)',
 'どんな':'yang seperti apa',
-'いつ':'kapan'};
+'いつ':'kapan',
+'V-ています ①':'kegiatan atau pekerjaan sekarang: 工場で車を作っています','先輩':'senior','スマホ':'ponsel (smartphone)','こんにちは':'selamat siang, halo','お願いします':'tolong, mohon',
+'速い':'cepat',
+'安い':'murah',
+'広い':'luas',
+'新しい':'baru',
+'通る':'lewat, melewati',
+'ほか':'lain'};
 const WORD_READING = {
 'どう行ったらいいですか？':'どういったらいいですか？',
-  '踏切':'ふみきり','標識':'ひょうしき','歩道橋':'ほどうきょう','駐車場':'ちゅうしゃじょう','階段':'かいだん','タクシー乗り場':'タクシーのりば','消防署':'しょうぼうしょ','案内所':'あんないじょ','市役所':'しやくしょ','図書館':'としょかん','薬局':'やっきょく',
+  '踏切':'ふみきり','標識':'ひょうしき','歩道橋':'ほどうきょう','駐車場':'ちゅうしゃじょう','階段':'かいだん','消防署':'しょうぼうしょ','案内所':'あんないじょ','市役所':'しやくしょ','図書館':'としょかん','薬局':'やっきょく',
   '信号':'しんごう','横断歩道':'おうだんほどう','角':'かど','交差点':'こうさてん','道':'みち','橋':'はし','左':'ひだり','曲がる':'まがる',
   '右':'みぎ','渡る':'わたる','～つ目':'～つめ','バス停':'バスてい','郵便局':'ゆうびんきょく','交番':'こうばん','病院':'びょういん','黒い':'くろい',
   '白い':'しろい','青い':'あおい','間':'あいだ','見える':'みえる','帰る':'かえる','高校':'こうこう','送る':'おくる','入る':'はいる',
@@ -834,13 +866,18 @@ const WORD_READING = {
   '貸します':'かします','中':'なか','上':'うえ','高い':'たかい','見ます':'みます','見せて':'みせて','歩いて':'あるいて','後ろ':'うしろ','雪':'ゆき','夏':'なつ','海':'うみ','次':'つぎ',
   '日曜日':'にちようび','子ども':'こども','遊ぶ':'あそぶ','住んでいます':'すんでいます','遠い':'とおい','多い':'おおい','午後':'ごご','～時':'～じ','日本':'にほん',
   '会社':'かいしゃ','古い':'ふるい','店':'みせ','寮':'りょう','働く':'はたらく','町':'まち','人':'ひと','今':'いま','お疲れさま（でした）':'おつかれさま（でした）','来る／来ます':'くる／きます',
-  '丁寧体・普通体':'ていねいたい・ふつうたい','会います':'あいます','建物':'たてもの','何時':'なんじ','朝':'あさ','午前':'ごぜん','夜':'よる','何':'なに／なん','自転車':'じてんしゃ',
+  '丁寧体・普通体':'ていねいたい・ふつうたい','会います':'あいます','建物':'たてもの','何時':'なんじ','朝':'あさ','午前':'ごぜん','何':'なに／なん','自転車':'じてんしゃ',
   '大きい':'おおきい','小さい':'ちいさい','友だち':'ともだち','前':'まえ','隣':'となり','私':'わたし',
   '有名（な）':'ゆうめい',
   '止まります':'とまります','寝ます':'ねます','通り':'とおり','工場':'こうじょう','家':'いえ','旅行':'りょこう','お風呂':'おふろ','お茶':'おちゃ','明日':'あした','電車':'でんしゃ','土曜日':'どようび','火曜日':'かようび','休み':'やすみ','電話':'でんわ','～半':'～はん',
   '空港':'くうこう',
   'ご飯':'ごはん','食べます':'たべます','昼休み':'ひるやすみ','花':'はな','昼':'ひる',
-  '教える':'おしえる'};
+  '先輩':'せんぱい','お願いします':'おねがいします',
+'速い':'はやい',
+'安い':'やすい',
+'広い':'ひろい',
+'新しい':'あたらしい',
+'通る':'とおる'};
 
 const MATOME = typeof META === 'object' && META && (META.kind === 'M' || META.kind === 'MM' || META.kind === 'J');
 
@@ -1102,6 +1139,36 @@ function passAids(it){
   return (f ? `<details class="aid"><summary>Lihat bacaan dengan furigana</summary><div class="aidbody">${f}</div></details>` : '')
     + (t ? `<details class="aid"><summary>Lihat terjemahan bacaan</summary><div class="aidbody tr">${t}</div></details>` : '');
 }
+
+const KW = /^<span style="display:inline-flex"><span style="flex:none">([\s\S]*?)<\/span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">([\s\S]*)<\/span><\/span>$/;
+const kaiwa = (s, kami) => {
+  const ls = String(s || '').split(/<br\s*\/?>/), ms = ls.map(x => {
+    let m = x.match(KW);
+    if (m) return [m[1], m[2]];
+    if (m = x.match(/^([^<「（：、。　 ]{1,40})(（[^（）]*）)：([\s\S]+)$/)) return [m[1] + '：<small>' + m[2] + '</small>', m[3]];
+    if (m = x.match(/^(（[^（）]*）)([^<「（：、。　 ]{1,40})：([\s\S]+)$/)) return [m[2] + '：<small>' + m[1] + '</small>', m[3]];
+    return null;
+  });
+  const off = (i, a) => { ls.splice(i, 1, ...a); ms.splice(i, 1, ...a.map(() => null)); };
+  for (let i = 0; i < ls.length; i++){
+    const nm = ms[i] && ms[i][0].replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1');
+    if (ms[i] && /^「[\s\S]*」$/.test(ms[i][1]) && /(メール|サイト|画面|紙|ポスター|カレンダー|お知らせ)：$/.test(nm)) off(i, ['（' + ms[i][0].replace(/：$/, '') + '）', ms[i][1]]);
+    else if (kami && ms[i]) off(i, [ms[i][0] + ms[i][1]]);
+    else if (kami && /^[^「（：<]+：$/.test(ls[i])) ls[i] = '（' + ls[i].slice(0, -1) + '）';
+  }
+  if (kami) for (let i = 0; i < ls.length; i++){
+    const paper = j => j < ls.length && !ms[j] && !/^（(?![\s　アイウ]*）)[^（）]*）$|^〔|<svg/.test(ls[j]);
+    if (!paper(i)) continue;
+    let j = i; while (paper(j)) j++;
+    const t = ls.slice(i, j).join('<br>');
+    ls.splice(i, j - i, '<div class="kami">' + (/^「[^「」]*」$/.test(t) ? t.slice(1, -1) : t) + '</div>'); ms.splice(i, j - i, null);
+  }
+  if (!ms.some(Boolean)) return ls.join('<br>').replace(/<br>(?=<div class="kami">)/g, '');
+  return '<div class="kw">' + ls.map((x, i) => ms[i]
+    ? `<span class="n${ms[i][0].replace(/<small>.*$|：/g, '').replace(/\{([^|{}]+)\|[^{}]+\}/g, '$1').length > 6 ? ' l' : ''}">${ms[i][0]}</span><span class="t">${ms[i][1]}</span>`
+    : `<div class="z">${x}</div>`).join('') + '</div>';
+};
+const KAMI = [];
 function qBody(it){
   let h = '';
   if (it.passage && MATOME){
@@ -1119,7 +1186,7 @@ function qBody(it){
   if (it.cap) h += `<p class="cap">${it.cap}<span class="en">${it.capId || ''}</span></p>`;
   if (it.cue) h += `<div class="cue"><b>Arti</b>${it.cue}</div>`;
   if (it.ask) h += `<div class="ask">${it.askId || it.ask}</div>`;
-  if (it.stem) h += `<div class="stem">${B(it.stem)}</div>`;
+  if (it.stem) h += `<div class="stem">${B(kaiwa(it.stem, KAMI.includes(it.id)))}</div>`;
   return h;
 }
 function viewQuestion(){
@@ -1155,7 +1222,7 @@ function viewQuestion(){
       ${!S.answered && it.hint && !S.hint ? '<button class="btn" data-act="hint">Petunjuk</button>' : ''}
       ${S.answered && !(S.fromNote && S.jump) ? `<button class="btn primary" data-act="next">${S.qi < S.list.length - 1 ? 'Berikutnya' : (S.jump ? 'Kembali ke menu' : 'Lihat hasil')}</button>` : ''}
     </div>`;
-  const dir = [s.instr ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
+  const dir = [s.instr && !(it.ask && 'BD'.includes(s.k) && !/（[\s　]*[ア-エ]?[\s　]*）/.test(String(it.stem || '').replace(/<[^>]*>/g, ''))) ? s.instr.en : '', it.pic && /color:var\(--accent\)|class="[^"]*\bhl\b/.test(it.pic) ? 'Bagian gambar yang berwarna <i>■</i> adalah jawabannya.' : ''].filter(Boolean).map(t => `<span>${t}</span>`).join('');
   return `<section class="card" data-sec="${s.k}">
     <div class="qhead"><div class="t"><span class="letter-sm">${secMark(s)}</span>${s.title}</div><div class="prog">${S.qi + 1} / ${S.list.length}</div></div>
     ${it.star ? '<div class="qtype"><span class="star">★ Sudah dipelajari</span></div>' : ''}
@@ -1176,7 +1243,7 @@ function viewSecResult(){
     const p = S.pick[it.id], t = it.type === 'input' ? esc(String(p == null ? '' : p).trim()) : it.opts[p];
     return t == null ? '' : `<div class="yours">Jawaban Anda: <b>${t === '' ? '—' : t}</b></div>`;
   };
-  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(it.stem || it.cap || it.scene || '')}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
+  const wrongs = S.wrong.map(id => { const it = byId(id); return `<div class="rv"><div class="q">${it.pic || ''}${B(kaiwa(it.stem || it.cap || it.scene || '', KAMI.includes(it.id)))}</div>${yours(it)}<div>Jawaban yang benar: <b>${it.type === 'input' ? ansText(it) : it.opts[it.a]}</b></div><div class="expl">${it.exId || it.ex}</div></div>`; }).join('');
 
   const les = MATOME ? [...new Set(S.wrong.map(id => lesOf(byId(id))).filter(n => n))].sort((x, y) => x - y) : [];
   const nyu = JFT ? [...new Set(S.wrong.map(id => byId(id)).filter(it => !lesOf(it)).map(pemOf).filter(n => n))].sort((x, y) => x - y) : [];
