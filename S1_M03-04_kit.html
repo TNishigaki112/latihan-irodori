@@ -465,7 +465,7 @@ const PASSAGES = {
     <div class="sns"><div class="sns-bar"></div><div class="sns-body">
     <div class="sns-user"><div class="avatar" aria-hidden="true">🔍</div><div><b>#うみかぜホテル</b></div></div>
     <p><b>ユキ</b>　8月<br>{海|うみ}で、たくさん{遊|あそ}びました！　でも、人がとても{多|おお}かったです。{次|つぎ}は、{静|しず}かな季節に行きたいです。寒いのは、{苦手|にがて}です。</p>
-    <p><b>ケン</b>　10月<br>{海|うみ}の{近|ちか}くは、すずしかったです。人は、あまりいませんでした。</p>
+    <p><b>ユウ</b>　10月<br>{海|うみ}の{近|ちか}くは、すずしかったです。人は、あまりいませんでした。</p>
     <p><b>アヤ</b>　1月<br>風がとても強かったです。とても寒かったです。でも、冬の{海|うみ}の{景色|けしき}は、とてもきれいでした。</p>
     <p><b>ミオ</b>　4月<br>ホテルの前の{桜|さくら}が、きれいでした。とてもにぎやかでした。</p>
     </div></div>
@@ -482,9 +482,9 @@ const PASSAGES = {
 const SECTIONS = [
 {k:'B', title:'ことば', en:'Kosakata', min:'5{分|ふん}',
  instr:{jp:'（　　）に{入|はい}ることばや、{同|おな}じ{意味|いみ}の{文|ぶん}を{選|えら}びましょう。', en:'Pilih kata yang cocok untuk bagian kosong, atau kalimat yang artinya sama.'}, items:[
- {id:'B1', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">{杉山|すぎやま}さん、明日、友だちと{海|うみ}に行きます。晴れますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">{杉山|すぎやま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">朝は、晴れますよ。でも、{午後|ごご}から（　　）です。雨は、{降|ふ}りませんよ。</span></span>',
+ {id:'B1', stem:'<span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">明日、友だちと{海|うみ}に行きます。</span></span><br><span style="display:inline-flex"><span style="flex:none">{杉山|すぎやま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">いいですね。今、テレビで見ました。明日の朝は、晴れますよ。でも、{午後|ごご}から（　　）です。雨は、{降|ふ}りません。</span></span>',
   opts:['{晴|は}れ','くもり','{雨|あめ}','{雷|かみなり}'], a:1,
-  main:['天気と時のことば（くもり・台風・ゆうべ・吹く・冷たい）'], sub:['くもり','晴れ','晴れる','雨','雷','鳴る','明日','友だち','海','行きます','朝','午後','でも','降る'],
+  main:['天気と時のことば（くもり・台風・ゆうべ・吹く・冷たい）'], sub:['くもり','晴れ','晴れる','雨','雷','鳴る','明日','友だち','海','行きます','朝','午後','でも','降る','テレビ','いい','今'],
   ex:'「くもり」です。{朝|あさ}は、{晴|は}れます。「でも」ですから、{午後|ごご}は、{晴|は}れではありません。「{雨|あめ}は、{降|ふ}りません」ですから、{雨|あめ}でもありません。{雷|かみなり}は、{雨|あめ}の{日|ひ}によく{鳴|な}ります。',
   exId:'👉 くもり = berawan (tidak hujan)<br>✕ {晴|は}れ → でも: siang tidak seperti pagi<br>✕ {雨|あめ} → {雨|あめ}は、{降|ふ}りません<br>✕ {雷|かみなり} = petir → biasanya waktu hujan<br>📖 Bab 4 (くもり)'},
  {id:'B4', stem:'<span style="display:inline-flex"><span style="flex:none">{杉山|すぎやま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">（　　）、{寮|りょう}が、とてもにぎやかでしたね。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">すみません。友だちと、{遅|おそ}くまで話しました。</span></span>',
@@ -502,11 +502,11 @@ const SECTIONS = [
   main:['季節のことば（雨季・乾季・もみじ・咲く・寒い）'], sub:['もみじ','桜','雪','去年','秋','山','写真','とても','きれい（な）'],
   ex:'「もみじ」です。{秋|あき}の{山|やま}は、もみじがきれいです。{桜|さくら}は、はるです。ゆきは、{冬|ふゆ}です。',
   exId:'👉 もみじ = daun maple (merah) di {秋|あき} (musim gugur)<br>✕ {桜|さくら} → bunga musim semi (bukan {秋|あき})<br>✕ ゆき = salju → {冬|ふゆ} (musim dingin)<br>📖 Bab 3 (もみじ)'},
- {id:'B10', stem:'<span style="display:inline-flex"><span style="flex:none">{杉山|すぎやま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">日本は、9月に、（　　）がよく来ます。その{日|ひ}は、{電車|でんしゃ}がときどき{止|と}まりますよ。</span></span>',
+ {id:'B10', stem:'<span style="display:inline-flex"><span style="flex:none">{杉山|すぎやま}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">日本は、9月に、（　　）がよく来ますよ。{電車|でんしゃ}も、ときどき{止|と}まります。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">え、{電車|でんしゃ}もですか。すごいですね。</span></span>',
   opts:['{梅雨|つゆ}','{台風|たいふう}','{雷|かみなり}','ゆき'], a:1,
-  main:['天気と時のことば（くもり・台風・ゆうべ・吹く・冷たい）'], sub:['台風','梅雨','雷','雪','日本','～月','よく','来る／来ます','ときどき','電車','止まる','雨','風','強い','鳴る'],
+  main:['天気と時のことば（くもり・台風・ゆうべ・吹く・冷たい）'], sub:['台風','梅雨','雷','雪','日本','～月','よく','来る／来ます','ときどき','電車','止まる','雨','風','強い','鳴る','すごい'],
   ex:'「{台風|たいふう}」です。{雨|あめ}と{風|かぜ}が、とても{強|つよ}いですから、{電車|でんしゃ}がときどき{止|と}まります。{日本|にほん}には、9{月|がつ}ごろ、よく{来|き}ます。「{梅雨|つゆ}」は、6{月|がつ}と7{月|がつ}です。{雷|かみなり}は「{鳴|な}ります」です。',
-  exId:'👉 {台風|たいふう} = topan. Sering datang bulan 9<br>✕ {梅雨|つゆ} = musim hujan di Jepang (bulan 6–7)<br>✕ {雷|かみなり} = petir → {雷|かみなり}が{鳴|な}ります<br>✕ ゆき = salju → tidak turun bulan 9<br>📖 Bab 4 ({台風|たいふう})'},
+  exId:'👉 {台風|たいふう} = topan. Sering terjadi pada bulan September<br>✕ {梅雨|つゆ} = musim hujan di Jepang (bulan 6–7)<br>✕ {雷|かみなり} = petir → {雷|かみなり}が{鳴|な}ります<br>✕ ゆき = salju → tidak turun pada bulan September<br>📖 Bab 4 ({台風|たいふう})'},
  {id:'B11', stem:'<span style="display:inline-flex"><span style="flex:none">{前田|まえだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">12月に、家族と、インドネシアに旅行に行きたいです。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">12月は、（　　）ですから、8月がいいですよ。</span></span><br><span style="display:inline-flex"><span style="flex:none">{前田|まえだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">そうですか。では、8月に行きます。</span></span>',
   opts:['{雨季|うき}','{乾季|かんき}','{梅雨|つゆ}','{冬|ふゆ}'], a:0,
   main:['季節のことば（雨季・乾季・もみじ・咲く・寒い）'], sub:['雨季','乾季','梅雨','冬','～月','家族','インドネシア','旅行','行きます','V-たいです','いい','そうですか'],
@@ -542,9 +542,9 @@ const SECTIONS = [
   main:['第3課の漢字（季節・春）'], sub:['春','昼','晴れ','スマホ','もうすぐ','どこか','行きます'],
   ex:'「春」は「はる」です。「{昼|ひる}」「{晴|は}れ」は、{形|かたち}がにている、ちがう{字|じ}です。',
   exId:'✅ 春 = はる (musim semi)<br>✕ ひる → {昼|ひる} (siang). Bentuknya mirip 春<br>✕ はれ → {晴|は}れ (cerah). Kanji lain<br>✕ ひれ → kata lain (sirip ikan)<br>📖 Bab 3 (春)'},
- {id:'C7', type:'yomi', stem:'（スマホ：{杉山|すぎやま}さんから）<br>{娘|むすめ}の{町|まち}は、冬は、毎日<u class="target">雪</u>が{降|ふ}ります。',
+ {id:'C7', type:'yomi', stem:'（スマホ：{杉山|すぎやま}さんから）<br>今日は、寒いですね。{娘|むすめ}の{町|まち}は、昨日、<u class="target">雪</u>が{降|ふ}りましたよ。',
   opts:['ゆめ','あき','ゆき','あめ'], a:2,
-  main:['第4課の漢字（天気・雪）'], sub:['雪','雨','秋','スマホ','娘','町','冬','毎日','降る'],
+  main:['第4課の漢字（天気・雪）'], sub:['雪','雨','秋','スマホ','娘','町','毎日','降る','寒い','今日','昨日'],
   ex:'「雪」は「ゆき」です。「{雨|あめ}」は、{上|うえ}の{形|かたち}がにている、ちがう{字|じ}です。「{秋|あき}」も、ちがう{字|じ}です。',
   exId:'✅ 雪 = ゆき (salju)<br>✕ あめ → {雨|あめ} (hujan). Bagian atasnya mirip 雪<br>✕ あき → {秋|あき} (musim gugur). Kanji lain<br>✕ ゆめ → kata lain (mimpi)<br>📖 Bab 4 (雪)'}
 ]},
@@ -555,12 +555,12 @@ const SECTIONS = [
   main:['Nに／ナA-に／イA-く なります'], sub:['明日','雪','そうですか','仕事','大変（な）','なる'],
   ex:'「{大変|たいへん}に」です。「{大変|たいへん}」は「な」のことばです。「{大変|たいへん}」＋「に」＋「なります」。',
   exId:'👉 kata sifat な: 〜 + に + なります<br>✅ {大変|たいへん} → {大変|たいへん}に なります<br>✕ {大変|たいへん}く → 〜く hanya untuk kata sifat い<br>✕ {大変|たいへん}なります → perlu に<br>📖 Bab 3 (〜になります)'},
- {id:'D2', stem:'<span style="display:inline-flex"><span style="flex:none">{前田|まえだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">寒い{日|ひ}も、アイスを食べますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{冷|つめ}たい（　　）{大好|だいす}きです。冬も、よく食べます。</span></span>',
+ {id:'D2', stem:'<span style="display:inline-flex"><span style="flex:none">{前田|まえだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">寒い{日|ひ}も、アイスを食べますか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。{冷|つめ}たい（　　）{大好|だいす}きです。昨日も、食べましたよ。</span></span>',
   opts:['が','を','のが','のを'], a:2,
-  main:['イA-い のが 好きです'], sub:['寒い','アイス','食べます','はい','冷たい','大好き（な）','好き（な）','冬','よく'],
+  main:['イA-い のが 好きです'], sub:['寒い','アイス','食べます','はい','冷たい','大好き（な）','好き（な）','昨日'],
   ex:'「のが」です。「{冷|つめ}たい」＋「のが{大好|だいす}きです」。アイスは、{冷|つめ}たいです。{冷|つめ}たいものが{大好|だいす}きです。',
   exId:'👉 kata sifat い + のが{好|す}きです<br>✅ {冷|つめ}たいのが{大好|だいす}きです<br>✕ が → perlu の: {冷|つめ}たいのが<br>✕ を・のを → {好|す}き memakai が<br>📝 アイス = es krim<br>📖 Bab 3 (〜いのが{好|す}きです)'},
- {id:'D3', stem:'<span style="display:inline-flex"><span style="flex:none">{前田|まえだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはようございます。ゆうべは、よく{寝|ね}ましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">はい。ゆうべは、とても（　　）。</span></span>',
+ {id:'D3', stem:'<span style="display:inline-flex"><span style="flex:none">{前田|まえだ}さん：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはようございます。ゆうべは、よく{寝|ね}ましたか。</span></span><br><span style="display:inline-flex"><span style="flex:none">あなた：</span><span style="min-width:0;word-break:auto-phrase;overflow-wrap:anywhere">おはようございます。はい、よく{寝|ね}ました。ゆうべは、とても（　　）。</span></span>',
   opts:['暑いですから','すずしかったですから','暑かったですから','すずしいですから'], a:1,
   main:['ナA-です／イA-いです から','非過去・過去'], sub:['おはよう（ございます）','ゆうべ','よく','寝ます','はい','とても','暑い','すずしい'],
   ex:'「すずしかったですから」です。ゆうべのことですから、「〜かったです」＋「から」です。すずしかったですから、よく{寝|ね}ました。',
@@ -661,8 +661,8 @@ const SECTIONS = [
 const WRITE = {
   main:['V-ています ③','非過去・過去','Nに／ナA-に／イA-く なります','イA-い のが 苦手です','S1から、S2','N1やN2'],
   sub:['イA-い のが 好きです','友だち','日本語','勉強','服','来週','日本','今','季節','天気','冬','雪','降る','先週','たくさん','寒い','苦手（な）','毎日','少し','大変（な）','でも','暖かい','なる','まだ','コート','帽子','持って来て（ください）','桜','～月','きれい（な）','働く'],
-  jp:'あなたは、{日本|にほん}で{働|はたら}いています。インドネシアの{友|とも}だちが、{来週|らいしゅう}、{日本|にほん}に{来|き}ます。{友|とも}だちも、{日本語|にほんご}を{勉強|べんきょう}しています。{友|とも}だちに、スマホで、{日本|にほん}の{今|いま}の{季節|きせつ}と{天気|てんき}を{書|か}きましょう。{服|ふく}のことも{書|か}きましょう。',
-  en:'Anda bekerja di Jepang. Teman Anda dari Indonesia akan datang ke Jepang minggu depan. Teman Anda juga belajar bahasa Jepang. Tulislah pesan di HP kepadanya tentang musim dan cuaca di Jepang sekarang. Tulislah juga tentang pakaian.<br>Peran Anda: Sekarang musim dingin. Hari ini salju turun sejak pagi. Minggu lalu salju turun banyak dan sangat dingin. Anda tidak suka dingin. Minggu depan akan sedikit lebih hangat, tetapi masih ada salju. Teman Anda perlu membawa mantel (コート), topi ({帽子|ぼうし}), dan lain-lain. Bulan April, bunga sakura sangat indah.',
+  jp:'あなたは、{日本|にほん}で{働|はたら}いています。ベトナムの{友|とも}だちが、{来週|らいしゅう}、{日本|にほん}に{来|き}ます。{友|とも}だちも、{日本語|にほんご}を{勉強|べんきょう}しています。{友|とも}だちに、スマホで、{日本|にほん}の{今|いま}の{季節|きせつ}と{天気|てんき}を{書|か}きましょう。{服|ふく}のことも{書|か}きましょう。',
+  en:'Anda bekerja di Jepang. Teman Anda dari Vietnam akan datang ke Jepang minggu depan. Teman Anda juga belajar bahasa Jepang. Tulislah pesan di HP kepadanya tentang musim dan cuaca di Jepang sekarang. Tulislah juga tentang pakaian.<br>Peran Anda: Sekarang musim dingin. Hari ini salju turun sejak pagi. Minggu lalu salju turun banyak dan sangat dingin. Anda tidak suka dingin. Minggu depan akan sedikit lebih hangat, tetapi masih ada salju. Teman Anda perlu membawa mantel (コート), topi ({帽子|ぼうし}), dan lain-lain. Bulan April, bunga sakura sangat indah.',
   tip:'「{今|いま}、〜ています」「{先週|せんしゅう}は、〜ました／〜でした」「〜くなります／〜になります」「〜のが{好|す}きです／〜のが{苦手|にがて}です」「〜から、〜」「〜や〜」を{使|つか}いましょう。',
   tipId:'Pakailah {今|いま}、〜ています, {先週|せんしゅう}は、〜ました／〜でした, 〜くなります／〜になります, 〜のが{好|す}きです／〜のが{苦手|にがて}です, 〜から、〜, dan 〜や〜.',
   checks:['Saya menulis cuaca sekarang dengan 「〜ています」, dan cuaca minggu lalu dengan bentuk lampau (〜ました・〜でした・〜かったです) (contoh: {今|いま}、{雪|ゆき}が{降|ふ}っています。{先週|せんしゅう}は、とても{寒|さむ}かったです)',
@@ -712,7 +712,7 @@ const LEX = {
     '帽子',
     'にぎやか（な）','SNS','大好き（な）','食堂','ここ','料金','日本語','勉強','服',
     'サッカー'],
-  taishogai:['前田・杉山・ウィディ・イルファン・ユキ・ケン・アヤ・ミオ（まとめの人）','なでしこ寮・なでしこ公園・なでしこ町・ひばり町・うみかぜホテル（まとめの名前）'],
+  taishogai:['前田・杉山・ウィディ・イルファン・ユキ・ユウ・アヤ・ミオ（まとめの人）','なでしこ寮・なでしこ公園・なでしこ町・ひばり町・うみかぜホテル（まとめの名前）'],
   c_only:[],
   yomi_ok:[]
 };
